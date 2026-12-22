@@ -110,6 +110,29 @@ check(sablier() is not None and g.m[sablier() + 4] == 3 and not g.m[DISABLED_OBJ
 g.w(9 * 60)
 check(sablier() is None, 'le sable est retombé (8 secondes)')
 
+# --- Une partie d'avant le 22/12 : les quatre feux faits, mais pas de Sablier ; il est donné au retour
+TREASURES, INVENTORY, FLAGS_C1 = 0xc69a, 0xc688, 0xca00 + 0xc1
+check(g.has(TREASURE_SABLIER), 'le Sablier est là avant de le retirer')
+g.m[TREASURES + 2] &= 0xff ^ (1 << 4)
+for i in range(18):
+    if g.m[INVENTORY + i] == TREASURE_SABLIER:
+        g.m[INVENTORY + i] = 0
+check(not g.has(TREASURE_SABLIER), 'le Sablier retiré')
+g.m[FLAGS_C1] |= 0x80
+g.warp(5, 0xc1, 0x77)
+for _ in range(12):
+    g.text_through()
+    g.w(20)
+check(g.where() == (5, 0xc1), 'retour chez la Lune (5:c1)')
+check(g.has(TREASURE_SABLIER) and TREASURE_SABLIER in [g.m[INVENTORY + i] for i in range(18)], 'le Sablier rendu')
+check(g.tile(0x87) == 0x45, "l'escalier est là")
+shoot('s06_rendu', 'Le Sablier, au retour')
+count = [g.m[INVENTORY + i] for i in range(18)].count(TREASURE_SABLIER)
+g.warp(5, 0xc1, 0x77)
+g.w(60)
+check(not g.m[TEXT_ACTIVE] and [g.m[INVENTORY + i] for i in range(18)].count(TREASURE_SABLIER) == count == 1,
+      'une seule fois')
+
 sheet(shots, os.path.join(OUT, 'sablier.png'))
 print()
 print('Tout est bon.' if not errors else '%d problème(s) : %s' % (len(errors), '; '.join(errors)))

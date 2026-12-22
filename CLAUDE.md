@@ -1308,6 +1308,7 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   - le Sablier n'était plus donné par la Lune depuis le 24/10 : bossSupplies inséré au milieu de
     giveTreasureAboveLink, qui tombait dans la fonction d'après. Ne jamais insérer de code entre une fonction
     sans ret et la suivante ;
+  - une partie où la salle de la Lune est déjà faite sans Sablier le reçoit en revenant en 5:c1 ;
   - 5:c1 : prisonnier avec moins de 4 graines de feu, partie perdue ; la sacoche se remplit à zéro ;
   - le cache-cache de Tic et Tac : var31 = pressedAButton, les jumeaux se trouvaient tout seuls (var34).
 - tools/test_gardes.py : les étages gardés de la Tour avec leurs VRAIS gardes ; il cherche un chemin dans le
