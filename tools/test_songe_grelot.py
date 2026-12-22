@@ -58,8 +58,15 @@ def found(room):
     return sum(1 for r in (0x10, 0x02, 0x23, 0x01, 0x13) if g.room_flags(0, r) & 0x40)
 
 
+def more_time():
+    """Le robot est lent à se placer : le temps du Songe repart (triche du test, comme dream)."""
+    if g.where()[0] == 0:
+        g.m[NOCTAMBULE], g.m[NOCTAMBULE + 1] = 400 & 0xff, 400 >> 8
+
+
 def say(face, label=None, name=None):
     """Se tourner, A, attendre le texte ; la capture quand il est écrit ; vrai si un texte s'ouvre."""
+    more_time()
     g.face(face)
     g.press('a', 10)
     ok = g.wait_text(90)
@@ -103,6 +110,12 @@ g.text_through()
 # --- Le Songe : la colline (0:01) : le cerf-volant parle ; un jumeau sous son arbre ---
 dream(0x01, 0x44)
 check(g.where() == (0, 0x01), 'dans le Songe de la colline (0:01)')
+# (sans rien faire : les jumeaux se trouvaient tout seuls au bout de deux secondes, sans A)
+for _ in range(6):
+    more_time()
+    g.w(60)
+check(not g.room_flags(0, 0x01) & 0x40 and not g.m[0xcba0], 'six secondes sans rien faire : personne ne se montre')
+more_time()
 g.goto(0x48, 0x30)
 check(say('up', 'Dans le Songe, le cerf-volant parle', 'g03_cerf_songe') and text_is(0x59), 'le cerf-volant dit où sont les jumeaux')
 g.text_through()
@@ -138,11 +151,13 @@ check(g.wait_text(120) and text_is(0x5c), 'Marine : le pont-levis est baissé')
 g.w(80)
 shoot('g05_pont_levis', 'Le pont-levis, dans le Songe')
 g.text_through()
+more_time()
 g.route((3, 3), (3, 5), (4, 5), (4, 6))
 check(abs(g.link()[0] - 0x48) <= 2 and abs(g.link()[1] - 0x68) <= 2, "sur l'îlot, par le pont-levis (4,6)")
 check(say('up', 'La dernière cachette', 'g06_derniere') and found(0x13) == 5, 'trouvé derrière le château : la dernière (5 sur 5)')
 g.text_through()
 
+more_time()
 # --- La Lanterne sur l'îlot : le Réel ; le coffre du château de sable ---
 g.press('b', 10)
 g.wait_until(lambda: g.where() == (1, 0x13), 400)
@@ -194,3 +209,4 @@ g.text_through()
 
 sheet(shots, os.path.join(OUT, 'planche.png'))
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))
+sys.exit(1 if errors else 0)

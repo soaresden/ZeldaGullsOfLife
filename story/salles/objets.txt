@@ -669,7 +669,7 @@ salle 5:c0
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1a $58 $28
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1b $18 $b8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1b $58 $b8
 # 1F, la Lune qui tombe : quatre torches peu de temps allumées ; l'escalier en (8,7)
 salle 5:c1
 	obj_Interaction INTERAC_BALLADE_OBJECT $31 $88 $78
@@ -699,7 +699,7 @@ salle 5:a2
 salle 5:c5
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $20 $58 $c8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $20 $58 $78
 # 3F : le bouton de l'îlot (PART_BUTTON bit 0, $80 : seulement sous un poids) -> le volet de l'ouest
 salle 5:c6
 	obj_Part $09 $80 $57
@@ -719,8 +719,8 @@ salle 5:c8
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $15 $18 $d8
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $16 $58 $18
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $17 $58 $c8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $16 $58 $48
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $17 $58 $a8
 	obj_Interaction INTERAC_BALLADE_CREUSE $04 $88 $58 ; une boîte en carton (l'arrivée)
 	obj_Interaction INTERAC_BALLADE_CREUSE $04 $98 $98 ; une autre (l'arrivée : les couloirs n'ont qu'une case de large, une boîte posée les boucherait)
 # 4F : un garde endormi debout devant la porte de l'est (la Clochette d'Aube)
@@ -731,7 +731,7 @@ salle 5:ca
 	obj_Interaction INTERAC_BALLADE_OBJECT $64 $58 $c8 ; le coffre des objets confisqués
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $23 $18 $78
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $23 $58 $78
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $24 $28 $38
 # 5F, Dark Link : un seul, un vrai duel (ENEMY_LINK_MIMIC, son IA : object_code/ages/enemies/linkMimic.s) ;
 # la porte de l'est fermée tant qu'il vit ; l'escalier en (5,7) ; Marine en cage (INTERAC_MARINE $0a :

@@ -1297,3 +1297,20 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   quelques images de marge (appui de 4 images, saut avant le bord, un cran de Lance-Graines = 11 images).
   test_hud compare les deux barres lui-même : il lui faut la ROM barre en haut.
 - La danse, barre en bas : une flèche naît derrière la barre et n'est montrée qu'au-dessus (danseArrow).
+
+## L'aventure d'une traite (22 décembre 2026)
+- python tools/aventure.py DOSSIER [ETAPE] (ROM=...) : les tests des îles et des donjons à la suite, dans UNE
+  SEULE partie commencée à l'écran titre (~2 min). Rien n'est donné par le menu de test : à chaque étape,
+  les objets et les drapeaux de la partie sont comparés à ceux du menu (« manque » = l'histoire ne le donne
+  pas). À lancer après tout changement de l'histoire, des objets ou des drapeaux. Les ennemis et les boss
+  sont toujours battus par triche, Link est téléporté entre les îles, la Master Sword est écrite à la fin.
+- Trouvé grâce à elle (les tests seuls passaient, le menu de test donnait tout) :
+  - le Sablier n'était plus donné par la Lune depuis le 24/10 : bossSupplies inséré au milieu de
+    giveTreasureAboveLink, qui tombait dans la fonction d'après. Ne jamais insérer de code entre une fonction
+    sans ret et la suivante ;
+  - 5:c1 : prisonnier avec moins de 4 graines de feu, partie perdue ; la sacoche se remplit à zéro ;
+  - le cache-cache de Tic et Tac : var31 = pressedAButton, les jumeaux se trouvaient tout seuls (var34).
+- tools/test_gardes.py : les étages gardés de la Tour avec leurs VRAIS gardes ; il cherche un chemin dans le
+  jeu, et mesure pour chaque arrivée le temps avant d'être vu sans bouger (une seconde au moins). Au 1F,
+  le garde voyait Link dès son arrivée par l'escalier ; les rondes de 5:c0, c5, c8 et ca commencent de dos.
+- Les jarres des maisons de Mabe prennent la palette 2 du décor telle quelle : le plancher autour d'elles.

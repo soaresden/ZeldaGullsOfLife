@@ -207,7 +207,8 @@ g.m[0xc700 + 0xca] |= 0x40
 g.route((4, 4))
 check(g.go('up', (1, 0xc9)), 'le parvis de la tour (1:c9)')
 g.route((6, 4))
-check(g.wait_text(200), 'Marine : sept marques, sept couplets')
+# (tools/aventure.py : tools/test_oeil.py a déjà ouvert la porte dans la même partie)
+check(g.tile(0x44) == 0xdf or g.wait_text(200), 'Marine : sept marques, sept couplets')
 for _ in range(10):
     g.text_through()
     g.w(30)
@@ -288,6 +289,9 @@ check(g.go('left', (5, 0xc1)), '1F : la Lune qui tombe (5:c1)')
 g.text_through()
 g.route((5, 12), (4, 12), (4, 7), (5, 7))
 g.m[INV_B] = TREASURE_SHOOTER
+# Deux graines de feu seulement : il en faut quatre, et rien ici n'en donne ; la sacoche se remplit
+EMBER_SEEDS = 0xc6b9
+g.m[EMBER_SEEDS] = 0x02
 for facing in ('up', 'right', 'down', 'left'):
     g.face(facing)
     g.press('b', 4)
@@ -297,6 +301,8 @@ for _ in range(12):
     g.text_through()
     g.w(20)
 check(g.tile(0x87) == 0x45, "les quatre feux : le Sablier, l'escalier")
+check(g.has(0x14) and owns(0x14), "le Sablier dans la poche (%s)" % items())
+check(g.m[EMBER_SEEDS] >= 0x10, 'à court de graines : la sacoche remplie (%02x)' % g.m[EMBER_SEEDS])
 check(stairs(8, 7, (5, 0xc2)), "l'escalier : 2F (5:c2)")
 
 # --- 2F : pris, le passage du cachot ramène ici

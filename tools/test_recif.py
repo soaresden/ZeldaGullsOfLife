@@ -204,14 +204,16 @@ g.stand(5, 12)
 g.goto(0x28, None)
 dive()
 check(g.where() == (5, 0x35), 'on replonge (5:35)')
+g.clear_enemies()
 g.stand(5, 2)
 check(door('left', (5, 0x2e)) and door('left', (5, 0x30)), 'retour sous le bassin profond')
+g.clear_enemies()             # (les méduses, au hasard : elles poussent Link)
 swim_to(8, 3)
 dive()
 check(g.where() == (5, 0x3b), 'on remonte dans le bassin profond (5:3b)')
 full_life()
 swim_to(5, 7)
-check(door('down', (5, 0x3e)) and door('right', (5, 0x3f)), 'retour au hall')
+check(door('down', (5, 0x3e)) and door('right', (5, 0x3f), True), 'retour au hall')   # (un pilier en (2, 12))
 
 # La carte, à l'est du hall
 g.route((2, 2), (2, 12))   # le bassin et la statue du milieu : par le haut

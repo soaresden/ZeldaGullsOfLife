@@ -37,7 +37,7 @@ FURNITURE = {
     'commode (bas)':   (0xc7, (0xfe, 0xff, 0x12, 0x13), (7, 7, 0, 0), True),
     'caisse':          (0xc8, (0xf8, 0xfa, 0xf9, 0xfb), (1, 1, 1, 1), True),
     'tabouret':        (0xc9, (0xf4, 0xf6, 0xf5, 0xf7), (7, 7, 7, 7), True),
-    'jarre':           (0xca, (0xf0, 0xf2, 0xf1, 0xf3), (6, 6, 6, 6), True),
+    'jarre':           (0xca, (0xf0, 0xf2, 0xf1, 0xf3), (8, 8, 8, 8), True),
     'dallage':         (0xcb, (0x18, 0x19, 0x1a, 0x1b), (5, 5, 5, 5), False),
 }
 OURS = {b for b, *_ in FURNITURE.values()}
@@ -151,6 +151,10 @@ def main():
         dcols = [tuple(int(h[i:i + 2], 16) >> 3 for i in (0, 2, 4)) for h in dx]
         ranked = sorted(range(4), key=lambda k: lum(dcols[k]), reverse=True)
         dxrank.append({k: ranked.index(k) for k in range(4)})
+    # La jarre (8 : la palette 6 de DX) : la palette 2 du décor telle quelle, dont la couleur 0 est
+    # le plancher (sinon un carré clair autour d'elle)
+    pals.append((2, [0, 1, 2, 3]))
+    dxrank.append({k: k for k in range(4)})
     gray = {255: 0, 170: 1, 85: 2, 0: 3}
     sheets, placed = {}, {}
     for name, (mt, tiles, dxpals, solid) in FURNITURE.items():
