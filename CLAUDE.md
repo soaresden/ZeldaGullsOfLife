@@ -1291,3 +1291,9 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   et bleue à la manche 1. balladeTerrier.s @showDanseText la remet après chaque annonce.
 - Dix sprites par ligne : deux moulins (1:66) et deux villageois à la même hauteur effaçaient la moitié
   d'un moulin ; les villageois sont dessous (lignes 4).
+- Tester AUSSI avec la barre en bas (la version de Denis) : python tools/options.py ROM hud=bas SORTIE, puis
+  ROM=SORTIE. Le jeu ne ralentit pas et ne perd pas d'appui, mais PyBoy s'arrête à un autre moment de
+  l'image : debug_menu.Memory lit toujours $d000-$dfff dans la banque 1, et les gestes du robot gardent
+  quelques images de marge (appui de 4 images, saut avant le bord, un cran de Lance-Graines = 11 images).
+  test_hud compare les deux barres lui-même : il lui faut la ROM barre en haut.
+- La danse, barre en bas : une flèche naît derrière la barre et n'est montrée qu'au-dessus (danseArrow).

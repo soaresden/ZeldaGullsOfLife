@@ -41,12 +41,31 @@ OPTION_POSITIONS = (7, 0xd0e0)   # w7TextboxOptionPositions (banque 7 de la WRAM
 SELECTED_POSITION = (7, 0xd0e9)  # w7SelectedTextPosition : non nul quand le curseur est prêt
 
 
+class Memory:
+    """La mémoire du jeu. $d000-$dfff (Link, les objets) : toujours la banque 1. PyBoy lit celle qui
+    est ouverte à cet instant : une autre page pendant un texte, ou selon le moment où l'image
+    s'arrête (avec la barre d'état en bas, les tests lisaient des positions au hasard)."""
+
+    def __init__(self, memory):
+        self.memory = memory
+
+    @staticmethod
+    def where(key):
+        return (1, key) if isinstance(key, int) and 0xd000 <= key < 0xe000 else key
+
+    def __getitem__(self, key):
+        return self.memory[self.where(key)]
+
+    def __setitem__(self, key, value):
+        self.memory[self.where(key)] = value
+
+
 class Game:
     def __init__(self, rom=None):
         rom = rom or os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
         self.pb = PyBoy(rom, window='null', sound_emulated=True)
         self.pb.set_emulation_speed(0)
-        self.m = self.pb.memory
+        self.m = Memory(self.pb.memory)
 
     # --- les bases ---
     def w(self, n=1):

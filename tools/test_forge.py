@@ -122,6 +122,7 @@ for _ in range(4):
     g.text_through()
 g.w(200)
 check(not g.enemies(ENEMY_SHADOW_HAG), 'la Suie est battue')
+g.route((4, 6), (6, 6))     # (Link peut être au-dessus du coffre : en faire le tour)
 check(g.open_chest(5, 7), 'le coffre apparaît : la Canne des Songes')
 check(obtained(TREASURE_CANE), 'la Canne des Songes')
 shoot('f03_canne', 'La Canne des Songes')

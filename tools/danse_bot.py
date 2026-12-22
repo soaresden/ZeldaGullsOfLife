@@ -81,7 +81,7 @@ def play_round(g, slot, miss_every=0, wrong=False, limit=60 * 60, log=None, shot
             if miss_every and idx % miss_every == miss_every - 1:
                 continue
             b = BUTTONS[(lane + 1) % 4] if wrong else BUTTONS[lane]
-            g.pb.button(b, 1)
+            g.pb.button(b, 4)      # (comme un pouce : une seule image se perd quand le jeu en saute une)
             if log is not None:
                 g.w(2)
                 frames += 2

@@ -100,7 +100,7 @@ def shooter(facing, turn=None, wait=60):
     g.w(10)
     if turn:
         g.pb.button_press(turn)
-        g.w(16)
+        g.w(11)          # (à 16 images, un deuxième cran : trop juste, selon la barre d'état)
         g.pb.button_release(turn)
     g.pb.button_release('b')
     g.w(wait)

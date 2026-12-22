@@ -17,6 +17,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 BOX = 0xc5a7                 # wBalladeGhostBox
 GHOST_HUD, HUD_BAS = 0xc598, 0xc593   # wBalladeGhostHud, wBalladeHudBas
+OPTION_BAS = 0x3ff0          # la barre en bas partout (BALLADE_OPT_HUD_BAS, tools/options.py)
 WEAPON = 0xd600              # w1WeaponItem.enabled (l'épée sortie)
 INTERAC_BALLADE_CREUSE = 0xeb
 errors = []
@@ -53,7 +54,7 @@ check(len(g.enemies(0x54)) == 3, 'trois fantômes')
 check(len(objects(6)) == 6, 'le regard : deux points devant chaque fantôme (%d)' % len(objects(6)))
 check(not objects(8) and not objects(9) and not objects(0x23), 'plus de radar ni de « NO ITEM »')
 check(len(objects(4)) == 2, 'deux boîtes en carton')
-check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == 0, "la barre d'état reste en haut")
+check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == g.m[OPTION_BAS], "la barre d'état reste à sa place")
 g.shot(os.path.join(OUT, 'g01_regard_radar.png'))
 g.m[0xcc8a] |= 0x04
 g.m[0xcc8a] &= ~0x04 & 0xff
@@ -94,7 +95,7 @@ g.shot(os.path.join(OUT, 'g04_sortie.png'))
 g.warp(5, 0xc9, 0x51)
 g.text_through()
 g.w(30)
-check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == 0, "hors de la salle : la barre d'état en haut")
+check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == g.m[OPTION_BAS], "hors de la salle : la barre d'état à sa place")
 g.press('b', 2)
 sword = False
 for _ in range(12):

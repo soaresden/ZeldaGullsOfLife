@@ -88,7 +88,7 @@ def jump(row, col, direction, double=False, back=0, run=2):
     if back:
         g.hold({'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}[direction], back)
     g.pb.button_press(direction)
-    g.w(run + back)
+    g.w(max(1, run + back - 3))     # (3 images de marge avant le bord du trou)
     g.pb.button('b', 3)
     g.w(3)
     if double:
