@@ -213,13 +213,11 @@ def grelot():
 
 
 # ---------------------------------------------------------------------------------------------
-# 8. L'Œil de l'Insomnis : 5F de la Tour Sans-Nuit, devant l'Insomnis (le boss en rythme)
+# 8. L'Œil de l'Insomnis : 6F de la Tour Sans-Nuit, devant l'Insomnis (le boss en rythme)
 # ---------------------------------------------------------------------------------------------
 def oeil():
     g = run(8, 'Boss')
-    check(g.where() == (5, 0xcb), '8.Boss : 5F de la Tour Sans-Nuit (5:cb)')
-    g.route((5, 7), (5, 1))
-    check(g.go('left', (5, 0xcc)), "8.Boss : l'Insomnis (5:cc)")
+    check(g.where() == (5, 0xcc), "8.Boss : l'Insomnis, au 6F de la Tour Sans-Nuit (5:cc)")
     g.w(200)
     check(g.m[0xcdec] >= 1, '8.Boss : le boss en rythme commence')   # wBalladeRhythmStage
     shoot(g, '8_boss', "8. Boss : l'Insomnis")

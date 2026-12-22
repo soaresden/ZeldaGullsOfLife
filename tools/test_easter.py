@@ -50,7 +50,9 @@ def through(name=None):
     8 images), puis le passage."""
     g.face('up')
     g.pb.button_press('up')
-    g.w(34)
+    # jusqu'à ce que le panneau tourne (l'objet $48 à l'état 2 ; Link fait d'abord un ou deux pas)
+    g.wait_until(lambda: any(g.m[1, (s << 8) + 0x42] == 0x48 and g.m[1, (s << 8) + 0x44] == 2
+                             for s in range(0xd2, 0xe0) if g.m[1, (s << 8) + 0x40]), 90)
     g.pb.button_release('up')
     for k in range(7):
         g.w(8)

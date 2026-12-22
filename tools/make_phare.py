@@ -20,6 +20,7 @@ DISASM = os.path.join(ROOT, 'oracles-disasm')
 DECORS = (0x6c, 0x6d)
 ROOM_BRICKS = {0xfc, 0xfa, 0x3b, 0x0c, 0xde}   # les briques du cap (story/salles/ile_brume.txt)
 FIRST = 0xc0
+SEA = (0xfc, 0xfa)     # la mer derrière les deux rangées du haut (les briques voisines du plan)
 GREY = {255: 0, 170: 1, 85: 2, 0: 3}
 LEVEL = {0: 255, 1: 170, 2: 85, 3: 0}
 RED, WHITE, LAMP = 4, 6, 7
@@ -114,6 +115,12 @@ def decor(ts, img, pal):
         entry, attrs = [], []
         for q in range(4):
             tx, ty = c * 2 + q % 2, r * 2 + q // 2
+            if ty < 4 and tx in (0, 5):
+                # à côté du dôme : la vraie mer du cap (ses vagues bougent), pas un carré uni
+                sea = SEA[r] * 8 + q
+                entry.append(maps[sea])
+                attrs.append(maps[sea + 4])
+                continue
             n = free.pop(0)
             put_tile(n, tx * 8, ty * 8)
             entry.append(n ^ 0x80)

@@ -7114,6 +7114,39 @@ groups:
       pas à sa place
       ici.
 
+  # La Lagune (1:35)
+  - name: TX_2e05
+    index: 0x05
+    text: |-
+      "Plage des
+      bouteilles"\stop
+      La mer rend tout
+      ce qu'on lui
+      confie.
+  # Mont-Braise (1:19)
+  - name: TX_2e06
+    index: 0x06
+    text: |-
+      "Point de vue"\stop
+      Silence!
+      Un artiste peint
+      le volcan.
+  # Les Échos (1:52)
+  - name: TX_2e07
+    index: 0x07
+    text: |-
+      "Île des Échos"\stop
+      Parlez bas:
+      ici, tout ce
+      qu'on dit
+      revient.
+  # Une pancarte sans texte (code/interactableTiles.s)
+  - name: TX_2e08
+    index: 0x08
+    text: |-
+      Le sel a effacé
+      les lettres.
+
 # Messages du donjon et des objets (traduits pour la démo)
 - group: 0x51
   data:

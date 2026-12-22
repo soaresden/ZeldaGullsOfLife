@@ -1223,7 +1223,7 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
 
 ## Retours de Denis (28-29 octobre 2026) : « fais tout »
 - Les îles sont voisines sur la carte d'Ages : par un bord, on passait dans l'île d'à côté (et le
-  Songe gardait les dessins de l'île d'avant : 0:17, 0:27, 0:35, 0:36 « buggés »). bank1.s refuse
+  Songe gardait les dessins de l'île d'avant : 0:17, 0:27, 0:35, 0:36 « buggés » : la vraie cause est plus bas, « Repasse complète »). bank1.s refuse
   le changement d'écran vers une autre île (balladeIslands.blockedCrossing ; la table « salle -> île »
   : tools/make_islands.py, d'après story/salles/ile_*.txt).
 - tools/check_edges.py compte aussi les rochers qu'on soulève (c0-c4), la terre qu'on creuse (cb cc
@@ -1274,3 +1274,20 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   Ballade de la Mouette est complète ! » (balladeFin.towerEnding), le bit 7 de wEssencesObtained (la
   8e essence d'Ages, TX_0908) ; objectLoading.s le donne aux parties déjà finies. Ce qui vérifie les
   sept couplets masque avec $7f (la porte de la tour) ou plafonne à 7 (la Fosse).
+
+## Repasse complète (22 décembre 2026)
+- Toutes les salles photographiées dans le jeu et comparées : presque toutes les anomalies venaient de
+  tables d'Ages rangées par numéro de salle, encore actives sur les nôtres (roomSpecificTileChanges.s,
+  singleTileChanges.s, roomSpecificCode.s, mapTransitionGroupNData dans bank1.s). tools/check_ages.py
+  les croise avec story/salles/*.txt (lancé par build.sh, qui s'arrête s'il en trouve) ; --fix les met
+  en commentaire. Réutiliser un numéro de salle : le lancer.
+- Le Songe de la Lagune (0:16-0:37) : loadTilesetData.s chargeait la disposition des Hauteurs de Nuun
+  (wRoomPack $7f, sans compagnon) ; court-circuité. Le Songe des Échos (0:70-72) : la forêt embrouillée
+  d'Ages (ForestScrambler) envoyait Link ailleurs. Le bateau pirate d'Ages (updatePirateShip) est coupé.
+- Pancarte sans texte : le jeu affichait TX_0901, devenu le nom du premier couplet ; maintenant TX_2e08
+  (« Le sel a effacé les lettres. »). Une pancarte (brique f2) = une ligne dans signText.s, groupe 1 ET
+  groupe 0 (le Songe la recopie). Textes : reprendre un TX_2eXX d'Ages inutilisé (make_text n'en crée pas).
+- Un texte recharge la palette 1 du décor (PALH_0e) et fige les objets : la visière du REX était verte
+  et bleue à la manche 1. balladeTerrier.s @showDanseText la remet après chaque annonce.
+- Dix sprites par ligne : deux moulins (1:66) et deux villageois à la même hauteur effaçaient la moitié
+  d'un moulin ; les villageois sont dessous (lignes 4).

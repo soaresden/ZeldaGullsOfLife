@@ -1,9 +1,9 @@
 """Test de Ghost Babel au 4F de la Tour Sans-Nuit (5:c8 ; code/ages/balladeGhost.s), par le menu de
-test caché : le regard des fantômes (deux points devant chacun) et le radar ; la boîte en carton
+test caché : le labyrinthe et ses trois fantômes, leur regard (deux points devant chacun) ; la boîte
+en carton
 (A devant : Link entre dedans, caché) ; au milieu de la salle, sous les yeux des fantômes, Link dans
 sa boîte n'est pas vu (un « ? » au-dessus d'eux, pas de « LIIINK! ») ; A : il en sort.
-L'écran de Ghost Babel : la barre d'état en bas, « NO ITEM » dans les cases B et A, l'épée ne sort
-pas (Link entre sans rien en main) ; en quittant la salle, tout redevient comme avant.
+Plus de « NO ITEM » ni de radar (Denis) : la barre d'état et l'épée restent comme partout.
 
 Usage : python tools/test_ghost.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -49,25 +49,18 @@ g.w(60)
 g.text_through()
 g.w(30)
 check(g.where() == (5, 0xc8), 'le 4F de la Tour (5:c8)')
-check(len(g.enemies(0x54)) == 2, 'deux fantômes')
-check(len(objects(6)) == 4, 'le regard : deux points devant chaque fantôme (%d)' % len(objects(6)))
-check(len(objects(8)) == 1 and len(objects(9)) == 3, 'le radar et ses trois points')
+check(len(g.enemies(0x54)) == 3, 'trois fantômes')
+check(len(objects(6)) == 6, 'le regard : deux points devant chaque fantôme (%d)' % len(objects(6)))
+check(not objects(8) and not objects(9) and not objects(0x23), 'plus de radar ni de « NO ITEM »')
 check(len(objects(4)) == 2, 'deux boîtes en carton')
-check(g.m[GHOST_HUD] == 1 and g.m[HUD_BAS] == 1, "l'écran de Ghost Babel : la barre d'état en bas")
-check(len(objects(0x23)) == 1, '« NO ITEM » dans les cases B et A')
+check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == 0, "la barre d'état reste en haut")
 g.shot(os.path.join(OUT, 'g01_regard_radar.png'))
 g.m[0xcc8a] |= 0x04
-g.press('b', 2)
-sword = False
-for _ in range(12):
-    g.w(1)
-    sword = sword or g.m[WEAPON] != 0
-check(not sword, "B : l'épée ne sort pas (rien en main)")
 g.m[0xcc8a] &= ~0x04 & 0xff
 
-# La boîte (6,4) : Link à droite, tourné vers elle, A (les fantômes figés le temps d'y aller)
+# La boîte (8,5) : Link à droite, tourné vers elle, A (les fantômes figés le temps d'y aller)
 g.m[0xcc8a] |= 0x04
-g.stand(6, 5, y_first=True)
+g.stand(8, 6, y_first=True)
 g.face('left')
 g.press('a', 20)
 g.w(10)
@@ -77,7 +70,7 @@ g.m[0xcc8a] &= ~0x04 & 0xff
 g.shot(os.path.join(OUT, 'g02_boite.png'))
 
 # Au milieu, sous les yeux des fantômes : pas vu
-g.stand(5, 7)
+g.route((8, 7), (5, 7))
 seen_question, spotted = False, False
 for _ in range(60):
     g.w(10)

@@ -52,12 +52,12 @@ fa fa fa f4 28 24 24 24 2a fc
 fa fa fa f4 fc fc fc fc fc fc
 fa fa fa f4 fc fc fc fc fc fc
 
-# Le Récif Murmurant : le visage de corail a la bouche fermée
+# Le Récif Murmurant : le visage de corail a la bouche fermée (un bloc de pierre)
 salle 0:36 decor 7e
 21 21 21 21 21 21 21 21 22 fa
 bf bf bf 82 83 84 bf bf 27 fa
 bf bf bf 92 93 94 bf bf 27 fa
-bf bf bf a2 a3 a4 bf bf 27 fa
+bf bf bf a2 d3 a4 bf bf 27 fa
 24 24 24 24 24 24 24 24 2a fa
 fa fa fa fa fa fa fa fa fa fa
 f4 f4 f4 f4 f4 f4 f4 f4 f4 f4
@@ -194,3 +194,15 @@ f7 31 31 32 fa 30 31 31 32 fa
 3b 3b 3b 37 fa 33 34 34 35 fa
 f7 3b 3b 37 fa fa fa fa fa fa
 f7 3b 3b 3b 31 31 31 32 fa fa
+
+# La plage du forain (1:ac), dans le Songe : pas de coffres (ses briques $41-$42 n'existent que dans
+# le décor $68 du Réel ; ici c'étaient des morceaux de four)
+salle 0:ac decor 7e
+fc fc fc fc fc fc fc fc fc fc
+bf 21 21 21 21 21 21 21 22 fc
+bf bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc 24 24 24 24 24 24 24 2a fc
+fc fc fc fc fc fc fc fc fc fc

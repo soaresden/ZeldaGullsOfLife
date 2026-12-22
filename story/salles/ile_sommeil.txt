@@ -48,7 +48,7 @@ cd 3b 3b 3b 3b 3b f6 de f6 cd
 3b 3b 3b 3b 0c 0c 3b 3b 3b 3b
 cd 3b 3b 3b 0c 0c 3b 3b 3b cd
 cd cd 3b 3b 0c 0c 3b 3b cd cd
-cd cd 4e 09 3b 3b 08 4e cd cd
+cd cd 4e 4e 3b 3b 4e 4e cd cd
 
 # --- Le lac de glace (ouest) : on glisse ; des trous dans la glace ; le coffre (1,1) ; sud -> le ponton, nord -> le village, est -> la maison du veilleur ---
 salle c1 decor 0d
@@ -92,7 +92,7 @@ cd 3b f6 f6 f6 f6 f6 f6 3b cd
 3b 3b ea ea ea 0c ea ea 3b 3b
 cd 3b ea ea f4 0c ea ea 3b cd
 cd 3b ea ea ea 0c ea ea 3b cd
-cd 4e 4e cd 3b 0c 8a 4e 4e cd
+cd 4e 4e cd 3b 0c 4e 4e 4e cd
 
 # --- Le village gelé (est) : la maison de la chanteuse (porte de en ligne 2, colonne 7 -> 3:29) ; ouest -> le palais, sud -> le lac, est / nord -> les branches ---
 salle b3 decor 0d

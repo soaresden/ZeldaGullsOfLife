@@ -90,6 +90,7 @@ check(g.where() == (1, 0xd9), "le ponton de l'Œil (1:d9)", g)
 g.text_through()
 g.w(30)
 shoot(g, 'a00_oeil', "L'arbre de l'Œil")
+g.stand(3, 4, y_first=True)       # (du ponton à la terrasse, puis vers l'arbre)
 
 here = 7
 for k in (1, 2, 3, 4, 5, 6, 0, 7):

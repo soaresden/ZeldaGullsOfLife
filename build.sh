@@ -29,6 +29,7 @@ export PYTHONUTF8=1
 "$PYTHON" -W ignore "$ROOT/tools/make_maison_dx.py"
 "$PYTHON" "$ROOT/tools/make_pacman.py"
 "$PYTHON" "$ROOT/tools/make_rooms.py"
+"$PYTHON" "$ROOT/tools/check_ages.py"
 "$PYTHON" "$ROOT/tools/make_minimap.py"
 "$PYTHON" "$ROOT/tools/make_music.py"
 "$PYTHON" "$ROOT/tools/make_tracker.py"

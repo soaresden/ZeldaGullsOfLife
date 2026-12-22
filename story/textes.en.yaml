@@ -6518,6 +6518,38 @@ groups:
       graves is out
       of place.
 
+  # The Lagoon (1:35)
+  - name: TX_2e05
+    index: 0x05
+    text: |-
+      "Bottle Beach"\stop
+      The sea returns
+      whatever you
+      give it.
+  # Mont-Braise (1:19)
+  - name: TX_2e06
+    index: 0x06
+    text: |-
+      "Viewpoint"\stop
+      Quiet please!
+      An artist is
+      painting the
+      volcano.
+  # Echoes (1:52)
+  - name: TX_2e07
+    index: 0x07
+    text: |-
+      "Echo Island"\stop
+      Speak softly:
+      all you say here
+      comes back.
+  # A sign without text (code/interactableTiles.s)
+  - name: TX_2e08
+    index: 0x08
+    text: |-
+      Salt has worn
+      the letters off.
+
 # Dungeon and item messages
 - group: 0x51
   data:
