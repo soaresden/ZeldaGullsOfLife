@@ -1315,3 +1315,11 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   jeu, et mesure pour chaque arrivée le temps avant d'être vu sans bouger (une seconde au moins). Au 1F,
   le garde voyait Link dès son arrivée par l'escalier ; les rondes de 5:c0, c5, c8 et ca commencent de dos.
 - Les jarres des maisons de Mabe prennent la palette 2 du décor telle quelle : le plancher autour d'elles.
+
+## Retours de josephanimate2021 (25 décembre 2026)
+- Le drapeau $01 d'une salle dehors (ROOMFLAG_LAYOUTSWAP) la remplaçait par celle deux groupes plus loin : la
+  chanteuse s'en servait (1:b3 -> 3:b3, coincé sous l'eau). Elle utilise $04 ; l'échange est retiré
+  (loadTilesetData.s, roomInitialization.s) : les groupes 2 et 3 sont nos maisons.
+- La tuile $04 de la barre d'état est le RUBIS, pas une case vide (c'est $00) : on voyait trois rubis.
+- drawHeartDisplay : 16 cœurs dessinés au plus (à 21, il effaçait w4PaletteData : cœurs noirs).
+- Test : tools/test_retours.py.
