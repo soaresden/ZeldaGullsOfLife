@@ -2559,15 +2559,17 @@ groups:
   - name: TX_5aed
     index: 0xed
     text: |-
-      \col(1)Marin\col(0): Shh...
-      Nightmare ghosts
-      on patrol.\stop
-      If they see you,
-      you wake up back
-      at the start.\stop
-      Sneak behind
-      them... like a
-      snake!
+      \col(1)Marin\col(0): It's
+      pitch black!\stop
+      I can light two
+      steps, not one
+      more.\stop
+      There are three
+      torches in here.
+      Find them!\stop
+      And those eyes...
+      Don't look at
+      them.
 
   - name: TX_5aee
     index: 0xee
@@ -3278,11 +3280,13 @@ groups:
   - name: TX_5adc
     index: 0xdc
     text: |-
-      \col(1)???\col(0): DO YOU
-      KNOW ME?\stop
-      \col(1)Marin\col(0): ...\stop
-      \Link. Don't
-      answer it.
+      \col(1)Marin\col(0): A
+      chasm... I can't
+      see the other
+      side.\stop
+      What if we shot
+      a flame into the
+      dark?
 
   # 1F: the moon goes back up (the four fires)
   - name: TX_5add
@@ -3907,12 +3911,13 @@ groups:
   - name: TX_5b3c
     index: 0x3c
     text: |-
-      \col(1)Marin\col(0): The
-      nightmare of
-      Koholint...\stop
-      You fear nothing
-      now. I'm so
-      proud!
+      \col(1)Marin\col(0): Oh!
+      Look! The sword
+      drives the dark
+      away!\stop
+      No more eyes,
+      too. Good
+      riddance.
   - name: TX_5b3d
     index: 0x3d
     text: |-

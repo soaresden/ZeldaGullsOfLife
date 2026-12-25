@@ -22,6 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import etage_noir as noir
 from debug_menu import HEALTH, INV_A, INV_B, MAX_HEALTH, TEXT_ACTIVE, Game, sheet
 
 OUT = sys.argv[1]
@@ -355,23 +356,27 @@ check(owns(TREASURE_FLUTE), "la Clochette d'Aube rendue")
 check(not owns(ITEM_SWORD), "pas encore l'épée")
 check(stairs(8, 3, (5, 0xc8), side='right'), "l'escalier : 4F (5:c8)")
 
-# --- 4F
+# --- 4F, l'étage dans le noir (en détail : tools/test_noir.py)
+g.wait_text(120)
 g.text_through()
-no_guards()
-g.route((5, 7), (5, 13))
-check(g.go('right', (5, 0xc9)), '4F : la Cape, un garde endormi (5:c9)')
-jump(5, 4, 'right', double=True, back=6)
-g.stand(5, 11)
-g.m[INV_B] = TREASURE_FLUTE
-g.press('b', 10)
-g.wait_text(400)
+noir.labyrinth(g, check, shoot)
+noir.to_door(g, check)
+check(g.go('right', (5, 0xc9)), '4F : le gouffre dans le noir (5:c9)')
+g.wait_text(120)
 g.text_through()
-g.w(60)
-g.route((5, 13))
+noir.chasm(g, check, jump)
 check(g.go('right', (5, 0xca)), "4F : l'épée (5:ca)")
+noir.to_sword(g)
+g.route((5, 11), (6, 11))
 check(chest(5, 12, "4F : l'épée", 'p11_epee', y_first=True), "le coffre de l'épée")
+check(g.wait_text(400), 'la lumière revient')
+g.text_through()
 check(owns(ITEM_SWORD) and all(not g.m[BACKUP + i] for i in range(18)), 'tout est rendu (%s)' % items())
-check(stairs(8, 7, (5, 0xcb)), "l'escalier : 5F (5:cb)")
+g.route((6, 11), (7, 11), (9, 11), (9, 7))
+g.hold('up', 30)
+g.settled()
+g.w(40)
+check(g.where() == (5, 0xcb), "l'escalier : 5F (5:cb)")
 
 # --- 5F : Dark Link, Marine en cage
 save('cb')

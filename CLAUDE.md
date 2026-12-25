@@ -602,43 +602,39 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   voir si tu te souviens de Cocolint... » est sans musique), puis celle de l'auberge revient.
 - Test : python tools/test_quiz.py DOSSIER (une erreur, puis tout juste : le bisou).
 
-## Ghost Babel au 4F de la Tour (idée de Denis, Metal Gear Solid: Ghost Babel)
-- 5:c8 (l'arrivée du 4F) : deux Veilleurs (ENEMY_AMBI_GUARD, rondes déjà écrites : $11 la ligne 5,
-  celle de la porte, depuis $58 $28 ; $13 la colonne 12, depuis $18 $c8 ; rien sur leur chemin).
-  La banque 0e (leur code) n'a presque plus de place (~100 octets) : ambiGuard.s ne gagne que le
-  donjon 8 dans la règle « vu : on se réveille à l'entrée de la salle » ; le reste est dans
-  INTERAC_BALLADE_OBJECT $38 (ghostVeil) : palette 6 des sprites = PALH_FANTOME ($dd, blanc
-  bleuté), ils scintillent (cachés une image sur quatre), et à leur état $0f (le « ! ») Marine crie
-  « Link? Link?! LIIINK! » (TX_5aec, comme « Snake? Snake?! SNAAAKE! »). Arrivée : TX_5aed
-  (« Passe dans leur dos... Comme un serpent ! »).
-- L'écran de Ghost Babel (2026-10-23) : le contrôleur ($05) met wBalladeGhostHud ($c598) à 1 et
-  crée « NO ITEM » ($23, invisible). wBalladeGhostHud : la barre d'état en bas (vblankBody,
-  balladeHudBas.s, comme l'option), balladeGhostInventoryB / A (banque 0) rendent 0 à la barre
-  (bank2.s, loadEquippedItemGfx et drawItemTilesOnStatusBar), checkUseItems (parentItemUsage.s)
-  ne lance aucun objet. « NO ITEM » : une fois la barre redessinée cases vides (wBItemTreasure =
-  wAItemTreasure = $ff), son dessin dans w4ItemIconGfx, les attributs des icônes ($08, décalage 8),
-  la priorité du décor retirée sur les cases (w4StatusBarAttributeMap +$01-02, +$06-07, deux lignes),
-  puis UNCMP_GFXH_02. Piège : les objets passent AVANT updateStatusBar ; une demande de rafraîchir
-  faite pendant l'arrivée se perd (« NO ITEM » la redemande tant que les cases ne sont pas vides).
-  En quittant la salle (objectLoading.s) : wBalladeGhostHud à 0, la barre se redessine.
-- Les 13 emplacements d'objets (interactions $d3-$df) sont tous pris dans cette salle.
-- Test : test_tour.py (les fantômes, vu, le réveil à l'escalier ; puis ils sont retirés).
-- Le labyrinthe (Denis, 28/10 : « plus difficile, un labyrinthe où les gardes vont et viennent et
-  on doit se déporter pour les éviter ») : 5:c8 en piliers (1d, story/salles/tour.txt) ; de
-  l'arrivée (lignes 8-9), le passage de la colonne 7 mène au couloir du milieu (ligne 5, la porte
-  au bout) ; deux passages (colonnes 4 et 8) vers le couloir du nord, la descente de l'est (colonne
-  13) ; des niches (6,3) (6,11) (2,1). Trois fantômes font la navette : rondes $15 (le nord), $16 (le
-  milieu, ouest, plus vite), $17 (le milieu, est, devant la porte) (ambiGuard.s). Ils voient par une
-  sonde (PART_DETECTION_HELPER) que les murs arrêtent. Les deux boîtes sont à l'arrivée (une boîte
-  posée boucherait un couloir d'une case).
-- Plus de « NO ITEM » ni de radar (Denis : « oublie l'inventaire... le radar est mal fait ») : le
-  contrôleur ne crée plus que le regard ; noItem / radar / radarDot et wBalladeGhostHud restent dans
+## Le 4F de la Tour : l'étage dans le noir (idée de Denis, 26/12/2026)
+- « Annuler le passage Metal Gear et penser à quelque chose de plus original : un étage complet dans
+  le noir, juste une petite lumière qui n'éclaire que 2 cases autour de nous ». 5:c8, c9, ca
+  (story/salles/tour.txt) ; code/ages/balladeDark.s (sa section), INTERAC_BALLADE_CREUSE $29.
+- Le noir : rien ne change dans wRoomLayout ni les collisions. roomDrawn (appelé par
+  roomGfxChanges.s juste après la génération de w3VramTiles) peint la salle en noir sauf autour de
+  l'arrivée ; le contrôleur compare chaque case à ce que montre w3VramTiles et redessine les
+  différences (tilesets.balladeDrawCell, 4 cases par image) : il se répare tout seul (coffre ouvert,
+  volet, texte). La tuile noire $02 a la priorité sur les objets ($85) : ce qui est dans le noir est
+  caché au pixel près. Vitesse : ne vérifier les cases autour de Link que quand il change de case,
+  2 cases du reste par image (tout vérifier à chaque image perdait 40 % des images).
+- Les ennemis dans le noir : deux yeux (darkEyesGfx, tuile $39 banque 1, libre dans ce décor), qui
+  clignotent ; remis en mémoire à chaque clignement (le menu les efface).
+- 5:c8 : un labyrinthe, trois torches (elles éclairent leur coin) ; la 3e derrière deux trous (une
+  graine de feu, un saut ou le tour par le nord) ; les trois : la porte de l'est, pour de bon
+  (drapeau $80, singleTileChanges.s) ; un coffre de rubis. 5:c9 : une graine de feu tirée ligne 2
+  montre l'autre bord du gouffre. 5:ca : le coffre de l'épée ; elle reprise (ROOMFLAG_ITEM), la
+  lumière grandit, les ennemis se dissipent, tout l'étage reste éclairé (isDark).
+- Les gouffres de la Tour ($f4 du décor 39) sont violet sombre (make_songe.py, PATCHES) : noirs, on
+  ne les distinguait pas de l'ombre.
+- Tests : tools/test_noir.py (en détail), tools/etage_noir.py (le parcours, partagé avec
+  test_prison.py).
+
+## Les gardes et la boîte en carton (Ghost Babel ; Link prisonnier dans la Tour)
+- Il n'y en a plus au 4F. La boîte (CREUSE $04) reste au cachot (5:a0) et au 2F (5:c2) ; le regard
+  des gardes : CREUSE $05-$07 (code/ages/balladeGhost.s) ; leurs rondes : ambiGuard.s ; palette 6 des
+  sprites = PALH_FANTOME ($dd), ils scintillent, et vu, Marine crie (INTERAC_BALLADE_OBJECT $38).
+- Plus de « NO ITEM » ni de radar (Denis) : noItem / radar / radarDot et wBalladeGhostHud restent dans
   le code, inutilisés.
-- Vu par deux fantômes à la fois : le 1er réveille Link (ambiGuard_balladeWakeLink débloque tout),
-  le 2e a rebloqué wMenuDisabled ($80) juste avant le rechargement de la salle : le menu et les
-  escaliers restaient bloqués. Le contrôleur ($05) remet wMenuDisabled, wDisabledObjects et
-  wDisableScreenTransitions à 0 en arrivant (test_tour le voyait : l'escalier du 5F). Le test ne
-  traverse pas le labyrinthe (il retire les fantômes) : à jouer.
+- Vu par deux gardes à la fois : le 1er débloque tout, le 2e a rebloqué wMenuDisabled ($80) juste avant
+  le rechargement de la salle. Le contrôleur ($05) remet wMenuDisabled, wDisabledObjects et
+  wDisableScreenTransitions à 0 en arrivant.
+- Tests : tools/test_ghost.py (la boîte, au 2F), tools/test_gardes.py (chaque ronde est passable).
 
 ## Les photos de Cocolint (idée de Denis : le flashback des photos de LADX avec Marine)
 - Les VRAIES photos de l'album de Link's Awakening DX où il y a Marine : la chute sur Link, Tarkin
@@ -1323,3 +1319,9 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
 - La tuile $04 de la barre d'état est le RUBIS, pas une case vide (c'est $00) : on voyait trois rubis.
 - drawHeartDisplay : 16 cœurs dessinés au plus (à 21, il effaçait w4PaletteData : cœurs noirs).
 - Test : tools/test_retours.py.
+
+## Le réveil du noctambule : jamais dans un mur (26/12/2026)
+- Le Songe et le Réel n'ont pas les mêmes murs : dans 33 cases (0:0a, 0:28, 0:42, 0:60, 0:8a, 0:b2)
+  Link se réveillait dans un rocher, coincé pour de bon. switchDream met wBalladeWake ($c5bd) ;
+  objectLoading.s appelle balladeMarine.wakeSpot (Link est déjà posé) : la case libre la plus proche.
+- Test : tools/test_reveil.py (toutes les cases du Songe qui sont un mur ou de l'eau dans le Réel).

@@ -2663,16 +2663,17 @@ groups:
   - name: TX_5aed
     index: 0xed
     text: |-
-      \col(1)Marine\col(0): Chut...
-      Des spectres de
-      cauchemar font
-      leur ronde.\stop
-      S'ils te voient,
-      tu te réveilles
-      au début.\stop
-      Passe dans leur
-      dos... Comme un
-      serpent!
+      \col(1)Marine\col(0): Il
+      fait tout noir!\stop
+      Je peux éclairer
+      deux pas, pas un
+      de plus.\stop
+      Il y a trois
+      torches par ici.
+      Cherche-les!\stop
+      Et ces yeux...
+      Ne les regarde
+      pas.
 
   - name: TX_5aee
     index: 0xee
@@ -3404,11 +3405,13 @@ groups:
   - name: TX_5adc
     index: 0xdc
     text: |-
-      \col(1)???\col(0): TU ME
-      RECONNAIS?\stop
-      \col(1)Marine\col(0): ...\stop
-      \Link. Ne lui
-      réponds pas.
+      \col(1)Marine\col(0): Un
+      gouffre... On ne
+      voit pas l'autre
+      bord.\stop
+      Et si on tirait
+      une flamme dans
+      le noir?
 
   # 1F : la lune s'éloigne (les quatre feux)
   - name: TX_5add
@@ -4048,12 +4051,11 @@ groups:
   - name: TX_5b3c
     index: 0x3c
     text: |-
-      \col(1)Marine\col(0): Le
-      cauchemar de
-      Cocolint...\stop
-      Tu n'as plus
-      peur de rien. Je
-      suis si fière!
+      \col(1)Marine\col(0): Oh!
+      Regarde! L'épée
+      chasse le noir!\stop
+      Et plus d'yeux.
+      Bon débarras.
   - name: TX_5b3d
     index: 0x3d
     text: |-

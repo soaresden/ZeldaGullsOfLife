@@ -1,9 +1,8 @@
-"""Test de Ghost Babel au 4F de la Tour Sans-Nuit (5:c8 ; code/ages/balladeGhost.s), par le menu de
-test caché : le labyrinthe et ses trois fantômes, leur regard (deux points devant chacun) ; la boîte
-en carton
-(A devant : Link entre dedans, caché) ; au milieu de la salle, sous les yeux des fantômes, Link dans
-sa boîte n'est pas vu (un « ? » au-dessus d'eux, pas de « LIIINK! ») ; A : il en sort.
-Plus de « NO ITEM » ni de radar (Denis) : la barre d'état et l'épée restent comme partout.
+"""Test de la boîte en carton et des gardes de la Tour Sans-Nuit (code/ages/balladeGhost.s), au 2F (5:c2),
+par le menu de test caché : le regard des gardes (deux points devant chacun) ; la boîte (A devant :
+Link entre dedans, caché) ; au milieu de la salle, sous leurs yeux, Link dans sa boîte n'est pas vu
+(un « ? » au-dessus d'eux) ; A : il en sort.
+(Le 4F, où il y avait l'infiltration jusqu'au 26/12 : tools/test_noir.py.)
 
 Usage : python tools/test_ghost.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -44,25 +43,23 @@ g.m[INV_A], g.m[INV_B] = 0x00, 0x05     # l'épée en B
 g.text_through()
 # (les fantômes ne gardent la tour que tant que Link est prisonnier : GLOBALFLAG_BALLADE_PRISON $6a)
 g.m[GLOBAL_FLAGS + 0x6a // 8] |= 1 << (0x6a % 8)
-g.warp(5, 0xc8, 0x87)
+g.warp(5, 0xc2, 0x87)
 g.settled()
+g.m[0xcc8a] |= 0x04          # (les gardes figés le temps d'arriver)
 g.w(60)
 g.text_through()
 g.w(30)
-check(g.where() == (5, 0xc8), 'le 4F de la Tour (5:c8)')
-check(len(g.enemies(0x54)) == 3, 'trois fantômes')
-check(len(objects(6)) == 6, 'le regard : deux points devant chaque fantôme (%d)' % len(objects(6)))
+check(g.where() == (5, 0xc2), "le 2F de la Tour, l'arrivée (5:c2)")
+check(len(g.enemies(0x54)) == 2, 'deux gardes')
+check(len(objects(6)) == 4, 'le regard : deux points devant chaque garde (%d)' % len(objects(6)))
 check(not objects(8) and not objects(9) and not objects(0x23), 'plus de radar ni de « NO ITEM »')
-check(len(objects(4)) == 2, 'deux boîtes en carton')
+check(len(objects(4)) == 1, 'une boîte en carton')
 check(g.m[GHOST_HUD] == 0 and g.m[HUD_BAS] == g.m[OPTION_BAS], "la barre d'état reste à sa place")
-g.shot(os.path.join(OUT, 'g01_regard_radar.png'))
-g.m[0xcc8a] |= 0x04
-g.m[0xcc8a] &= ~0x04 & 0xff
+g.shot(os.path.join(OUT, 'g01_regard.png'))
 
-# La boîte (8,5) : Link à droite, tourné vers elle, A (les fantômes figés le temps d'y aller)
-g.m[0xcc8a] |= 0x04
-g.stand(8, 6, y_first=True)
-g.face('left')
+# La boîte (8,12) : Link à gauche, tourné vers elle, A
+g.stand(8, 11, y_first=True)
+g.face('right')
 g.press('a', 20)
 g.w(10)
 check(g.m[BOX] != 0, 'Link entre dans la boîte')
@@ -71,7 +68,7 @@ g.m[0xcc8a] &= ~0x04 & 0xff
 g.shot(os.path.join(OUT, 'g02_boite.png'))
 
 # Au milieu, sous les yeux des fantômes : pas vu
-g.route((8, 7), (5, 7))
+g.route((8, 8), (5, 8))
 seen_question, spotted = False, False
 for _ in range(60):
     g.w(10)
@@ -88,7 +85,7 @@ check(seen_question, 'un « ? » au-dessus d\'un fantôme')
 g.press('a', 20)
 g.w(10)
 check(g.m[BOX] == 0 and g.m[0xd01a] & 0x80, 'A : Link sort de la boîte')
-check(len(objects(4)) == 2, 'la boîte reste par terre')
+check(len(objects(4)) == 1, 'la boîte reste par terre')
 g.shot(os.path.join(OUT, 'g04_sortie.png'))
 
 # En quittant la salle : la barre d'état redevient comme avant, l'épée revient

@@ -24,7 +24,8 @@ TABLES = [
     ('code/bank1.s', r'\s*mapTransitionGroup(\d)Data:'),
 ]
 # Ce qui est à nous, ou voulu
-KEEP = {('code/ages/roomSpecificTileChanges.s', 5, 0xf5), ('data/ages/singleTileChanges.s', 5, 0xf5)}
+KEEP = {('code/ages/roomSpecificTileChanges.s', 5, 0xf5), ('data/ages/singleTileChanges.s', 5, 0xf5),
+        ('data/ages/singleTileChanges.s', 5, 0xc8)}   # (le 4F dans le noir : ses torches)
 
 
 def our_rooms():

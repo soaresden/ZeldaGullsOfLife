@@ -4,7 +4,7 @@ attendre) et garde les plus rapides où aucun garde ne voit Link. test_prison.py
 gardes de certains étages.
 
 Pour chaque salle : l'arrivée, puis les cases à atteindre dans l'ordre (le coffre, la sortie).
-Usage : python tools/test_gardes.py DOSSIER [SALLE...]   (ROM=chemin ; ex. c8 : le labyrinthe)
+Usage : python tools/test_gardes.py DOSSIER [SALLE...]   (ROM=chemin ; ex. c5 : l'arrivée du 3F)
 """
 import concurrent.futures as cf
 import heapq
@@ -23,14 +23,11 @@ ROOMS = {   # salle : (nom, l'arrivée, les cases à atteindre)
     0xa2: ('2F, le bout', (5, 1), [(3, 11), (8, 11)]),
     0xc5: ("3F, l'arrivée", (8, 7), [(5, 1)]),
     0xa5: ('3F, le bout', (5, 13), [(3, 3), (8, 3)]),
-    0xc8: ('4F, le labyrinthe', (8, 7), [(5, 13)]),
-    0xca: ("4F, l'épée", (5, 1), [(6, 12), (8, 7)]),
 }
 # Toutes les arrivées (escaliers et portes, dans les deux sens) : Link sans bouger n'est pas vu avant
 # CALM images
 ARRIVALS = {0xa0: [(2, 2), (5, 13)], 0xa1: [(5, 1), (8, 11)], 0xc0: [(8, 11), (5, 1)], 0xc2: [(8, 7), (5, 13)],
-            0xa2: [(5, 1), (8, 11)], 0xc5: [(8, 7), (5, 1)], 0xa5: [(5, 13), (8, 3)],
-            0xc8: [(8, 3), (8, 7), (5, 13)], 0xca: [(5, 1), (8, 7)]}
+            0xa2: [(5, 1), (8, 11)], 0xc5: [(8, 7), (5, 1)], 0xa5: [(5, 13), (8, 3)]}
 CALM = 60
 STEP = 16
 MOVES = ('up', 'right', 'down', 'left', None)

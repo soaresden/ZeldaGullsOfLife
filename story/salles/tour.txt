@@ -163,45 +163,45 @@ b3 a0 a0 a0 a0 a0 1d 1d 1d a0 1d 1d 1d a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
-# --- 4F, l'arrivée (l'escalier de 3F arrive en (8,7)) ; est. Ghost Babel, le labyrinthe (Denis, 28/10 : « plus difficile, un labyrinthe où les gardes vont et viennent et on doit se déporter pour les éviter ») : de l'arrivée (lignes 8-9), un passage (colonne 7) mène au couloir du milieu (ligne 5, la porte de l'est au bout) ; deux fantômes y font la navette (ouest, est) ; des niches pour s'écarter (6,3) (6,11), deux passages vers le couloir du nord (colonnes 4 et 8) où un troisième fait la navette, une niche (2,1), et la descente de l'est (colonne 13) jusqu'à la porte ; des piliers (1d) ---
+# --- 4F, l'arrivée (l'escalier de 3F arrive en (8,7)) ; est. L'étage dans le noir (Denis, 26/12/2026, à la place de l'infiltration ; code/ages/balladeDark.s) : on ne voit que deux cases autour de Link. Un labyrinthe et trois torches : (1,1) par l'ouest, (3,7) par le milieu, (9,13) de l'autre côté de deux trous (une graine de feu tirée depuis (9,9), un saut, ou le tour par le nord) ; les trois ouvrent la porte de l'est. Un coffre (2,11), qui s'ouvre par en dessous ; un trou (4,9) : un raccourci à sauter ---
 salle 5:c8 decor 39
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 1d 1d a0 1d 1d 1d a0 1d 1d 1d 1d a0 b1
-b3 1d 1d 1d a0 1d 1d 1d a0 1d 1d 1d 1d a0 b1
-b3 1d 1d 1d a0 1d 1d 1d a0 1d 1d 1d 1d a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0
-b3 1d 1d a0 1d 1d 1d a0 1d 1d 1d a0 1d 1d b1
-b3 1d 1d 1d 1d 1d 1d a0 1d 1d 1d 1d 1d 1d b1
-b3 1d 1d 1d 1d a0 a0 a0 a0 a0 1d 1d 1d 1d b1
-b3 1d 1d 1d 1d a0 a0 a0 a0 a0 1d 1d 1d 1d b1
+b3 08 a0 a0 1d a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
+b3 1d 1d a0 1d a0 1d 1d 1d a0 1d f1 1d a0 b1
+b3 a0 a0 a0 1d a0 1d 08 1d a0 1d a0 a0 a0 b1
+b3 a0 1d 1d 1d a0 1d a0 1d f4 1d 1d 1d a0 b1
+b3 a0 a0 a0 1d a0 1d a0 a0 a0 1d 1d 1d a0 a0
+b3 f4 1d a0 1d a0 1d 1d 1d a0 1d 1d 1d a0 b1
+b3 a0 1d a0 a0 a0 a0 a0 1d a0 1d a0 a0 a0 b1
+b3 a0 1d 1d 1d 1d 1d a0 1d a0 1d 1d a0 1d b1
+b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 f4 f4 a0 08 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
-# --- 4F : un gouffre de trois cases (colonnes 5-7) : la Cape de Roc ; un garde endormi debout devant la porte de l'est (5,13) : la Clochette d'Aube ---
+# --- 4F, dans le noir : un gouffre de trois cases (colonnes 5-7) : la Cape de Roc. Trois avancées à l'ouest (lignes 2, 5, 8), une seule tombe en face d'une ouverture (2,8) : une graine de feu tirée le long de la ligne 2 allume la torche (2,10), qui montre l'autre bord ; un garde endormi debout devant la porte de l'est (5,13) : la Clochette d'Aube ---
 salle 5:c9 decor 39
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 1d b1
-a0 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 a0
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 1d b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 a0 f4 f4 f4 a0 a0 08 a0 a0 a0 b1
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 1d b1
+a0 a0 a0 a0 a0 f4 f4 f4 1d a0 a0 a0 a0 a0 a0
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 1d b1
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 a0 f4 f4 f4 1d a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 1d f4 f4 f4 1d a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
-# --- 4F, l'épée : le dernier coffre (5,12) ; l'escalier apparaît (8,7) ; deux gardes (colonne 7, ligne 2) ; ouest ---
+# --- 4F, dans le noir, l'épée : le dernier coffre (5,12) ; tout droit, un gouffre de trois cases (la Cape de Roc), ou le tour par le nord ou le sud, où traînent des Gibdos ; l'épée reprise, la lumière revient sur tout l'étage et l'escalier apparaît (8,7) ; ouest ---
 salle 5:ca decor 39
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 2a a0 a0 a0 a0 a0 a0 a0 a0 a0 2a a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 f1 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 2a a0 a0 a0 a0 a0 a0 a0 a0 a0 2a a0 b1
+b3 a0 a0 a0 a0 a0 1d a0 1d a0 a0 a0 a0 a0 b1
+b3 a0 2a a0 1d a0 1d a0 1d a0 1d a0 2a a0 b1
+b3 a0 a0 a0 1d a0 a0 a0 a0 a0 1d a0 a0 a0 b1
+b3 1d 1d a0 1d 1d f4 f4 f4 1d 1d a0 1d 1d b1
+a0 a0 a0 a0 a0 a0 f4 f4 f4 a0 a0 a0 f1 a0 b1
+b3 1d 1d a0 1d 1d f4 f4 f4 1d 1d a0 a0 1d b1
+b3 a0 a0 a0 1d a0 a0 a0 a0 a0 1d a0 a0 a0 b1
+b3 a0 2a a0 1d a0 1d a0 1d a0 1d a0 2a a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 

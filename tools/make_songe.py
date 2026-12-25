@@ -98,7 +98,9 @@ PATCHES = [(0x0d, 0xea, '9e9e9e9e0e0e0e0e', 0), (0x0e, 0xea, '9e9e9e9e0e0e0e0e',
            (0x0e, 0x9e, 'e6e8e7e90e0e0e0e', 0x0f), (0x0e, 0x9f, 'bebebebe0e2e4e6e', 0x0f),
            # Mont-Braise : la lave (brique 9f, libre : pas e0-e8, les courants et la lave d'Ages) = l'eau (fa) aux couleurs de la palette 5
            # (LAVA), solide ; dans le Songe, la lave dort : le sol (1b) en pierre froide, on y marche
-           (0x1e, 0x9f, '888888880d0d0d0d', 0x0f), (0x06, 0x9f, '9f9f9f9f0d0d0d0d', 0)]
+           (0x1e, 0x9f, '888888880d0d0d0d', 0x0f), (0x06, 0x9f, '9f9f9f9f0d0d0d0d', 0),
+           # la Tour Sans-Nuit : les gouffres, violet sombre (noirs, on ne les voyait pas au 4F, dans le noir)
+           (0x39, 0xf4, '868686860b0b0b0b', 0x10)]
 # Palettes réécrites (décor, numéro de palette) : la palette 5 de la Crête Roulante n'est utilisée
 # par aucune brique ; à Mont-Braise, c'est la lave (jaune, orange, rouge), froide dans le Songe
 PALETTE_OVERRIDES = {(0x1e, 5): [(31, 28, 8), (31, 16, 2), (22, 4, 0), (8, 0, 0)],
