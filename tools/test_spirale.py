@@ -370,7 +370,7 @@ check(g.go('up', (4, 0x4f)), 'les piliers (4:4f)')
 
 # --- 4f : de pilier en pilier
 clear()
-jump(9, 7, 'up', double=True, back=6)
+jump(9, 7, 'up', double=True, back=6, run=5)
 check(g.where() == (4, 0x4f) and g.link()[0] < 0x60, 'la Cape : le pilier')
 g.stand(5, 7)
 jump(5, 7, 'left', double=True)

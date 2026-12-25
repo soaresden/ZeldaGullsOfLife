@@ -76,8 +76,9 @@ class Game:
         self.w(n)
 
     def tap(self, b, n=6):
-        """Un appui d'une seule image (poser une bombe sans la ramasser aussitôt)."""
-        self.press(b, n, 1)
+        """Un appui de deux images (poser une bombe sans la ramasser aussitôt ; une seule image se
+        perdait quand le jeu ralentissait)."""
+        self.press(b, n, 2)
 
     def hold(self, b, n):
         self.pb.button_press(b)
