@@ -614,7 +614,7 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   caché au pixel près. Vitesse : ne vérifier les cases autour de Link que quand il change de case,
   2 cases du reste par image (tout vérifier à chaque image perdait 40 % des images).
 - Les ennemis dans le noir : deux yeux (darkEyesGfx, tuile $39 banque 1, libre dans ce décor), qui
-  clignotent ; remis en mémoire à chaque clignement (le menu les efface).
+  clignotent ; le menu efface leur tuile : bank2.s la remet en se refermant (balladeDark.eyesOnExitMenu).
 - 5:c8 : un labyrinthe, trois torches (elles éclairent leur coin) ; la 3e derrière deux trous (une
   graine de feu, un saut ou le tour par le nord) ; les trois : la porte de l'est, pour de bon
   (drapeau $80, singleTileChanges.s) ; un coffre de rubis. 5:c9 : une graine de feu tirée ligne 2
@@ -1364,3 +1364,17 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   sa salle (menu de test : on part de la salle d'avant). Île 8, Fin : la fin du jeu (5:c7).
 - La scène de Zelda (5:c7) : si les textes s'affichent en haut (Link en bas de l'écran), elle est à côté
   de Link, sinon devant ; Marine et elle ne sont jamais dans un mur.
+- **Le bavard**, `tools/bavard.py DOSSIER` : à chaque moment de l'histoire, dans chaque salle, il parle à
+  tout ce qui répond à A et essaie toutes les réponses (figé, sans fin, planté, muet) ; textes vus dans
+  DOSSIER/textes.txt. ETATS=dossier de tools/aventure.py : depuis la vraie partie.
+- Le sound test (5:ef) : les bruitages s'arrêtent à $d6 (SND_BALLADE_GULL) ; plus loin, soundPointers n'a
+  plus rien et le jeu plante. Un bruitage de plus = changer @range (easterJukebox) et tools/test_sons.py.
+- tools/test_ecran.py : ouvrir et fermer la carte et l'inventaire dans chaque salle, l'image doit revenir ;
+  tools/test_mort_jeux.py : mourir ou sauvegarder en plein mini-jeu, Link retrouve ses objets.
+- `LANGUE=en python tools/aventure.py DOSSIER` : toute l'histoire en anglais. Piège : pendant qu'un texte
+  anglais s'écrit, wTextIndex est le numéro du mot du dictionnaire, pas celui du texte.
+- Un test long s'arrête quand le PC se met en veille (nuit du 25 au 26/12 : de 3 h 05 à 9 h 20 environ).
+- **Un état de mini-jeu en mémoire ($c5xx) survit à la salle** : wBalladeVolleyState restait à 2 quand Link
+  s'endormait ou mourait en plein match ; au retour il était collé à la ligne, sans ballon. Remettre
+  l'état à zéro à l'entrée de la salle (volley, balladeFin.s). `INTERROMPRE=1 python tools/bavard.py` :
+  après chaque conversation, quitter la salle, revenir, et vérifier que Link bouge.

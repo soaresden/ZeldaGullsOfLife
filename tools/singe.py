@@ -10,10 +10,13 @@ cases au hasard, se sert de tous les objets, parle, ouvre les menus, s'endort et
 Pour chaque problème : une capture, un état PyBoy et les derniers gestes, dans DOSSIER.
 
 Usage : python tools/singe.py DOSSIER [graines] [images par partie]   (ROM=chemin)
+ETATS=dossier d'une partie de tools/aventure.py (même ROM) : il part de ses 21 étapes, pas du menu.
+GRAINE=n : la première graine ; PROCS=n : les parties à la fois.
 """
 import collections
 import concurrent.futures as cf
 import faulthandler
+import glob
 import io
 import os
 import random
@@ -31,12 +34,20 @@ DIRS = {'up': (-1, 0), 'down': (1, 0), 'left': (0, -1), 'right': (0, 1)}
 KEEP = {(3, 0x9e), (3, 0x9f), (2, 0x9f), (4, 0x2b), (5, 0x2d), (4, 0x11)}
 
 
+STATES = os.environ.get('ETATS')
+
+
 class Monkey:
     def __init__(self, args):
         self.out, self.island, self.step, self.seed, self.frames = args
         self.rng = random.Random('%d %d %d' % (self.island, self.step, self.seed))
         self.g = Game()
-        self.g.level(self.island, STEPS[self.step], self.rng.choice(('fr', 'en')))
+        states = sorted(glob.glob(os.path.join(STATES, '*.state'))) if STATES else []
+        if states:                          # une étape de la vraie partie (tools/aventure.py)
+            with open(states[(self.island - 1) * 6 + self.step], 'rb') as f:
+                self.g.pb.load_state(f)
+        else:
+            self.g.level(self.island, STEPS[self.step], self.rng.choice(('fr', 'en')))
         self.m = self.g.m
         self.t, self.last_control, self.last_text, self.counter = 0, 0, 0, (-1, 0)
         self.rooms, self.entered, self.where = collections.Counter(), 0, None
@@ -171,7 +182,8 @@ class Monkey:
 
     # --- surveiller ---
     def free(self):
-        return not (self.m[0xcc8a] or self.m[TEXT_ACTIVE] or self.m[0xcbcb]) and self.m[0xcd00] & 1
+        # ($81 : Link est arrêté ; les autres bits : les ennemis, les objets)
+        return not (self.m[0xcc8a] & 0x81 or self.m[TEXT_ACTIVE] or self.m[0xcbcb]) and self.m[0xcd00] & 1
 
     def note(self, kind, text):
         room = self.g.where()
@@ -219,7 +231,7 @@ class Monkey:
         if t - self.entered > 6000 and self.free():
             self.entered = t
             prev = self.reach()
-            if not self.exits(prev) and len(prev) <= 30:
+            if not self.exits(prev) and len(prev) <= 30 and room != (5, 0xa0):   # (le cachot de la Tour)
                 self.note('coin', '%d cases à portée, aucune sortie, depuis 100 s ; Link en %s' % (len(prev), self.g.link()))
                 self.restart()
 
@@ -264,7 +276,10 @@ def main():
     first = int(os.environ.get('GRAINE', 0))
     frames = int(sys.argv[3]) if len(sys.argv) > 3 else 60000
     os.makedirs(out, exist_ok=True)
-    jobs = [(out, i, s, first + n, frames) for n in range(seeds) for i in range(1, 9) for s in range(6)]
+    starts = [(i, s) for i in range(1, 9) for s in range(6)]
+    if STATES:
+        starts = starts[:len(glob.glob(os.path.join(STATES, '*.state')))]
+    jobs = [(out, i, s, first + n, frames) for n in range(seeds) for i, s in starts]
     found, rooms, total = {}, collections.Counter(), 0
     with cf.ProcessPoolExecutor(int(os.environ.get('PROCS', 8))) as ex:
         for done in cf.as_completed([ex.submit(play, j) for j in jobs]):

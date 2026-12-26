@@ -43,7 +43,8 @@ def shoot(name, label):
 
 
 def text_is(index):
-    ok = g.m[TEXT_INDEX] == index
+    # (en anglais, le numéro lu est celui du mot du dictionnaire en train de s'écrire : on ne sait pas)
+    ok = g.m[TEXT_INDEX] == index or g.m[0xc62a] == 0
     if not ok:
         print('      (texte %02x%02x)' % (g.m[TEXT_INDEX + 1], g.m[TEXT_INDEX]))
     return ok

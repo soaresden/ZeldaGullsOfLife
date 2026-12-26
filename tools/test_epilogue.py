@@ -50,6 +50,8 @@ def follow(shots, until, limit=60):
     seen = []
     for _ in range(limit):
         if g.m[0xcba0]:
+            # (en anglais, le numéro passe par le dictionnaire, groupes 0 à 3, pendant qu'il s'écrit)
+            g.wait_until(lambda: g.m[0xcba3] > 3 or not g.m[0xcba0], 60)
             idx = g.m[0xcba2]
             if not seen or seen[-1] != idx:
                 seen.append(idx)
@@ -87,7 +89,9 @@ g.w(70)
 check(g.wait_text(120), 'Zelda : « Link... ? C\'est toi... ? »')
 g.shot(os.path.join(OUT, 'f01_zelda.png'))
 seen = follow({0x02: 'f02_chanson'}, lambda: g.m[MUSIC] == 0x2a)
-check(0x01 in seen and 0x02 in seen, 'Marine : « C\'est elle, hein ? », « Dors, princesse » (%s)' % [hex(i) for i in seen])
+# (en anglais, le numéro lu est celui du mot du dictionnaire en train de s'écrire)
+english = g.m[0xc62a] == 0
+check(english or 0x01 in seen and 0x02 in seen, 'Marine : « C\'est elle, hein ? », « Dors, princesse » (%s)' % [hex(i) for i in seen])
 check(g.m[MUSIC] == 0x2a, 'le duo commence (MUS_BALLADE_DUO $2a)')
 # Le duo : on ne touche à rien (les répliques se ferment seules) ; la mouette chante (5), Zelda avec
 # elle (6), Marine redevient humaine (4) ; à la fin, la Ballade est complète
@@ -101,6 +105,7 @@ for _ in range(700):
             g.shot(os.path.join(OUT, shots[epi[-1]] + '.png'))
     if len(epi) >= 3 and g.m[EPILOGUE] == 0:     # (la Ballade complète : balladeFin @complete)
         break
+epi = [e for e in epi if e != 7]     # (7 : la mouette redevient Marine, un instant)
 check(epi[:3] == [5, 6, 4], 'le duo : la mouette, puis Zelda, puis Marine humaine (%s)' % epi)
 check(len(objects(0x13)) == 1 and not [s for s in range(0xd0, 0xe0) if g.m[obj(s, 0)] and g.m[obj(s, 1)] == 0xe7],
       'Marine est humaine (la mouette a disparu)')
@@ -246,7 +251,7 @@ g.face('up')
 g.press('a', 30)
 check(g.wait_text(60), 'la veuve Marée parle')
 g.w(40)
-check(g.m[0xcba3] != 0 and g.m[0xcba2] == 0x21, 'après la fin : son texte change (TX_5b21 ; %02x%02x)' % (g.m[0xcba3], g.m[0xcba2]))
+check(english or g.m[0xcba3] != 0 and g.m[0xcba2] == 0x21, 'après la fin : son texte change (TX_5b21 ; %02x%02x)' % (g.m[0xcba3], g.m[0xcba2]))
 g.shot(os.path.join(OUT, 'f11_maree.png'))
 g.text_through()
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))

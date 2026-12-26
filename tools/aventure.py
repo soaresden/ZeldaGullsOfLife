@@ -5,7 +5,8 @@ Ici, la partie commence à l'écran titre et rien n'est donné : Game.level() ne
 à l'endroit voulu, et compare la partie à ce que le menu aurait donné. Un objet ou un drapeau que la
 vraie histoire ne donne pas se voit donc (« manque »), et le reste du jeu est joué sans lui.
 
-Usage : python tools/aventure.py DOSSIER [ETAPE] [--tout] [--sauver]   (ROM=chemin ; il s'arrête au
+Usage : python tools/aventure.py DOSSIER [ETAPE] [--tout] [--sauver]   (ROM=chemin ; LANGUE=en : toute
+la partie en anglais ; il s'arrête au
 premier raté, sauf avec --tout ; ETAPE : reprendre là, avec l'état
 sauvegardé dans DOSSIER par un essai d'avant ; --sauver : après chaque étape,
 Sauvegarder et Quitter, recharger, puis mourir : rien ne doit être perdu)
@@ -108,7 +109,7 @@ def main():
             self.to.flush()
     tee = sys.stdout = Tee(sys.stdout)
 
-    now = ['']
+    now, english = [''], os.environ.get('LANGUE') == 'en'
 
     class Shared:
         """La même partie pour tous les tests."""
@@ -121,6 +122,8 @@ def main():
             for done in range(0, count, 8):
                 if now[0] not in ('forge', 'prison'):      # (la Suie, Ganon : de vrais combats)
                     pb.memory[1, 0xd02b] = 0xe0
+                if english and pb.memory[debug_menu.LANGUAGE] == 1:
+                    pb.memory[debug_menu.LANGUAGE] = 0
                 pb.tick(min(8, count - done), render, *a)
             return True
 

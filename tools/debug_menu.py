@@ -263,10 +263,14 @@ class Game:
         sur le n-ième, valider."""
         self.wait_text()
         # (les pages avant les choix défilent avec A)
+        shown = 0
         for _ in range(40):
             if self.wait_until(lambda: self.options_shown() >= count and self.m[SELECTED_POSITION], 60):
                 break
-            self.press('a', 4)
+            now = self.options_shown()
+            if now == shown:                 # (sinon des choix s'écrivent : A choisirait le premier)
+                self.press('a', 4)
+            shown = now
         self.w(10)
         for _ in range(option):
             self.press('right', 8)

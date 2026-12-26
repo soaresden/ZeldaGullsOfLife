@@ -38,7 +38,7 @@ def control(g, limit=900):
         if g.m[TEXT_ACTIVE]:
             g.press('a', 10)
             quiet = 0
-        elif g.m[0xcc8a] or g.m[0xcd00] & 0x0e:
+        elif g.m[0xcc8a] & 0x81 or g.m[0xcd00] & 0x0e:   # (les autres bits : ennemis, objets)
             quiet = 0
         else:
             quiet += 1
