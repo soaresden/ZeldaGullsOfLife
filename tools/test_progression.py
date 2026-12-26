@@ -1,9 +1,10 @@
-"""Test de l'écran de progression vers le 100 % (balladeTracker.s, CUTSCENE_BALLADE_PROGRESS) : menu,
+"""Test de l'écran de progression vers le 100 % (balladeTracker.s, MENU_BALLADE_PROGRESS) : menu,
 3e page, B ; un écran comme les secrets d'Ages : les couplets, les cœurs (et les quarts), les
 objets, les anneaux, les coffres, le total ; A : retour au jeu.
 
 Depuis le menu de test caché (6. Ville) ; puis un coffre de la Spirale marqué ouvert (drapeau $20 de
-4:3f) et un anneau : les compteurs bougent.
+4:3f) et un anneau : les compteurs bougent. Enfin pendant un mini-boss (le Ghini géant) : le combat
+continue où il en était (l'écran rechargeait la salle : portes fermées, Link figé pour toujours).
 
 Usage : python tools/test_progression.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -15,7 +16,7 @@ from debug_menu import Game, sheet
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CUTSCENE, CUTSCENE_STATE = 0xc2ef, 0xcc03   # wCutsceneIndex, wCutsceneState
+MENU, MENU_STATE, COUNTER = 0xcbcb, 0xcbcd, 0xcbab   # wOpenedMenuType, wMenuActiveState, wcbaa+1
 errors, shots = [], []
 g = Game()
 
@@ -33,8 +34,8 @@ def shoot(name, label):
 
 
 def tracker(tag):
-    """Le menu, 3e page, B : l'écran de la progression (CUTSCENE_BALLADE_PROGRESS $24) ; rend ses
-    nombres (wTmpcbb6-cbbc : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent) ; A : on
+    """Le menu, 3e page, B : l'écran de la progression (MENU_BALLADE_PROGRESS $0b) ; rend ses
+    nombres (var30-36 de son objet : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent) ; A : on
     revient où on était."""
     room = g.where()
     g.press('start', 6)
@@ -45,16 +46,16 @@ def tracker(tag):
     if tag == 'a':
         shoot('p01_menu', 'Le menu, 3e page : B')
     g.press('b', 6)
-    g.wait_until(lambda: g.m[CUTSCENE] == 0x24 and g.m[CUTSCENE_STATE] == 2, 400)
-    check(g.m[CUTSCENE] == 0x24, "%s : l'écran de la progression s'ouvre" % tag)
-    got = [g.m[0xcbb6 + i] for i in range(7)]
+    g.wait_until(lambda: g.m[MENU] == 0x0b and g.m[MENU_STATE] == 1, 400)
+    check(g.m[MENU] == 0x0b, "%s : l'écran de la progression s'ouvre" % tag)
+    got = [g.m[1, (g.m[COUNTER] << 8) + 0x70 + i] for i in range(7)]
     g.w(60)
     shoot('p02_%s' % tag, "L'écran de la progression (%s)" % tag)
     g.press('a', 8)
-    g.wait_until(lambda: g.m[CUTSCENE] != 0x24, 400)
+    g.wait_until(lambda: not g.m[MENU], 400)
     g.settled()
     g.w(40)
-    check(g.where() == room and g.m[CUTSCENE] != 0x24, '%s : A, retour au jeu (%d:%02x)' % ((tag,) + g.where()))
+    check(g.where() == room and not g.m[MENU], '%s : A, retour au jeu (%d:%02x)' % ((tag,) + g.where()))
     return got
 
 
@@ -76,6 +77,33 @@ print('     ', b)
 check(b[5] == chests + 1, 'un coffre ouvert de plus (%s)' % b)
 check(b[4] == rings + 1, 'un anneau de plus (%s)' % b)
 check(b[6] > pct, 'le pour cent monte (%d -> %d)' % (pct, b[6]))
+
+# Pendant un mini-boss : Link vient d'entrer chez le Ghini géant (4:18), il est au milieu de la salle
+g.stop()
+g = Game()
+g.level(1, 'M-boss')
+for _ in range(60):
+    g.m[0xcc8f] = 2                 # (les deux torches de 4:16)
+    g.w(2)
+for _ in range(20):
+    if g.where() == (4, 0x18):
+        break
+    g.clear_enemies()
+    g.hold('up', 40)
+g.w(500)
+g.stand(6, 4)
+before = (g.link(), [g.m[e + 1] for e in g.enemies()][:1], g.m[0xd084])
+shoot('p03_combat', 'Le Ghini géant, avant')
+tracker('combat')
+shoot('p04_combat', 'Le Ghini géant, après')
+after = (g.link(), [g.m[e + 1] for e in g.enemies()][:1])
+check(before[1] == [0x70] and after[1] == [0x70], 'le mini-boss est toujours là')
+check(g.m[0xd084] >= 0x09 and not g.m[0xcc8a] and not g.m[0xcc93], 'le combat continue (état %02x)' % g.m[0xd084])
+y, x = g.link()
+g.hold('left', 16)
+g.hold('right', 16)
+g.hold('down', 24)
+check(g.link() != (y, x), 'Link a la main')
 
 sheet(shots, os.path.join(OUT, 'planche.png'))
 print()

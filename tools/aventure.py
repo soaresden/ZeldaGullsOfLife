@@ -5,9 +5,10 @@ Ici, la partie commence à l'écran titre et rien n'est donné : Game.level() ne
 à l'endroit voulu, et compare la partie à ce que le menu aurait donné. Un objet ou un drapeau que la
 vraie histoire ne donne pas se voit donc (« manque »), et le reste du jeu est joué sans lui.
 
-Usage : python tools/aventure.py DOSSIER [ETAPE] [--tout]   (ROM=chemin ; il s'arrête au
+Usage : python tools/aventure.py DOSSIER [ETAPE] [--tout] [--sauver]   (ROM=chemin ; il s'arrête au
 premier raté, sauf avec --tout ; ETAPE : reprendre là, avec l'état
-sauvegardé dans DOSSIER par un essai d'avant)
+sauvegardé dans DOSSIER par un essai d'avant ; --sauver : après chaque étape,
+Sauvegarder et Quitter, recharger, puis mourir : rien ne doit être perdu)
 """
 import concurrent.futures as cf
 import hashlib
@@ -72,8 +73,8 @@ def bits(b):
 
 
 def main():
-    everything = '--tout' in sys.argv
-    args = [a for a in sys.argv[1:] if a != '--tout']
+    everything, saving = '--tout' in sys.argv, '--sauver' in sys.argv
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
     out, start = args[0], args[1] if len(args) > 1 else None
     os.makedirs(out, exist_ok=True)
     rom = os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
@@ -224,6 +225,48 @@ def main():
         print('ok   la Lagune est repérée :' if ok else 'RATÉ la fin du chapitre 2 :', g.describe())
         sys.exit(0 if ok else 1)
 
+    def save_and_die():
+        """Sauvegarder et Quitter, recharger, mourir : la partie doit revenir pareille."""
+        import test_sauver as ts
+        g = Game()
+        # (les mains vides : le robot appuie sur A ; et toute la vie après la mort)
+        a, b, life = g.m[debug_menu.INV_A], g.m[debug_menu.INV_B], g.m[MAX_HEALTH]
+        if not ts.control(g, 3000):
+            print('  (pas la main à la fin de cette étape : on ne sauvegarde pas ici)', g.describe())
+            return 0
+        state = lambda: {k: g.m[k] for k in ts.SAVED if k not in ts.FREE and k not in (HEALTH, 0xc6ab - 1)}
+        write(g.m, debug_menu.INV_A, 0)
+        write(g.m, debug_menu.INV_B, 0)
+        rate, before, place, spot = 0, state(), g.where(), g.link()
+        for word in ('quitté', 'mort'):
+            respawn = tuple(g.m[ts.RESPAWN + i] for i in range(6))
+            if word == 'quitté':
+                ts.quit_game(g, 2)
+                back = ts.boot(g)
+            else:
+                now[0] = 'forge'
+                g.m[HEALTH] = 0
+                g.w(500)
+                g.press('a', 180)
+                back = ts.control(g)
+            free = ts.moves(g)
+            after = state()
+            lost = ['%04x:%02x>%02x' % (k, v, after[k]) for k, v in before.items() if after[k] != v]
+            ok = back and free >= 8
+            rate += not ok
+            print('%s %s : retour %d:%02x -> %s, bouge de %d ; changé : %s' % (('ok  ' if ok else 'RATÉ', word) + respawn[:2] + (g.describe(), free, ' '.join(lost[:10]) or 'rien')))
+            if not ok:
+                g.shot(os.path.join(out, 'sauver_%s_%s.png' % (now[0], word)))
+            ts.control(g)
+        write(g.m, debug_menu.INV_A, a)
+        write(g.m, debug_menu.INV_B, b)
+        g.m[HEALTH] = life
+        # (l'étape suivante part d'où finit celle-ci : y revenir)
+        if g.where() != place:
+            g.warp(place[0], place[1], spot[0] & 0xf0 | spot[1] >> 4)
+            ts.control(g)
+        return rate
+
     todo = [n for n, _ in STORY]
     if start:
         k = todo.index(start)
@@ -252,6 +295,9 @@ def main():
         for b in ('up', 'down', 'left', 'right', 'a', 'b'):
             pb.button_release(b)
         pb.tick(2, True)
+        if saving and not rc and name != 'epilogue':
+            n = save_and_die()
+            rc = rc or (n and 'sauver/mourir : %d raté(s)' % n)
         if name in ASIDE:
             with open(os.path.join(out, '%02d_%s.state' % (k - 1, STORY[k - 1][0])), 'rb') as f:
                 pb.load_state(f)

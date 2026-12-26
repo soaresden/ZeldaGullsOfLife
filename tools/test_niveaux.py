@@ -97,11 +97,22 @@ def brume():
     g.stop()
 
     g = run(1, 'M-boss')
-    check(g.where() == (4, 0x18), '1.M-boss : la salle du Ghini géant (4:18)')
+    check(g.where() == (4, 0x16), '1.M-boss : devant la salle du Ghini géant (4:16)')
     check(g.has(TREASURE_HARP), '1.M-boss : la Lanterne')
-    g.w(120)
     shoot(g, '1_mboss', '1. M-boss')
-    check(len(enemy_ids(g)) > 0, '1.M-boss : le mini-boss est là')
+    for _ in range(60):
+        g.m[0xcc8f] = 2                 # (les deux torches allumées : wNumTorchesLit)
+        g.w(2)
+    for _ in range(20):                 # le bloc à clé, puis la porte ouverte : tout droit
+        if g.where() == (4, 0x18):
+            break
+        if g.where() == (4, 0x16):
+            g.clear_enemies()           # (la chauve-souris bouscule le robot)
+        g.hold('up', 40)
+    check(g.where() == (4, 0x18), '1.M-boss : on entre chez le Ghini géant (4:18)')
+    g.w(500)                            # la porte se referme, il apparaît
+    check(len(enemy_ids(g)) > 0 and not g.m[0xcc8a], '1.M-boss : le combat commence, Link a la main')
+    shoot(g, '1_mboss_combat', '1. M-boss, le combat')
     g.stop()
 
     g = run(1, 'Boss')
@@ -243,22 +254,26 @@ def menu():
     check(g.where() == (1, 0xaa), 'HAUT tenu 2 s : rien (la plage)')
     g.stop()
 
-    # Une île pas encore construite : un son d'erreur, on revient au choix de l'île
+    # Île 8, Fin : la fin du jeu ; et dans la liste des îles, B va au dernier choix (l'île 8 : la
+    # recherche du dernier lisait plus loin que les huit choix, et le menu plantait)
     g = Game()
     g.title()
     g.secret()
     g.new_game()
     check(g.where() == (3, 0x9f), 'avec le code : la salle du menu (3:9f)')
     g.choose(0, 2)
-    g.choose(7, 8)                     # île 8
-    g.choose(3, 4)                     # Fin : pas encore construite (l'épilogue)
-    check(g.wait_text(120), 'île pas construite : le menu redemande l\'île')
-    g.w(90)
+    g.w(40)
     shoot(g, '0_menu', 'Le menu (île ?)')
-    g.choose(0, 8)                     # île 1
-    g.island_step('Ville')
+    g.press('down', 8)
+    g.press('b', 8)
+    check(g.m[7, 0xd0e8] == 7, 'B : le dernier choix, île 8 (%d)' % g.m[7, 0xd0e8])
+    g.press('a', 8)
+    g.w(30)
+    g.choose(3, 4)                     # Fin
     g.arrive()
-    check(g.where() == (1, 0x9b), 'puis île 1, Ville : la place (1:9b)')
+    check(g.where() == (5, 0xc7), '8.Fin : le sommet de la Tour, Ganon battu (5:c7)')
+    check(g.wait_text(500), '8.Fin : Zelda parle')
+    shoot(g, '8_fin', '8. Fin')
     g.stop()
 
 

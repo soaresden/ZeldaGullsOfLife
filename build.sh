@@ -33,6 +33,8 @@ export PYTHONUTF8=1
 "$PYTHON" "$ROOT/tools/check_flags.py"
 # Les petites clés, dans le pire ordre : jamais bloqué dans un donjon
 "$PYTHON" "$ROOT/tools/check_keys.py"
+# Aucune porte de nos salles ne mène dans une salle d'Ages
+"$PYTHON" "$ROOT/tools/check_warps.py"
 "$PYTHON" "$ROOT/tools/make_minimap.py"
 "$PYTHON" "$ROOT/tools/make_music.py"
 "$PYTHON" "$ROOT/tools/make_tracker.py"

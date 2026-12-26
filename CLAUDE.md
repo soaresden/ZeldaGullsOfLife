@@ -1116,9 +1116,11 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   blessure en Dur. Tests : tools/test_creuse.py (le démineur, les coffres), test_mamono.py,
   test_lynels.py.
 - La progression (29/10, Denis : « l'écran comme les secrets d'Ages ») : menu, 3e page, B ->
-  CUTSCENE_BALLADE_PROGRESS ($24, cutscenes/generique.s, progress) : un écran noir, le titre en or,
-  six lignes (le nombre / son maximum) et le total ; A, B ou Start : retour en place (une
-  téléportation, comme les photos). balladeTracker.s compte et met les nombres dans wTmpcbb6-cbbc ;
+  MENU_BALLADE_PROGRESS ($0b, un vrai menu : cutscenes/generique.s, progress) : un écran noir, le titre
+  en or, six lignes (le nombre / son maximum) et le total ; A, B ou Start : retour au jeu, comme de
+  l'inventaire. **Jamais une téléportation sur place pour refermer un écran** : elle recharge la salle ;
+  pendant un mini-boss, les portes sont déjà fermées, le combat attend qu'elles se ferment et Link reste
+  figé pour toujours. balladeTracker.s compte et garde les nombres dans son objet (var30-36, adresse : wcbaa+1) ;
   les libellés : tools/make_credits.py (PROGRESS, progressMapFr / En ; les mêmes tuiles que le
   générique) ; drawNumber écrit les chiffres (l'écran éteint). Pendant une cinématique, lire
   wKeysJustPressed (wGameKeysJustPressed ne bouge pas). Test : tools/test_progression.py.
@@ -1345,3 +1347,20 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   un saut se règle sur la position lue en mémoire, pas sur un nombre d'images.
 - **Petites clés** : `tools/check_keys.py` (lancé par build.sh) essaie tous les ordres d'ouverture des portes dans chaque donjon ; il échoue si un ordre bloque ou si une clé ne sert à rien. Un bloc à serrure (`$1e`) compte comme une porte : l'ajouter à `LOCKS`. Seuls les coffres **commentés** de chestData.s sont les nôtres.
 - **Carte des donjons** : la boussole montre aussi les coffres qui n'apparaissent qu'après une énigme (make_rooms.py, `our_chests`) ; la tête du boss est à son vrai étage (bank2.s, `dungeonMapSymbolPositions`) ; la Fosse de Bulle a son nom (make_blurbs.py). Ajouter un header graphique = agrandir aussi `NUM_GFX_HEADERS`.
+
+## Sauver, portes oubliées et le singe (26/12/2026)
+- **Portes d'Ages oubliées** : `tools/check_warps.py` (lancé par build.sh) refuse une ligne de
+  warpSources.s qui mène d'une de nos salles vers une salle qui n'est pas à nous (0:5b -> 5:be) ;
+  `--fix` les met en commentaire, `--liste` les montre.
+- Le point de retour (sauver, mourir) : la correction d'Ages pour sa boutique (bank1.s) déplaçait
+  Link en 1:58 et 3:fe ; retirée. Tests : tools/test_sauver.py (tous les points de retour),
+  tools/aventure.py --sauver (après chaque étape : sauver, quitter, reprendre, mourir).
+- L'auberge du Songe : si Link entre par la porte, Marine attend qu'il lui parle (tools/test_auberge.py).
+- **Le singe**, `tools/singe.py DOSSIER [graines] [images]` : il joue au hasard depuis les 48 moments du
+  menu de test et note les gels, les salles étrangères, les textes et les salles sans issue, avec une
+  capture et un état PyBoy. C'est lui qui a trouvé le blocage de l'écran de progression.
+- Une boîte de texte a 8 choix au plus et **pas de zéro après le 8e** : textbox.s s'arrête maintenant au 8e.
+- Un mini-boss d'Ages attend que la porte par où Link entre se referme : ne jamais téléporter Link dans
+  sa salle (menu de test : on part de la salle d'avant). Île 8, Fin : la fin du jeu (5:c7).
+- La scène de Zelda (5:c7) : si les textes s'affichent en haut (Link en bas de l'écran), elle est à côté
+  de Link, sinon devant ; Marine et elle ne sont jamais dans un mur.
