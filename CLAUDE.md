@@ -1322,6 +1322,15 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
 - drawHeartDisplay : 16 cœurs dessinés au plus (à 21, il effaçait w4PaletteData : cœurs noirs).
 - Test : tools/test_retours.py.
 
+## L'Insomnis effaçait un objet (26/12/2026, dans la v1.0)
+- balladeRhythm.giveSword met l'épée sur A : l'objet de A prend maintenant la place de l'épée (il était
+  effacé). returnLostItems (état 0, en 5:cc, boss battu ou non) rend un objet obtenu qui n'est plus nulle part.
+- Pourquoi les tests ne l'avaient pas vu : test_prison entrait l'épée sur A et écrivait « battu » ; test_rythme
+  joue dans la salle de test. Un combat se teste aussi dans SA salle, avec d'autres objets en main.
+- tools/test_insomnis.py : le vrai combat en 5:cc, cinq rangements, vieilles parties. tools/aventure.py vérifie
+  après chaque étape qu'aucun objet obtenu ne manque.
+- Ne jamais écrire wInventoryA / wInventoryB sans ranger ce qui y était (ou setLoadout / restoreLoadout).
+
 ## Le réveil du noctambule : jamais dans un mur (26/12/2026)
 - Le Songe et le Réel n'ont pas les mêmes murs : dans 33 cases (0:0a, 0:28, 0:42, 0:60, 0:8a, 0:b2)
   Link se réveillait dans un rocher, coincé pour de bon. switchDream met wBalladeWake ($c5bd) ;

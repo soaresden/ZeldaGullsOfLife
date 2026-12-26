@@ -295,6 +295,13 @@ def main():
         except Exception as e:             # (un test arrêté net : on le dit et on continue)
             rc = '%s: %s' % (type(e).__name__, e)
         rc = rc or (tee.bad and '%d raté(s)' % tee.bad)
+        # Aucun objet obtenu ne doit disparaître de l'inventaire (le combat de l'Insomnis en effaçait un)
+        have = {pb.memory[debug_menu.INV_B + i] for i in range(18)}
+        lost = [treasures.get(i, '$%02x' % i) for i in range(1, 0x1a)
+                if i != 2 and pb.memory[TREASURES + (i >> 3)] >> (i & 7) & 1 and i not in have]
+        if lost:
+            print('RATÉ objets perdus :', ', '.join(lost))
+        rc = rc or (lost and 'objets perdus : %s' % ', '.join(lost))
         for b in ('up', 'down', 'left', 'right', 'a', 'b'):
             pb.button_release(b)
         pb.tick(2, True)
