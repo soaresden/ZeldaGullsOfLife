@@ -31,6 +31,8 @@ export PYTHONUTF8=1
 "$PYTHON" "$ROOT/tools/make_rooms.py"
 "$PYTHON" "$ROOT/tools/check_ages.py"
 "$PYTHON" "$ROOT/tools/check_flags.py"
+# Les petites clés, dans le pire ordre : jamais bloqué dans un donjon
+"$PYTHON" "$ROOT/tools/check_keys.py"
 "$PYTHON" "$ROOT/tools/make_minimap.py"
 "$PYTHON" "$ROOT/tools/make_music.py"
 "$PYTHON" "$ROOT/tools/make_tracker.py"

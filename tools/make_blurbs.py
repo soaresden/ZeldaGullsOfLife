@@ -62,6 +62,8 @@ DRAWN = {
 # Le Terrier des Serpents (donjon facultatif $0b) : sur la carte, il prenait le nom d'Ages de ce
 # numéro, « L-8 Ancient Tomb » (gfx_blurb_heroscave) : son propre nom, sans numéro de niveau
 TERRIER = {'en': ('Snakes', 'Burrow'), 'fr': ('Terrier des', 'Serpents')}
+# La Fosse de Bulle (donjon $09) : « Black Tower Turret » d'Ages
+FOSSE = {'en': ('Diving', 'Pit'), 'fr': ('Fosse de', 'Bulle')}
 GRAVE = ['.#o..', '..:#.']        # l'accent grave, au-dessus d'une minuscule (à)
 ACUTE = ['..:#.', '.#o..']        # l'accent aigu, au-dessus d'une minuscule (é)
 ACCENT = ['...:#', '..#o.']        # l'accent aigu, au-dessus d'une majuscule
@@ -160,6 +162,13 @@ def make(n, lang, glyphs):
     for y in range(0, 11):
         for x in range(67, 125):
             px[x, y] = 0
+    # (« Jabu-Jabu's Belly » du 7 tenait sur trois lignes : ses restes, entre les nôtres)
+    for y in range(10, 13):
+        for x in range(14, 50):
+            px[x, y] = 0
+    for y in range(11, 14):
+        for x in range(72, 120):
+            px[x, y] = 0
     line1, line2 = NAMES[n][lang]
     write_line(px, glyphs, line1, 3, 61, 21)
     write_line(px, glyphs, line2, 67, 125, 8)
@@ -180,7 +189,7 @@ def make(n, lang, glyphs):
     print('->', os.path.relpath(dst, ROOT))
 
 
-def make_terrier(lang, glyphs):
+def make_unnumbered(name, names, lang, glyphs):
     im = original('heroscave')
     px = im.load()
     # Effacer l'ancien nom et « L-8 » (on garde le cadre et ses coins)
@@ -193,14 +202,14 @@ def make_terrier(lang, glyphs):
     for y in range(1, 10):
         for x in range(14, 50):
             px[x, y] = 0
-    line1, line2 = TERRIER[lang]
+    line1, line2 = names[lang]
     write_line(px, glyphs, line1, 3, 61, 21)
     write_line(px, glyphs, line2, 67, 125, 8)
     suffix = '_fr' if lang == 'fr' else ''
-    dst = os.path.join(GFX, 'gfx_blurb_terrier%s.png' % suffix)
+    dst = os.path.join(GFX, 'gfx_blurb_%s%s.png' % (name, suffix))
     im.save(dst)
     shutil.copyfile(os.path.join(GFX, 'gfx_blurb_heroscave.properties'),
-                    os.path.join(GFX, 'gfx_blurb_terrier%s.properties' % suffix))
+                    os.path.join(GFX, 'gfx_blurb_%s%s.properties' % (name, suffix)))
     print('->', os.path.relpath(dst, ROOT))
 
 
@@ -210,7 +219,8 @@ def main():
         for lang in ('en', 'fr'):
             make(n, lang, glyphs)
     for lang in ('en', 'fr'):
-        make_terrier(lang, glyphs)
+        make_unnumbered('terrier', TERRIER, lang, glyphs)
+        make_unnumbered('fosse', FOSSE, lang, glyphs)
 
 
 main()

@@ -1343,3 +1343,5 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
 - Tests : tools/test_enigmes.py, test_pots.py, test_drapeaux.py.
 - Un robot qui efface un ennemi doit vider ses 64 octets (sinon l'ennemi suivant hérite de ses restes) ;
   un saut se règle sur la position lue en mémoire, pas sur un nombre d'images.
+- **Petites clés** : `tools/check_keys.py` (lancé par build.sh) essaie tous les ordres d'ouverture des portes dans chaque donjon ; il échoue si un ordre bloque ou si une clé ne sert à rien. Un bloc à serrure (`$1e`) compte comme une porte : l'ajouter à `LOCKS`. Seuls les coffres **commentés** de chestData.s sont les nôtres.
+- **Carte des donjons** : la boussole montre aussi les coffres qui n'apparaissent qu'après une énigme (make_rooms.py, `our_chests`) ; la tête du boss est à son vrai étage (bank2.s, `dungeonMapSymbolPositions`) ; la Fosse de Bulle a son nom (make_blurbs.py). Ajouter un header graphique = agrandir aussi `NUM_GFX_HEADERS`.

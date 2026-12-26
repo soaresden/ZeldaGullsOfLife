@@ -104,10 +104,12 @@ DARK, BOSS, CHEST = 0x80, 0x40, 0x20
 
 
 def dungeon_property(p):
+    """Le coffre : la boussole montre aussi ceux qui n'apparaissent qu'une fois l'énigme résolue (nos
+    lignes commentées de chestData.s), comme dans Ages."""
     rows = p['rows']
     middle = [rows[0][7], rows[5][14], rows[10][7], rows[5][0]]   # haut, droite, bas, gauche
     prop = sum(1 << i for i, t in enumerate(middle) if t not in WALLS)
-    if any(0xf1 in row for row in rows):
+    if any(0xf1 in row for row in rows) or p['key'] in our_chests():
         prop |= CHEST
     if 'boss' in p['flags']:
         prop |= BOSS
@@ -172,6 +174,17 @@ def write_if_changed(path, data):
     if os.path.exists(path) and open(path, 'rb').read() == data:
         return
     open(path, 'wb').write(data)
+
+
+_chests = None
+
+
+def our_chests():
+    global _chests
+    if _chests is None:
+        import make_tracker
+        _chests = set(make_tracker.chests())
+    return _chests
 
 
 def main():
