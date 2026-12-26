@@ -386,18 +386,27 @@ check(bool(body and ghost and head), 'Jack est là')
 if body and ghost and head:
     body, ghost, head = body[0], ghost[0], head[0]
     check(m[body + ENEMY['health']] == 24, 'Jack : 24 points de vie')
-    m[body + ENEMY['health']] = 0
-    for i in range(300):
-        w(1)
-        if m[head + ENEMY['state']] == 0x12:
-            break
-    goto(m[head + ENEMY['yh']] + 14, m[head + ENEMY['xh']])
-    walk('up', 2)
-    press(button(0x11), 6)
-    for i in range(60):
-        w(1)
+    # (Jack remet sa tête s'il en a le temps : on recommence, comme un joueur ; trois essais au plus)
+    for attempt in range(3):
+        m[body + ENEMY['health']] = 0
+        for i in range(300):
+            w(1)
+            if m[head + ENEMY['state']] == 0x12:
+                break
+        for dy, dx, side in ((14, 0, 'up'), (0, 14, 'left'), (0, -14, 'right'), (-14, 0, 'down')):
+            if m[head + ENEMY['state']] != 0x12:
+                break
+            goto(m[head + ENEMY['yh']] + dy, m[head + ENEMY['xh']] + dx, 40)
+            walk(side, 2)
+            press(button(0x11), 6)
+            for i in range(30):
+                w(1)
+                if m[head + ENEMY['state']] == 0x17:
+                    break
         if m[head + ENEMY['state']] == 0x17:
             break
+        print('     (Jack a remis sa tête : on recommence)')
+        w(200)
     check(m[head + ENEMY['state']] == 0x17 and bool(m[ghost + ENEMY['collision']] & 0x80),
           'la citrouille brûle, le fantôme est à découvert')
     shot('jack_brule')

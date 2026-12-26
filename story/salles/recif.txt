@@ -80,18 +80,22 @@ b3 fc fc fc fc fc fc a0 a0 a0 a0 a0 a0 a0 b1
 b3 fc fc fc fc fc fc a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 a0 b2 b2 b2 b2 b2 b2 bb
 
-# --- Ouest : le coffre de la boussole (ligne 5, colonne 3), derrière un ruisseau ---
+# --- Ouest : le reflet. L'eau (colonne 7) est un miroir : à gauche, trois statues de couleur (2c
+# rouge, 2d jaune, 2e bleue) ; à droite, les mêmes, en désordre. Quand la droite est le reflet de
+# la gauche (rouge 3,11 ; jaune 6,12 ; bleue 5,10), le coffre de la boussole apparaît (ligne 2, colonne
+# 13 ; balladePuzzles.s). 9 poussées au moins (calculé) : la rouge d'abord s'écarte pour la jaune.
+# La pancarte (f2) dit « L'eau ne ment jamais » ---
 salle 5:3a decor 3c
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 f1 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 a0
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
+b3 a0 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 a0 a0 a0 fa a0 a0 a0 2d a0 a0 b1
+b3 a0 a0 2c 1d 1d a0 fa a0 1d 1d a0 a0 a0 b1
+b3 a0 a0 a0 a0 a0 a0 fa a0 a0 a0 2c a0 a0 b1
+b3 a0 a0 1d 2e a0 a0 fa a0 2e a0 1d a0 a0 a0
+b3 a0 2d a0 1d 1d a0 fa a0 1d 1d a0 a0 a0 b1
+b3 a0 1d a0 a0 a0 a0 fa a0 a0 a0 a0 1d f2 b1
+b3 a0 a0 a0 a0 a0 1d fa 1d a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 a0 a0 a0 fa a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
 # --- Le lobe gauche : Vire, le démon des grottes ; volet du bas (7a) fermé tant qu'il vit ; puis le coffre des Écailles de Sirène (ligne 5, colonne 7) ---

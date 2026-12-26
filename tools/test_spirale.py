@@ -79,16 +79,19 @@ def at(row, col, tol=8):
     return abs(y - (row * 16 + 8)) <= tol and abs(x - (col * 16 + 8)) <= tol
 
 
-def jump(row, col, direction, double=False, back=0, run=2):
+def jump(row, col, direction, double=False, back=0, run=0):
     """Depuis (row, col), sauter vers direction (Plume de Roc ; double : la Cape). back : reculer pour
-    prendre de l'élan ; run : images de course avant le saut. On lâche la direction à l'atterrissage
+    prendre de l'élan ; run : pixels au-delà du milieu de la case avant d'appuyer (lus en mémoire :
+    compter les images ratait le saut quand le jeu ralentissait). On lâche la direction à l'atterrissage
     (sinon Link continue de marcher, vers le trou suivant)."""
     g.stand(row, col)
     g.m[INV_B] = TREASURE_FEATHER
     if back:
         g.hold({'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}[direction], back)
     g.pb.button_press(direction)
-    g.w(max(1, run + back - 3))     # (3 images de marge avant le bord du trou)
+    axis, sign = {'left': (1, -1), 'right': (1, 1), 'up': (0, -1), 'down': (0, 1)}[direction]
+    centre = (row * 16 + 8, col * 16 + 8)[axis]
+    g.wait_until(lambda: (g.link()[axis] - centre) * sign >= run, 40)
     g.pb.button('b', 3)
     g.w(3)
     if double:
@@ -328,7 +331,7 @@ check(key_door('down', (4, 0x4b)), 'la porte à clé (petite clé 2) : 4:4b')
 # --- 4b : la Cape jusqu'à l'îlot, puis le Grappin-Écho
 clear()
 g.route((1, 7), (1, 3))
-jump(1, 3, 'down', double=True, run=14)   # (de l'élan : au bord du trou, la Plume ne part plus)
+jump(1, 3, 'down', double=True, run=11)   # (de l'élan : au bord du trou, la Plume ne part plus)
 check(g.where() == (4, 0x4b) and at(6, 3, 12), "la Cape : l'îlot")
 g.stand(6, 5)
 hook('right')
@@ -339,7 +342,7 @@ check(g.go('down', (4, 0x4c)), 'le mur à bombarder (4:4c)')
 
 # --- 4c : la Cape, une bombe contre le mur fissuré
 g.route((4, 7))
-jump(4, 7, 'down', double=True, run=12)
+jump(4, 7, 'down', double=True, run=9)
 check(g.where() == (4, 0x4c) and g.link()[0] > 0x88, 'la Cape : la rive du bas')
 check(g.tile(0xa7) == 0x32, 'le mur fissuré du sud')
 g.stand(9, 7)
@@ -350,7 +353,7 @@ check(g.go('down', (4, 0x4d)), 'le cristal du vide (4:4d)')
 
 # --- 4d : la Cape jusqu'à l'îlot ; de là, Marine porte la bombe
 g.route((1, 7), (1, 5))
-jump(1, 5, 'down', double=True, run=14)
+jump(1, 5, 'down', double=True, run=11)
 check(g.where() == (4, 0x4d) and at(6, 5, 12), "la Cape : l'îlot")
 g.stand(7, 6)
 marine_bomb('right', 30)

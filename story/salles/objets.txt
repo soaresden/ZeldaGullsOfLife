@@ -231,14 +231,25 @@ salle 4:39
 salle 4:37
 	obj_RandomEnemy $60 ENEMY_ZOL $00
 	obj_Interaction $12 $01 $58 $78
-# Le couloir de la boussole : des chauves-souris
+# Le couloir de la boussole : deux pièges à lames bleus (ils filent jusqu'au milieu)
 salle 4:3a
-	obj_RandomEnemy $30 ENEMY_KEESE $00
-# La carte
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $01 $18 $58
+	obj_SpecificEnemyA     ENEMY_BLADE_TRAP $01 $98 $98
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+# La carte : le cube qui roule (story/salles/coffre.txt) : le cube ($19, posé le bleu dessus), les
+# quatre flammes ($1a), sa case ($21 $03), le coffre quand les flammes sont bleues ($21 $12)
 salle 4:3b
-# Le hall : deux serpents
+	obj_Interaction $19 $03 $58 $38
+	obj_Interaction $1a $00 $3e $98
+	obj_Interaction $1a $00 $3e $b8
+	obj_Interaction $1a $00 $5e $98
+	obj_Interaction $1a $00 $5e $b8
+	obj_Interaction $21 $03 $58 $a8
+	obj_Interaction $21 $12 $28 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+# Le hall : deux scarabées tamponneurs (des autos tamponneuses : l'épée les repousse)
 salle 4:33
-	obj_RandomEnemy $20 ENEMY_ROPE $00
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
 # Ouest du hall : deux soldats de bois
 salle 4:32
 	obj_SpecificEnemyA $00 ENEMY_STALFOS $00 $38 $78
@@ -255,6 +266,8 @@ salle 4:31
 salle 4:34
 	obj_Interaction INTERAC_BALLADE_OBJECT $03 $58 $b8
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
 # Le cristal (bit 0 de wSwitchState, PART_SWITCH) -> wActiveTriggers bit 0 (INTERAC_TRIGGER_TRANSLATOR
 # $24 $01) -> le volet de gauche (INTERAC_DOOR_CONTROLLER $07) ; des chauves-souris
 salle 4:2d
@@ -321,17 +334,16 @@ salle 5:44
 # Le hall : des méduses
 salle 5:3f
 	obj_RandomEnemy $40 ENEMY_BARI $00
-# Ouest du hall : battus, les serpents font tomber la petite clé 1
+# Ouest du hall : battus, les crabes font tomber la petite clé 1
 salle 5:3e
-	obj_RandomEnemy $60 ENEMY_ROPE $00
+	obj_RandomEnemy $60 ENEMY_SAND_CRAB $00
 	obj_Interaction $12 $01 $58 $78
-# Le bassin profond : des chauves-souris
+# Le bassin profond : des Tektites
 salle 5:3b
-	obj_RandomEnemy $30 ENEMY_KEESE $00
-# Ouest (la boussole) : des serpents (les gelées d'Ages qui changent de couleur ne meurent que sur
-# un sol de couleur, d'une graine Mystère : chez nous, impossibles à tuer ; Denis)
+	obj_RandomEnemy $40 ENEMY_TEKTITE $00
+# Ouest (la boussole) : le reflet (balladePuzzles.s : Y = la case du coffre, X = l'énigme) ; pas d'ennemis
 salle 5:3a
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_Interaction INTERAC_BALLADE_CREUSE $2a $2d $00
 # Vire (le mini-boss de la Grotte des Sirènes d'Ages, ses objets de 5:12) : volet du bas fermé tant
 # qu'il vit ; le script de sa mort (INTERAC_DUNGEON_SCRIPT $00 du donjon 3) ; puis le coffre des
 # Écailles de Sirène (INTERAC_DUNGEON_STUFF $02)
@@ -350,15 +362,15 @@ salle 5:36
 	obj_Interaction $20 $01 $58 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $08 $48 $78
 	obj_BeforeEvent group5Map36BeforeEventObjectData
-# Est du hall (la carte) : des chauves-souris
+# Est du hall (la carte) : des Octoroks
 salle 5:40
-	obj_RandomEnemy $40 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_OCTOROK $00
 # Le bassin de l'est : des méduses
 salle 5:3c
 	obj_RandomEnemy $40 ENEMY_BARI $00
-# L'est (la petite clé 2) : des serpents
+# L'est (des rubis) : des crabes
 salle 5:3d
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_RandomEnemy $40 ENEMY_SAND_CRAB $00
 # Les coquillages-échos (INTERAC_BALLADE_OBJECT $13)
 salle 5:39
 	obj_Interaction INTERAC_BALLADE_OBJECT $13 $08 $08
@@ -410,13 +422,16 @@ salle 4:bb
 # Est de l'entrée : des soldats de bois
 salle 4:bc
 	obj_RandomEnemy $40 ENEMY_STALFOS $00
-# L'enclume froide : battus, les serpents font tomber la petite clé 1
+# L'enclume froide : battus, les Tektites font tomber la petite clé 1
 salle 4:bd
-	obj_RandomEnemy $60 ENEMY_ROPE $00
+	obj_RandomEnemy $60 ENEMY_TEKTITE $00
 	obj_Interaction $12 $01 $58 $78
-# Le couloir des marteaux : des chauves-souris
+# Le couloir des marteaux : une grande lame tourne en rond autour du milieu de la salle (à l'abri au
+# centre et devant les portes ; elle repasse toutes les secondes : il faut choisir son moment) et une
+# chauve-souris en feu (ENEMY_BLADE_TRAP $03 : Y = la case du centre, X = le rayon)
 salle 4:b6
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $03 $57 $28
+	obj_RandomEnemy $20 ENEMY_FIRE_KEESE $00
 # La Suie, le mini-boss : l'Ombre-Sorcière d'Ages (Shadow Hag, la liste de 4:4a, inutilisée : notre
 # 4:4a est la salle du boss en rythme) ; elle surgit de l'ombre de Link, la flamme de la Lanterne la
 # brûle (TX_2f2b) ; volets fermés tant qu'elle vit ; le script de sa mort (INTERAC_DUNGEON_SCRIPT
@@ -429,30 +444,33 @@ salle 4:b1
 	obj_Interaction $20 $00 $58 $78
 	obj_Interaction $12 $02 $58 $78
 	obj_BeforeEvent group4Map4aBeforeEventObjectData
-# L'est des Copies (la carte) : des serpents
+# L'est de la Suie (la carte) : les dalles glacées à chauffer d'un seul trait (INTERAC_TILE_FILLER $25, là
+# où l'on part ; $21 $11 : le coffre quand il n'y a plus de bleu)
 salle 4:b2
-	obj_RandomEnemy $40 ENEMY_ROPE $00
+	obj_Interaction $25 $00 $58 $48
+	obj_Interaction $21 $11 $58 $b8
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 # Le bouton (ligne 8, colonne 3 : PART_BUTTON bit 0 ; $80 : il ne reste pressé que sous un poids,
 # sinon un seul pas suffirait) : le coffre de la petite clé 2 apparaît
 # (position $22) tant que quelque chose pèse dessus (INTERAC_DUNGEON_EVENTS $17, wActiveTriggers = 1)
 salle 4:b0
 	obj_Part $09 $80 $83
 	obj_Interaction $21 $17 $22 $01
-# Des rubis : des chauves-souris
+# Des rubis : des chauves-souris en feu
 salle 4:af
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_FIRE_KEESE $00
 # Les deux boutons (bits 0 et 1, $80 / $81 : pressés seulement sous un poids) : le coffre de la clé du boss apparaît quand les deux sont pressés
 # (INTERAC_DUNGEON_EVENTS $17 : position $77, wActiveTriggers = 3)
 salle 4:ae
 	obj_Part $09 $80 $34
 	obj_Part $09 $81 $3a
 	obj_Interaction $21 $17 $77 $03
-# Ouest de l'entrée : des soldats de bois
+# Ouest de l'entrée : des scarabées tamponneurs
 salle 4:ba
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
 # La boussole : des soldats de bois (les gelées d'Ages ne mouraient pas : voir le Récif, 5:3a)
 salle 4:b9
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $60 ENEMY_STALFOS $00
 # Grisaille (c'était Copiator) : Smog d'Ages (ses objets de 4:bf ; le script de sa mort : $01 du donjon 4) ; Marine
 # lui répond (dans son texte, TX_2f26) ; l'essence apparaît dans sa salle (INTERAC_BALLADE_OBJECT $08)
 salle 4:bf
@@ -554,6 +572,8 @@ salle b2
 salle 0:b2
 	obj_Part $05 $40 $54
 	obj_Interaction INTERAC_BALLADE_OBJECT $2e $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $18 ; un buisson : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $88 ; un buisson : toujours des graines de feu
 # La maison du veilleur : le Lance-Graines
 salle 3:27
 	obj_Interaction INTERAC_BALLADE_OBJECT $27 $48 $38
@@ -577,8 +597,9 @@ salle 4:56
 salle 4:57
 	obj_Interaction INTERAC_BALLADE_OBJECT $2f $18 $78
 salle 4:58
+# Deux masques de fer : l'épée ne passe que par derrière, ou le Grappin-Écho arrache le masque
 salle 4:59
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_IRON_MASK $00
 # Le Chevalier Gelé (le Smasher d'Ages, la liste de 4:b4) : la porte de l'est fermée tant qu'il vit ;
 # sa mort (INTERAC_DUNGEON_SCRIPT $00 du donjon 7 : le portail) ; puis le coffre de la Clochette
 # d'Aube (INTERAC_DUNGEON_STUFF $02, en (3,7))
@@ -592,22 +613,30 @@ salle 4:5a
 salle 4:5b
 	obj_Interaction $20 $02 $88 $78
 	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $d8 ; un pot : toujours des graines de feu
 salle 4:5c
 # Le couloir : un garde endormi debout (la Clochette d'Aube)
 salle 4:5d
 	obj_Interaction INTERAC_BALLADE_OBJECT $2f $58 $78
+# Un reflet qui copie Link à l'envers (il marche quand Link marche) et une chauve-souris
 salle 4:5e
-	obj_RandomEnemy $40 ENEMY_KEESE $00
+	obj_RandomEnemy $20 ENEMY_ARM_MIMIC $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
 # Deux torches entourées de trous : le coffre de la clé du boss apparaît en (5,3)
 salle 4:5f
 	obj_Interaction $20 $02 $58 $38
 	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $18 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
 # Le cristal (PART_SWITCH, bit 0 de wSwitchState) -> bit 0 de wActiveTriggers (INTERAC_TRIGGER_
 # TRANSLATOR $01) -> le coffre de la petite clé 2 en (8,7) (INTERAC_DUNGEON_SCRIPT $03 du donjon 7)
 salle 4:60
 	obj_Part $05 $01 $37
 	obj_Interaction $24 $01 $00 $00
 	obj_Interaction $20 $03 $88 $78
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $d8 ; un pot : toujours des graines de feu
 salle 4:61
 salle 4:62
 salle 4:63
@@ -721,6 +750,7 @@ salle 5:c8
 	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $18 $98
 	obj_SpecificEnemyA     ENEMY_KEESE $00 $58 $28
 	obj_SpecificEnemyA     ENEMY_KEESE $00 $78 $98
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $b8 ; un pot : toujours des graines de feu
 # 4F, dans le noir : la torche de l'autre côté du gouffre ; un garde endormi debout devant la porte
 # de l'est (la Clochette d'Aube)
 salle 5:c9
@@ -780,9 +810,11 @@ salle 4:3f
 salle 4:40
 	obj_Part $05 $10 $13
 	obj_Interaction INTERAC_BALLADE_OBJECT $4f $00 $00
-# Des Stalfos ; le mur fissuré de l'est : la salle secrète (49)
+# Deux Stalfos en capuche, l'épée au poing ; le mur fissuré de l'est : la salle secrète (49)
 salle 4:41
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $40 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
 # Le carrelage bleu : la case jaune (INTERAC_TILE_FILLER, départ (8,6)) ; tout peint, le coffre de
 # la carte apparaît (INTERAC_DUNGEON_EVENTS $11, en (5,10))
 salle 4:42
@@ -805,6 +837,8 @@ salle 4:44
 	obj_Interaction $24 $61 $00 $00
 	obj_Interaction $1e $05 $5e $06
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
 # Les deux ponts : le cristal du pilier (bit 5) ; le pont de l'ouest (pont 1, posé quand il est
 # éteint), celui de l'est (pont 2, quand il est allumé)
 salle 4:45
@@ -830,6 +864,8 @@ salle 4:49
 salle 4:4b
 	obj_RandomEnemy $30 ENEMY_KEESE $00
 salle 4:4c
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
 # Le cristal emmuré du vide (bit 7) : une bombe le frappe ($50) ; bit 7 de wActiveTriggers ($24 $71)
 # -> le coffre de la clé du boss sur l'îlot (INTERAC_DUNGEON_EVENTS $17, en (6,5), quand
 # [wActiveTriggers] = $80)
@@ -838,8 +874,11 @@ salle 4:4d
 	obj_Interaction INTERAC_BALLADE_OBJECT $50 $08 $08
 	obj_Interaction $24 $71 $00 $00
 	obj_Interaction $21 $17 $65 $80
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+# Deux sorciers rouges : ils se téléportent en ligne avec Link et tirent (le bouclier)
 salle 4:4e
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_WIZZROBE $01
 salle 4:4f
 	obj_RandomEnemy $30 ENEMY_KEESE $00
 # Les deux torches des îlots : le volet de l'ouest s'ouvre quand elles brûlent (INTERAC_DOOR_
@@ -852,7 +891,8 @@ salle 4:51
 salle 4:52
 	obj_Interaction $1e $0a $a7 $00
 	obj_Interaction $1e $09 $5e $00
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_RandomEnemy $20 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_RandomEnemy $20 ENEMY_STALFOS $00
 	obj_RandomEnemy $30 ENEMY_KEESE $00
 salle 4:53
 # L'Ombre de Marine (le Swoop d'Ages : sa liste de 4:34) ; volet tant qu'elle vit ; sa mort
@@ -874,7 +914,7 @@ salle 5:aa
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 # Le bas-côté sud-ouest (la carte) : des chauves-souris
 salle 5:92
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $60 ENEMY_KEESE $00
 # La chapelle des cierges : le premier Veilleur, sur la ligne 5
 salle 5:8f
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $0d $58 $28
@@ -913,20 +953,23 @@ salle 5:81
 # Le bout ouest (la petite clé 2) : des chauves-souris
 salle 5:80
 	obj_RandomEnemy $30 ENEMY_KEESE $00
-# La tribune ouest (des rubis) : des Stalfos
+# La tribune ouest (des rubis) : le bouton (bit 0, $80 : il ne reste pressé que sous un poids) et le
+# diamant ; le coffre quand il est pressé ($21 $17 : case $3b, wActiveTriggers = 1)
 salle 5:7c
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_Part $09 $80 $53
+	obj_Interaction $21 $17 $3b $01
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 # Le croisillon est (le gouffre, le diamant vers la tribune est)
 salle 5:85
 # La chapelle des cloches : un Veilleur immobile à l'est
 salle 5:86
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $14 $58 $b8
-# Le bout est (la clé du chœur) : des Stalfos
+# Le bout est (la clé du chœur) : des Gibdos
 salle 5:89
-	obj_RandomEnemy $40 ENEMY_STALFOS $00
-# La tribune est (des rubis) : des chauves-souris
+	obj_RandomEnemy $40 ENEMY_GIBDO $00
+# La tribune est (des rubis) : des fantômes
 salle 5:7f
-	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_RandomEnemy $40 ENEMY_GHINI $00
 # Le déambulatoire
 salle 5:7d
 # Le chœur : Marine sent la mer ; l'essence apparaît quand le souvenir est fini ($08)

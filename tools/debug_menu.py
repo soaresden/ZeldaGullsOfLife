@@ -194,7 +194,10 @@ class Game:
         """La triche des tests : les ennemis n'ont plus de vie (ils meurent comme d'un coup)."""
         for _ in range(3):
             for base in self.enemies():
-                if self.m[base + 1] not in keep:
+                if self.m[base + 1] == 0x0e and 0x0e not in keep:
+                    for i in range(0x40):       # un piège à lames : rien ne le tue (tout effacer,
+                        self.m[base + i] = 0    # sinon l'ennemi suivant hérite de ses restes)
+                elif self.m[base + 1] not in keep:
                     self.m[base + 0x29] = 0
             self.w(90)
 

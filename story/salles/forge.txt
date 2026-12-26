@@ -88,18 +88,21 @@ b3 a0 a3 a3 a3 a3 a3 a3 a3 a3 a3 a3 a3 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 7a b2 b2 b2 b2 b2 b2 bb
 
-# --- L'est de la Suie : le coffre de la carte (ligne 5, colonne 11) ---
+# --- L'est de la Suie : l'enclume froide. Des dalles glacées (9f, bleues) en forme d'enclume : on part
+# de la jaune (ligne 5, colonne 4) et on les chauffe toutes (rouges) d'un seul trait, sans repasser ;
+# le coffre de la carte apparaît (ligne 5, colonne 11). Quatre tracés possibles (calculé) : monter
+# d'abord dans le coin d'où l'on part. Raté : on sort, elles refroidissent ---
 salle 4:b2 decor 3a
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 10 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
+b3 a0 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 a0 b1
+b3 a0 a0 a0 9f 9f ee ee 9f 9f a0 a0 a0 a0 b1
+b3 a0 a0 a0 9f 9f a0 a0 9f 9f a0 a0 a0 a0 b1
+a0 a0 a0 a0 9f 9f 9f 9f 9f 9f a0 a0 a0 a0 b1
+b3 a0 a0 a0 9f 9f 9f 9f 9f 9f a0 a0 a0 a0 b1
+b3 a0 a0 a0 9f 9f ee ee 9f 9f a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 f1 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 10 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
+b3 a0 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
 # --- Le bouton (0c, ligne 8, colonne 3) : le coffre de la petite clé 2 (ligne 2, colonne 2) n'est là que si quelque chose pèse dessus : un bloc de la Canne ---

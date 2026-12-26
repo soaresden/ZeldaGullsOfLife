@@ -2420,7 +2420,7 @@ groups:
       hearts are your
       breath: they
       drain away!\stop
-      Each of Marine's
+      Each of Marin's
       verses gives you
       the nerve for
       one more meter.\stop
@@ -2567,7 +2567,7 @@ groups:
       There are three
       torches in here.
       Find them!\stop
-      And those eyes...
+      Those eyes...
       Don't look at
       them.
 
@@ -3352,11 +3352,53 @@ groups:
       Sound \num1
        \opt()+1 \opt()-1
        \opt()Play \opt()Done
-  # Marine on her island, everything done (the four game rings): her ring (Denis)
+
+  # the Toy Chest (4:3b): the rolling cube
+  - name: TX_5b76
+    index: 0x76
+    text: |-
+      \col(1)Marin\col(0): A
+      colored cube!
+      Push it and it
+      rolls...\stop
+      Its spot, among
+      the 4 braziers,
+      wants blue on
+      top!\stop
+      Wrong side up?
+      Take a detour.
+
+  # the Forge (4:b2): the cold tiles
+  - name: TX_5b77
+    index: 0x77
+    text: |-
+      \col(1)Marin\col(0): Brrr,
+      these tiles are
+      freezing!\stop
+      Start from the
+      yellow one and
+      warm them all in
+      a single line!\stop
+      Missed one? Go
+      out, come back.
+
+  # the Cathedral (5:7c): the button and the diamond
+  - name: TX_5b7d
+    index: 0x7d
+    text: |-
+      \col(1)Marin\col(0): A
+      button, over
+      there, and a
+      diamond.\stop
+      What if you two
+      swapped places?
+      Twice!
+
+  # Marin on her island, everything done (the four game rings): her ring (Denis)
   - name: TX_5b72
     index: 0x72
     text: |-
-      \col(1)Marine\col(0): You did
+      \col(1)Marin\col(0): You did
       it all, saw it
       all, won it all.\stop
       Here. It's...
@@ -4873,7 +4915,7 @@ groups:
       hearts are your
       breath: they
       drain away!\stop
-      Each of Marine's
+      Each of Marin's
       verses gives you
       the nerve for
       one more meter.\stop
@@ -4883,7 +4925,7 @@ groups:
       sand...\stop
       But you'll be a
       real Bubulle!\stop
-      \col(1)Marine\col(0): And
+      \col(1)Marin\col(0): And
       at 3 m, on the
       left, something
       shines in a
@@ -4908,7 +4950,7 @@ groups:
       the narcosis!\stop
       To go deeper,
       you need another
-      of Marine's
+      of Marin's
       verses!
 
   - name: TX_5be7
@@ -5705,7 +5747,7 @@ groups:
     index: 0xb3
     text: |-
       Given by
-      Marine.
+      Marin.
 
 - group: 0x00
   data:
@@ -6054,9 +6096,9 @@ groups:
     index: auto
     text: |-
       \col(1)Roc's Cape\col(0)!\stop
-      Jump, then press
-      again: you jump
-      a second time!
+      Jump, and keep
+      the button held:
+      a second jump!
 
   # The Seed Shooter (the watchman)
   - name: TX_002e
@@ -6515,6 +6557,14 @@ groups:
       Behind the door,
       you hear someone
       pacing around.
+
+  # Whispering Reef (5:3a), the sign of the mirror puzzle
+  - name: TX_2e1a
+    index: 0x1a
+    text: |-
+      Water never
+      lies: right side
+      same as left.
   # The west graveyard (1:60): the crooked chapel grave hides the Burrow's entrance
   - name: TX_2e1e
     index: 0x1e

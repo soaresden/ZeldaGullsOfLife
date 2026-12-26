@@ -1,5 +1,5 @@
 """Test du contre parfait (comme dans Onimusha ; code/ages/balladeParry.s), dans une salle de la
-Spirale Céleste avec des Stalfos (4:41) :
+Forge Endormie avec des Stalfos (4:bc) :
 - sans rien faire, le Stalfos touche Link : il perd de la vie ;
 - même partie, Link sort l'épée (dos à l'ennemi : l'épée ne le touche pas) trois images avant le
   choc : pas de dégâts, le Stalfos meurt d'un coup, Link passe de l'autre coté de l'ennemi ;
@@ -28,7 +28,7 @@ def check(ok, what):
 
 
 def scene(press_at=None, name=None, learned=True):
-    """La même scène : Link attend au milieu de 4:41 ; press_at : l'image où il sort l'épée (tourné
+    """La même scène : Link attend au milieu de 4:bc ; press_at : l'image où il sort l'épée (tourné
     vers le haut, dos au Stalfos qui arrive)."""
     g = Game()
     g.level(6, 'Donjon')
@@ -40,7 +40,7 @@ def scene(press_at=None, name=None, learned=True):
         g.m[GLOBAL_FLAGS + FLAG_CONTRE // 8] |= 1 << (FLAG_CONTRE % 8)
     else:
         g.m[GLOBAL_FLAGS + FLAG_CONTRE // 8] &= ~(1 << (FLAG_CONTRE % 8)) & 0xff
-    g.warp(4, 0x41, 0x57)
+    g.warp(4, 0xbc, 0x57)
     g.w(30)
     g.m[HEALTH] = g.m[MAX_HEALTH]
     h0, n0, link0 = g.m[HEALTH], len(g.enemies()), g.link()

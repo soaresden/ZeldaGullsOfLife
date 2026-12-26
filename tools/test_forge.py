@@ -129,8 +129,10 @@ shoot('f03_canne', 'La Canne des Songes')
 g.m[INV_B] = TREASURE_CANE
 
 check(door('right', (4, 0xb2)), "l'est : la carte (4:b2)")
+g.wait_text(200)
+g.text_through()   # (Marine explique les dalles)
 g.clear_enemies()
-check(g.open_chest(5, 11), 'coffre ouvert : la carte')
+check(g.tile(0x5b) != 0xf1, "la carte : les dalles à chauffer d'abord (test_enigmes.py)")
 check(door('left', (4, 0xb1)), 'retour chez la Suie')
 g.route((7, 12), (7, 2))   # le coffre de la Canne est au milieu de la salle
 check(door('left', (4, 0xb0)), 'le bouton (4:b0)')
@@ -169,7 +171,9 @@ check(door('right', (4, 0xaf)) and door('right', (4, 0xb0)), 'retour vers le bou
 g.route((9, 1), (9, 13))   # le gouffre : par le bas
 check(door('right', (4, 0xb1)), 'retour vers la Suie')
 g.route((7, 2), (7, 7))
-check(door('down', (4, 0xb6)) and door('down', (4, 0xbc)) and door('left', (4, 0xbb)), "retour à l'entrée")
+check(door('down', (4, 0xb6)), 'le couloir, au retour')
+g.clear_enemies()
+check(door('down', (4, 0xbc)) and door('left', (4, 0xbb)), "retour à l'entrée")
 check(door('left', (4, 0xba)), "à l'ouest de l'entrée (4:ba)")
 g.clear_enemies()
 check(door('left', (4, 0xb9)), 'la boussole (4:b9)')

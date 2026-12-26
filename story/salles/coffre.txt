@@ -63,17 +63,21 @@ b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 b3 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
-# --- La salle de la carte (extrême est) ---
+# --- La salle de la carte (extrême est) : le cube qui roule (ligne 5, colonne 3 ; le cube de couleur
+# d'Ages). Sur sa case (89 : ligne 5, colonne 10, entre les quatre braseros c0), le bleu dessus : le
+# coffre de la carte apparaît (ligne 2, colonne 7). Le chemin direct (11 cases) l'amène du mauvais
+# côté ; un petit détour par le haut suffit (13 cases : haut 3, droite, bas, droite 6, bas 2 ;
+# calculé). Bloqué dans un coin : on sort, il revient à sa place ---
 salle 4:3b decor 37
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
+b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
+b3 a0 a0 a0 a0 a0 1d a0 1d a0 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a3 a3 a3 a3 a3 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
-a0 a0 a0 a0 a0 a3 a4 f1 a4 a3 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
-b3 a0 a0 a0 a0 a3 a3 a3 a3 a3 a0 a0 a0 a0 b1
+b3 a0 a0 a0 1d a0 1d a0 a0 c0 a0 c0 a0 a0 b1
+a0 a0 a0 a0 a0 a0 1d a0 a0 1d 89 a0 a0 a0 b1
+b3 a0 a0 a0 1d a0 1d a0 a0 c0 a0 c0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
+b3 a0 a0 a0 a0 a0 1d a0 1d a0 a0 a0 a0 a0 b1
 b3 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 

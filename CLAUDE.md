@@ -1325,3 +1325,21 @@ Ne pas dévoiler le twist de l'histoire à Denis : il veut le découvrir en joua
   Link se réveillait dans un rocher, coincé pour de bon. switchDream met wBalladeWake ($c5bd) ;
   objectLoading.s appelle balladeMarine.wakeSpot (Link est déjà posé) : la case libre la plus proche.
 - Test : tools/test_reveil.py (toutes les cases du Songe qui sont un mur ou de l'eau dans le Réel).
+
+## Énigmes et ennemis ajoutés (26/12/2026)
+- Le reflet (5:3a), code/ages/balladePuzzles.s `pattern` (INTERAC_BALLADE_CREUSE $2a : Y = la case
+  courte du coffre, X = le numéro dans @patterns) : le coffre apparaît quand chaque bloc est à sa place.
+- Des objets d'Ages réemployés : le cube qui roule (4:3b, INTERAC $19 + $21 $03/$12), les dalles d'un
+  seul trait (4:b2, $25 + $21 $11), le bouton et le diamant du Grappin-Écho (5:7c, $21 $17).
+- Un bloc ou un cube ne se pousse pas dans l'ouverture d'une porte (interactableTiles.s
+  checkTileAfterNext, coloredCube.s) : il bouchait la sortie.
+- Pots de secours : $2b (bombes) et $2c (graines de feu), posés sur un pot ou un buisson, en donnent
+  TOUJOURS quand on le casse. **Toute salle dont l'énigme exige une bombe ou une graine en a deux.**
+- La phrase d'arrivée de Marine (balladeObjects arrivalTalk) : valeur $fe = un texte du groupe $5b.
+  Son drapeau de salle est $80 dans les salles de @otherFlagRooms. tools/check_flags.py (à chaque
+  construction) refuse que deux objets d'une salle se partagent un drapeau.
+- La Cape : le bouton gardé appuyé la déclenche au bon moment (marge de 16 images) ; rappuyer n'en
+  laisse que 10. Les textes disent donc de garder le bouton.
+- Tests : tools/test_enigmes.py, test_pots.py, test_drapeaux.py.
+- Un robot qui efface un ennemi doit vider ses 64 octets (sinon l'ennemi suivant hérite de ses restes) ;
+  un saut se règle sur la position lue en mémoire, pas sur un nombre d'images.
