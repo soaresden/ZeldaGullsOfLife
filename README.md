@@ -16,7 +16,7 @@ personne ne rêve.
 la morale du jeu : on réalise ses rêves, on n'y reste pas, et on avance malgré
 les obstacles.
 
-<p align="center"><img src="docs/shots/v10_1.png" width="480" alt="Écran titre de Gulls of Life"></p>
+<p align="center"><img src="docs/shots/titre_v1.png" width="480" alt="Écran titre de Gulls of Life"></p>
 
 ![Carte de l'archipel des Sans-Sommeil](docs/carte_archipel.png)
 
@@ -43,17 +43,17 @@ donjons, de nouvelles musiques. Et une mouette qui a son mot à dire.
   Les deux démineurs du forain, un labyrinthe à la Pac-Man avec des Lynels aux
   trousses, la plongée en apnée, le cache-cache, le tir aux toupies, la danse de
   la fanfare, le chant, un boss à battre en rythme façon Dance Dance
-  Revolution… et une séquence d'infiltration façon Metal Gear.
+  Revolution… et un étage entier plongé dans le noir.
 - ⚔ **De vrais temples** : un objet clé, des énigmes taillées pour lui, et des
   boss qui ont la langue bien pendue. Courts, denses, à finir d'une traite.
 - ? **Un rebondissement** : on ne vous dira rien. Vous verrez.
-- \+ **New Game+** : le jeu fini, on repart avec ce qu'on a gagné.
+- \+ **Après la fin** : il reste des secrets, et la carte montre où chercher.
 
 ## Jouer
 
-**[▶ Démo v1.0/1.1](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0-1.1)**
-(tout le premier chapitre et son temple) : un patch `gulls_of_life.bps` à appliquer sur sa
-propre ROM *The Legend of Zelda: Oracle of Ages* (USA). Aucune ROM n'est fournie.
+**[▶ Jouer : version 1.0, le jeu complet](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0)**
+(huit îles, huit temples, deux donjons cachés) : un patch à appliquer sur sa propre
+ROM *The Legend of Zelda: Oracle of Ages* (USA). Aucune ROM n'est fournie.
 
 En **français ou en anglais**, menus compris : on choisit en se réveillant sur
 la plage, et la sauvegarde s'en souvient (seul le tout premier démarrage est en
@@ -68,49 +68,50 @@ anglais).
 <details>
 <summary><b>Comment appliquer le patch</b></summary>
 
-1. Télécharger `gulls_of_life.bps` dans la [version v1.0/1.1](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0-1.1).
+1. Télécharger **un** des deux patchs de la [version 1.0](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0) :
+   `gulls_of_life.bps` (les cœurs en haut, comme dans *Ages*) ou
+   `gulls_of_life_bottom_bar.bps` (les cœurs en bas, comme dans *Link's Awakening*).
 2. Avoir sa propre ROM *Oracle of Ages* version **USA** (CRC32 `3800a387`).
 3. Appliquer le patch avec un outil BPS, par exemple [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) en ligne.
-4. Jouer le fichier obtenu (CRC32 `b9011dfa`) dans n'importe quel émulateur Game Boy Color.
+4. Jouer le fichier obtenu (CRC32 `c64ea76c`, ou `76f873c9` avec la barre en bas) dans n'importe quel émulateur Game Boy Color.
+
+Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.
 
 </details>
 
 <details>
-<summary><b>Quoi de neuf dans la v1.0/1.1</b></summary>
+<summary><b>Quoi de neuf depuis la démo</b></summary>
 
-- Le Phare Éteint refait : des énigmes, des allers-retours, trois petites clés, des coffres de rubis, plus de salle vide
-- Jack est plus coriace
-- Une vraie fin : plus d'écran noir, on voit les gens qu'on a sauvés… et Marine a son mot à dire
-- La boutique de Port-Veille : des cœurs, et une fée en bouteille qui vous relève
-- Le Creuse-Rubis du forain : trois niveaux, et un quart de cœur à gagner
-- La carte du donjon dit enfin « Phare Éteint »
-
-*v1.0/1.1* : la v1.0/1 mise à jour. On reste en v1.0 jusqu'à la fin du jeu ; le chiffre après
-la barre, c'est le nombre de donjons jouables.
+- Sept nouvelles îles, chacune avec son temple, son objet et son boss
+- Deux donjons cachés
+- Toute l'histoire de Marine et Link, jusqu'à la fin
+- Tous les mini-jeux, dont un boss à battre en dansant
+- Un étage entier dans le noir, avec juste une petite lumière
+- Une musique pour chaque île
+- Les cœurs en haut ou en bas de l'écran, au choix
 
 </details>
 
 ## Où on en est
 
-Les huit îles sont finies. Place aux finitions : corrections, équilibrage,
-retouches des donjons et des dialogues, et objets à collectionner. La démo
-publique reste le chapitre 1.
+Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
+[issues](https://github.com/soaresden/ZeldaGullsOfLife/issues).
 
 - ✅ Le film d'ouverture
 - ✅ Chapitre 1 : l'île de la Brume
 - ✅ Le premier donjon : un vrai temple, son objet et son boss
 - ✅ L'écran titre *Gulls of Life*
 - ✅ Français et anglais, menus compris
-- ✅ Démo jouable v1.0/1.1
+- ✅ Le jeu complet, version 1.0
 - ✅ Les huit îles de l'archipel, leurs donjons et leurs boss
 - ✅ Des musiques originales : l'écran titre, l'île de la Brume, l'auberge, le Phare Éteint, le miniboss et le boss
 - ✅ Un premier mini-jeu : le Creuse-Rubis du forain
-- ✅ Les autres mini-jeux, et une séquence d'infiltration façon Metal Gear
-- ⬜ Les objets à collectionner : secrets et quarts de cœur
+- ✅ Les autres mini-jeux, et un étage entier dans le noir
+- ✅ Les objets à collectionner : secrets et quarts de cœur
 - ✅ Les musiques des autres îles
 - ✅ La suite de l'histoire, jusqu'à la fin… et un rebondissement
-- ⬜ Corrections et équilibrage
-- ⬜ Retouches des donjons et des dialogues
+- ✅ Corrections et équilibrage
+- ✅ Retouches des donjons et des dialogues
 - ⬜ New Game+
 
 <details>

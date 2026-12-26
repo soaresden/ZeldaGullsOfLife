@@ -1,5 +1,5 @@
-The Legend of Zelda: Gulls of Life - v0.1 (demo)
-===============================================
+The Legend of Zelda: Gulls of Life - v1.0 (full game)
+====================================================
 "The Ballad of the Seagull"
 A Game Boy Color hack of The Legend of Zelda: Oracle of Ages, by soaresden
 https://soaresden.github.io/ZeldaGullsOfLife/
@@ -34,16 +34,15 @@ English and French are both in the same ROM: you choose when you wake up on
 the beach, and your save remembers it.
 
 
-This version: 0.1 (demo, work in progress)
-------------------------------------------
-v0.1 contains the opening film, the whole first chapter (Mist Island and the
-town of Port-Veille), the first temple (the Dark Lighthouse) and its boss,
-the Port-Veille shop and a first minigame. It ends on a cliffhanger.
+This version: 1.0 (the full game)
+---------------------------------
+The whole story, from the shipwreck to the ending: eight islands, eight
+temples, two hidden dungeons, minigames, secrets, and things to do after the
+ending.
 
-The rest of the game is in development.
+Coming from the demo (v0.1)? Start a new game: an old save can get stuck.
 
-Note: the title screen shows "v1.0/1" (the project's internal numbering). It
-is the same demo as release v1.0/1.1 on GitHub.
+Note: the title screen shows "v1.0/8" (version 1.0, eight temples).
 
 
 How to play
@@ -54,9 +53,15 @@ How to play
      MD5    c4639cc61c049e5a085526bb6cac03bb
      SHA-1  880374fb978b18af4aa529e2e32f7ffb4d7dd2f4
    No ROM is provided.
-2. Apply gulls_of_life.bps with a BPS patcher, for example Rom Patcher JS
-   (https://www.marcrobledo.com/RomPatcher.js/), Flips or beat.
-3. Play the patched ROM (CRC32 b9011dfa) in a Game Boy Color emulator.
+2. Pick ONE of the two patches and apply it with a BPS patcher, for example
+   Rom Patcher JS (https://www.marcrobledo.com/RomPatcher.js/), Flips or beat:
+     gulls_of_life.bps              hearts and items at the top, as in Oracle
+                                    of Ages (patched ROM CRC32 c64ea76c)
+     gulls_of_life_bottom_bar.bps   hearts and items at the bottom, as in
+                                    Link's Awakening (patched ROM CRC32
+                                    76f873c9)
+   It is the same game.
+3. Play the patched ROM in a Game Boy Color emulator.
 
 
 Controls

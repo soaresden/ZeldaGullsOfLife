@@ -15,7 +15,7 @@ made a wish: to have wings and fly beyond the sea. She comes back as a
 you make your dreams come true instead of staying in them, and you keep going
 no matter what.
 
-<p align="center"><img src="docs/shots/v10_1.png" width="480" alt="Gulls of Life title screen"></p>
+<p align="center"><img src="docs/shots/titre_v1.png" width="480" alt="Gulls of Life title screen"></p>
 
 ![Map of the Sleepless Archipelago](docs/carte_archipel.png)
 
@@ -42,16 +42,16 @@ music. And a seagull who has plenty to say.
   showman's two minesweepers, a Pac-Man-style maze with Lynels on your heels,
   free diving, hide-and-seek, spinning-top shooting, the brass band's dance,
   singing, a boss to beat in rhythm Dance Dance Revolution-style… and a
-  Metal Gear-style infiltration sequence.
+  whole floor in the dark.
 - ⚔ **Real temples**: one key item, puzzles built around it, and bosses with a
   lot to say. Short, dense, made to be cleared in one go.
 - ? **A twist**: we won't say a word. You'll see.
-- \+ **New Game+**: finished the game? Set sail again with what you've earned.
+- \+ **After the ending**: secrets remain, and the map shows where to look.
 
 ## Play
 
-**[▶ Demo v1.0/1.1](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0-1.1)**
-(the whole first chapter and its temple): a `gulls_of_life.bps` patch to apply to your own
+**[▶ Play: version 1.0, the full game](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0)**
+(eight islands, eight temples, two hidden dungeons): a patch to apply to your own
 *The Legend of Zelda: Oracle of Ages* (USA) ROM. No ROM is provided.
 
 In **English or French**, menus included: you choose when you wake up on the
@@ -66,49 +66,50 @@ beach, and the save remembers it (only the very first start is in English).
 <details>
 <summary><b>How to apply the patch</b></summary>
 
-1. Download `gulls_of_life.bps` from the [v1.0/1.1 release](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0-1.1).
+1. Download **one** of the two patches of [version 1.0](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0):
+   `gulls_of_life.bps` (hearts at the top, as in *Ages*) or
+   `gulls_of_life_bottom_bar.bps` (hearts at the bottom, as in *Link's Awakening*).
 2. Have your own *Oracle of Ages* ROM, **USA** version (CRC32 `3800a387`).
 3. Apply the patch with a BPS patcher, for example [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) online.
-4. Play the result (CRC32 `b9011dfa`) in any Game Boy Color emulator.
+4. Play the result (CRC32 `c64ea76c`, or `76f873c9` with the bottom bar) in any Game Boy Color emulator.
+
+Coming from the demo? Start a new game: an old save can get stuck.
 
 </details>
 
 <details>
-<summary><b>What's new in v1.0/1.1</b></summary>
+<summary><b>What's new since the demo</b></summary>
 
-- The Dark Lighthouse is rebuilt: puzzles, back-and-forth trips, three small keys, rupee chests, and no empty rooms
-- Jack is tougher
-- A real ending: no black screen, you see the people you saved… and Marin has something to say
-- The Port-Veille shop: hearts, and a fairy in a bottle that gets you back up
-- The fairground man's Rupee Dig: three levels, and a Piece of Heart to win
-- The dungeon map now says “Dark Lighthouse”
-
-*v1.0/1.1*: v1.0/1, updated. The game stays at v1.0 until it's finished; the number after
-the slash is how many dungeons are playable.
+- Seven new islands, each with its temple, its item and its boss
+- Two hidden dungeons
+- The whole story of Marin and Link, up to the ending
+- All the minigames, including a boss you beat by dancing
+- A whole floor in the dark, with just a small light
+- Music for every island
+- Hearts at the top or at the bottom of the screen, as you like
 
 </details>
 
 ## Status
 
-All eight islands are done. Now come the finishing touches: bug fixes,
-balancing, touch-ups to dungeons and dialogue, and collectibles. The public
-demo is still chapter 1.
+The full game is out. A bug, an idea? Tell us in the
+[issues](https://github.com/soaresden/ZeldaGullsOfLife/issues).
 
 - ✅ The opening film
 - ✅ Chapter 1: Mist Island
 - ✅ The first dungeon: a real temple, its key item and its boss
 - ✅ The *Gulls of Life* title screen
 - ✅ English and French, menus included
-- ✅ Playable demo v1.0/1.1
+- ✅ The full game, version 1.0
 - ✅ All eight islands of the archipelago, their dungeons and their bosses
 - ✅ Original music: the title screen, Mist Island, the inn, the Dark Lighthouse, the miniboss and the boss
 - ✅ A first minigame: the fairground man's Rupee Dig
-- ✅ The other minigames, and a Metal Gear-style infiltration sequence
-- ⬜ Collectibles: secrets and heart pieces
+- ✅ The other minigames, and a whole floor in the dark
+- ✅ Collectibles: secrets and heart pieces
 - ✅ The music of the other islands
 - ✅ The rest of the story, up to the end… and a twist
-- ⬜ Bug fixes and balancing
-- ⬜ Touch-ups to dungeons and dialogue
+- ✅ Bug fixes and balancing
+- ✅ Touch-ups to dungeons and dialogue
 - ⬜ New Game+
 
 <details>
