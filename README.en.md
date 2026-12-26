@@ -50,7 +50,7 @@ music. And a seagull who has plenty to say.
 
 ## Play
 
-**[▶ Play: version 1.0, the full game](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0)**
+**[▶ Play: version 1.0.1, the full game](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest)**
 (eight islands, eight temples, two hidden dungeons): a patch to apply to your own
 *The Legend of Zelda: Oracle of Ages* (USA) ROM. No ROM is provided.
 
@@ -66,12 +66,12 @@ beach, and the save remembers it (only the very first start is in English).
 <details>
 <summary><b>How to apply the patch</b></summary>
 
-1. Download **one** of the two patches of [version 1.0](https://github.com/soaresden/ZeldaGullsOfLife/releases/tag/v1.0):
+1. Download **one** of the two patches of [version 1.0.1](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
    `gulls_of_life.bps` (hearts at the top, as in *Ages*) or
    `gulls_of_life_bottom_bar.bps` (hearts at the bottom, as in *Link's Awakening*).
 2. Have your own *Oracle of Ages* ROM, **USA** version (CRC32 `3800a387`).
 3. Apply the patch with a BPS patcher, for example [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) online.
-4. Play the result (CRC32 `c64ea76c`, or `76f873c9` with the bottom bar) in any Game Boy Color emulator.
+4. Play the result (CRC32 `66924845`, or `7c75acc7` with the bottom bar) in any Game Boy Color emulator.
 
 Coming from the demo? Start a new game: an old save can get stuck.
 
@@ -100,7 +100,7 @@ The full game is out. A bug, an idea? Tell us in the
 - ✅ The first dungeon: a real temple, its key item and its boss
 - ✅ The *Gulls of Life* title screen
 - ✅ English and French, menus included
-- ✅ The full game, version 1.0
+- ✅ The full game, version 1.0.1
 - ✅ All eight islands of the archipelago, their dungeons and their bosses
 - ✅ Original music: the title screen, Mist Island, the inn, the Dark Lighthouse, the miniboss and the boss
 - ✅ A first minigame: the fairground man's Rupee Dig

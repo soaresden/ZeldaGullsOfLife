@@ -1,4 +1,4 @@
-The Legend of Zelda: Gulls of Life - v1.0 (full game)
+The Legend of Zelda: Gulls of Life - v1.0.1 (full game)
 ====================================================
 "The Ballad of the Seagull"
 A Game Boy Color hack of The Legend of Zelda: Oracle of Ages, by soaresden
@@ -34,12 +34,17 @@ English and French are both in the same ROM: you choose when you wake up on
 the beach, and your save remembers it.
 
 
-This version: 1.0 (the full game)
----------------------------------
+This version: 1.0.1 (the full game)
+-----------------------------------
 The whole story, from the shipwreck to the ending: eight islands, eight
 temples, two hidden dungeons, minigames, secrets, and things to do after the
 ending.
 
+New in 1.0.1: in the fight at the top of the last tower, the item on the A
+button could vanish when the sword was not on A. It now stays in the
+inventory, and a save that lost an item gets it back in that room.
+
+Coming from v1.0? Your save keeps working.
 Coming from the demo (v0.1)? Start a new game: an old save can get stuck.
 
 Note: the title screen shows "v1.0/8" (version 1.0, eight temples).
@@ -56,10 +61,10 @@ How to play
 2. Pick ONE of the two patches and apply it with a BPS patcher, for example
    Rom Patcher JS (https://www.marcrobledo.com/RomPatcher.js/), Flips or beat:
      gulls_of_life.bps              hearts and items at the top, as in Oracle
-                                    of Ages (patched ROM CRC32 c64ea76c)
+                                    of Ages (patched ROM CRC32 66924845)
      gulls_of_life_bottom_bar.bps   hearts and items at the bottom, as in
                                     Link's Awakening (patched ROM CRC32
-                                    76f873c9)
+                                    7c75acc7)
    It is the same game.
 3. Play the patched ROM in a Game Boy Color emulator.
 

@@ -1,23 +1,23 @@
-# Fiche romhacking.net : Gulls of Life v1.0 (le jeu complet)
+# Fiche romhacking.net : Gulls of Life v1.0.1 (le jeu complet)
 
 Page à modifier : https://www.romhacking.net/hacks/10184/ (bouton EDIT ENTRY).
-Publié le 26/12/2026 (GitHub : version v1.0).
+Publié le 26/12/2026 (GitHub : version v1.0.1).
 
 ## Ce qui change dans le formulaire
 
 | Champ | Valeur |
 |---|---|
 | Title, Category, Platform, Game, Author | inchangés |
-| Version | 1.0 |
+| Version | 1.0.1 |
 | Release Date | le jour de l'envoi |
-| Download Link | https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0/GullsOfLife-v1.0.zip |
+| Download Link | https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.1/GullsOfLife-v1.0.1.zip |
 | Title Image | https://raw.githubusercontent.com/soaresden/ZeldaGullsOfLife/main/romhacking/screenshots/v10_0_title.png |
 | Image1 | https://raw.githubusercontent.com/soaresden/ZeldaGullsOfLife/main/romhacking/screenshots/v10_1_puppet_boss.png |
 | Image2 | https://raw.githubusercontent.com/soaresden/ZeldaGullsOfLife/main/romhacking/screenshots/v10_2_lynel_maze.png |
 | Image3 | https://raw.githubusercontent.com/soaresden/ZeldaGullsOfLife/main/romhacking/screenshots/v10_3_dance_boss.png |
 | Image4 | https://raw.githubusercontent.com/soaresden/ZeldaGullsOfLife/main/romhacking/screenshots/v10_4_bell_keeper.png |
 
-Les adresses sont celles du dépôt et de la version v1.0 sur GitHub.
+Les adresses sont celles du dépôt et de la version v1.0.1 sur GitHub.
 
 ## Description
 
@@ -37,7 +37,7 @@ Gulls of Life is a full hack of Oracle of Ages and an unofficial sequel to Link'
 - Minigames inspired by other video games, secrets, and things to do after the ending.
 - English and French in the same ROM (the language is chosen on the beach, at the start).
 
-Version 1.0 is the full game and replaces the v0.1 demo. Players coming from the demo should start a new game, because an old save can get stuck.
+Version 1.0.1 is the full game and replaces the v0.1 demo. It fixes a bug of version 1.0 that could erase an item from the inventory in one boss fight; saves from version 1.0 keep working, and a lost item comes back. Players coming from the demo should start a new game, because an old save can get stuck.
 
 The archive has two patches for the same game: gulls_of_life.bps keeps the status bar at the top, as in Oracle of Ages, and gulls_of_life_bottom_bar.bps puts it at the bottom, as in Link's Awakening. Only one of them should be applied.
 
@@ -54,12 +54,12 @@ No-Intro, 1,048,576 bytes
 CRC32: 3800a387
 MD5: c4639cc61c049e5a085526bb6cac03bb
 SHA-1: 880374fb978b18af4aa529e2e32f7ffb4d7dd2f4
-Patched ROM CRC32: c64ea76c (gulls_of_life.bps)
-Patched ROM CRC32: 76f873c9 (gulls_of_life_bottom_bar.bps)
+Patched ROM CRC32: 66924845 (gulls_of_life.bps)
+Patched ROM CRC32: 7c75acc7 (gulls_of_life_bottom_bar.bps)
 ```
 
 ## Reason
 
 ```
-Version 1.0: the full game is out and replaces the v0.1 demo. New download link, description and screenshots.
+Version 1.0.1 fixes a bug that could erase an item from the inventory in one boss fight. New download link and checksums.
 ```

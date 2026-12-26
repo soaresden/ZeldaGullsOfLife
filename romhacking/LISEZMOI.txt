@@ -1,4 +1,4 @@
-The Legend of Zelda: Gulls of Life - v1.0 (le jeu complet)
+The Legend of Zelda: Gulls of Life - v1.0.1 (le jeu complet)
 ==========================================================
 « La Ballade de la Mouette »
 Un hack Game Boy Color de The Legend of Zelda: Oracle of Ages, par soaresden
@@ -36,11 +36,17 @@ Le français et l'anglais sont dans la même ROM : on choisit en se réveillant
 sur la plage, et la sauvegarde s'en souvient.
 
 
-Cette version : 1.0 (le jeu complet)
-------------------------------------
+Cette version : 1.0.1 (le jeu complet)
+--------------------------------------
 Toute l'histoire, du naufrage jusqu'à la fin : huit îles, huit temples, deux
 donjons cachés, des mini-jeux, des secrets, et de quoi faire après la fin.
 
+Nouveau dans la 1.0.1 : au combat en haut de la dernière tour, l'objet du
+bouton A pouvait disparaître si l'épée n'était pas sur A. Il reste maintenant
+dans l'inventaire, et une sauvegarde qui en a perdu un le retrouve dans cette
+salle.
+
+Vous aviez la v1.0 ? Votre sauvegarde continue de marcher.
 Vous aviez la démo (v0.1) ? Commencez une nouvelle partie : une ancienne
 sauvegarde peut rester bloquée.
 
@@ -58,9 +64,9 @@ Comment jouer
 2. Choisissez UN des deux patchs et appliquez-le avec un outil BPS, par exemple
    Rom Patcher JS (https://www.marcrobledo.com/RomPatcher.js/), Flips ou beat :
      gulls_of_life.bps              les cœurs et les objets en haut, comme dans
-                                    Oracle of Ages (ROM obtenue : c64ea76c)
+                                    Oracle of Ages (ROM obtenue : 66924845)
      gulls_of_life_bottom_bar.bps   les cœurs et les objets en bas, comme dans
-                                    Link's Awakening (ROM obtenue : 76f873c9)
+                                    Link's Awakening (ROM obtenue : 7c75acc7)
    C'est le même jeu.
 3. Jouez la ROM obtenue dans un émulateur Game Boy Color.
 
