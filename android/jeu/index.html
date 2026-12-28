@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gulls of Life</title>
+<link rel="stylesheet" href="appli.css">
+</head>
+<body>
+<canvas id="fond"></canvas>
+<canvas id="ecran" width="160" height="144"></canvas>
+<img id="logo" src="img/logo.png" alt="Gulls of Life">
+<div id="manette">
+  <div id="croix"><img src="img/croix.png" alt=""><img class="fl" data-t="up" src="img/fleche.png" alt=""><img class="fl" data-t="right" src="img/fleche.png" alt=""><img class="fl" data-t="down" src="img/fleche.png" alt=""><img class="fl" data-t="left" src="img/fleche.png" alt=""></div>
+  <img id="b" src="img/b.png" alt="B"><img id="a" src="img/a.png" alt="A">
+  <img id="select" src="img/select.png" alt="Select"><img id="start" src="img/start.png" alt="Start">
+</div>
+<button id="menu" aria-label="Menu"><i></i><img src="img/menu.png" alt=""></button>
+<div id="pause" hidden>
+  <div class="boite" role="dialog" aria-label="Pause">
+    <button id="reprendre" class="gros" data-en="Resume">Reprendre</button>
+    <div id="places"></div>
+    <div class="rang"><button id="son"></button><button id="vibre"></button></div>
+    <div id="maj" hidden>
+      <button id="majfaire"></button>
+      <p data-en="First, save your game inside the game itself: that save follows you. The four slots above stay with the current version.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit. Les quatre places du dessus, elles, restent à la version actuelle.</p>
+    </div>
+    <button id="majretour" hidden></button>
+    <button id="zero" data-en="Restart the game">Redémarrer le jeu</button>
+    <p data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
+    <p class="petit"><span id="numero"></span><span data-en="A game by soaresden. Emulator: binjgb, © Ben Smith.">Un jeu de soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
+  </div>
+</div>
+<div id="premier" hidden>
+  <div class="boite" role="dialog" aria-label="Premier lancement" data-en-label="First launch">
+    <img src="img/logo.png" alt="Gulls of Life">
+    <p data-en="To play, you need your own &lt;b&gt;Zelda: Oracle of Ages&lt;/b&gt; ROM, American version (USA).">Pour jouer, il faut ta ROM de <b>Zelda : Oracle of Ages</b>, version américaine (USA).</p>
+    <label><span data-en="Choose the file">Choisir le fichier</span><input id="fichier" type="file"></label>
+    <p data-en=".gbc or .zip. Only once: the app remembers it.">.gbc ou .zip. Une seule fois : l’appli s’en souvient.</p>
+    <p id="verdict" role="status"></p>
+  </div>
+</div>
+<div id="mot" role="status"></div>
+<script src="emulateur/binjgb.js"></script>
+<script src="langue.js"></script>
+<script src="noyau.js"></script>
+<script src="premier.js"></script>
+<script src="maj.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>

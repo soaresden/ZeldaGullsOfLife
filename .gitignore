@@ -1,0 +1,9 @@
+android/cle.jks
+android/cle.txt
+android/keystore.properties
+android/jeu/gulls.bps
+android/jeu/jeu.gbc
+*.apk
+*.gbc
+*.sav
+out/
