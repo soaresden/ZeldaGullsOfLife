@@ -135,8 +135,9 @@ The full game is out. A bug, an idea? Tell us in the
 <details>
 <summary><b>Source code</b></summary>
 
-The game is open: you can copy it, change it, translate it. Be warned that the
-texts and room plans tell the whole story, ending included.
+The game is open: you can copy it, change it, translate it, as long as you credit
+Soaresden ([the licences](docs/LICENCES.md)). Be warned that the texts and room
+plans tell the whole story, ending included.
 
 The game runs on the **Oracle of Ages engine**, thanks to Stewmath's complete
 disassembly [oracles-disasm](https://github.com/Stewmath/oracles-disasm)
@@ -185,3 +186,4 @@ The ROM is written to `out/gulls_of_life.gbc`.
 - The seagull's cry and the notes of the Ballad of the Wind Fish: those of *Link's Awakening DX*, found thanks to the [LADX-Disassembly](https://github.com/zladx/LADX-Disassembly) project.
 - Tight letters in the dialogues: an idea from ShadowOne333's *Redux* versions.
 - *The Legend of Zelda* belongs to Nintendo; this is a fan-made hack, with no ROM.
+- Licences: [MIT and Creative Commons Attribution](docs/LICENCES.md), for what was made for the game.

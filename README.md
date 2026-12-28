@@ -137,8 +137,9 @@ Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
 <details>
 <summary><b>Code source</b></summary>
 
-Le jeu est ouvert : on peut le copier, le modifier, le traduire. Attention, les
-textes et les plans racontent toute l'histoire, fin comprise.
+Le jeu est ouvert : on peut le copier, le modifier, le traduire, en citant
+Soaresden ([les licences](docs/LICENCES.md)). Attention, les textes et
+les plans racontent toute l'histoire, fin comprise.
 
 Le jeu repose sur le **moteur d'Oracle of Ages**, grâce au désassemblage
 complet [oracles-disasm](https://github.com/Stewmath/oracles-disasm) de
@@ -187,3 +188,4 @@ La ROM sort dans `out/gulls_of_life.gbc`.
 - Cri de la mouette et notes de la Ballade du Poisson-Rêve : ceux de *Link's Awakening DX*, retrouvés grâce au désassemblage [LADX-Disassembly](https://github.com/zladx/LADX-Disassembly).
 - Lettres resserrées des dialogues : une idée des versions *Redux* de ShadowOne333.
 - *The Legend of Zelda* appartient à Nintendo ; ce projet est un hack fait par des fans, sans ROM.
+- Licences : [MIT et Creative Commons Attribution](docs/LICENCES.md), pour ce qui a été créé pour le jeu.
