@@ -1,0 +1,48 @@
+# La berceuse de Zelda, tout doux — MUS_BALLADE_PICROSS ($08, au lieu de MUS_NAYRU) : le picross de Zelda
+# (code/ages/balladePicross.s).
+#
+# La berceuse en plus doux : on réfléchit, elle ne doit pas gêner. La mélodie de music/berceuse.txt
+# à la flûte, tout bas (l'onde $31, la flûte quatre fois moins forte ; le moteur
+# n'a pas de volume pour l'onde) ; deux croches après, son écho, à peine ; dessous, une harpe : trois
+# notes pincées au début de la mesure, puis le silence. Pas de batterie. Entre deux phrases, presque rien.
+# La mélodie est sur la voix « basse » : c'est l'onde. Même notation que music/phare.txt (l'unité est la croche).
+
+tempo 24         # images par croche (noire = 48 images, 75 à la minute)
+mesure 6
+
+== INTRO ==
+basse:     [onde 31] [vib 41] [gate .92]
+basse:     -:6 |
+melodie:   [v1] [env 0] [duty 2] [vib 00] [gate .9] [detune 1] <basse+2>
+accordeon: [v3] [env 5] [duty 2] [vib 00] [gate 1] [detune 0] c3:1 g3:1 e4:4 |
+batterie:  -:6 |
+
+== A ==
+# La berceuse
+basse:     b4:4 d5:2 | a4:4 g4:1 a4:1 | b4:4 d5:2 | a4:6 | b4:4 d5:2 | a5:4 g5:2 | d5:4 c5:1 b4:1 | a4:6 |
+melodie:   <basse+2>
+accordeon: c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | b2:1 g3:1 d4:4 | bb2:1 g3:1 c#4:4 | a2:1 g3:1 c4:4 | d3:1 a3:1 f#4:4 |
+batterie:  ( -:6 | )x8
+
+== GOUTTES ==
+# Presque rien : la suite des accords, une note de temps en temps
+basse:     -:4 g4:2 | -:2 a4:2 d5:2 | -:4 e5:2 | -:2 d5:2 a4:2 | -:4 b4:2 | -:2 d5:2 g5:2 | f#5:6 | -:6 |
+melodie:   <basse+2>
+accordeon: c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | g2:1 d3:1 b3:4 | e3:1 b3:1 d4:4 | d3:1 a3:1 f#4:4 | d3:1 a3:1 f#4:4 |
+batterie:  ( -:6 | )x8
+
+== A2 ==
+# La berceuse encore, qui se repose à la fin
+basse:     b4:4 d5:2 | a4:4 g4:1 a4:1 | b4:4 d5:2 | a4:6 | b4:4 d5:2 | a5:4 g5:2 | d5:6 | -:6 |
+melodie:   <basse+2>
+accordeon: c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | c3:1 g3:1 e4:4 | d3:1 a3:1 f#4:4 | b2:1 g3:1 d4:4 | bb2:1 g3:1 c#4:4 | a2:1 g3:1 c4:4 | g2:1 d3:1 b3:4 |
+batterie:  ( -:6 | )x8
+
+== PONT ==
+# Son deuxième air
+basse:     d5:4 c5:1 b4:1 | c5:1 b4:1 g4:4 | c5:4 b4:1 a4:1 | b4:1 a4:1 e4:4 | d5:4 c5:1 b4:1 | c5:1 b4:1 g4:2 c5:2 | g5:6 | -:6 |
+melodie:   <basse+2>
+accordeon: f3:1 c4:1 e4:4 | e3:1 b3:1 d4:4 | d3:1 a3:1 f#4:4 | c3:1 g3:1 e4:4 | f3:1 c4:1 e4:4 | e3:1 b3:1 d4:4 | g2:1 d3:1 b3:4 | g2:1 d3:1 b3:4 |
+batterie:  ( -:6 | )x8
+
+ordre: INTRO | A GOUTTES A2 PONT

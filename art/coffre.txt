@@ -1,0 +1,33 @@
+# Le coffre de Link's Awakening DX, le même partout (tools/make_coffres.py).
+# La moitié gauche ; la droite est son miroir. Le haut change (fermé, ouvert), le bas est commun.
+# . crème   + rouge   o bordeaux   # noir   (la palette 0 des décors, comme dans DX)
+
+ferme
+########
+#.......
+#..####.
+#..#++#.
+#..#++#.
+#..#++#.
+#..####.
+#.......
+
+ouvert
+########
+#.......
+#.#ooooo
+#.#ooooo
+#.#ooooo
+#.##oooo
+#.######
+#.######
+
+bas
+#.......
+########
+#+.#o#.#
+#+.#o#.#
+#+.#o#..
+#+.#####
+#+......
+########

@@ -1,0 +1,8259 @@
+# Textes du jeu, en français (UTF-8 : é, è, à, ç, œ... sont acceptés tels quels).
+# tools/make_text.py les ajoute au texte d'Oracle of Ages (groupe 0x5a, libre).
+#
+# Règles du moteur : 16 caractères par ligne au maximum (le style ">-" coupe
+# les lignes tout seul, mais le style "|-" avec des
+# retours à la ligne choisis à la main rend mieux), \stop = attendre A puis vider la boîte, \opt() = choix,
+# \Link = nom du joueur. Pas d'espace avant ! et ? (comme la VF officielle).
+#
+# Chapitre 1 : la plage
+
+groups:
+- group: 0x5a
+  data:
+  # L'autre meunier (1:66, $4d) : avant, après le Chant des Tempêtes
+  - name: TX_5a6f
+    index: 0x6f
+    text: |-
+      \col(1)Meunier\col(0): Mon
+      frère attend le
+      vent. Moi, je
+      l'appelle!\stop
+      Mais il ne
+      répond plus.
+      Il dort, lui
+      aussi.
+  - name: TX_5a8f
+    index: 0x8f
+    text: |-
+      \col(1)Meunier\col(0): Tu
+      l'as réveillé!\stop
+      Écoute-le
+      siffler dans les
+      ailes!
+
+  # Prologue (film d'ouverture)
+  - name: TX_5a00
+    index: 0x00
+    text: |-
+      Le Poisson-Rêve
+      s'était éveillé.
+      L'île Cocolint
+      avait disparu
+      dans l'écume.\stop
+      Accroché à une
+      épave, le héros
+      dériva de longs
+      jours...\stop
+      ...jusqu'à un
+      archipel où plus
+      personne ne
+      rêvait.
+
+  # La mouette se pose à côté de Link
+  - name: TX_5a01
+    index: 0x01
+    text: |-
+      Hé!
+      Réveille-toi,
+      gros dormeur!\stop
+      ...\stop
+      Tu ne me
+      reconnais pas?\stop
+      Pourtant, je
+      t'ai déjà sorti
+      de l'eau une
+      fois.\stop
+      Ça devient une
+      habitude!
+
+  # Link est debout
+  - name: TX_5a02
+    index: 0x02
+    text: |-
+      C'est moi,
+      \col(1)Marine\col(0)!\stop
+      Tu te souviens?
+      Sur la plage, je
+      t'avais dit que
+      si j'étais une
+      mouette, je
+      volerais au-delà
+      de la mer...\stop
+      Avant de se
+      réveiller, le
+      Poisson-Rêve a
+      entendu mon vœu.\stop
+      Il m'a dit:
+      "Ce qui est rêvé
+      assez fort ne
+      disparaît jamais
+      vraiment."\stop
+      Et voilà: vœu
+      exaucé, mot pour
+      mot!\stop
+      J'aurais peut-
+      être dû préciser
+      que je voulais
+      garder mes
+      mains...\stop
+      Mais je ne vais
+      pas me plaindre!\stop
+      Tu es content
+      de me revoir?
+      \opt()Oui \opt()Carrément!
+
+  - name: TX_5a03
+    index: 0x03
+    text: |-
+      Juste "oui"?\stop
+      Toujours aussi
+      bavard, toi.\stop
+      Ça m'avait
+      manqué,
+      figure-toi.\stop
+      Allez, viens.
+      Il y a quelque
+      chose de bizarre
+      sur cette île...
+
+  - name: TX_5a04
+    index: 0x04
+    text: |-
+      Hi hi!
+      Moi aussi,
+      tu sais.\stop
+      Allez, viens.
+      Il y a quelque
+      chose de bizarre
+      sur cette île...
+
+  # Le Terrier des Serpents (donjon facultatif ; code/ages/balladeTerrier.s)
+  - name: TX_5a18
+    index: 0x18
+    text: |-
+      \col(1)Marine\col(0): Un
+      terrier... On
+      dirait un nid
+      de serpents.\stop
+      Avance sans
+      bruit, \Link.
+      Comme un
+      serpent!
+
+  - name: TX_5a19
+    index: 0x19
+    text: |-
+      Tu as trouvé le
+      \col(1)Gantelet des
+      âmes\col(0)!\stop
+      Quand un ennemi
+      tombe, il
+      absorbe son
+      âme.\stop
+      \col(1)Marine\col(0): Brr...
+      Il a faim, ce
+      gant. Les portes
+      d'ici en
+      veulent!
+
+  - name: TX_5a1a
+    index: 0x1a
+    text: |-
+      Une porte des
+      âmes. Il lui en
+      faut encore
+      \num1.
+
+  - name: TX_5a1b
+    index: 0x1b
+    text: |-
+      \col(1)Marine\col(0): Les
+      âmes viennent
+      de partout!\stop
+      Il en faut
+      encore... On
+      nous attend, au
+      fond.
+
+  - name: TX_5a1c
+    index: 0x1c
+    text: |-
+      \col(1)Marine\col(0): Une
+      machine de
+      guerre?!\stop
+      Non... Un
+      esprit est
+      dedans! C'est
+      lui qui la fait
+      marcher!
+
+  # La Spirale : le cristal emmuré (4:44), puis la salle secrète (4:49)
+  - name: TX_5a1e
+    index: 0x1e
+    text: |-
+      \col(1)Marine\col(0): Ce
+      cristal est bien
+      gardé...\stop
+      Toi, tu ne
+      passes pas les
+      statues. Moi, je
+      vole, tu sais.
+  - name: TX_5a1f
+    index: 0x1f
+    text: |-
+      \col(1)Marine\col(0): Une
+      salle cachée!\stop
+      Le mur sonnait
+      creux. Bien vu,
+      Link!
+
+  - name: TX_5a1d
+    index: 0x1d
+    text: |-
+      Le gantelet a
+      absorbé son âme.\stop
+      Il devient une
+      relique: le
+      \col(1)Bracelet des
+      âmes\col(0)!\stop
+      Ton attaque
+      tourbillon
+      aspire l'âme des
+      ennemis autour
+      de toi.
+
+  # Juste avant : où sont passés tous les objets de Link's Awakening ?
+  - name: TX_5a15
+    index: 0x15
+    text: |-
+      Attends...
+      Il est où, ton
+      barda?\stop
+      Ta plume, ton
+      bracelet, tes
+      bottes, tes
+      palmes...\stop
+      Le grappin, le
+      boomerang, le
+      bouclier miroir,
+      le bâton de
+      feu...\stop
+      L'arc, les
+      bombes, et même
+      la poudre
+      magique?!\stop
+      Tu as tout perdu
+      en mer?!\stop
+      ...\stop
+      Bon. Tu m'as
+      moi, c'est déjà
+      pas mal, non?
+
+  # Elle a froid : elle va se mettre dans la tunique de Link
+  - name: TX_5a05
+    index: 0x05
+    text: |-
+      Tu sens ça,
+      \Link?
+      Cet archipel est
+      trop calme.\stop
+      Brr! Et le vent
+      de la mer est
+      glacé...\stop
+      Bon. Je me mets
+      au chaud dans ta
+      tunique!\stop
+      Et pas de
+      commentaire!
+
+  # Depuis la tunique (elle y passera toute l'aventure)
+  - name: TX_5a06
+    index: 0x06
+    text: |-
+      Mmh... Ça sent
+      le sel et
+      l'aventure,
+      là-dedans.\stop
+      Allons voir s'il
+      y a quelqu'un.\stop
+      Et ne casse pas
+      toutes leurs
+      jarres, cette
+      fois!\stop
+      Si tu veux me
+      parler, garde
+      \col(1)SELECT\col(0) enfoncé.\stop
+      Pour ta carte,
+      un petit appui
+      suffit.
+
+  # ============================================================================
+  # Select gardé enfoncé : Marine parle depuis la tunique (code/ages/balladeMarine.s)
+  # ============================================================================
+
+  # Sur la plage du réveil
+  - name: TX_5a07
+    index: 0x07
+    text: |-
+      Personne sur la
+      plage...\stop
+      Les gens doivent
+      vivre plus loin.
+      Allons voir!
+
+  # Port-Veille, devant l'auberge (1:9a)
+  - name: TX_5a08
+    index: 0x08
+    text: |-
+      Une auberge!\stop
+      Ils doivent
+      avoir des lits,
+      non? Un lit,
+      c'est fait pour
+      dormir...\stop
+      Et toi, quand tu
+      dors, tu rêves.
+      C'est ton vrai
+      talent, ça.
+
+  # La place de Port-Veille (1:9b)
+  - name: TX_5a09
+    index: 0x09
+    text: |-
+      Ils ont tous des
+      cernes jusqu'au
+      menton...\stop
+      Personne ne dort
+      sur cette île?
+      Brr. Ça me donne
+      des frissons.
+
+  # La plage est (1:9c)
+  - name: TX_5a0a
+    index: 0x0a
+    text: |-
+      Des enfants qui
+      ne jouent pas...
+      Ce n'est pas
+      normal.\stop
+      Sur Cocolint, on
+      passait nos
+      journées à
+      faire semblant!
+
+  # Le port de pêche (1:ab)
+  - name: TX_5a0b
+    index: 0x0b
+    text: |-
+      Un phare...
+      Tu l'as vu, au
+      nord? Il est
+      tout éteint.\stop
+      Un phare éteint,
+      c'est comme une
+      chanson qu'on
+      ne chante plus.
+
+  # Le sentier au pont cassé (1:8a)
+  - name: TX_5a0c
+    index: 0x0c
+    text: |-
+      Le pont s'est
+      effondré... Il
+      n'en reste rien!\stop
+      L'île est coupée
+      en deux, et la
+      mer passe au
+      milieu.\stop
+      Et pas un seul
+      ouvrier sur
+      cette île pour
+      le reconstruire!\stop
+      Si seulement on
+      pouvait passer
+      en rêve!\stop
+      ...Attends. Et
+      si on pouvait?
+
+  # L'auberge, dedans (3:9e)
+  - name: TX_5a0d
+    index: 0x0d
+    text: |-
+      Le lit, là-bas!
+      Mets-toi devant
+      et appuie sur
+      \col(1)A\col(0) pour te
+      coucher.\stop
+      Moi, je ne bouge
+      pas d'ici. Il
+      fait tellement
+      bon, dans ta
+      tunique!
+
+  # Partout ailleurs : une réplique au hasard
+  # La tour : devant Ganon sans la Master Sword, Marine propose de sortir (Select)
+  - name: TX_5a0f
+    index: 0x0f
+    text: |-
+      \col(1)Marine\col(0): On
+      sort d'ici? On
+      reviendra avec
+      l'épée!
+        \opt()Oui \opt()Non
+
+  - name: TX_5a10
+    index: 0x10
+    text: |-
+      Oui? Tu as
+      besoin de moi?\stop
+      Je faisais une
+      petite sieste...
+
+  - name: TX_5a11
+    index: 0x11
+    text: |-
+      Hé! Arrête de
+      me secouer!\stop
+      Je suis très
+      bien installée,
+      moi!
+
+  - name: TX_5a12
+    index: 0x12
+    text: |-
+      Tu sais que tu
+      ronfles, quand
+      tu dors?\stop
+      Comme mon père.\stop
+      ...Ça me fait
+      un peu de bien,
+      en fait.
+
+  - name: TX_5a13
+    index: 0x13
+    text: |-
+      Perdu? Un petit
+      appui sur
+      \col(1)SELECT\col(0): la
+      carte.\stop
+      Et pour moi,
+      garde-le
+      enfoncé!
+
+  # ============================================================================
+  # Les habitants de Port-Veille (INTERAC_BALLADE_NPC, scripts/ages/ballade.s)
+  # ============================================================================
+
+  # L'aubergiste (3:9e)
+  - name: TX_5a20
+    index: 0x20
+    text: |-
+      Bienvenue à
+      l'auberge de la
+      Brume...\stop
+      Une chambre?
+      À quoi bon...\stop
+      Personne ne dort
+      plus, ici. Pas
+      depuis que le
+      phare s'est
+      éteint.\stop
+      On ferme les
+      yeux, et...
+      rien. Le noir.
+      Comme si on
+      avait vidé
+      nos têtes.\stop
+      Mais toi, tu as
+      l'air épuisé.
+      Le lit est au
+      fond. Gratuit:
+      plus personne
+      ne s'en sert.
+
+  # Le vieux pêcheur (1:ab)
+  - name: TX_5a21
+    index: 0x21
+    text: |-
+      Avant, la
+      lumière du phare
+      guidait nos
+      bateaux...\stop
+      ...et elle
+      berçait nos
+      nuits.\stop
+      Depuis qu'elle
+      s'est éteinte,
+      la brume ne
+      quitte plus
+      l'île.\stop
+      Et le sommeil
+      non plus.\stop
+      Le phare est au
+      nord, au bout
+      des falaises.
+      Mais le pont du
+      sentier s'est
+      écroulé.\stop
+      Il n'en reste
+      rien: l'île est
+      coupée en deux!\stop
+      Et des ouvriers,
+      ici? Il n'y en a
+      pas. On est des
+      pêcheurs, nous.
+
+  # Un garçon (1:9c)
+  - name: TX_5a22
+    index: 0x22
+    text: |-
+      Jouer? C'est
+      quoi, jouer?\stop
+      Maman dit
+      qu'avant, on
+      faisait semblant
+      d'être des
+      chevaliers.\stop
+      Moi, je n'arrive
+      plus à faire
+      semblant.
+
+  # Un autre enfant (1:9c)
+  - name: TX_5a23
+    index: 0x23
+    text: |-
+      Je voulais faire
+      un château de
+      sable.\stop
+      Mais je ne sais
+      plus à quoi ça
+      ressemble, un
+      château...\stop
+      Il faudrait que
+      j'en rêve.
+
+  # La dame insomniaque (1:9b)
+  - name: TX_5a24
+    index: 0x24
+    text: |-
+      Trois semaines
+      que je n'ai pas
+      fermé l'œil.\stop
+      J'ai compté les
+      étoiles, les
+      vagues, les
+      grains de
+      sable...\stop
+      Il m'en manquait
+      toujours un.
+
+  # Le vieux qui compte les moutons (1:9b)
+  - name: TX_5a25
+    index: 0x25
+    text: |-
+      Cent quarante-
+      deux moutons...
+      Cent quarante-
+      trois...\stop
+      Ah! Tu m'as fait
+      perdre le
+      compte!\stop
+      Et il n'y a même
+      pas de moutons,
+      sur cette île!\stop
+      \col(1)Marine\col(0):
+      Pff! Hi hi!
+
+  # L'ado qui rêve d'être marin (1:9a)
+  - name: TX_5a26
+    index: 0x26
+    text: |-
+      On dit qu'en
+      haut du phare
+      brûlait une
+      lanterne qui
+      faisait rêver
+      tout l'archipel.\stop
+      Moi, je voudrais
+      devenir marin.\stop
+      Mais pour ça,
+      il faudrait
+      d'abord que j'en
+      rêve, non?
+
+  # ============================================================================
+  # Le Songe : Marine humaine (auberge du Songe, 2:9e)
+  # ============================================================================
+
+  # La première rencontre : la scène des mains
+  - name: TX_5a27
+    index: 0x27
+    text: |-
+      ...\stop
+      Oh.\stop
+      Oh!\stop
+      J'ai des mains!
+      Et des pieds!\stop
+      J'avais oublié
+      comme c'est nul
+      pour
+      l'équilibre,
+      des pieds!\stop
+      \Link!
+
+  # Le câlin des retrouvailles : elle le dit, puis elle se jette dans ses bras
+  - name: TX_5a2c
+    index: 0x2c
+    text: |-
+      ...\stop
+      Je suis là.
+      Je suis vivante.
+      J'ai un corps!\stop
+      Alors je peux
+      enfin te serrer
+      dans mes bras!
+
+  # Dans ses bras
+  - name: TX_5a2f
+    index: 0x2f
+    text: |-
+      Je suis
+      tellement,
+      tellement
+      heureuse!\stop
+      Ne bouge pas.
+      Encore un peu.\stop
+      ...\stop
+      Bon! Pardon.
+      C'est que...
+      j'ai eu si peur
+      de disparaître
+      pour toujours.
+
+  # Elle recule d'un pas... et le taquine
+  - name: TX_5a32
+    index: 0x32
+    text: |-
+      Mais hé...\stop
+      Je suis dans
+      TON rêve!\stop
+      Qu'est-ce que ça
+      veut dire, ça?\stop
+      Tu rêves de
+      moi?! Hi hi!
+
+  # Ce qu'elle n'a jamais osé demander
+  - name: TX_5a2d
+    index: 0x2d
+    text: |-
+      Tu sais... sur
+      Cocolint, je
+      n'ai jamais su
+      si tu m'avais
+      vraiment vue.\stop
+      Ou si j'étais
+      juste la fille
+      qui chante sur
+      la plage.
+        \opt()Je t'ai vue
+        \opt()...
+
+  - name: TX_5a28
+    index: 0x28
+    text: |-
+      ...Idiot.\stop
+      Je vais pleurer,
+      et dans un rêve,
+      ça mouille quand
+      même.
+
+  - name: TX_5a29
+    index: 0x29
+    text: |-
+      Toujours aussi
+      bavard.\stop
+      Ce n'est pas
+      grave. J'ai
+      compris quand
+      même.
+
+  # Ensuite, quand on lui parle
+  - name: TX_5a2a
+    index: 0x2a
+    text: |-
+      Ici, c'est le
+      \col(1)Songe\col(0): le
+      monde tel qu'on
+      le rêve.\stop
+      Je ne peux être
+      moi-même que
+      quand tu dors.
+      Alors ne te
+      couche pas trop
+      tard, d'accord?\stop
+      Dans le monde
+      des rêves, tout
+      est possible!\stop
+      Même ouvrir la
+      mer en deux,
+      comme Moïse!\stop
+      Va donc voir là
+      où il y avait
+      le pont!\stop
+      Hi hi! Te voilà
+      noctambule: tu
+      te promènes en
+      dormant!\stop
+      Et tu te
+      réveilleras pile
+      là où tu seras.\stop
+      Mais fais vite!
+      Dehors, le jour
+      arrive vite...\stop
+      Cours, ne
+      traîne pas!
+
+  # À l'auberge, A devant le lit
+  - name: TX_5a16
+    index: 0x16
+    text: |-
+      Ce lit a l'air
+      bien douillet...
+      Dormir un peu?
+        \opt()Oui \opt()Non
+
+  # Dans le Songe, Select : se réveiller ?
+  - name: TX_5a14
+    index: 0x14
+    text: |-
+      Tu veux te
+      réveiller?
+        \opt()Oui \opt()Non
+
+  # ============================================================================
+  # Le vieux pêcheur rend son épée à Link (la 1re fois qu'on lui parle)
+  # ============================================================================
+  - name: TX_5a2b
+    index: 0x2b
+    text: |-
+      Hé, toi! C'est
+      bien toi, le
+      naufragé?\stop
+      J'ai repêché ça
+      hier, dans mes
+      filets.\stop
+      Une épée! Elle
+      doit être à toi.\stop
+      Le reste de ton
+      matos? Oh, j'ai
+      bien vu des
+      trucs flotter,
+      au loin...\stop
+      Mais ramer
+      jusque-là?
+      Flemme!\stop
+      Hé hé! Tu vas
+      tout recommencer
+      à zéro, mon
+      gars!\stop
+      Prends-la. Le
+      phare, au nord,
+      n'est plus sûr
+      depuis qu'il
+      s'est éteint.
+
+  # Juste après : Marine, depuis la tunique, sur l'épée retrouvée
+  - name: TX_5a2e
+    index: 0x2e
+    text: |-
+      \col(1)Marine\col(0):
+      Attends... Ton
+      épée, ce n'était
+      pas une épée de
+      niveau 3?\stop
+      Là, c'est écrit
+      niveau 1!\stop
+      Le sel de la mer
+      l'a rouillée?
+      Ou alors tu
+      l'as mal
+      rangée...\stop
+      Pas de sac à
+      dos, voilà le
+      problème!
+
+  # ============================================================================
+  # Le Phare Éteint
+  # ============================================================================
+
+  # Marine, en entrant dans le phare (Select)
+  - name: TX_5a0e
+    index: 0x0e
+    text: |-
+      Brr... Il fait
+      froid, là-
+      dedans.\stop
+      Le phare devrait
+      briller tout là-
+      haut. On monte?
+
+  # ============================================================================
+  # Après le Phare : sur fond noir, Marine parle depuis la tunique, puis « À suivre »
+  # ============================================================================
+  - name: TX_5a30
+    index: 0x30
+    text: |-
+      \col(1)Marine\col(0): Link!
+      Regarde! Le
+      phare brille de
+      nouveau!\stop
+      Ce soir, tout
+      Port-Veille va
+      rêver...\stop
+      Viens, allons
+      voir ça!
+
+  - name: TX_5a31
+    index: 0x31
+    text: |-
+      
+         À suivre...
+
+  # Le noctambule : un peu avant de se réveiller (INTERAC_BALLADE_DREAM_FX)
+  - name: TX_5a33
+    index: 0x33
+    text: |-
+      \col(1)Marine\col(0): Le
+      jour se lève...
+      Tu vas te
+      réveiller!
+
+  # Le Phare, salle du boss : Jack (la citrouille) menace, Marine réplique
+  - name: TX_5a34
+    index: 0x34
+    text: |-
+      \col(2)Jack\col(0): Hé hé
+      hé... Un petit
+      héros et sa
+      mouette?\stop
+      Ce phare est à
+      moi! Il restera
+      éteint pour
+      toujours!\stop
+      Je vais vous
+      souffler comme
+      deux bougies!
+
+  - name: TX_5a35
+    index: 0x35
+    text: |-
+      \col(1)Marine\col(0): C'est
+      ça! J'aime pas
+      la citrouille,
+      mais on va te
+      piquer quand
+      même, Jack!
+
+  # Le boss de fin en rythme (INTERAC_BALLADE_RHYTHM) : les encouragements de Marine.
+  # Deux lignes seulement (une 3e attendrait A) ; elle parle juste : la bulle se ferme
+  # toute seule après ~3 secondes (\wait), pendant les mesures sans note à frapper.
+  # Au début, pendant le décompte
+  - name: TX_5a36
+    index: 0x36
+    text: |-
+      Allez, donne-moi
+      le 'La'!\wait(120)
+
+  # Un bon tour : la chanson revient (niveau 2)
+  - name: TX_5a37
+    index: 0x37
+    text: |-
+      Ouais...
+      Je reconnais!...\wait(120)
+
+  # Encore un bon tour (niveau 3) : elle se concentre, elle prend son souffle
+  - name: TX_5a38
+    index: 0x38
+    text: |-
+      Je reprends mon
+      souffle...\wait(120)
+
+  # Le dernier bon tour : elle va chanter
+  - name: TX_5a39
+    index: 0x39
+    text: |-
+      Tu as retenu
+      \heart!\wait(120)
+
+  # Elle commence à chanter
+  - name: TX_5a3a
+    index: 0x3a
+    text: |-
+      Je vais me le
+      faire!\wait(120)
+
+  # Le coup de grâce, à la fin de son chant
+  - name: TX_5a3b
+    index: 0x3b
+    text: |-
+      RETOURNE D'OÙ
+      TU VIENS!\wait(120)
+
+  # Après le niveau 2 (5 niveaux, comme les 5 étapes de Lorule Castle)
+  - name: TX_5a3c
+    index: 0x3c
+    text: |-
+      C'est ça!
+      Plus fort!\wait(120)
+
+  # Après le niveau 4 : sa voix revient
+  - name: TX_5a3d
+    index: 0x3d
+    text: |-
+      Ma voix...
+      Elle revient!\wait(120)
+
+  # La fin du chapitre 1 : le tour du village (INTERAC_MARINE $05), puis les habitants gardent ces
+  # répliques (scripts/ages/ballade.s)
+  - name: TX_5a3e
+    index: 0x3e
+    text: |-
+      Zzz... Zzz...\stop
+      Mmh... Je
+      dors...
+      Je DORS!\stop
+      Merci... petit
+      gars... Zzz...
+
+  - name: TX_5a3f
+    index: 0x3f
+    text: |-
+      Plus besoin de
+      compter les
+      moutons...\stop
+      Je ferme les
+      yeux, et hop!
+      Je rêve d'un
+      grand pré tout
+      vert...\stop
+      ...Zzz...
+
+  - name: TX_5a40
+    index: 0x40
+    text: |-
+      On joue aux
+      chevaliers! Moi,
+      je suis Link!\stop
+      Et moi, je suis
+      la mouette qui
+      parle! Hi hi!
+
+  - name: TX_5a41
+    index: 0x41
+    text: |-
+      Des clients!
+      Toutes mes
+      chambres sont
+      prises!\stop
+      Tout le monde
+      veut dormir à
+      l'auberge de la
+      Brume!\stop
+      Et moi... je
+      bâille... Hooaa!
+
+  - name: TX_5a42
+    index: 0x42
+    text: |-
+      \col(1)Marine\col(0): Bien
+      joué! On a sauvé
+      ces gens!\stop
+      C'est ça que tu
+      as fait pendant
+      que j'étais au
+      village?\stop
+      Tu accomplissais
+      des donjons et
+      résolvais des
+      énigmes?\stop
+      Mais... c'est
+      palpitant!\stop
+      Je ne regrette
+      pas d'être avec
+      toi, finalement!\stop
+      À l'abordaaaage!
+
+  # Le Creuse-Rubis du forain (plage du forain, 1:ac ; code/ages/balladeCreuse.s)
+  - name: TX_5a43
+    index: 0x43
+    text: |-
+      Approche! Trois
+      jeux pour toi!\stop
+      \opt()Creuse \opt()Mamono
+      \opt()Lynels \opt()Non
+
+  - name: TX_5a44
+    index: 0x44
+    text: |-
+      Link monte d'un
+      niveau! Les
+      monstres ont
+      l'air moins
+      gros, d'un coup.
+
+  - name: TX_5a45
+    index: 0x45
+    text: |-
+      Pas assez de
+      rubis, mon
+      petit! Reviens
+      plus riche!
+
+  - name: TX_5a46
+    index: 0x46
+    text: |-
+      \col(1)Marine\col(0): Le
+      chiffre: les
+      bombes autour.\stop
+      Plus il y en a,
+      plus le rubis
+      est gros!
+
+  - name: TX_5a47
+    index: 0x47
+    text: |-
+      BOUM!\stop
+      Hé hé... La
+      maison gagne
+      toujours!
+
+  - name: TX_5a48
+    index: 0x48
+    text: |-
+      Quoi?! Tu as
+      tout trouvé?!\stop
+      Bon... bravo,
+      petit.
+
+  # Le Mamono du forain (code/ages/balladeCreuse.s)
+  - name: TX_5a4a
+    index: 0x4a
+    text: |-
+      Chaque chiffre:
+      les niveaux des
+      monstres autour.
+
+  - name: TX_5a4b
+    index: 0x4b
+    text: |-
+      Facile: 10 rubis
+      Difficile: 30,
+      et le gros lot!\stop
+      \opt()Facile
+      \opt()Difficile \opt()Non
+
+  - name: TX_5a4d
+    index: 0x4d
+    text: |-
+      Aïe! Tu es à
+      bout de forces!\stop
+      Hé hé... La
+      maison gagne
+      toujours!
+
+  # Le Labyrinthe des Lynels du forain (code/ages/balladePac.s)
+  - name: TX_5a4c
+    index: 0x4c
+    text: |-
+      10 rubis! Avec
+      une gemme, tu
+      bats les Lynels!\stop
+      \opt()J'y vais \opt()Non
+
+  - name: TX_5a4e
+    index: 0x4e
+    text: |-
+      Tous les rubis?!\stop
+      Tiens, 20 de
+      plus... et file
+      avant que les
+      Lynels se
+      fâchent!
+
+  - name: TX_5a4f
+    index: 0x4f
+    text: |-
+      Les Lynels t'ont
+      eu!\stop
+      Hé hé... La
+      maison gagne
+      toujours!
+
+  # ============================================================================
+  # Chapitre 2 : Hameau-Grelot
+  # ============================================================================
+
+  - name: TX_5a53
+    index: 0x53
+    text: |-
+      \col(1)Marine\col(0): Mais
+      on y est déjà,
+      gros malin!
+
+  # Fin du chapitre 1, au port (après « À l'abordaaaage ! ») : Marine lit le vent
+  - name: TX_5a54
+    index: 0x54
+    text: |-
+      \col(1)Marine\col(0): Chut!
+      Écoute...\stop
+      Le vent... Il
+      sent le sucre
+      d'orge.\stop
+      Et il fait
+      tinter des
+      grelots!\stop
+      Il y a une île,
+      là-bas, au nord!
+      Des gens y ont
+      perdu leurs
+      rêves, je le
+      sens.\stop
+      Ton vieux rondin
+      flotte encore au
+      Ponton, à
+      l'ouest du
+      village.\stop
+      Avec quelques
+      cordes, ça fera
+      un radeau!\stop
+      Je lirai le
+      vent... et toi,
+      tu rameras!
+
+  # En arrivant à Hameau-Grelot, la première fois (INTERAC_BALLADE_OBJECT $01)
+  - name: TX_5a55
+    index: 0x55
+    text: |-
+      \col(1)Marine\col(0): Terre!\stop
+      Des maisons de
+      toutes les
+      couleurs... et
+      ce bruit de
+      grelots!\stop
+      Mais c'est
+      vraiment calme,
+      pour un village
+      plein d'enfants.
+
+  # La grotte de la Boîte (5:b0), en entrant la première fois : Marine apprend à porter une bombe
+  - name: TX_5a56
+    index: 0x56
+    text: |-
+      \col(1)Marine\col(0): Oh!
+      Un grelot, de
+      l'autre coté du
+      gouffre!\stop
+      Si on le faisait
+      sonner?\stop
+      J'ai une idée!
+      Tiens une bombe
+      au-dessus de ta
+      tête, et appuie
+      sur \col(1)SELECT\col(0)!\stop
+      Je la porterai
+      par-dessus le
+      trou. Mais fais
+      vite: ça brûle!
+
+  # Devant la falaise de la grotte (1:32), la première fois
+  - name: TX_5a57
+    index: 0x57
+    text: |-
+      \col(1)Marine\col(0): Des
+      rochers bouchent
+      une grotte...\stop
+      Une bombe ferait
+      l'affaire. Le
+      marchand du
+      village en vend
+      peut-être?
+
+  # L'aubergiste donne le Carnet des Rêves (tour du village, ou plus tard en lui parlant)
+  - name: TX_5a58
+    index: 0x58
+    text: |-
+      Tiens, petit:
+      mon vieux livre
+      d'or.\stop
+      Avant, mes
+      clients y
+      écrivaient leurs
+      rêves.\stop
+      Note-y ceux que
+      tu rendras aux
+      gens!
+
+  # Lila (maison de Lila, 3:21), avant de retrouver son jouet
+  - name: TX_5a59
+    index: 0x59
+    text: |-
+      \col(1)Lila\col(0): Je ne
+      sais plus jouer.\stop
+      Avant, Sire
+      Bouchon et moi,
+      on chassait les
+      dragons...\stop
+      Mais il est
+      tombé dans la
+      grotte de la
+      Boîte. Et les
+      rochers l'ont
+      bouchée.\stop
+      Sans lui, je
+      n'arrive plus à
+      faire semblant.
+
+  # Lila retrouve Sire Bouchon, et s'endort
+  - name: TX_5a5a
+    index: 0x5a
+    text: |-
+      \col(1)Lila\col(0): Sire
+      Bouchon! Tu l'as
+      retrouvé!\stop
+      Oh... il a l'air
+      de dire qu'il a
+      vu un dragon...\stop
+      *bâille*
+      J'ai sommeil,
+      tout à coup...\stop
+      Viens jouer dans
+      mon rêve, toi
+      aussi... Zzz...
+
+  - name: TX_5a5b
+    index: 0x5b
+    text: |-
+      \col(1)Marine\col(0): Elle
+      s'est endormie!\stop
+      Allonge-toi sur
+      le lit, à coté:
+      on entrera dans
+      son rêve!
+
+  - name: TX_5a5c
+    index: 0x5c
+    text: |-
+      \col(1)Lila\col(0): Zzz...
+      À l'attaque,
+      Sire Bouchon...
+      Zzz...
+
+  # Dans le rêve de Lila (2:21)
+  - name: TX_5a5d
+    index: 0x5d
+    text: |-
+      \col(1)Lila\col(0): Tu es
+      venu! Bienvenue
+      dans mon rêve!\stop
+      Mes jouets sont
+      dans le grand
+      coffre...\stop
+      Mais un vilain
+      Pantin les garde
+      tous! Il ne veut
+      plus qu'on joue.\stop
+      Tu les sauves,
+      dis?
+
+  - name: TX_5a5e
+    index: 0x5e
+    text: |-
+      Le \col(1)Coffre à
+      Jouets\col(0). Entrer?
+       \opt()Oui \opt()Non
+
+  # Le Carnet des Rêves (ITEM_12), selon le nombre d'îles sauvées
+  - name: TX_5a60
+    index: 0x60
+    text: |-
+      \col(1)Carnet des
+      Rêves\col(0)\stop
+      \col(1)Brume\col(0): la
+      dame dort, le
+      vieux ne compte
+      plus. Rendus!\stop
+      \col(1)Grelot\col(0): Lila
+      ne sait plus
+      faire semblant.
+      Les enfants ne
+      jouent plus...
+
+  - name: TX_5a61
+    index: 0x61
+    text: |-
+      \col(1)Carnet des
+      Rêves\col(0)\stop
+      \col(1)Brume\col(0): la
+      dame dort, le
+      vieux ne compte
+      plus. Rendus!\stop
+      \col(1)Grelot\col(0): Lila
+      invente des
+      chevaliers. Les
+      enfants jouent!
+
+  # Le Coffre à Jouets : Marine devant le grelot (4:34)
+  - name: TX_5a62
+    index: 0x62
+    text: |-
+      \col(1)Marine\col(0): Encore
+      un grelot, de
+      l'autre coté du
+      trou!\stop
+      Tu sais ce qu'il
+      faut faire: une
+      bombe, et
+      \col(1)SELECT\col(0)!
+
+  # Pantin-Sans-Fil (le boss, 4:2b) menace ; Marine répond
+  - name: TX_5a63
+    index: 0x63
+    text: |-
+      \col(2)Pantin\col(0): Qui
+      tient mes fils?
+      Personne!\stop
+      Alors je danse
+      tout seul...
+      et je t'écrase!\stop
+      \col(1)Marine\col(0): Tu
+      danses mal.\stop
+      Link, il est
+      trop haut pour
+      toi. Mets-toi
+      dessous, une
+      bombe, \col(1)SELECT\col(0):
+      je la lui fais
+      avaler!\stop
+      Mais il faut
+      qu'il soit
+      \col(1)rouge\col(0) quand
+      j'arrive!\stop
+      Tiens la bombe
+      prête, et lance-
+      moi dès qu'il
+      devient violet!
+
+  # Fin du chapitre 2 : Lila se réveille (3:21)
+  - name: TX_5a64
+    index: 0x64
+    text: |-
+      \col(1)Lila\col(0): Oh! Tu
+      es là!\stop
+      J'ai rêvé d'un
+      chevalier tout
+      vert...\stop
+      Il avait une
+      mouette dans sa
+      tunique! Et il a
+      coupé les fils
+      d'un vilain
+      pantin!\stop
+      Sire Bouchon et
+      lui, ils sont
+      copains,
+      maintenant!
+
+  - name: TX_5a65
+    index: 0x65
+    text: |-
+      \col(1)Marine\col(0): Hi
+      hi... Un
+      chevalier tout
+      vert, hein?\stop
+      Viens, allons
+      voir dehors!
+
+  # Fin du chapitre 2 : la place du Grelot (1:11)
+  - name: TX_5a66
+    index: 0x66
+    text: |-
+      Les enfants
+      jouent de
+      nouveau! On
+      entend rire
+      partout.\stop
+      \col(1)Marine\col(0): Le
+      grelot s'est
+      remis à tinter!
+
+  - name: TX_5a67
+    index: 0x67
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent a
+      changé.\stop
+      Il sent le sel
+      et la fleur
+      d'oranger.\stop
+      Une île en
+      forme d'anneau,
+      au sud-est...\stop
+      Quelqu'un y
+      attend
+      quelqu'un. Je le
+      sens.
+
+  # Les enfants de la place (INTERAC_BALLADE_OBJECT $0b, $0c), avant et après le Coffre à Jouets
+  - name: TX_5a68
+    index: 0x68
+    text: |-
+      On attend.\stop
+      On n'a pas le
+      droit de jouer.\stop
+      Qui a dit ça?
+      On ne sait
+      plus...\stop
+      Quand je
+      dormais avant,
+      j'arrivais à
+      parler aux
+      objets!\stop
+      Tu devrais
+      essayer!
+
+  - name: TX_5a69
+    index: 0x69
+    text: |-
+      On joue aux
+      chevaliers!
+      Toi, tu fais le
+      Pantin!
+
+  - name: TX_5a6a
+    index: 0x6a
+    text: |-
+      Avant, on
+      jouait à cache-
+      cache...\stop
+      Mais se cacher,
+      à quoi bon?
+      Personne ne
+      cherche.\stop
+      Mon cerf-volant
+      est coincé dans
+      l'arbre.\stop
+      C'est marrant,
+      on dirait qu'il
+      était vivant!
+
+  - name: TX_5a6b
+    index: 0x6b
+    text: |-
+      Chut! Je me
+      cache!\stop
+      Tu ne m'as pas
+      vu, hein?
+
+  # Mme Bonnet, la maîtresse (l'école, 3:22 ; INTERAC_BALLADE_OBJECT $0d)
+  - name: TX_5a6c
+    index: 0x6c
+    text: |-
+      \col(1)Mme Bonnet\col(0):
+      Deux fois deux,
+      quatre. Trois
+      fois deux, six.\stop
+      Avant, je
+      racontais des
+      histoires...\stop
+      Je ne sais plus
+      comment elles
+      commencent.
+
+  - name: TX_5a6d
+    index: 0x6d
+    text: |-
+      \col(1)Mme Bonnet\col(0):
+      Il était une
+      fois... un
+      chevalier vert,
+      et une mouette
+      qui chantait!\stop
+      Ça me revient!
+
+  # Lila, après le Coffre à Jouets
+  - name: TX_5a6e
+    index: 0x6e
+    text: |-
+      \col(1)Lila\col(0): Sire
+      Bouchon et moi,
+      on part chasser
+      le dragon!\stop
+      Tu viens?
+
+  # Chapitre 3 : la Lagune des Serments (1:04-37)
+  # En arrivant au ponton (1:24), la première fois (INTERAC_BALLADE_OBJECT $01)
+  - name: TX_5a70
+    index: 0x70
+    text: |-
+      \col(1)Marine\col(0): Une
+      lagune! L'eau
+      est toute
+      turquoise...\stop
+      Il y a une
+      maison, là-haut.
+      On va dire
+      bonjour?
+
+  # Gaspard (3:23 ; INTERAC_BALLADE_OBJECT $11) : avant la bouteille
+  - name: TX_5a71
+    index: 0x71
+    text: |-
+      \col(1)Gaspard\col(0):
+      Bonjour, jeune
+      homme. Je suis
+      Gaspard.\stop
+      La dame, là?
+      Je ne la connais
+      pas. Elle me
+      fait du thé
+      chaque matin.\stop
+      Un jour, j'ai
+      jeté une
+      bouteille à la
+      mer. Pour
+      quelqu'un...\stop
+      Elle est restée
+      sur l'îlot, au
+      milieu de la
+      lagune.\stop
+      Mais je ne sais
+      plus pour qui.
+      Ni comment on
+      nage.\stop
+      \col(1)Marine\col(0): La
+      lagune est trop
+      profonde...\stop
+      Mais dans un
+      rêve, la mer, ça
+      s'écarte! Du
+      coté ouest,
+      peut-être?
+
+  # Gaspard : Link lui rend la bouteille (il donne les Palmes de Zora)
+  - name: TX_5a72
+    index: 0x72
+    text: |-
+      \col(1)Gaspard\col(0): Ma
+      bouteille! Il y
+      a une lettre...\stop
+      "Héloïse, je
+      te retrouverai,
+      même si tu
+      m'oublies. G."\stop
+      Héloïse...
+      Héloïse!
+      C'est ma femme!\stop
+      Tiens, prends
+      mes \col(1)Palmes de
+      Zora\col(0).\stop
+      Elles sont pour
+      quelqu'un qui a
+      encore quelqu'un
+      à retrouver.\stop
+      \col(1)Marine\col(0): ...Il
+      parle de moi, tu
+      crois?
+
+  # Gaspard, après
+  - name: TX_5a73
+    index: 0x73
+    text: |-
+      \col(1)Gaspard\col(0): Chaque
+      matin, je
+      demande Héloïse
+      en mariage.\stop
+      Elle dit oui,
+      à chaque fois!
+
+  # Héloïse (3:23 ; INTERAC_BALLADE_OBJECT $0e) : avant / après le Récif Murmurant
+  - name: TX_5a74
+    index: 0x74
+    text: |-
+      \col(1)Héloïse\col(0):
+      Bonjour! Ce
+      monsieur? Un
+      voisin, je
+      crois.\stop
+      Il a de beaux
+      yeux tristes.
+      Je lui fais du
+      thé, ça l'aide.
+
+  - name: TX_5a75
+    index: 0x75
+    text: |-
+      \col(1)Héloïse\col(0): On
+      s'est mariés sur
+      la plage, là-
+      haut. Je m'en
+      souviens!\stop
+      Il avait mis
+      des palmes. Pour
+      danser. Quel
+      idiot!
+
+  # Bulle, la monitrice du club de plongée (3:24 ; $0f)
+  - name: TX_5a76
+    index: 0x76
+    text: |-
+      \col(1)Bulle\col(0): Bienvenue
+      au club de
+      plongée!\stop
+      Enfin... il est
+      fermé. Plus
+      personne ne rêve
+      de voir le fond.
+
+  - name: TX_5a77
+    index: 0x77
+    text: |-
+      \col(1)Bulle\col(0): Le fond
+      de la lagune
+      brille à
+      nouveau!\stop
+      Reviens vite:
+      on va plonger!
+
+  # Le facteur des bouteilles (la plage des bouteilles, 1:35 ; $10)
+  - name: TX_5a78
+    index: 0x78
+    text: |-
+      \col(1)Le facteur\col(0): Je
+      ramasse les
+      bouteilles à la
+      mer.\stop
+      Mais je ne sais
+      plus à qui
+      rendre les
+      lettres...\stop
+      Moi, personne ne
+      m'a jamais
+      écrit.
+
+  - name: TX_5a79
+    index: 0x79
+    text: |-
+      \col(1)Le facteur\col(0): Une
+      bouteille, ce
+      matin! Pour
+      moi!\stop
+      "Merci d'avoir
+      gardé nos mots.
+      H. et G."\stop
+      Et celle-là n'a
+      pas de nom...
+      Juste une carte.\stop
+      Prends-la, toi
+      qui voyages!\stop
+      Une croix, entre
+      deux rochers,
+      devant un grand
+      rocher...\stop
+      Au large de
+      l'île des Échos.\stop
+      \col(1)Marine\col(0): Un
+      trésor sous
+      l'eau! Il faudra
+      plonger...
+      longtemps!
+
+  # La carte au trésor : Link remonte trop tôt du chenal (1:74 ; code/ages/balladeTresor.s)
+  - name: TX_5a5f
+    index: 0x5f
+    text: |-
+      \col(1)Marine\col(0): La
+      croix est là!\stop
+      Mais il faut y
+      rester plus de
+      10 secondes!\stop
+      Comme une
+      sirène...
+
+  # La grotte des amoureux (5:b1), en entrant (INTERAC_BALLADE_OBJECT $01)
+  - name: TX_5a7a
+    index: 0x7a
+    text: |-
+      \col(1)Marine\col(0): Des
+      cœurs gravés
+      partout...\stop
+      "G + H, pour
+      toujours."\stop
+      Gaspard et
+      Héloïse!\stop
+      ...Hé! Ne me
+      regarde pas
+      comme ça!
+
+  # Devant le Récif Murmurant (1:36), la première fois
+  - name: TX_5a7b
+    index: 0x7b
+    text: |-
+      \col(1)Marine\col(0): Le Récif
+      Murmurant... Tu
+      l'entends
+      chuchoter?\stop
+      Là-dedans, c'est
+      l'eau partout.
+      Une mouette, ça
+      ne plonge pas.\stop
+      Je t'attends
+      ici, \Link.
+      Reviens vite.
+
+  # Fin du chapitre 3 : la plage des bouteilles (1:35), Marine attendait
+  # Le Carnet des Rêves, après la Lagune des Serments (3 îles sauvées)
+  - name: TX_5a7f
+    index: 0x7f
+    text: |-
+      \col(1)Carnet des
+      Rêves\col(0)\stop
+      \col(1)Brume\col(0): la
+      dame dort, le
+      vieux ne compte
+      plus. Rendus!\stop
+      \col(1)Grelot\col(0): Lila
+      invente des
+      chevaliers. Les
+      enfants jouent!\stop
+      \col(1)Lagune\col(0):
+      Héloïse et
+      Gaspard se
+      souviennent.
+      Mariés tous les
+      matins!
+
+  - name: TX_5a7c
+    index: 0x7c
+    text: |-
+      \col(1)Marine\col(0): \Link!\stop
+      Tu as été long.
+      Ne refais jamais
+      ça.\stop
+      ...Tu sais quoi?
+      C'est ce que dit
+      le troisième
+      couplet. Mot
+      pour mot.\stop
+      Viens. Ça parle,
+      chez Gaspard!
+
+  # Chez Héloïse et Gaspard (3:23)
+  - name: TX_5a7d
+    index: 0x7d
+    text: |-
+      \col(1)Héloïse\col(0):
+      Gaspard!
+      Tu as mis tes
+      palmes pour
+      danser, ce jour-
+      là...\stop
+      \col(1)Gaspard\col(0): Et
+      toi, tu as
+      pleuré de rire.
+      Bonjour, ma
+      femme.
+
+  - name: TX_5a7e
+    index: 0x7e
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent a
+      tourné.\stop
+      Il sent la
+      fumée et le fer
+      chaud.\stop
+      Une montagne qui
+      fume, au nord...
+      On y entend
+      cogner.
+
+
+  # Le menu de test caché (code/ages/balladeDebug.s ; HAUT tenu 5 s à l'écran titre) :
+  # la langue, l'île, le moment, et dans le donjon l'endroit. Le même dans les deux fichiers.
+  - name: TX_5af0
+    index: 0xf0
+    text: |-
+       \opt()Français
+       \opt()English
+
+  - name: TX_5af1
+    index: 0xf1
+    text: |-
+       \opt()1 \opt()2 \opt()3 \opt()4
+       \opt()5 \opt()6 \opt()7 \opt()8
+
+  - name: TX_5af2
+    index: 0xf2
+    text: |-
+       \opt()Plage \opt()Ville
+       \opt()Donjon \opt()Fin
+
+  - name: TX_5af3
+    index: 0xf3
+    text: |-
+       \opt()Entrée \opt()M-boss
+       \opt()Boss
+
+  # Le choix de la langue, au début d'une nouvelle partie (le même dans les deux fichiers)
+  - name: TX_5a17
+    index: 0x17
+    text: |-
+         \opt()Français
+         \opt()English
+
+  # Chapitre 4 : Mont-Braise (1:08-3c)
+  # En arrivant au ponton (1:38), la première fois (INTERAC_BALLADE_OBJECT $01)
+  - name: TX_5a80
+    index: 0x80
+    text: |-
+      \col(1)Marine\col(0): Pouah,
+      ça sent l'œuf
+      pourri!\stop
+      Un volcan...
+      Il dort, mais
+      il ronfle.\stop
+      On entend
+      cogner, là-haut.
+      Toujours le même
+      coup. Bong.
+      Bong. Bong.
+
+  # Brasia, la forgeronne goron (1:2a ; INTERAC_BALLADE_OBJECT $14) : avant le tableau
+  - name: TX_5a81
+    index: 0x81
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Quatre cent
+      douze épées!
+      Toutes
+      pareilles!\stop
+      Je n'ai plus
+      d'idées, petit.
+      Plus une. Le
+      volcan dort, ma
+      tête aussi.\stop
+      Si quelqu'un me
+      montrait un truc
+      que je n'ai
+      jamais vu...
+
+  # Brasia : Link lui montre le tableau de la mer (elle donne le Bracelet de force)
+  - name: TX_5a82
+    index: 0x82
+    text: |-
+      \col(1)Brasia\col(0): C'est...
+      la mer?! Au
+      soleil couchant!
+      Qui bouge, qui
+      ne tient pas en
+      place!\stop
+      Une épée en
+      forme de vague!
+      J'ai une idée!
+      UNE IDÉE!\stop
+      Tiens, mon
+      \col(1)Bracelet de
+      force\col(0). Je n'en
+      ai plus besoin:
+      j'ai une idée!
+
+  - name: TX_5a83
+    index: 0x83
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Une vague! Bong!
+      Une autre vague!
+      Aucune pareille!
+
+  # Pinceau, le peintre (1:19, dans le Réel ; $15) : avant / après la Forge Endormie
+  - name: TX_5a84
+    index: 0x84
+    text: |-
+      \col(1)Pinceau\col(0): Le
+      volcan. Encore
+      le volcan.\stop
+      Et mes couleurs
+      ont séché! Plus
+      de jaune, plus
+      d'orange, plus
+      de rouge.\stop
+      Le jaune: le
+      soufre de la
+      source chaude.\stop
+      L'orange: les
+      braises de la
+      forge de Brasia.\stop
+      Le rouge: la
+      lave, près du
+      belvédère.\stop
+      Mais la lave,
+      ça brûle...
+      Il faudrait la
+      rêver froide.
+
+  - name: TX_5a85
+    index: 0x85
+    text: |-
+      \col(1)Pinceau\col(0): Je
+      peins la mer,
+      la lagune, une
+      mouette...\stop
+      Elle te
+      ressemble, ta
+      mouette!
+
+  # Pinceau dans le Songe (0:19 ; $16) : il voit la mer, et peint ; il donne le tableau
+  - name: TX_5a86
+    index: 0x86
+    text: |-
+      \col(1)Pinceau\col(0): La
+      mer! Je la vois!
+      Et le soleil qui
+      s'y couche!\stop
+      Ton jaune, ton
+      orange, ton
+      rouge... Vite,
+      vite... Voilà!\stop
+      Prends ce
+      tableau. Montre-
+      le à quelqu'un
+      qui en a besoin.
+
+  - name: TX_5a87
+    index: 0x87
+    text: |-
+      \col(1)Pinceau\col(0): Je
+      peins encore la
+      mer. Et le ciel.
+      Et toi!
+
+  # Un musicien des Cuivres, la fanfare goron (1:2a ; $17)
+  - name: TX_5a88
+    index: 0x88
+    text: |-
+      \col(1)Les Cuivres\col(0):
+      Pouet. Pouet.
+      Pouet.\stop
+      On joue la même
+      note depuis cent
+      ans. Elle est
+      jolie, non?
+
+  - name: TX_5a89
+    index: 0x89
+    text: |-
+      \col(1)Les Cuivres\col(0):
+      Pouet-tagada-
+      pouet! On a
+      trouvé une
+      deuxième note!
+
+  # Le marchand de copies (1:3a ; $18)
+  - name: TX_5a8a
+    index: 0x8a
+    text: |-
+      \col(1)Le marchand\col(0):
+      Des copies! Des
+      copies de
+      copies!\stop
+      Un quart de
+      cœur? Tout
+      neuf! Enfin...
+      un dessin de
+      quart de cœur.
+
+  - name: TX_5a8b
+    index: 0x8b
+    text: |-
+      \col(1)Le marchand\col(0):
+      Plus personne
+      n'achète mes
+      copies...\stop
+      Tant mieux!
+      J'en ai marre
+      de recopier.
+
+  # Fin du chapitre 4 : le village goron (1:2a), l'essence de la Forge Endormie
+  - name: TX_5a8c
+    index: 0x8c
+    text: |-
+      \col(1)Marine\col(0): Écoute!
+      Ça ne cogne plus
+      pareil. Bong!
+      Bing! Badaboum!\stop
+      Et la fumée
+      grise est
+      partie!\stop
+      Le volcan s'est
+      réveillé... mais
+      en douceur.
+
+  - name: TX_5a8d
+    index: 0x8d
+    text: |-
+      \col(1)Brasia\col(0): Une
+      épée-vague! Une
+      épée-nuage! Une
+      épée-mouette!\stop
+      \col(1)Les Cuivres\col(0):
+      Pouet-tagada-
+      boum-pouet!\stop
+      \col(1)Marine\col(0): Une
+      épée-mouette?
+      Ça me plaît!
+
+  - name: TX_5a8e
+    index: 0x8e
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent a
+      tourné.\stop
+      Il sent la
+      cloche, le
+      vieux papier...\stop
+      Une île, à
+      l'ouest, où tout
+      se répète deux
+      fois. Deux fois.
+
+  # Chapitre 5 : l'île des Échos (1:40-74)
+  # En arrivant au ponton (1:70), la première fois
+  - name: TX_5a90
+    index: 0x90
+    text: |-
+      \col(1)Marine\col(0): ...C'est
+      tout gris, ici.\stop
+      Tu entends? Les
+      cloches. Le vent
+      les fait sonner
+      toutes seules.\stop
+      On dirait que
+      l'île entière
+      se souvient de
+      quelqu'un.
+
+  # Le cimetière de l'est, devant la tombe fleurie, la première fois
+  - name: TX_5a91
+    index: 0x91
+    text: |-
+      \col(1)Marine\col(0): Une
+      tombe avec des
+      fleurs fraîches.\stop
+      Quelqu'un vient
+      encore lui
+      parler...
+
+  # Bêche, le fossoyeur (3:25) : il prête la Pelle
+  - name: TX_5a92
+    index: 0x92
+    text: |-
+      \col(1)Bêche\col(0): Un
+      visiteur? Ici?
+      Personne ne
+      vient plus.\stop
+      Moi, je creuse.
+      Tous les jours.
+      Pour ne pas
+      penser.\stop
+      Tiens, prends
+      ma \col(1)Pelle\col(0).
+      Déterre ce qui
+      doit l'être.
+
+  - name: TX_5a93
+    index: 0x93
+    text: |-
+      \col(1)Bêche\col(0): Ma
+      pelle te va
+      bien. Creuse
+      doucement: la
+      terre se
+      souvient.
+
+  # Noé, sur la place du silence (1:62 ; $1a) : avant / après la cathédrale
+  - name: TX_5a94
+    index: 0x94
+    text: |-
+      \col(1)Noé\col(0): Mamie
+      chantait tout le
+      temps.\stop
+      Mais je ne me
+      souviens plus
+      de sa voix.\stop
+      Même en fermant
+      les yeux.
+      Surtout en
+      fermant les
+      yeux.
+
+  - name: TX_5a95
+    index: 0x95
+    text: |-
+      \col(1)Noé\col(0): Je
+      l'entends!
+      La la laa...\stop
+      C'est sa
+      chanson. Je
+      l'avais dans la
+      tête, en fait!
+
+  # La grand-mère de Noé, dans le Songe (0:62 ; $1b) : où est la clé
+  - name: TX_5a96
+    index: 0x96
+    text: |-
+      \col(1)Mamie Rose\col(0): Oh!
+      Un petit
+      chevalier, dans
+      le rêve de mon
+      Noé!\stop
+      Le sonneur a
+      fermé la
+      cathédrale. Il
+      avait peur du
+      silence.\stop
+      Moi, j'ai
+      enterré la clé.
+      Devant la tombe
+      fleurie, au
+      cimetière de
+      l'est.\stop
+      C'est la mienne,
+      de tombe. Les
+      fleurs, c'est
+      Noé.
+
+  # Elle donne le quart de cœur (sa boîte à couture)
+  - name: TX_5a97
+    index: 0x97
+    text: |-
+      \col(1)Mamie Rose\col(0): Tu
+      as trouvé la
+      clé? Alors
+      tiens.\stop
+      Je l'avais
+      caché dans ma
+      boîte à couture.
+      Pour un jour
+      comme ça.
+
+  - name: TX_5a98
+    index: 0x98
+    text: |-
+      \col(1)Mamie Rose\col(0): Dis
+      à Noé que je
+      chante encore.
+      Il n'a qu'à
+      écouter.
+
+  # La grille de la cathédrale, sans la clé
+  - name: TX_5a99
+    index: 0x99
+    text: |-
+      La grille est
+      fermée à clé.
+      Une vieille
+      serrure,
+      rouillée.
+
+  # La veuve Marée (1:74 ; $1c)
+  - name: TX_5a9a
+    index: 0x9a
+    text: |-
+      \col(1)Marée\col(0): Mon
+      mari était
+      pêcheur. Il
+      partait avant
+      l'aube.\stop
+      Avant, je le
+      voyais en rêve.
+      Maintenant, je
+      ne rêve plus.
+
+  - name: TX_5a9b
+    index: 0x9b
+    text: |-
+      \col(1)Marée\col(0): Cette
+      nuit, il m'a
+      fait signe. De
+      loin. Il
+      souriait.\stop
+      Je crois que je
+      vais bien
+      dormir.
+
+  # Le sonneur (1:63 ; $1d)
+  - name: TX_5a9c
+    index: 0x9c
+    text: |-
+      \col(1)Le sonneur\col(0):
+      Ding! Dong!
+      Je sonne, je
+      sonne!\stop
+      Si j'arrête, il
+      n'y a plus que
+      le silence. Et
+      dans le silence,
+      on se souvient.
+
+  - name: TX_5a9d
+    index: 0x9d
+    text: |-
+      \col(1)Le sonneur\col(0):
+      Je sonne moins
+      fort, ce soir.\stop
+      Le silence, au
+      fond, ça
+      s'écoute.
+
+  # La Cathédrale des Échos : l'entrée (5:aa), la première fois
+  - name: TX_5a9e
+    index: 0x9e
+    text: |-
+      \col(1)Marine\col(0): Chut!
+      Quelqu'un veille
+      ici.\stop
+      Les Veilleurs
+      de l'Insomnis.
+      Ils ne dorment
+      jamais.\stop
+      S'ils te voient,
+      tu te réveilles
+      à l'entrée de
+      la salle.\stop
+      Passe dans leur
+      dos. Cache-toi
+      derrière les
+      statues.
+
+  # Le chœur (5:7b), la première fois : l'escalier vers le souvenir
+  - name: TX_5a9f
+    index: 0x9f
+    text: |-
+      \col(1)Marine\col(0): Cet
+      escalier...\stop
+      Ça sent le sel.
+      Et la soupe
+      chaude.\stop
+      ...Je connais
+      cette odeur.
+
+  # Tarkin, dans le souvenir (3:26, la maison de Marine à Mabe ; $20) : la scène
+  - name: TX_5aa0
+    index: 0xa0
+    text: |-
+      \col(1)Tarkin\col(0): OH!
+      LINK! Quel
+      plaisir!\stop
+      Tu as vu Marine?
+      Elle doit être
+      encore au
+      village des
+      animaux.\stop
+      Et ton bouclier,
+      celui que je
+      t'ai ramassé à
+      la mer?\stop
+      Quoi?! Tu l'as
+      reperdu?!\stop
+      T'es gonflé!
+      J'y retourne
+      pas!
+
+  - name: TX_5aa1
+    index: 0xa1
+    text: |-
+      \col(1)Marine\col(0): ...Papa.\stop
+      Il ne me voit
+      pas. Je ne suis
+      qu'une mouette,
+      ici.\stop
+      Ça ne fait
+      rien. Je vais
+      lui chanter le
+      couplet.
+
+  - name: TX_5aa2
+    index: 0xa2
+    text: |-
+      \col(1)Tarkin\col(0): Tiens!
+      Cette mouette
+      chante comme
+      ma Marine.\stop
+      "Si un jour tu
+      m'oublies,
+      écoute la mer:
+      je chante
+      encore."\stop
+      ...C'est d'elle,
+      ça. J'en suis
+      sûr.
+
+  - name: TX_5aa3
+    index: 0xa3
+    text: |-
+      \col(1)Tarkin\col(0): Marine
+      va rentrer. Elle
+      rentre toujours.
+
+  # Fin du chapitre 5 : la place du silence (1:62), les cloches chantent
+  - name: TX_5aa4
+    index: 0xa4
+    text: |-
+      \col(1)Noé\col(0): Écoutez!
+      Les cloches...
+      elles chantent!\stop
+      La la laa...
+      C'est la
+      chanson de
+      Mamie!\stop
+      \col(1)Le sonneur\col(0):
+      Je n'ai touché
+      à rien! C'est
+      le vent qui
+      sonne.
+
+  - name: TX_5aa5
+    index: 0xa5
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent a
+      tourné.\stop
+      Il monte. Tout
+      droit, vers les
+      nuages.\stop
+      Il sent la
+      plume... Une île
+      là-haut, dans
+      le ciel?
+
+  # Le Carnet des Rêves, 4 îles sauvées
+  - name: TX_5aa6
+    index: 0xa6
+    text: |-
+      \col(1)Carnet des
+      Rêves\col(0)\stop
+      \col(1)Brume\col(0): la
+      dame dort, le
+      vieux ne compte
+      plus. Rendus!\stop
+      \col(1)Grelot\col(0): Lila
+      invente des
+      chevaliers. Les
+      enfants jouent!\stop
+      \col(1)Lagune\col(0):
+      Héloïse et
+      Gaspard se
+      souviennent.
+      Mariés tous les
+      matins!\stop
+      \col(1)Braise\col(0):
+      Pinceau peint
+      la mer. Plus
+      deux épées
+      pareilles!
+
+  # Le Carnet des Rêves, 5 îles sauvées
+  - name: TX_5aa7
+    index: 0xa7
+    text: |-
+      \col(1)Carnet des
+      Rêves\col(0)\stop
+      \col(1)Brume\col(0): la
+      dame dort, le
+      vieux ne compte
+      plus. Rendus!\stop
+      \col(1)Grelot\col(0): Lila
+      invente des
+      chevaliers. Les
+      enfants jouent!\stop
+      \col(1)Lagune\col(0):
+      Héloïse et
+      Gaspard se
+      souviennent.
+      Mariés tous les
+      matins!\stop
+      \col(1)Braise\col(0):
+      Pinceau peint
+      la mer. Plus
+      deux épées
+      pareilles!\stop
+      \col(1)Échos\col(0): Noé
+      entend chanter
+      sa Mamie. Marée
+      rêve encore.
+
+  # Bulle (3:24), après le Récif : sa palme carbone
+  # (c'était une planche de surf)
+  - name: TX_5adf
+    index: 0xdf
+    text: |-
+      \col(1)Bulle\col(0): Tu as
+      fait taire la
+      Murène!\stop
+      Tiens: ma palme
+      carbone. Avec
+      ça, tu vas
+      bombarder sur
+      l'eau!
+
+  - name: TX_5ae0
+    index: 0xe0
+    text: |-
+      La \col(1)palme
+      carbone\col(0)!\stop
+      Sur l'eau, tu
+      files deux fois
+      plus vite!
+
+  # Chapitre 6 : le Nid des Vents (1:45-78)
+  # En arrivant au courant ascendant (1:75), la première fois
+  - name: TX_5ae1
+    index: 0xe1
+    text: |-
+      \col(1)Bulle\col(0): Salut
+      \Link! Tu veux
+      faire partie de
+      la Bubulle Team?\stop
+      Alors plonge
+      dans mon bassin:
+      il mène à la
+      Fosse.\stop
+      Il te faudra
+      beaucoup de
+      force pour aller
+      tout en bas!\stop
+      Sous l'eau, tes
+      cœurs sont ton
+      souffle: ils se
+      vident!\stop
+      Chaque couplet
+      de Marine te
+      donne le cran
+      d'un mètre de
+      plus.\stop
+      Au fond, à 7 m,
+      une épée dort
+      dans le sable...\stop
+      Mais tu seras un
+      vrai Bubulle!\stop
+      On plonge?
+        \opt()Oui \opt()Non
+
+  - name: TX_5ae2
+    index: 0xe2
+    text: |-
+      Plus d'air!\stop
+      \col(1)Bulle\col(0) tire sur
+      la corde et te
+      remonte.
+
+  - name: TX_5ae3
+    index: 0xe3
+    text: |-
+      \col(1)Bulle\col(0): Quand
+      tu veux! Saute
+      dans le bassin!
+
+  - name: TX_5ae4
+    index: 0xe4
+    text: |-
+      L'épée brille
+      dans l'eau
+      sombre...\stop
+      \col(1)Bulle\col(0) tire sur
+      la corde: on
+      remonte!
+
+  - name: TX_5ae5
+    index: 0xe5
+    text: |-
+      \col(1)Marine\col(0): Nos
+      coups ne lui
+      font rien!\stop
+      Ton épée... elle
+      pue, \Link.\stop
+      Bon. Écoute.
+      Moi, à ta place,
+      je ferais
+      \col(1)Sauvegarder et
+      Quitter\col(0).\stop
+      Et on n'a jamais
+      eu cette
+      discussion!\stop
+      Va trouver la
+      \col(1)Master Sword\col(0)!
+      Le Zora en sait
+      quelque chose,
+      je pense!
+
+  - name: TX_5ae6
+    index: 0xe6
+    text: |-
+      \col(1)Bulle\col(0): On
+      replonge dans la
+      Fosse?
+        \opt()Oui \opt()Non
+
+  - name: TX_5ae7
+    index: 0xe7
+    text: |-
+      Plus bas, l'eau
+      est noire comme
+      de l'encre...\stop
+      Tout devient
+      noir...
+
+  - name: TX_5ae8
+    index: 0xe8
+    text: |-
+      \col(1)Marine\col(0):
+      J'AI TROUVÉ ÇA
+      DANS TES POCHES!\stop
+      Oh! Nos photos!\stop
+      Mais comment tu
+      fais pour porter
+      tous ces objets?
+      Tu n'as même pas
+      de sac à dos!\stop
+      ...Mais tu as
+      gardé une petite
+      place pour nos
+      photos.\stop
+      Regardons-les!
+
+  - name: TX_5ae9
+    index: 0xe9
+    text: |-
+      \col(1)Marine\col(0): Oh
+      non... Celle-là!\stop
+      On ne parle PAS
+      de celle-là.
+
+  - name: TX_5aea
+    index: 0xea
+    text: |-
+      \col(1)Marine\col(0): Papa!
+      Et Bow Wow!\stop
+      Papa en avait si
+      peur... Regarde:
+      il sourit quand
+      même!
+
+  - name: TX_5aeb
+    index: 0xeb
+    text: |-
+      \col(1)Marine\col(0): Là,
+      je te montrais
+      la mer... Tu te
+      souviens?\stop
+      ...Mais attends.\stop
+      Il n'y avait
+      personne avec
+      nous ce jour-là!\stop
+      Qui a pris cette
+      photo?!\stop
+      ...Et ces
+      mouettes, là-
+      haut...\stop
+      Elles étaient
+      déjà là.
+
+  - name: TX_5aec
+    index: 0xec
+    text: |-
+      \col(1)Marine\col(0): Link?
+      Link?!
+      LIIIIIIINK!
+
+  - name: TX_5aed
+    index: 0xed
+    text: |-
+      \col(1)Marine\col(0): Il
+      fait tout noir!\stop
+      Je peux éclairer
+      deux pas, pas un
+      de plus.\stop
+      Il y a trois
+      torches par ici.
+      Cherche-les!\stop
+      Et ces yeux...
+      Ne les regarde
+      pas.
+
+  - name: TX_5aee
+    index: 0xee
+    text: |-
+      \col(1)Marine\col(0): Bon...
+      On va voir si tu
+      te souviens de
+      tout!
+
+  - name: TX_5aef
+    index: 0xef
+    text: |-
+      \col(1)QUESTION!\col(0)\stop
+      Le village où
+      j'ai chanté, il
+      s'appelle...?\stop
+       \opt()Mabe \opt()Ukuku
+       \opt()des Animaux
+
+  - name: TX_5af4
+    index: 0xf4
+    text: |-
+      Et quand j'ai
+      chanté devant le
+      morse, il a...?\stop
+       \opt()dansé \opt()plongé
+       \opt()dormi
+
+  - name: TX_5af5
+    index: 0xf5
+    text: |-
+      Le noble qui a
+      un château sur
+      l'île, c'est...?\stop
+       \opt()Richard
+      \opt()Tarkin \opt()Kanalet
+
+  - name: TX_5af6
+    index: 0xf6
+    text: |-
+      L'animal totem
+      de Cocolint,
+      c'est le...?\stop
+       \opt()Coq Volant
+       \opt()Hibou \opt()Morse
+
+  - name: TX_5af7
+    index: 0xf7
+    text: |-
+      Et ma mère?
+      Tu sais qui
+      c'est, toi?
+       \opt()Oui... \opt()Non
+
+  - name: TX_5af8
+    index: 0xf8
+    text: |-
+      ...Moi non plus.\stop
+      Papa dit qu'elle
+      chantait face à
+      la mer, comme
+      moi...\stop
+      Et qu'un matin,
+      elle est partie
+      avec le vent.\stop
+      ...Je crois
+      que je lui
+      ressemble.
+
+  - name: TX_5af9
+    index: 0xf9
+    text: |-
+      Dernière! Papa,
+      il te fait
+      penser à qui?\stop
+       \opt()Mario \opt()Wario
+       \opt()Luigi
+
+  - name: TX_5afa
+    index: 0xfa
+    text: |-
+      Mario? C'est
+      qui, ça?\stop
+      Un plombier?!
+      Il casse des
+      briques avec
+      sa tête?!\stop
+      Papa n'a jamais
+      cassé de brique!\stop
+      ...Mais c'est
+      vrai qu'il voit
+      plein d'étoiles.
+
+  - name: TX_5afb
+    index: 0xfb
+    text: |-
+      Comment?! Son
+      frère Luigi est
+      dans les
+      montagnes?!\stop
+      Tu as même vu un
+      Kirby dans la
+      tour de
+      l'Aigle?!\stop
+      Mais de quoi tu
+      parles?!
+      Comme si ta vie
+      était un jeu!\stop
+      T'as plus de
+      vie, et tu
+      recommences?!\stop
+      Ce n'est pas ça,
+      la vie!\stop
+      Arrête de croire
+      que t'es dans un
+      jeu.\stop
+      Ne joue pas avec
+      mon cœur...\stop
+      Ça, c'est réel.
+
+  - name: TX_5afc
+    index: 0xfc
+    text: |-
+      Oui! Bravo!
+
+  - name: TX_5afd
+    index: 0xfd
+    text: |-
+      Mais non...
+      Tu as tout
+      oublié!
+
+  - name: TX_5afe
+    index: 0xfe
+    text: |-
+      \col(1)Marine\col(0): ...Bon.
+      Tu n'as rien
+      oublié.\stop
+      Alors...
+      ferme les yeux.
+
+  - name: TX_5aff
+    index: 0xff
+    text: |-
+      \col(1)*Smack!*\col(0)\stop
+      \col(1)Marine\col(0): Hihi!
+      T'as rougi!
+
+  - name: TX_5a49
+    index: 0x49
+    text: |-
+      \col(1)Marine\col(0): Hmm...
+      Tu as oublié des
+      choses.\stop
+      On recommencera!
+      Et cette fois,
+      révise!
+
+  - name: TX_5aad
+    index: 0xad
+    text: |-
+      \col(1)Marine\col(0): On
+      vole!\stop
+      ...Non: c'est
+      l'île qui vole.
+      Accroche-toi,
+      ça souffle.\stop
+      Et regarde où tu
+      marches. En bas,
+      il n'y a que des
+      nuages.
+
+  # Le pont de nuages (1:57), la première fois
+  - name: TX_5aae
+    index: 0xae
+    text: |-
+      \col(1)Marine\col(0): Il
+      manque des
+      planches...\stop
+      Tu te souviens?
+      Dans le Songe,
+      rien ne tombe.
+      Les nuages
+      tiennent,
+      là-bas.
+
+  # Le Rito égaré (1:76 ; $21) : avant / après le Nid
+  - name: TX_5aaf
+    index: 0xaf
+    text: |-
+      \col(1)Rito\col(0): Je suis
+      un Rito. Je
+      crois.\stop
+      J'ai oublié le
+      chemin de la
+      maison...\stop
+      Et comment on
+      vole. C'est
+      bête, pour un
+      oiseau.
+
+  - name: TX_5ab0
+    index: 0xb0
+    text: |-
+      \col(1)Rito\col(0): Le vent
+      chante! Je me
+      souviens!\stop
+      On ouvre les
+      bras, et on se
+      laisse porter.
+      Au revoir!
+
+  # Zéphyr (1:67 ; $22) : avant / après le Nid
+  - name: TX_5ab1
+    index: 0xb1
+    text: |-
+      \col(1)Zéphyr\col(0): Ces
+      ailes, je les ai
+      faites moi-même.\stop
+      Mais sauter...
+      Et si elles ne
+      marchaient pas?\stop
+      Je m'entraîne.
+      Je regarde en
+      bas. Beaucoup.
+
+  - name: TX_5ab2
+    index: 0xb2
+    text: |-
+      \col(1)Zéphyr\col(0): J'ai
+      sauté!\stop
+      J'ai plané
+      jusqu'aux
+      moulins! Elles
+      marchent, mes
+      ailes!
+
+  # Zéphyr dans le Songe (0:67 ; $23)
+  - name: TX_5ab3
+    index: 0xb3
+    text: |-
+      \col(1)Zéphyr\col(0): Dans
+      mes rêves, je
+      vole!\stop
+      Et les nuages
+      tiennent debout.
+      Le pont aussi:
+      on marche
+      dessus.
+
+  # Les meuniers (1:66 ; $24) : avant / après le Nid
+  - name: TX_5ab4
+    index: 0xb4
+    text: |-
+      \col(1)Meunier\col(0): Le
+      vent s'est
+      arrêté.\stop
+      Les ailes du
+      moulin dorment.
+      Et le grain
+      aussi.
+
+  - name: TX_5ab5
+    index: 0xb5
+    text: |-
+      \col(1)Meunier\col(0): Ça
+      tourne! Ça
+      chante!\stop
+      On n'avait
+      jamais moulu si
+      fin.
+
+  # Mère Plume, au Nid (1:48 ; $25) : elle donne la Plume de Roc
+  - name: TX_5ab6
+    index: 0xb6
+    text: |-
+      \col(1)Mère Plume\col(0):
+      Un petit
+      d'homme, venu
+      sans ailes
+      jusqu'à mon nid?\stop
+      Tiens. Une plume
+      de Roc: elle
+      t'apprendra à
+      sauter.
+
+  - name: TX_5ab7
+    index: 0xb7
+    text: |-
+      \col(1)Mère Plume\col(0):
+      Le Nid t'attend.
+      Saute, petit.\stop
+      Le ciel
+      rattrape ceux
+      qui sautent.
+
+  # La Spirale Céleste : l'entrée (4:3c), la première fois
+  - name: TX_5ab8
+    index: 0xb8
+    text: |-
+      \col(1)Marine\col(0): Une
+      spirale... On
+      tourne autour du
+      cœur du nid.\stop
+      Des trous
+      partout. Ne
+      regarde pas en
+      bas: saute!
+
+  # L'Ombre de Marine (4:54) : elle parle avec la voix de Marine ; Marine lui répond
+  - name: TX_5ab9
+    index: 0xb9
+    text: |-
+      \col(1)L'Ombre\col(0): Reste
+      endormi, \Link.\stop
+      Reste avec moi.
+      Ici, personne ne
+      s'en va jamais.\stop
+      \col(1)Marine\col(0): ...Non.\stop
+      Moi, je chante
+      pour qu'il se
+      réveille.
+
+  # Fin du chapitre 6 : le village des plumes (1:67), le vent revient
+  - name: TX_5aba
+    index: 0xba
+    text: |-
+      \col(1)Meunier\col(0): Ça
+      tourne! Les
+      moulins
+      tournent!\stop
+      \col(1)Zéphyr\col(0): Le vent
+      est revenu. Je
+      saute!\stop
+      ...Il plane! Il
+      plane jusqu'aux
+      moulins!\stop
+      \col(1)Rito\col(0): Merci!
+      Je rentre chez
+      moi!
+
+  - name: TX_5abb
+    index: 0xbb
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent a
+      tourné.\stop
+      Il est froid. Il
+      sent la neige...
+      et le sommeil.\stop
+      Une île où tout
+      le monde dort.
+      Sans se
+      réveiller.
+
+  # L'île du Grand Sommeil : le ponton (1:e1), en arrivant
+  - name: TX_5abc
+    index: 0xbc
+    text: |-
+      \col(1)Marine\col(0): Brrr...
+      Tout est gelé.\stop
+      Et ce silence...
+      Écoute...
+      Quelqu'un
+      ronfle.\stop
+      Toute l'île
+      dort!
+
+  # Le roi d'une nuit (1:e2) : endormi / réveillé
+  - name: TX_5abd
+    index: 0xbd
+    text: |-
+      \col(1)Dormeur\col(0): Zzz...
+      À genoux devant
+      votre roi...\stop
+      Zzz... Mon
+      palais... Zzz...
+
+  - name: TX_5abe
+    index: 0xbe
+    text: |-
+      \col(1)Le roi\col(0): Qui m'a
+      réveillé? Dans
+      mon rêve,
+      j'étais roi!\stop
+      ...Bon. Il fait
+      beau, au moins.
+
+  # Le veilleur (3:27) : le Lance-Graines
+  - name: TX_5abf
+    index: 0xbf
+    text: |-
+      \col(1)Veilleur\col(0): Un
+      visiteur!
+      Réveillé!\stop
+      Je suis le
+      veilleur: le
+      seul qui ne dort
+      pas.\stop
+      Le Givrolin
+      chante sa
+      berceuse au
+      Palais Givré.\stop
+      Elle gèle tout.
+      Et tout le monde
+      s'endort.\stop
+      Prends mon
+      Lance-Graines.
+      Moi, j'ai les
+      mains gelées.
+
+  - name: TX_5ac0
+    index: 0xc0
+    text: |-
+      \col(1)Veilleur\col(0): La
+      porte du palais
+      est
+      prise dans la
+      glace.\stop
+      Mais dans les
+      rêves, il n'y a
+      pas de glace...\stop
+      Le roi en parle
+      en dormant.
+      Va l'écouter.
+
+  # La petite sœur (3:28), la seule réveillée de sa famille
+  - name: TX_5ac1
+    index: 0xc1
+    text: |-
+      \col(1)Petite\col(0): Ma
+      famille dort
+      depuis
+      trois ans.\stop
+      Moi, je ne veux
+      pas dormir.\stop
+      Si je dors, qui
+      les réveillera?
+
+  - name: TX_5ac2
+    index: 0xc2
+    text: |-
+      \col(1)Petite\col(0): Ils sont
+      réveillés!\stop
+      Maman dit que
+      j'ai grandi.
+      Moi, je dis
+      qu'ils ont trop
+      dormi.
+
+  # La mère, le père (3:28)
+  - name: TX_5ac3
+    index: 0xc3
+    text: |-
+      \col(1)La mère\col(0): Zzz...
+      ma chérie... il
+      fait si doux
+      ici... Zzz...
+
+  - name: TX_5ac4
+    index: 0xc4
+    text: |-
+      \col(1)La mère\col(0): Trois
+      ans?! ...Viens
+      là, toi. Viens.
+
+  - name: TX_5ac5
+    index: 0xc5
+    text: |-
+      \col(1)Le père\col(0): Zzz...
+      encore cinq
+      minutes...
+      Zzz...
+
+  - name: TX_5ac6
+    index: 0xc6
+    text: |-
+      \col(1)Le père\col(0): Quelle
+      nuit! J'ai pêché
+      un poisson grand
+      comme une île.
+
+  # La chanteuse (3:29) : elle chante en dormant ; la Clochette d'Aube la réveille
+  - name: TX_5ac7
+    index: 0xc7
+    text: |-
+      (Elle chante en
+      dormant. Une
+      mélodie douce.)\stop
+      La la... laaa...
+
+  - name: TX_5ac8
+    index: 0xc8
+    text: |-
+      \col(1)Chanteuse\col(0): Ce
+      son clair... tu
+      m'as
+      réveillée!\stop
+      Merci. Tiens: je
+      le gardais pour
+      celui qui
+      viendrait.
+
+  - name: TX_5ac9
+    index: 0xc9
+    text: |-
+      \col(1)Chanteuse\col(0): Ta
+      mouette chante
+      juste. Dis-lui
+      de tenir la
+      note!
+
+  # Le roi dans le Songe (0:e2) : il est roi ; il dit où frapper
+  - name: TX_5aca
+    index: 0xca
+    text: |-
+      \col(1)Le roi\col(0):
+      Bienvenue dans
+      mon
+      royaume!\stop
+      Ici, pas de
+      glace: mon
+      palais brille!\stop
+      Tu vois le
+      cristal sur
+      l'îlot?\stop
+      Mon garde le
+      frappait de loin
+      avec des
+      graines.\stop
+      En biais, comme
+      ça! Hop!
+
+  # La porte gelée du palais (1:c2), A devant
+  - name: TX_5acb
+    index: 0xcb
+    text: |-
+      La porte est
+      prise dans une
+      glace épaisse.\stop
+      Rien n'y fait.
+
+  # Le cristal du Songe frappé (0:c2)
+  - name: TX_5acc
+    index: 0xcc
+    text: |-
+      \col(1)Marine\col(0): Le
+      cristal a
+      chanté!\stop
+      Dans le Réel,
+      quelque chose a
+      dû céder...
+
+  # Le Palais Givré (1:c2), en arrivant
+  - name: TX_5acd
+    index: 0xcd
+    text: |-
+      \col(1)Marine\col(0): Le
+      Palais Givré...
+      Sa
+      porte est gelée.\stop
+      Quelqu'un ici
+      doit savoir
+      comment entrer.
+
+  # Le Palais Givré : l'entrée (4:55), la première fois
+  - name: TX_5ace
+    index: 0xce
+    text: |-
+      \col(1)Marine\col(0): Des
+      cristaux
+      partout...\stop
+      Et le sol est
+      gelé. Attention,
+      ça glisse!
+
+  # Un garde endormi debout (le Palais Givré) : endormi / réveillé par la Clochette
+  - name: TX_5acf
+    index: 0xcf
+    text: |-
+      (Un garde dort
+      debout. Il
+      ronfle fort. Pas
+      moyen de
+      passer.)
+
+  - name: TX_5ad0
+    index: 0xd0
+    text: |-
+      \col(1)Garde\col(0): Hein?
+      C'est le matin?\stop
+      ...Pardon, je
+      dormais debout.
+      Je rentre chez
+      moi!
+
+  # Givrolin (4:64) ; Marine lui répond
+  - name: TX_5ad1
+    index: 0xd1
+    text: |-
+      \col(1)Givrolin\col(0):
+      Laissez-les
+      dormir!\stop
+      Le froid, c'est
+      doux. Le froid,
+      ça ne fait pas
+      mal.\stop
+      \col(1)Marine\col(0): Si.\stop
+      Ça fait mal
+      quand ça
+      s'arrête.
+
+  # Fin du chapitre 7 : le village gelé (1:b1), tout le monde se réveille
+  - name: TX_5ad2
+    index: 0xd2
+    text: |-
+      \col(1)Petite\col(0): Ils se
+      réveillent!\stop
+      Tout le monde se
+      réveille! Le
+      froid s'en va!\stop
+      \col(1)Le roi\col(0): Bon. Je
+      ne suis plus
+      roi. Mais j'ai
+      bien dormi.
+
+  - name: TX_5ad3
+    index: 0xd3
+    text: |-
+      \col(1)Marine\col(0): Chut...
+      le vent.\stop
+      Il ne vient de
+      nulle part. Il
+      tourne en rond.\stop
+      Là-bas, une tour
+      noire, au milieu
+      de la mer.\stop
+      Elle ne dort
+      jamais.
+
+  # L'Œil de l'Insomnis : le ponton (1:d9), en arrivant
+  - name: TX_5ad4
+    index: 0xd4
+    text: |-
+      \col(1)Marine\col(0): Une
+      tour noire...\stop
+      Et le ciel: le
+      soleil et la
+      lune, en même
+      temps.\stop
+      Ici, il ne fait
+      jamais nuit.
+
+  # La porte de la tour (1:c9) : close, A devant
+  - name: TX_5ad5
+    index: 0xd5
+    text: |-
+      Une porte noire,
+      sans poignée.\stop
+      Sept marques y
+      sont gravées.
+      On dirait des
+      notes.
+
+  # La porte de la tour s'ouvre : Marine chante les sept couplets
+  - name: TX_5ad6
+    index: 0xd6
+    text: |-
+      \col(1)Marine\col(0): Sept
+      marques... Sept
+      couplets.\stop
+      Je les ai tous.
+      Écoute.
+
+  - name: TX_5ad7
+    index: 0xd7
+    text: |-
+      \col(1)Marine\col(0): ...Elle
+      s'ouvre.\stop
+      \Link, reste
+      près de moi.
+
+  # La Tour Sans-Nuit : l'entrée (5:c0)
+  - name: TX_5ad8
+    index: 0xd8
+    text: |-
+      \col(1)Marine\col(0): Tu
+      entends? Une
+      musique...\stop
+      Presque rien.
+      Un battement.
+
+  # 1F : la Lune qui tombe (5:c1)
+  - name: TX_5ad9
+    index: 0xd9
+    text: |-
+      \col(1)Marine\col(0): Regarde
+      en haut!\stop
+      La lune... elle
+      tombe!\stop
+      Vite! Les quatre
+      feux en même
+      temps!
+
+  # 2F : Dark Link (5:c4)
+  - name: TX_5ada
+    index: 0xda
+    text: |-
+      \col(1)Marine\col(0): \Link?
+      ...Non. C'est
+      ton ombre.\stop
+      Je ne peux pas
+      t'aider, là.
+      Pas contre toi.
+
+  # 3F : Ganon (5:c7)
+  - name: TX_5adb
+    index: 0xdb
+    text: |-
+      \col(1)Marine\col(0): Ce
+      rire...\stop
+      Tu l'as déjà
+      battu, non?\stop
+      Alors pourquoi
+      il revient dans
+      tes rêves?
+
+  # 4F : le Cauchemar de Cocolint (5:ca)
+  - name: TX_5adc
+    index: 0xdc
+    text: |-
+      \col(1)Marine\col(0): Un
+      gouffre... On ne
+      voit pas l'autre
+      bord.\stop
+      Et si on tirait
+      une flamme dans
+      le noir?
+
+  # 1F : la lune s'éloigne (les quatre feux)
+  - name: TX_5add
+    index: 0xdd
+    text: |-
+      \col(1)Marine\col(0): Ouf!
+      La lune
+      remonte...\stop
+      Elle a laissé
+      tomber quelque
+      chose!
+
+
+
+
+
+
+
+
+
+
+
+# ==============================================================================
+# Textes d'Ages remplacés (même nom) : les objets qu'on trouve parlent français
+# ==============================================================================
+
+# ==============================================================================
+# La fin du jeu et l'après-jeu (le groupe 0x5a est plein)
+# ==============================================================================
+- group: 0x5b
+  data:
+  # La salle secrète (l'Easter Egg, 5:ef) : les remerciements, le music test, le sound test
+  - name: TX_5b73
+    index: 0x73
+    text: |-
+      \col(1)Merci!\col(0)\stop
+      À Soaresden: les
+      idées, les
+      tests, les fous
+      rires.\stop
+      À Drenn et aux
+      auteurs de
+      oracles-disasm.\stop
+      À Nintendo et
+      Capcom: Oracle
+      of Ages, Link's
+      Awakening.\stop
+      Clins d'oeil:
+      Konami, Pierre
+      Bachelet, Taylor
+      Davis, Euro-Mir.\stop
+      Et à toi, pour
+      avoir tout fini!
+  - name: TX_5b74
+    index: 0x74
+    text: |-
+      Musique \num1
+       \opt()+1 \opt()-1
+       \opt()Jouer \opt()Fin
+  - name: TX_5b75
+    index: 0x75
+    text: |-
+      Bruitage \num1
+       \opt()+1 \opt()-1
+       \opt()Jouer \opt()Fin
+
+  # le Coffre à Jouets (4:3b) : le cube qui roule
+  - name: TX_5b76
+    index: 0x76
+    text: |-
+      \col(1)Marine\col(0): Un
+      cube de couleur!
+      Pousse-le, il
+      roule...\stop
+      Sa case, entre
+      les 4 braseros,
+      veut du bleu sur
+      le dessus!\stop
+      Mauvaise face?
+      Fais un détour.
+
+  # la Forge (4:b2) : les dalles froides
+  - name: TX_5b77
+    index: 0x77
+    text: |-
+      \col(1)Marine\col(0): Brrr,
+      ces dalles sont
+      glacées!\stop
+      Pars de la jaune
+      et chauffe-les
+      toutes, d'un
+      seul trait!\stop
+      Raté? Sors et
+      reviens.
+
+  # la Cathédrale (5:7c) : le bouton et le diamant
+  - name: TX_5b7d
+    index: 0x7d
+    text: |-
+      \col(1)Marine\col(0): Un
+      bouton, là-bas,
+      et un diamant.\stop
+      Et si vous
+      échangiez vos
+      places? Deux
+      fois!
+
+  # Marine sur son île, tout fini (les quatre anneaux des jeux) : sa bague
+  - name: TX_5b72
+    index: 0x72
+    text: |-
+      \col(1)Marine\col(0): Tu as
+      tout fait, tout
+      vu, tout gagné.\stop
+      Tiens. C'est...
+      comme une bague
+      de fiançailles.\stop
+      Ne ris pas!
+      Garde-la sur
+      toi, toujours.
+  # L'Anneau Caméléon, dans le menu : le réglage de la couleur de la tunique
+  - name: TX_5b71
+    index: 0x71
+    text: |-
+      Haut, bas:
+      rouge, vert,
+      bleu. Gauche,
+      droite: plus ou
+      moins. A: fini!
+
+  # La fin, en haut de la Tour Sans-Nuit (code/ages/balladeFin.s) : Zelda, en rêve
+  - name: TX_5b00
+    index: 0x00
+    text: |-
+      \col(1)Zelda\col(0): \Link...?
+      C'est toi...?\stop
+      Je t'ai attendu
+      si longtemps...
+      que j'ai oublié
+      comment on dort.
+  - name: TX_5b01
+    index: 0x01
+    text: |-
+      \col(1)Marine\col(0): C'est
+      elle, hein?
+      Celle chez qui
+      tu rentrais...\stop
+      C'est elle qui
+      ne dormait plus.
+      L'Insomnis
+      mangeait son
+      inquiétude.
+  - name: TX_5b02
+    index: 0x02
+    text: |-
+      \col(1)Marine\col(0): Dors,
+      princesse. Je
+      connais une
+      chanson.\stop
+      La mienne. Avec
+      son huitième
+      couplet.
+  - name: TX_5b03
+    index: 0x03
+    text: |-
+      \col(1)Marine\col(0): "Dors,
+      petite lumière.\wait(200)
+  - name: TX_5b04
+    index: 0x04
+    text: |-
+      La \col(1)Ballade de la
+      Mouette\col(0) est
+      complète!
+  - name: TX_5b05
+    index: 0x05
+    text: |-
+      \col(1)Zelda\col(0): Merci...
+      \Link... Je vais
+      enfin...
+      dormir...
+
+  # L'épilogue, sur la plage du réveil (1:aa), et le générique
+  - name: TX_5b06
+    index: 0x06
+    text: |-
+      Cette nuit-là,
+      pour la première
+      fois, tout
+      l'archipel
+      s'endormit.\stop
+      Et au matin...
+  - name: TX_5b07
+    index: 0x07
+    text: |-
+      \col(1)Marine\col(0): \Link!
+      Regarde! Mes
+      mains... en
+      plein jour!\stop
+      La chanson
+      complète... Le
+      Poisson-Rêve a
+      tenu parole!
+  - name: TX_5b08
+    index: 0x08
+    text: |-
+      \col(1)Marine\col(0): Tu
+      sais ce que je
+      vais faire?\stop
+      D'abord, rentrer
+      voir Papa. Il
+      met toujours
+      trois assiettes!\stop
+      Tu te souviens
+      de l'îlot où je
+      me posais, quand
+      j'étais mouette?\stop
+      J'y chantais à
+      la mer, le soir.
+      C'est là que je
+      veux vivre.\stop
+      Le Nid de la
+      Mouette... et
+      Papa juste
+      en face!\stop
+      Toi, rentre voir
+      ta princesse...\stop
+      Mais pas avant
+      une partie de
+      volley!
+  - name: TX_5b09
+    index: 0x09
+    text: |2-
+       THE LEGEND OF
+           ZELDA
+       Gulls of Life
+
+  # L'île de Marine (le Nid de la Mouette), après la fin
+  - name: TX_5b10
+    index: 0x10
+    text: |-
+      \col(1)Marine\col(0): On
+      fait quoi?\stop
+      \opt()Volley \opt()Parler
+      \opt()Viens! \opt()Rien
+  - name: TX_5b11
+    index: 0x11
+    text: |-
+      \col(1)Marine\col(0): Une
+      touche chacun!
+      Deux de suite:
+      point pour
+      l'autre!\stop
+      A pour sauter.
+      Premier à 5!
+      Zelda arbitre!
+  - name: TX_5b12
+    index: 0x12
+    text: |-
+      \col(1)Marine\col(0): Tu
+      as gagné?!\stop
+      Bon... Ça mérite
+      un double bisou!
+  - name: TX_5b13
+    index: 0x13
+    text: |-
+      \col(1)Marine\col(0): Hé
+      hé! La mouette
+      gagne toujours!
+  - name: TX_5b14
+    index: 0x14
+    text: |-
+      Un coquillage...
+      Il chante,
+      tout bas.\stop
+      On dirait qu'il
+      appelle très
+      loin.\stop
+      \opt()Appeler \opt()Non
+  - name: TX_5b15
+    index: 0x15
+    text: |-
+      \col(1)Zelda\col(0): Link!
+      Je t'entends!\stop
+      Ici, tout le
+      monde dort bien,
+      maintenant.\stop
+      Reviens quand
+      tu veux. Je
+      t'attends... le
+      jour!
+  - name: TX_5b16
+    index: 0x16
+    text: |-
+      \col(1)Zelda\col(0): Link!
+      Tu es encore
+      chez Marine?\stop
+      Dis-lui merci.
+      Pour la
+      chanson.
+
+  # Le volley : le score
+  # La tour : revenu avec la Master Sword, Marine à Ganon
+  - name: TX_5b17
+    index: 0x17
+    text: |-
+      \col(1)Marine\col(0):
+      Maintenant, tu
+      n'as aucune
+      chance!
+
+  # Marine, sur son île : ce qu'elle dit
+  - name: TX_5b19
+    index: 0x19
+    text: |-
+      \col(1)Marine\col(0): Des
+      mains, \Link!
+      Je peux enfin
+      te pincer!
+  - name: TX_5b1a
+    index: 0x1a
+    text: |-
+      \col(1)Marine\col(0): Ma
+      maison ressemble
+      à celle de Mabe.
+      J'aime bien.
+  - name: TX_5b1b
+    index: 0x1b
+    text: |-
+      \col(1)Marine\col(0): Je
+      chante pour les
+      mouettes, le
+      matin. Elles
+      chantent faux.
+  - name: TX_5b1c
+    index: 0x1c
+    text: |-
+      \col(1)Marine\col(0): Tu
+      rentres quand, à
+      Hyrule? ...Non,
+      rien. Comme ça.
+
+  # Après la fin : les habitants ont compris (code/ages/balladeObjects.s, villagerFinTexts)
+  - name: TX_5b1d
+    index: 0x1d
+    text: |-
+      On a rêvé de
+      toi, cette nuit!\stop
+      Tu te battais
+      contre une
+      grosse ombre!
+  - name: TX_5b1e
+    index: 0x1e
+    text: |-
+      \col(1)Héloïse\col(0): J'ai
+      rêvé d'une fille
+      avec une lampe.\stop
+      Elle attendait
+      quelqu'un.
+      Toi, peut-être?
+  - name: TX_5b1f
+    index: 0x1f
+    text: |-
+      \col(1)Le facteur\col(0): Une
+      lettre pour toi!
+      De Hyrule!\stop
+      Elle dit juste:
+      "Le jour."
+  - name: TX_5b20
+    index: 0x20
+    text: |-
+      \col(1)Noé\col(0): Cette
+      nuit, Mamie a
+      chanté dans mon
+      rêve.\stop
+      Une chanson de
+      mouette.
+  - name: TX_5b21
+    index: 0x21
+    text: |-
+      \col(1)Marée\col(0): J'ai
+      dormi d'un
+      trait.\stop
+      Mon mari me
+      souriait, en
+      rêve.
+  - name: TX_5b22
+    index: 0x22
+    text: |-
+      Tout le monde
+      dort, la nuit,
+      maintenant!\stop
+      Même moi.
+      Surtout moi.
+  - name: TX_5b23
+    index: 0x23
+    text: |-
+      J'ai rêvé que tu
+      chassais un gros
+      monstre qui ne
+      dormait jamais!
+
+  # Marine suit Link, avec son épée (après la fin)
+  - name: TX_5b24
+    index: 0x24
+    text: |-
+      \col(1)Marine\col(0): Je
+      viens! J'ai mon
+      épée, regarde!\stop
+      Partout où tu
+      vas, je vais.
+      Même dans les
+      donjons!
+  - name: TX_5b25
+    index: 0x25
+    text: |-
+      \col(1)Marine\col(0): Ma
+      maison! Je reste
+      un peu ici.\stop
+      Reviens me
+      chercher sur la
+      plage!
+
+  # Les Songes des Héros (code/ages/balladeSonges.s) : au Nid des Vents, dans le Songe
+  - name: TX_5b26
+    index: 0x26
+    text: |-
+      \col(1)Marine\col(0): Le
+      Nid des Vents...\stop
+      Ici passent les
+      rêves de ceux
+      qui voulaient
+      voler.\stop
+      Et ceux des
+      héros d'avant
+      toi! Touche une
+      bulle, tu vas
+      voir!
+
+  # La fée qui parle tout le temps (1er rêve)
+  - name: TX_5b27
+    index: 0x27
+    text: |-
+      \col(1)Fée\col(0): Hé!
+      Ho! Écoute-moi!
+  - name: TX_5b28
+    index: 0x28
+    text: |-
+      \col(1)Fée\col(0): Regarde!
+      Regarde par là!
+  - name: TX_5b29
+    index: 0x29
+    text: |-
+      \col(1)Fée\col(0): Link!
+      Link! Tu
+      m'écoutes?
+  - name: TX_5b2a
+    index: 0x2a
+    text: |-
+      \col(1)Fée\col(0): Hé!
+      Ho! C'est par
+      là!
+  - name: TX_5b2b
+    index: 0x2b
+    text: |-
+      \col(1)Marine\col(0): Elle
+      te parlait comme
+      ça TOUT le
+      temps?!\stop
+      Moi, je parle
+      seulement quand
+      c'est utile.\stop
+      ...Enfin,
+      presque.
+
+  # Les masques (2e rêve)
+  - name: TX_5b2c
+    index: 0x2c
+    text: |-
+      \col(1)Marine\col(0): Des
+      masques! Mets-
+      les, pour voir!\stop
+      A devant un
+      masque, et les
+      trois, hein!
+  - name: TX_5b2d
+    index: 0x2d
+    text: |-
+      \col(1)Marine\col(0):
+      \col(1)SSSSPLENDIDE!\col(0)\stop
+      Tu ressembles à
+      une noix qui
+      boude!
+  - name: TX_5b2e
+    index: 0x2e
+    text: |-
+      \col(1)Marine\col(0):
+      \col(1)SSSSPLENDIDE!\col(0)\stop
+      Tu as l'air...
+      solide.\stop
+      Et un peu lourd.
+      Pardon!
+  - name: TX_5b2f
+    index: 0x2f
+    text: |-
+      \col(1)Marine\col(0):
+      \col(1)SSSSPLENDIDE!\col(0)\stop
+      Oh! Celui-là
+      te va bien! Un
+      garçon de la
+      mer...
+  - name: TX_5b30
+    index: 0x30
+    text: |-
+      \col(1)Marine\col(0): Bon,
+      rends-les! Ils
+      me font un peu
+      peur, ces
+      masques...
+
+  # Célesbourg (3e rêve) : la princesse pousse Link ; Marine le rattrape
+  - name: TX_5b31
+    index: 0x31
+    text: |-
+      \col(1)Zelda\col(0): Link!
+      Tu as toujours
+      peur du vide?\stop
+      Allez, saute!
+      Ton oiseau te
+      rattrapera!
+  - name: TX_5b32
+    index: 0x32
+    text: |-
+      \col(1)Marine\col(0): Je
+      t'ai eu! Ouf...\stop
+      Elle est folle,
+      ta princesse!\stop
+      Si tu tombes
+      encore, siffle.
+      Je viendrai.
+  - name: TX_5b33
+    index: 0x33
+    text: |-
+      Le Sifflet de
+      Marine: quand tu
+      tombes, elle te
+      rattrape!
+
+  # Bulle apprend le contre parfait (la Fosse, 3e profondeur ; code/ages/balladeObjects.s)
+  - name: TX_5b34
+    index: 0x34
+    text: |-
+      \col(1)Bulle\col(0): Tu
+      es descendu
+      loin!\stop
+      Là-dessous, on
+      apprend le
+      calme. Le vrai.\stop
+      Garde-le en
+      combat: quand un
+      ennemi frappe,
+      sors ton épée au
+      dernier moment.\stop
+      Pas avant. Pas
+      après. Juste à
+      temps: tu passes
+      à travers lui!\stop
+      Tu as appris le
+      \col(1)contre parfait\col(0)!
+
+  # Marine félicite Link après chaque boss (INTERAC_MARINE $08, code/ages/balladeMarine.s)
+  - name: TX_5b35
+    index: 0x35
+    text: |-
+      \col(1)Marine\col(0): Bien
+      joué! T'es un
+      vrai chevalier!
+  - name: TX_5b36
+    index: 0x36
+    text: |-
+      \col(1)Marine\col(0): Wouah!
+      Tu l'as cassé
+      comme un jouet!\stop
+      Lila va être
+      fière de toi!
+  - name: TX_5b37
+    index: 0x37
+    text: |-
+      \col(1)Marine\col(0): Il
+      rendait tout
+      gris...\stop
+      Regarde! Les
+      couleurs
+      reviennent!
+  - name: TX_5b38
+    index: 0x38
+    text: |-
+      \col(1)Marine\col(0): Elle
+      avait ma voix...\stop
+      Mais toi, tu as
+      reconnu la
+      vraie. Merci.
+  - name: TX_5b39
+    index: 0x39
+    text: |-
+      \col(1)Marine\col(0): Tu as
+      brisé la glace!\stop
+      Plus rien ne
+      fait peur au
+      grand Link!
+  - name: TX_5b3a
+    index: 0x3a
+    text: |-
+      \col(1)Marine\col(0): Ton
+      ombre... et tu
+      l'as battue!\stop
+      Personne ne te
+      ressemble,
+      Link.
+  - name: TX_5b3b
+    index: 0x3b
+    text: |-
+      \col(1)Marine\col(0): Ganon!
+      Tu l'as encore
+      battu!\stop
+      T'es une
+      légende, Link!
+  - name: TX_5b3c
+    index: 0x3c
+    text: |-
+      \col(1)Marine\col(0): Oh!
+      Regarde! L'épée
+      chasse le noir!\stop
+      Et plus d'yeux.
+      Bon débarras.
+  - name: TX_5b3d
+    index: 0x3d
+    text: |-
+      \col(1)Marine\col(0): Une
+      machine hantée,
+      battue!\stop
+      Un serpent
+      n'aurait pas
+      fait mieux!
+
+  # Le Mamono en Dur : gagné mais blessé ; le « perfect » (le gros lot)
+  - name: TX_5b3e
+    index: 0x3e
+    text: |-
+      Pas mal du tout!\stop
+      Mais le gros
+      lot, c'est sans
+      une égratignure!
+      Reviens quand tu
+      veux, champion.
+  - name: TX_5b3f
+    index: 0x3f
+    text: |-
+      Sans une
+      égratignure!\stop
+      Incroyable! Le
+      gros lot est
+      pour toi!
+
+  # Le 1er labyrinthe des Lynels gagné : le forain envoie Link dans le 2e
+  - name: TX_5b40
+    index: 0x40
+    text: |-
+      Pas mal, petit!\stop
+      Mais voici le
+      vrai labyrinthe:
+      ils sont plus
+      rapides!
+
+  # L'Arbre-Passage : on arrive sur l'île 1
+  - name: TX_5b41
+    index: 0x41
+    text: |2-
+           Île 1
+         Île de la
+           Brume
+
+  - name: TX_5b42
+    index: 0x42
+    text: |2-
+           Île 2
+       Hameau-Grelot
+
+  - name: TX_5b43
+    index: 0x43
+    text: |2-
+           Île 3
+         Lagune des
+          Serments
+
+  - name: TX_5b44
+    index: 0x44
+    text: |2-
+           Île 4
+        Mont-Braise
+
+  - name: TX_5b45
+    index: 0x45
+    text: |2-
+           Île 5
+       Île des Échos
+
+  - name: TX_5b46
+    index: 0x46
+    text: |2-
+           Île 6
+       Nid des Vents
+
+  - name: TX_5b47
+    index: 0x47
+    text: |2-
+           Île 7
+        Île du Grand
+          Sommeil
+
+  - name: TX_5b48
+    index: 0x48
+    text: |2-
+           Île 8
+           Œil de
+         l'Insomnis
+
+  - name: TX_5b49
+    index: 0x49
+    text: |2-
+           Île 9
+         Nid de la
+          Mouette
+
+  # Le bip des cœurs, 15 secondes sans rien faire : Marine fait un bisou (balladeMarine.kissCheck)
+  - name: TX_5b4e
+    index: 0x4e
+    text: |-
+      \col(1)Marine\col(0): C'est
+      chiant ce bruit!\stop
+      Tiens, un bisou!
+
+  # Hameau-Grelot, le Songe : Tic et Tac jouent à cache-cache (balladeObjects.twins, hiding, kite)
+  - name: TX_5b4f
+    index: 0x4f
+    text: |-
+      Tic: On joue à
+      cache-cache!\stop
+      Tac: Mais on ne
+      sait plus se
+      cacher...\stop
+      Tic: Alors on
+      reste là, les
+      yeux ouverts.\stop
+      \col(1)Marine\col(0): Dans
+      le Songe, je
+      parie qu'ils
+      oseront!\stop
+      Cinq cachettes,
+      Link. A toi de
+      jouer!
+  - name: TX_5b50
+    index: 0x50
+    text: |-
+      Tic: Dans tes
+      rêves, tu nous
+      as trouvés
+      \num1 fois
+      sur 5!\stop
+      Tic: Cherche
+      encore! On est
+      forts, hein?
+  - name: TX_5b51
+    index: 0x51
+    text: |-
+      Tic: Tu nous as
+      trouvés partout!\stop
+      Même dans le
+      château de
+      sable!\stop
+      Tiens, c'est
+      notre trésor.
+  - name: TX_5b52
+    index: 0x52
+    text: |-
+      Tic: Maintenant
+      on se cache
+      pour de vrai!\stop
+      Compte jusqu'à
+      dix... Et ne
+      triche pas!
+  - name: TX_5b53
+    index: 0x53
+    text: |-
+      Tac: On ferme
+      les yeux... mais
+      on voit quand
+      même tout le
+      monde.
+  - name: TX_5b54
+    index: 0x54
+    text: |-
+      Tac: Le
+      château de
+      sable, c'était
+      ma cachette!\stop
+      Personne ne la
+      trouvait jamais.
+  - name: TX_5b55
+    index: 0x55
+    text: |-
+      Trouvé! Zut!\stop
+      Encore \num1
+      cachettes!
+  - name: TX_5b56
+    index: 0x56
+    text: |-
+      Trouvé! C'était
+      la dernière!\stop
+      Viens nous voir
+      au terrain de
+      jeu, réveillé!
+  - name: TX_5b57
+    index: 0x57
+    text: |-
+      Un vieux cerf-
+      volant, coincé
+      dans l'arbre.\stop
+      Il ne bouge
+      plus.
+  - name: TX_5b58
+    index: 0x58
+    text: |-
+      Cerf-volant:
+      Ah! Quelqu'un
+      qui rêve!\stop
+      D'ici, je vois
+      toute l'île.\stop
+      Les jumeaux du
+      terrain de jeu
+      s'ennuient. Va
+      les voir!
+  - name: TX_5b59
+    index: 0x59
+    text: |-
+      Cerf-volant:
+      Je les vois
+      d'ici!\stop
+      Dans le bois,
+      au manège, dans
+      les toupies...\stop
+      Sous mon arbre,
+      et dans le
+      château de
+      sable!
+  - name: TX_5b5a
+    index: 0x5a
+    text: |-
+      Cerf-volant:
+      Bravo! Moi aussi
+      un jour, je
+      repartirai dans
+      le vent.
+  - name: TX_5b5b
+    index: 0x5b
+    text: |-
+      \col(1)Marine\col(0): Oh!
+      La place est un
+      jeu de l'oie
+      géant!\stop
+      Dans le Songe,
+      même les pavés
+      veulent jouer!
+  - name: TX_5b5c
+    index: 0x5c
+    text: |-
+      \col(1)Marine\col(0): Le
+      pont-levis est
+      baissé!\stop
+      Dans le Réel, il
+      n'y a que l'eau.\stop
+      Et si tu te
+      réveillais sur
+      l'îlot?
+
+  # L'Œil de l'Insomnis : les vasques du soleil et de la lune (balladeObjects.brazier, towerDoor)
+  - name: TX_5b5d
+    index: 0x5d
+    text: |-
+      Une vasque en
+      forme de soleil.
+      Elle est froide.
+  - name: TX_5b5e
+    index: 0x5e
+    text: |-
+      Le soleil brille
+      sur la paupière
+      de l'ouest!
+  - name: TX_5b5f
+    index: 0x5f
+    text: |-
+      Une vasque en
+      forme de lune.
+      Elle est froide.
+  - name: TX_5b60
+    index: 0x60
+    text: |-
+      La lune brille
+      sur la paupière
+      de l'est!
+  - name: TX_5b61
+    index: 0x61
+    text: |-
+      \col(1)Marine\col(0): Le
+      soleil et la
+      lune brillent
+      ensemble!\stop
+      L'Œil va
+      s'ouvrir. La
+      tour nous
+      attend!
+  - name: TX_5b62
+    index: 0x62
+    text: |-
+      \col(1)Marine\col(0): La
+      flamme s'éteint!\stop
+      Cette vasque
+      attend la lune.\stop
+      Une lune la
+      nuit... dans un
+      rêve, peut-être?
+  - name: TX_5b63
+    index: 0x63
+    text: |-
+      \col(1)Marine\col(0): La
+      flamme s'éteint!\stop
+      Il n'y a pas de
+      soleil dans les
+      rêves...
+  - name: TX_5b64
+    index: 0x64
+    text: |-
+      \col(1)Marine\col(0): L'Œil
+      reste fermé.\stop
+      Le soleil et la
+      lune doivent
+      briller dans le
+      ciel ensemble.\stop
+      A l'ouest, une
+      vasque de
+      soleil...\stop
+      A l'est, une
+      vasque de lune.
+
+  # Le Récif Murmurant (5:39) : les coquillages-échos, la première fois (balladeObjects.echoShells)
+  - name: TX_5b65
+    index: 0x65
+    text: |-
+      Des coquillages-
+      échos...\stop
+      Le grand chante
+      un air (A devant
+      lui).\stop
+      Les petits le
+      répètent, dans
+      le même ordre.
+
+  # Pinceau (1:19, $15) : la couleur qui manque (balladeObjects.painter), puis les trois
+  - name: TX_5b66
+    index: 0x66
+    text: |-
+      \col(1)Pinceau\col(0): Il
+      me manque le
+      jaune: le soufre
+      de la source
+      chaude, à l'est.
+
+  - name: TX_5b67
+    index: 0x67
+    text: |-
+      \col(1)Pinceau\col(0): Il
+      me manque
+      l'orange: les
+      braises de la
+      forge de Brasia,
+      au village.
+
+  - name: TX_5b68
+    index: 0x68
+    text: |-
+      \col(1)Pinceau\col(0): Il
+      me manque le
+      rouge: la lave
+      du belvédère.\stop
+      Elle brûle! Il
+      faudrait la
+      rêver froide...
+
+  - name: TX_5b69
+    index: 0x69
+    text: |-
+      \col(1)Pinceau\col(0): Du
+      jaune, de
+      l'orange, du
+      rouge! Merci!\stop
+      Mais je ne vois
+      toujours que le
+      volcan...\stop
+      Si je pouvais
+      rêver de la
+      mer, juste une
+      fois...
+
+  # Pinceau dans le Songe (0:19, $16), sans les trois couleurs
+  - name: TX_5b6a
+    index: 0x6a
+    text: |-
+      \col(1)Pinceau\col(0): La
+      mer! Je la vois!
+      Les yeux fermés,
+      je la vois!\stop
+      Mais ma palette
+      est vide... Il
+      me faut les
+      couleurs du
+      volcan.
+
+  # Le cristal de soufre ($45, la source chaude 1:1b) : le jaune
+  - name: TX_5b6b
+    index: 0x6b
+    text: |-
+      Un cristal de
+      \col(1)soufre\col(0)! Il
+      sent l'œuf
+      pourri...\stop
+      Du jaune pour
+      Pinceau!
+
+  # Le foyer de la forge ($46, le village 1:2a) : A devant ; le Boomerang rapporte une braise ; après
+  - name: TX_5b6c
+    index: 0x6c
+    text: |-
+      Les braises de
+      la forge de
+      Brasia. Trop
+      chaudes pour
+      tes mains!\stop
+      Il faudrait les
+      attraper de
+      loin...
+
+  - name: TX_5b6d
+    index: 0x6d
+    text: |-
+      Le \col(1)Boomerang\col(0)
+      rapporte une
+      braise! De
+      l'orange pour
+      Pinceau!
+
+  # La pierre de lave ($47, l'îlot de la coulée, 1:2c) : le rouge
+  - name: TX_5b6e
+    index: 0x6e
+    text: |-
+      Une \col(1)pierre de
+      lave\col(0), encore
+      rouge!\stop
+      Du rouge pour
+      Pinceau!
+
+  - name: TX_5b6f
+    index: 0x6f
+    text: |-
+      Les braises de
+      Brasia
+      rougeoient.
+
+  # Pinceau (1:19), le tableau donné, avant la Forge Endormie
+  - name: TX_5b70
+    index: 0x70
+    text: |-
+      \col(1)Pinceau\col(0): Mon
+      coucher de
+      soleil sur la
+      mer... Tu l'as
+      montré à
+      quelqu'un?
+
+
+# Les anneaux de Gulls of Life (code/treasureAndDrops.s balladeGiveRing)
+
+  # La progression vers le 100 % (le menu, 3e page, B ; balladeTracker.s) : les nombres en \call
+  - name: TX_5b78
+    index: 0x78
+    text: |-
+      \col(1)Marine\col(0): On en est
+      à \call($ff) pour cent!\stop
+      Couplets: \call($fe)/8
+      Cœurs: \call($fd)/11
+      Quarts: \call($fc)/4
+  - name: TX_5b79
+    index: 0x79
+    text: |-
+      Objets: \call($ff)/18
+      Anneaux: \call($fe)/5
+      Coffres: \call($fd)/\call($fc)
+  # Après le chapitre 5 : Marine veut revenir à l'auberge (les photos ; balladeMarine.photosHint)
+  - name: TX_5b7a
+    index: 0x7a
+    text: |-
+      \col(1)Marine\col(0): Link...
+      on peut revenir
+      à l'auberge?\stop
+      J'ai quelque
+      chose à te
+      dire...
+
+  # À l'auberge, après le chapitre 5 : Marine envoie Link dormir (balladeObjects.inviteDream)
+  - name: TX_5b7b
+    index: 0x7b
+    text: |-
+      \col(1)Marine\col(0): Link...
+      il faut que je
+      te dise un truc,
+      en face à face.\stop
+      Va dormir!
+      Dans le Songe,
+      j'ai un corps!
+
+  # L'auberge du Songe : Marine fouille les poches de Link (balladeObjects.photoScene)
+  - name: TX_5b7c
+    index: 0x7c
+    text: |-
+      \col(1)Marine\col(0): Te
+      voilà! Bouge
+      pas... Fais voir
+      tes poches!
+
+  # Les nombres, de 0 à 100 (appelés par \call : wTextSubstitutions)
+  - name: TX_5b80
+    index: 0x80
+    text: |-
+      0
+  - name: TX_5b81
+    index: 0x81
+    text: |-
+      1
+  - name: TX_5b82
+    index: 0x82
+    text: |-
+      2
+  - name: TX_5b83
+    index: 0x83
+    text: |-
+      3
+  - name: TX_5b84
+    index: 0x84
+    text: |-
+      4
+  - name: TX_5b85
+    index: 0x85
+    text: |-
+      5
+  - name: TX_5b86
+    index: 0x86
+    text: |-
+      6
+  - name: TX_5b87
+    index: 0x87
+    text: |-
+      7
+  - name: TX_5b88
+    index: 0x88
+    text: |-
+      8
+  - name: TX_5b89
+    index: 0x89
+    text: |-
+      9
+  - name: TX_5b8a
+    index: 0x8a
+    text: |-
+      10
+  - name: TX_5b8b
+    index: 0x8b
+    text: |-
+      11
+  - name: TX_5b8c
+    index: 0x8c
+    text: |-
+      12
+  - name: TX_5b8d
+    index: 0x8d
+    text: |-
+      13
+  - name: TX_5b8e
+    index: 0x8e
+    text: |-
+      14
+  - name: TX_5b8f
+    index: 0x8f
+    text: |-
+      15
+  - name: TX_5b90
+    index: 0x90
+    text: |-
+      16
+  - name: TX_5b91
+    index: 0x91
+    text: |-
+      17
+  - name: TX_5b92
+    index: 0x92
+    text: |-
+      18
+  - name: TX_5b93
+    index: 0x93
+    text: |-
+      19
+  - name: TX_5b94
+    index: 0x94
+    text: |-
+      20
+  - name: TX_5b95
+    index: 0x95
+    text: |-
+      21
+  - name: TX_5b96
+    index: 0x96
+    text: |-
+      22
+  - name: TX_5b97
+    index: 0x97
+    text: |-
+      23
+  - name: TX_5b98
+    index: 0x98
+    text: |-
+      24
+  - name: TX_5b99
+    index: 0x99
+    text: |-
+      25
+  - name: TX_5b9a
+    index: 0x9a
+    text: |-
+      26
+  - name: TX_5b9b
+    index: 0x9b
+    text: |-
+      27
+  - name: TX_5b9c
+    index: 0x9c
+    text: |-
+      28
+  - name: TX_5b9d
+    index: 0x9d
+    text: |-
+      29
+  - name: TX_5b9e
+    index: 0x9e
+    text: |-
+      30
+  - name: TX_5b9f
+    index: 0x9f
+    text: |-
+      31
+  - name: TX_5ba0
+    index: 0xa0
+    text: |-
+      32
+  - name: TX_5ba1
+    index: 0xa1
+    text: |-
+      33
+  - name: TX_5ba2
+    index: 0xa2
+    text: |-
+      34
+  - name: TX_5ba3
+    index: 0xa3
+    text: |-
+      35
+  - name: TX_5ba4
+    index: 0xa4
+    text: |-
+      36
+  - name: TX_5ba5
+    index: 0xa5
+    text: |-
+      37
+  - name: TX_5ba6
+    index: 0xa6
+    text: |-
+      38
+  - name: TX_5ba7
+    index: 0xa7
+    text: |-
+      39
+  - name: TX_5ba8
+    index: 0xa8
+    text: |-
+      40
+  - name: TX_5ba9
+    index: 0xa9
+    text: |-
+      41
+  - name: TX_5baa
+    index: 0xaa
+    text: |-
+      42
+  - name: TX_5bab
+    index: 0xab
+    text: |-
+      43
+  - name: TX_5bac
+    index: 0xac
+    text: |-
+      44
+  - name: TX_5bad
+    index: 0xad
+    text: |-
+      45
+  - name: TX_5bae
+    index: 0xae
+    text: |-
+      46
+  - name: TX_5baf
+    index: 0xaf
+    text: |-
+      47
+  - name: TX_5bb0
+    index: 0xb0
+    text: |-
+      48
+  - name: TX_5bb1
+    index: 0xb1
+    text: |-
+      49
+  - name: TX_5bb2
+    index: 0xb2
+    text: |-
+      50
+  - name: TX_5bb3
+    index: 0xb3
+    text: |-
+      51
+  - name: TX_5bb4
+    index: 0xb4
+    text: |-
+      52
+  - name: TX_5bb5
+    index: 0xb5
+    text: |-
+      53
+  - name: TX_5bb6
+    index: 0xb6
+    text: |-
+      54
+  - name: TX_5bb7
+    index: 0xb7
+    text: |-
+      55
+  - name: TX_5bb8
+    index: 0xb8
+    text: |-
+      56
+  - name: TX_5bb9
+    index: 0xb9
+    text: |-
+      57
+  - name: TX_5bba
+    index: 0xba
+    text: |-
+      58
+  - name: TX_5bbb
+    index: 0xbb
+    text: |-
+      59
+  - name: TX_5bbc
+    index: 0xbc
+    text: |-
+      60
+  - name: TX_5bbd
+    index: 0xbd
+    text: |-
+      61
+  - name: TX_5bbe
+    index: 0xbe
+    text: |-
+      62
+  - name: TX_5bbf
+    index: 0xbf
+    text: |-
+      63
+  - name: TX_5bc0
+    index: 0xc0
+    text: |-
+      64
+  - name: TX_5bc1
+    index: 0xc1
+    text: |-
+      65
+  - name: TX_5bc2
+    index: 0xc2
+    text: |-
+      66
+  - name: TX_5bc3
+    index: 0xc3
+    text: |-
+      67
+  - name: TX_5bc4
+    index: 0xc4
+    text: |-
+      68
+  - name: TX_5bc5
+    index: 0xc5
+    text: |-
+      69
+  - name: TX_5bc6
+    index: 0xc6
+    text: |-
+      70
+  - name: TX_5bc7
+    index: 0xc7
+    text: |-
+      71
+  - name: TX_5bc8
+    index: 0xc8
+    text: |-
+      72
+  - name: TX_5bc9
+    index: 0xc9
+    text: |-
+      73
+  - name: TX_5bca
+    index: 0xca
+    text: |-
+      74
+  - name: TX_5bcb
+    index: 0xcb
+    text: |-
+      75
+  - name: TX_5bcc
+    index: 0xcc
+    text: |-
+      76
+  - name: TX_5bcd
+    index: 0xcd
+    text: |-
+      77
+  - name: TX_5bce
+    index: 0xce
+    text: |-
+      78
+  - name: TX_5bcf
+    index: 0xcf
+    text: |-
+      79
+  - name: TX_5bd0
+    index: 0xd0
+    text: |-
+      80
+  - name: TX_5bd1
+    index: 0xd1
+    text: |-
+      81
+  - name: TX_5bd2
+    index: 0xd2
+    text: |-
+      82
+  - name: TX_5bd3
+    index: 0xd3
+    text: |-
+      83
+  - name: TX_5bd4
+    index: 0xd4
+    text: |-
+      84
+  - name: TX_5bd5
+    index: 0xd5
+    text: |-
+      85
+  - name: TX_5bd6
+    index: 0xd6
+    text: |-
+      86
+  - name: TX_5bd7
+    index: 0xd7
+    text: |-
+      87
+  - name: TX_5bd8
+    index: 0xd8
+    text: |-
+      88
+  - name: TX_5bd9
+    index: 0xd9
+    text: |-
+      89
+  - name: TX_5bda
+    index: 0xda
+    text: |-
+      90
+  - name: TX_5bdb
+    index: 0xdb
+    text: |-
+      91
+  - name: TX_5bdc
+    index: 0xdc
+    text: |-
+      92
+  - name: TX_5bdd
+    index: 0xdd
+    text: |-
+      93
+  - name: TX_5bde
+    index: 0xde
+    text: |-
+      94
+  - name: TX_5bdf
+    index: 0xdf
+    text: |-
+      95
+  - name: TX_5be0
+    index: 0xe0
+    text: |-
+      96
+  - name: TX_5be1
+    index: 0xe1
+    text: |-
+      97
+  - name: TX_5be2
+    index: 0xe2
+    text: |-
+      98
+  - name: TX_5be3
+    index: 0xe3
+    text: |-
+      99
+  - name: TX_5be4
+    index: 0xe4
+    text: |-
+      100
+
+  - name: TX_5be5
+    index: 0xe5
+    text: |-
+      \col(1)Bulle\col(0): Salut
+      \Link! Tu veux
+      faire partie de
+      la Bubulle Team?\stop
+      Alors plonge
+      dans mon bassin:
+      il mène à la
+      Fosse.\stop
+      Il te faudra
+      beaucoup de
+      force pour aller
+      tout en bas!\stop
+      Sous l'eau, tes
+      cœurs sont ton
+      souffle: ils se
+      vident!\stop
+      Chaque couplet
+      de Marine te
+      donne le cran
+      d'un mètre de
+      plus.\stop
+      Au fond, à 7 m,
+      une épée dort
+      dans le sable...\stop
+      Mais tu seras un
+      vrai Bubulle!\stop
+      \col(1)Marine\col(0): Et
+      à 3 m, à gauche,
+      un truc brille
+      dans un trou!\stop
+      Un quart de
+      cœur, je parie!\stop
+      \col(1)Bulle\col(0): On
+      plonge?
+        \opt()Oui \opt()Non
+
+  - name: TX_5be6
+    index: 0xe6
+    text: |-
+      \col(1)Bulle\col(0): Ahah!
+      T'es pas un vrai
+      Bubulle, t'as
+      pas de souffle!\stop
+      J'ai été obligée
+      de te sauver
+      d'une syncope!\stop
+      Attention à la
+      narcose!\stop
+      Pour descendre
+      plus bas, il te
+      faut un autre
+      couplet de
+      Marine!
+
+  - name: TX_5be7
+    index: 0xe7
+    text: |-
+      Dans la commode,
+      une robe à
+      fleurs rouges...\stop
+      Celle que Marine
+      portait à
+      Cocolint.
+
+  - name: TX_5be8
+    index: 0xe8
+    text: |-
+      Un champignon
+      séché, dans la
+      jarre...\stop
+      Tarkin en a
+      mangé un, un
+      jour: il s'est
+      changé en raton
+      laveur!
+
+  - name: TX_5be9
+    index: 0xe9
+    text: |-
+      Une caisse de
+      coquillages
+      secrets.\stop
+      Marine les a
+      tous comptés:
+      il y en a
+      cinquante!
+
+  - name: TX_5bea
+    index: 0xea
+    text: |-
+      Sur la table, un
+      œuf sculpté...\stop
+      Dedans, une
+      boîte à musique
+      joue la Ballade
+      du Poisson-Rêve.
+
+  - name: TX_5beb
+    index: 0xeb
+    text: |-
+      Ta tunique sent
+      le poisson.\stop
+      ...Ah non, c'est
+      moi. Pardon!
+
+  - name: TX_5bec
+    index: 0xec
+    text: |-
+      Si tu me laisses
+      encore dans ta
+      poche avec tes
+      bombes, je
+      démissionne!
+
+  - name: TX_5bed
+    index: 0xed
+    text: |-
+      Une mouette dans
+      la main vaut
+      mieux que deux
+      dans le ciel.\stop
+      ...Personne ne
+      dit ça? Bon.
+
+  - name: TX_5bee
+    index: 0xee
+    text: |-
+      J'ai compté: tu
+      as coupé 347
+      buissons depuis
+      ce matin.\stop
+      Les buissons te
+      détestent, Link.
+
+  - name: TX_5bef
+    index: 0xef
+    text: |-
+      Quand je serai
+      humaine pour de
+      bon, tu porteras
+      mes coquillages.\stop
+      C'est la loi.
+
+  - name: TX_5bf0
+    index: 0xf0
+    text: |-
+      Tu ronfles, tu
+      sais. Même dans
+      le Songe.
+
+  - name: TX_5bf1
+    index: 0xf1
+    text: |-
+      Une mouette qui
+      parle tout le
+      temps, un garçon
+      qui ne dit rien.\stop
+      On forme un duo
+      parfait!
+
+  - name: TX_5bf2
+    index: 0xf2
+    text: |-
+      J'ai faim. Tu
+      n'aurais pas une
+      sardine? Une
+      miette? Un rubis
+      à croquer?
+
+  - name: TX_5bf3
+    index: 0xf3
+    text: |-
+      Si tu tombes
+      encore dans un
+      trou, je ne te
+      rattrape plus.\stop
+      ...Bon, si. Mais
+      je râlerai.
+
+  - name: TX_5bf4
+    index: 0xf4
+    text: |-
+      Tarkin dirait:
+      "Encore un
+      champignon?"\stop
+      Non, Link. Pas
+      de champignon.
+
+  - name: TX_5bf5
+    index: 0xf5
+    text: |-
+      Bon, sérieux...\stop
+      Le Phare Éteint,
+      au nord: il faut
+      le rallumer.\stop
+      Le pêcheur du
+      port aurait une
+      épée à prêter...
+
+  - name: TX_5bf6
+    index: 0xf6
+    text: |-
+      Bon, sérieux...\stop
+      Le Bateau-Rondin
+      nous attend au
+      ponton!\stop
+      Hameau-Grelot:
+      les enfants n'y
+      jouent plus...
+
+  - name: TX_5bf7
+    index: 0xf7
+    text: |-
+      Bon, sérieux...\stop
+      La Lagune: ce
+      vieux couple qui
+      s'oublie chaque
+      matin...\stop
+      Et il te faudra
+      nager: les
+      Palmes de Zora!
+
+  - name: TX_5bf8
+    index: 0xf8
+    text: |-
+      Bon, sérieux...\stop
+      Mont-Braise: la
+      forgeronne a un
+      bracelet de
+      force.\stop
+      Et la Forge dort
+      dans le cratère.
+
+  - name: TX_5bf9
+    index: 0xf9
+    text: |-
+      Bon, sérieux...\stop
+      L'île des Échos:
+      le fossoyeur a
+      une pelle...\stop
+      Et la cathédrale
+      est fermée à
+      clé.
+
+  - name: TX_5bfa
+    index: 0xfa
+    text: |-
+      Bon, sérieux...\stop
+      Le vent monte,
+      quelque part...\stop
+      Je dois le lire
+      pour trouver le
+      Nid des Vents!
+
+  - name: TX_5bfb
+    index: 0xfb
+    text: |-
+      Bon, sérieux...\stop
+      Au Grand
+      Sommeil, tout le
+      monde dort.\stop
+      Une clochette
+      les réveillerait
+      peut-être...
+
+  - name: TX_5bfc
+    index: 0xfc
+    text: |-
+      Bon, sérieux...\stop
+      Sept couplets!
+      L'Œil de
+      l'Insomnis...\stop
+      Le soleil et la
+      lune ensemble:
+      le Réel et le
+      Songe!
+
+  - name: TX_5bfd
+    index: 0xfd
+    text: |-
+      Bon, sérieux...\stop
+      Viens sur mon
+      île! Le volley,
+      mes anneaux...\stop
+      Et il te manque
+      peut-être des
+      quarts de cœur!
+
+- group: 0x5c
+  data:
+  # L'après-jeu (suite) : le téléphone de Zelda, Zelda sur l'île, Tarkin le voisin
+  - name: TX_5c00
+    index: 0x00
+    text: |-
+      Un téléphone,
+      comme les
+      cabines de
+      Cocolint!\stop
+      Appeler Zelda?
+        \opt()Oui \opt()Non
+
+  - name: TX_5c01
+    index: 0x01
+    text: |-
+      \col(1)Zelda\col(0): Allo?
+      Link? Tu
+      m'appelles d'un
+      coquillage?\stop
+      ...Ah, un
+      téléphone. Bien
+      sûr.
+
+  - name: TX_5c02
+    index: 0x02
+    text: |-
+      \col(1)Zelda\col(0): Depuis
+      la berceuse de
+      Marine, je dors
+      comme un bébé!\stop
+      Merci à vous
+      deux.
+
+  - name: TX_5c03
+    index: 0x03
+    text: |-
+      \col(1)Zelda\col(0): Impa
+      demande si tu
+      manges assez.\stop
+      ...Je lui ai dit
+      que oui.
+
+  - name: TX_5c04
+    index: 0x04
+    text: |-
+      \col(1)Zelda\col(0): Hyrule
+      va bien. Le
+      château est
+      calme...\stop
+      Trop calme, sans
+      toi.
+
+  - name: TX_5c05
+    index: 0x05
+    text: |-
+      \col(1)Zelda\col(0): Dis à
+      Marine que je
+      chante sa
+      chanson aux
+      oiseaux du
+      jardin.
+
+  - name: TX_5c06
+    index: 0x06
+    text: |-
+      \col(1)Zelda\col(0): Tu as
+      encore perdu ton
+      bouclier quelque
+      part? Je le
+      savais!
+
+  - name: TX_5c07
+    index: 0x07
+    text: |-
+      \col(1)Zelda\col(0): Dis...
+      je peux venir
+      vous voir sur
+      l'île?
+        \opt()Oui \opt()Non
+
+  - name: TX_5c08
+    index: 0x08
+    text: |-
+      \col(1)Zelda\col(0): J'arrive!
+      Je prends le
+      premier bateau!
+
+  - name: TX_5c09
+    index: 0x09
+    text: |-
+      \col(1)Zelda\col(0): Une
+      autre fois,
+      alors. Bisous,
+      Link!
+
+  - name: TX_5c0a
+    index: 0x0a
+    text: |-
+      \col(1)Zelda\col(0): Je suis
+      tout près,
+      Link...\stop
+      Retourne-toi!
+
+  - name: TX_5c0b
+    index: 0x0b
+    text: |-
+      \col(1)Zelda\col(0): Quelle
+      belle île!
+      Marine a de la
+      chance.
+
+  - name: TX_5c0c
+    index: 0x0c
+    text: |-
+      \col(1)Zelda\col(0): Le
+      volley? J'ai
+      gagné le tournoi
+      du château trois
+      ans de suite.
+
+  - name: TX_5c0d
+    index: 0x0d
+    text: |-
+      \col(1)Zelda\col(0): Je dors
+      enfin la nuit.\stop
+      Plus jamais
+      d'Insomnis!
+
+  - name: TX_5c0e
+    index: 0x0e
+    text: |-
+      \col(1)Zelda\col(0): Ne dis
+      pas à Impa que
+      je suis ici,
+      d'accord?
+
+  - name: TX_5c0f
+    index: 0x0f
+    text: |-
+      \col(1)Tarkin\col(0): Oh!
+      Link! Entre,
+      entre!\stop
+      Je me suis
+      installé près
+      de Marine.
+
+  - name: TX_5c10
+    index: 0x10
+    text: |-
+      \col(1)Tarkin\col(0): Ma
+      fille chante
+      tous les matins.\stop
+      Les mouettes lui
+      répondent!
+
+  - name: TX_5c11
+    index: 0x11
+    text: |-
+      \col(1)Tarkin\col(0): J'ai
+      planté des
+      champignons
+      derrière.\stop
+      ...Ne les mange
+      pas.
+
+  - name: TX_5c12
+    index: 0x12
+    text: |-
+      \col(1)Tarkin\col(0): Tu
+      sais, Link...\stop
+      Merci d'avoir
+      ramené ma
+      Marine.
+
+  - name: TX_5c13
+    index: 0x13
+    text: |-
+      \col(1)Tarkin\col(0): Le
+      raton laveur?
+      Quel raton
+      laveur?\stop
+      Je ne vois pas
+      de quoi tu
+      parles.
+
+  - name: TX_5c28
+    index: 0x28
+    text: |-
+      Ce qu'on rêve
+      fort...\wait(200)
+  - name: TX_5c29
+    index: 0x29
+    text: |-
+      ...ne se perd
+      jamais."\wait(200)
+  - name: TX_5c2a
+    index: 0x2a
+    text: |-
+      \col(1)Zelda\col(0): Et moi,
+      j'ai la mienne.\wait(200)
+  - name: TX_5c2b
+    index: 0x2b
+    text: |-
+      Leurs deux airs
+      se mêlèrent...\wait(200)
+  - name: TX_5c2c
+    index: 0x2c
+    text: |-
+      \col(1)Marine\col(0): Ma
+      voix! Mes bras!\wait(200)
+  - name: TX_5c2d
+    index: 0x2d
+    text: |-
+      Je chante avec
+      ma vraie voix!\wait(200)
+  - name: TX_5c2e
+    index: 0x2e
+    text: |-
+      Et leurs deux
+      voix s'unirent.\wait(200)
+
+  - name: TX_5c2f
+    index: 0x2f
+    text: |-
+      Dommage! Tu ne
+      joueras pas pour
+      le gros lot...\stop
+      Mais continue!
+  - name: TX_5c30
+    index: 0x30
+    text: |-
+      Hé! La partie
+      n'est pas finie!
+
+  - name: TX_5c31
+    index: 0x31
+    text: |-
+      Quoi?! Tout
+      trouvé, en
+      Difficile?!\stop
+      Le coffre à la
+      bombe, sur la
+      plage: ouvre-le!
+  - name: TX_5c32
+    index: 0x32
+    text: |-
+      Sans une
+      égratignure!\stop
+      Le coffre au
+      monstre, sur la
+      plage: ouvre-le!
+  - name: TX_5c33
+    index: 0x33
+    text: |-
+      Tous les rubis?!\stop
+      Le coffre au
+      Lynel, sur la
+      plage: ouvre-le!
+  - name: TX_5c34
+    index: 0x34
+    text: |-
+      Fermé... Gagne
+      le jeu du forain
+      en Dur d'abord!
+
+  # La Tour Sans-Nuit, Link prisonnier (code/ages/balladePrison.s)
+  - name: TX_5c35
+    index: 0x35
+    text: |-
+      \col(1)Marine\col(0):
+      \Link?! \Link!\stop
+      Lâchez-moi!
+      LÂCHEZ-MOI!\stop
+      \Link!!!
+      \Link!!!
+  - name: TX_5c36
+    index: 0x36
+    text: |-
+      Aïe... Ta tête!\stop
+      Plus d'épée,
+      plus de
+      bouclier...
+      Plus rien!\stop
+      Et Marine n'est
+      plus là.\stop
+      Il faut sortir
+      d'ici! Cette
+      statue, dans le
+      mur...
+  - name: TX_5c37
+    index: 0x37
+    text: |-
+      Hé! Le
+      prisonnier!
+      AU CACHOT!
+  - name: TX_5c38
+    index: 0x38
+    text: |-
+      Ton \col(1)bouclier\col(0)!
+      Ils l'avaient
+      rangé là.
+  - name: TX_5c39
+    index: 0x39
+    text: |-
+      Ta sacoche et
+      le \col(1)Lance-
+      Graines\col(0)!
+  - name: TX_5c3a
+    index: 0x3a
+    text: |-
+      Le \col(1)Boomerang-
+      Toupie\col(0), tes
+      \col(1)bombes\col(0) et la
+      \col(1)Cape de Roc\col(0)!
+  - name: TX_5c3b
+    index: 0x3b
+    text: |-
+      La \col(1)Canne\col(0), le
+      \col(1)Grappin\col(0), le
+      \col(1)Bracelet\col(0), la
+      \col(1)Pelle\col(0) et la
+      \col(1)Lanterne\col(0)!
+  - name: TX_5c3c
+    index: 0x3c
+    text: |-
+      La \col(1)Clochette
+      d'Aube\col(0)...
+      Tout le reste!
+  - name: TX_5c3d
+    index: 0x3d
+    text: |-
+      Ton \col(1)épée\col(0)!
+      Tu as tout
+      retrouvé!\stop
+      Marine est
+      là-haut...
+  - name: TX_5c3e
+    index: 0x3e
+    text: |-
+      \col(1)Marine\col(0):
+      \Link! Je suis
+      là, dans la
+      cage!\stop
+      C'est ton
+      reflet... Dark
+      Link!\stop
+      Tu peux le
+      battre! VAS-Y!
+  - name: TX_5c3f
+    index: 0x3f
+    text: |-
+      \col(1)Marine\col(0):
+      \Link! Tu l'as
+      eu!\stop
+      J'ai cru que je
+      ne te reverrais
+      jamais...\stop
+      Allez, on monte!
+      L'Insomnis est
+      tout en haut!
+
+  # Le boss du Terrier en rythme (balladeTerrier.rex) : la machine se met à danser
+  - name: TX_5c40
+    index: 0x40
+    text: |-
+      \col(1)Marine\col(0): Elle
+      danse?!\stop
+      Suis les flèches
+      avec la croix,\stop
+      pile quand elles
+      touchent les
+      grises!
+  # Chaque manche (une bulle qui se ferme seule)
+  - name: TX_5c41
+    index: 0x41
+    text: |-
+      Manche 1 sur 5:
+      \col(1)Berceuse Zelda\col(0)!\wait(120)
+  - name: TX_5c42
+    index: 0x42
+    text: |-
+      Manche 2 sur 5:
+      \col(1)Ballade Déesse\col(0)!\wait(120)
+  - name: TX_5c43
+    index: 0x43
+    text: |-
+      Manche 3 sur 5:
+      \col(1)Chant Tempêtes\col(0)!\wait(120)
+  - name: TX_5c44
+    index: 0x44
+    text: |-
+      Manche 4 sur 5:
+      \col(1)Vallée Gerudo\col(0)!\wait(120)
+  - name: TX_5c45
+    index: 0x45
+    text: |-
+      Dernière manche:
+      \col(1)Château Lorule\col(0)!\wait(120)
+  # Une manche gagnée, une manche ratée
+  - name: TX_5c46
+    index: 0x46
+    text: |-
+      \col(1)Marine\col(0): Ça
+      lui fait mal!\wait(120)
+  - name: TX_5c47
+    index: 0x47
+    text: |-
+      \col(1)Marine\col(0): Raté!
+      On recommence!\wait(120)
+  # Le boss de fin en rythme (balladeRhythm) : TX_5c4b au premier tour raté, elle
+  # chante la phrase et les notes apparaissent ; TX_5c49 à Link ; TX_5c4a et TX_5c48 les fois suivantes
+  - name: TX_5c48
+    index: 0x48
+    text: |-
+      Raté! Écoute, je
+      te la chante...\wait(120)
+  - name: TX_5c49
+    index: 0x49
+    text: |-
+      À toi! Frappe
+      quand une rouge
+      touche la bleue!\wait(100)
+  - name: TX_5c4a
+    index: 0x4a
+    text: |-
+      Presque! Encore
+      une fois!\wait(90)
+  - name: TX_5c4b
+    index: 0x4b
+    text: |-
+      \col(1)Marine\col(0): Non
+      non non!\stop
+      Tu n'as pas du
+      tout le rythme
+      dans la peau!\stop
+      Fais un effort!
+      Un coup à la
+      fois!
+  # Zelda en visite, la musique, puis la salle secrète (elle ne parle ni de la bague ni du miroir) :
+  # TX_5c4d tant que Link n'y est pas entré, TX_5c4e après
+  - name: TX_5c4c
+    index: 0x4c
+    text: |-
+      \col(1)Zelda\col(0): J'ai
+      apporté de la
+      musique, et des
+      picross!\stop
+      On fait quoi?\stop
+      \opt()Musique \opt()Picross
+      \opt()Tuto   \opt()Non
+  - name: TX_5c4d
+    index: 0x4d
+    text: |-
+      \col(1)Zelda\col(0): Il
+      reste une salle
+      cachée, non?
+  - name: TX_5c4e
+    index: 0x4e
+    text: |-
+      \col(1)Zelda\col(0): Tu
+      l'as trouvée, la
+      salle cachée!\stop
+      J'en étais sûre!
+  # Marine, sur son île, « Parler », tant qu'on n'est pas passé de l'autre côté du miroir
+  - name: TX_5c4f
+    index: 0x4f
+    text: |-
+      \col(1)Marine\col(0): J'ai ouï
+      dire que ce jeu
+      n'est pas fini...\stop
+      Le développeur
+      n'est que le
+      reflet de
+      lui-même, tant
+      que tu ne l'as
+      pas trouvé.\stop
+      Moi, je suis au
+      courant... Mais
+      toi, tu n'es pas
+      moi! Hi hi!
+  # Le volley (TX_5b11), tant que Zelda n'est pas invitée : pas d'arbitre
+  - name: TX_5c50
+    index: 0x50
+    text: |-
+      \col(1)Marine\col(0): Une
+      touche chacun!
+      Deux de suite:
+      point pour
+      l'autre!\stop
+      A pour sauter.
+      Premier à 5!
+      Sans arbitre...
+  # Le volley : Marine marque un point, elle se moque (deux par point, au hasard)
+  - name: TX_5c51
+    index: 0x51
+    text: |-
+      \col(1)Marine\col(0): Hi hi!
+      Trop lent!
+  - name: TX_5c52
+    index: 0x52
+    text: |-
+      \col(1)Marine\col(0): Tu
+      dors, Link?
+  - name: TX_5c53
+    index: 0x53
+    text: |-
+      \col(1)Marine\col(0): Le
+      ballon, c'est le
+      truc rond, hein!
+  - name: TX_5c54
+    index: 0x54
+    text: |-
+      \col(1)Marine\col(0): Tu
+      creuses le sable
+      ou tu joues?
+  - name: TX_5c55
+    index: 0x55
+    text: |-
+      \col(1)Marine\col(0): C'est
+      l'épée qui te
+      manque?
+  - name: TX_5c56
+    index: 0x56
+    text: |-
+      \col(1)Marine\col(0): Même
+      une mouette fait
+      mieux que toi!
+  - name: TX_5c57
+    index: 0x57
+    text: |-
+      \col(1)Marine\col(0): Encore
+      un et je gagne!
+      Tu pleures?
+  - name: TX_5c58
+    index: 0x58
+    text: |-
+      \col(1)Marine\col(0): Et
+      c'est ça, le
+      héros?
+  # La leçon de picross (code/ages/balladePicross.s ; tools/make_lecon.py STEPS), étape par étape : 5c59,
+  # 5c8d à 5c92 ; les erreurs : 5c93 à 5c95
+  - name: TX_5c59
+    index: 0x59
+    text: |-
+      Un picross, c'est
+      un dessin caché.\stop
+      Chaque chiffre:
+      des cases noires
+      à la suite.\stop
+      Il y a toujours
+      un trou entre
+      deux chiffres.
+  - name: TX_5c5a
+    index: 0x5a
+    text: |-
+      \col(1)Zelda\col(0): 20
+      sur 20! Et moi
+      qui les croyais
+      difficiles...\stop
+      Tu caches bien
+      ton jeu, \Link!
+  # Zelda présente son carnet de picross, tant qu'on n'a fini aucune grille ; puis TX_5c4c
+  - name: TX_5c5f
+    index: 0x5f
+    text: |-
+      \col(1)Zelda\col(0): Tu
+      sais, je suis
+      l'Oracle de la
+      Sagesse.\stop
+      Du coup, j'ai un
+      cerveau, moi!\stop
+      Et comme je suis
+      en vacances ici,
+      j'ai apporté mon
+      carnet de
+      picross!\stop
+      Tu m'aides à les
+      faire? J'ai de
+      la musique,
+      aussi.\stop
+      On fait quoi?\stop
+      \opt()Musique \opt()Picross
+      \opt()Tuto   \opt()Non
+  # La salle secrète (5:ef), la veillée sur la plage (code/ages/balladeFoule.s) : l'acclamation, la
+  # question de Marine, Zelda, Tarkin, la foule dans l'ordre de tools/make_foule.py CELLS (5c60-5c70) ; le
+  # dernier mot (5c72-73) ; l'histoire (5c75-5c82) ; « Non » (5c83-5c8a) ; « Oui » (5c8b-5c8c)
+  - name: TX_5c5b
+    index: 0x5b
+    text: |-
+      \col(1)Tout le monde\col(0):
+      BRAVO! 100 %!\stop
+      Tu as tout
+      trouvé, \Link!
+      Soaresden est
+      fier de toi!
+  - name: TX_5c5c
+    index: 0x5c
+    text: |-
+      \col(1)Marine\col(0): Comme tu
+      as ma bague...\stop
+      Ça veut dire
+      que...\stop
+      Tu sais... \heart?
+      \opt()Oui \opt()Non
+  - name: TX_5c5d
+    index: 0x5d
+    text: |-
+      \col(1)Zelda\col(0): Il avait
+      plein d'idées.
+      Et tu les as
+      toutes trouvées.\stop
+      Toutes! ...Moi,
+      j'aurais fait
+      plus vite.
+  - name: TX_5c5e
+    index: 0x5e
+    text: |-
+      \col(1)Tarkin\col(0): Moi, je
+      n'ai pas pleuré.\stop
+      C'étaient les
+      oignons.
+  - name: TX_5c60
+    index: 0x60
+    text: |-
+      Une veillée,
+      c'est fait pour
+      s'endormir.\stop
+      Mais ce soir,
+      personne n'a
+      sommeil!
+  - name: TX_5c61
+    index: 0x61
+    text: |-
+      \col(1)Pinceau\col(0): J'ai
+      peint le soleil,
+      la mer, le
+      ciel...\stop
+      Quel beau
+      dessein!
+      Dessein...
+      dessin! Tu l'as?
+  - name: TX_5c62
+    index: 0x62
+    text: |-
+      \col(1)Noé\col(0): Moi aussi,
+      je tape sur tous
+      les murs!\stop
+      Papa dit
+      d'arrêter.
+  - name: TX_5c63
+    index: 0x63
+    text: |-
+      \col(1)Mme Bonnet\col(0):
+      Cette histoire,
+      je la raconte le
+      soir, aux
+      petits.\stop
+      Après, ils ne
+      veulent plus
+      dormir.
+  - name: TX_5c64
+    index: 0x64
+    text: |-
+      \col(1)Gaspard\col(0): Garder
+      une histoire
+      dans son coeur,
+      si longtemps...\stop
+      Je sais ce que
+      c'est.
+  - name: TX_5c65
+    index: 0x65
+    text: |-
+      Une histoire
+      comme ça, ça ne
+      se vend pas.\stop
+      Ça se partage!
+      ...Je dis ça, je
+      suis marchand.
+  - name: TX_5c66
+    index: 0x66
+    text: |-
+      \col(1)Lila\col(0): Finir ce
+      qu'on a
+      commencé, c'est
+      dur!\stop
+      Sire Bouchon dit
+      que tu es un
+      vrai chevalier.
+  - name: TX_5c67
+    index: 0x67
+    text: |-
+      \col(1)Héloïse\col(0): Cette
+      fois, l'île ne
+      va pas
+      disparaître.\stop
+      On reste encore
+      un peu, dis?
+  - name: TX_5c68
+    index: 0x68
+    text: |-
+      \col(1)Bulle\col(0): Une île
+      entière, partie
+      dans l'écume...\stop
+      J'en ai les yeux
+      tout mouillés.
+      Glou!
+  - name: TX_5c69
+    index: 0x69
+    text: |-
+      \col(1)Le facteur\col(0): Une
+      lettre de
+      Soaresden!\stop
+      "Merci."\stop
+      C'est tout. Et
+      c'est signé avec
+      un coeur.
+  - name: TX_5c6a
+    index: 0x6a
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Avant, il avait
+      l'idée, mais pas
+      le marteau!\stop
+      Alors, une fois
+      le marteau
+      trouvé... Bong!
+  - name: TX_5c6b
+    index: 0x6b
+    text: |-
+      \col(1)Bêche\col(0): Il avait
+      enterré des
+      idées partout.\stop
+      Tu les as toutes
+      déterrées. Beau
+      travail.
+  - name: TX_5c6c
+    index: 0x6c
+    text: |-
+      \col(1)Le sonneur\col(0):
+      Ding! Dong!
+      Alors, les
+      musiques, ça t'a
+      plu?\stop
+      Moi, je n'ai que
+      deux notes.
+  - name: TX_5c6d
+    index: 0x6d
+    text: |-
+      \col(1)Le roi\col(0):
+      Soaresden est
+      fier de toi.\stop
+      C'est un décret
+      royal!
+  - name: TX_5c6e
+    index: 0x6e
+    text: |-
+      \col(1)Tic\col(0): Tu as tout
+      trouvé... sauf
+      Tac! Il est
+      encore caché!
+  - name: TX_5c6f
+    index: 0x6f
+    text: |-
+      \col(1)Meunier\col(0): Son
+      histoire
+      attendait le bon
+      vent.\stop
+      Et voilà! Ça
+      tourne!
+  - name: TX_5c70
+    index: 0x70
+    text: |-
+      \col(1)Fée\col(0): Hé! Ho!
+      Écoute-moi!\stop
+      ...Merci d'avoir
+      joué. C'est
+      tout!
+  - name: TX_5c72
+    index: 0x72
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Voilà.
+      Cette fois, il
+      n'y a plus rien
+      à voir. Promis!\stop
+      Fais le tour du
+      feu, et puis
+      viens me parler,
+      \Link.\stop
+      J'ai une
+      question à te
+      poser.
+  - name: TX_5c73
+    index: 0x73
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Voilà.
+      Cette fois, il
+      n'y a plus rien
+      à voir. Promis!\stop
+      \col(1)Zelda\col(0): Et mes
+      picross, alors?!
+      Il t'en reste
+      \num1 à finir!\stop
+      \col(1)Marine\col(0): ...Et
+      viens me parler,
+      \Link. J'ai une
+      question.
+  - name: TX_5c74
+    index: 0x74
+    text: |-
+      \col(1)Zelda\col(0): Il avait
+      plein d'idées.
+      Et tu les as
+      toutes trouvées.\stop
+      Enfin, presque.
+      Il te reste
+      \num1 picross.
+      Je compte, moi!
+  - name: TX_5c75
+    index: 0x75
+    text: |-
+      \pos(2)\col(1)Marine\col(0):
+      Assieds-toi,
+      \Link. On va te
+      raconter une
+      histoire.\stop
+      Celle de
+      Soaresden.
+  - name: TX_5c76
+    index: 0x76
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): 1996. Il
+      allume sa Game
+      Boy...\stop
+      Et il se
+      réveille à
+      Cocolint. Sa
+      toute première
+      aventure!
+  - name: TX_5c77
+    index: 0x77
+    text: |-
+      \pos(2)\col(1)Tarkin\col(0): Et là,
+      au donjon du
+      Masque... Pouf!
+      Bloqué!\stop
+      Pas une heure.
+      Des SEMAINES!
+  - name: TX_5c78
+    index: 0x78
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): Le hibou
+      disait: "Regarde
+      dans les yeux du
+      masque!"\stop
+      Mais quel
+      masque?!
+  - name: TX_5c79
+    index: 0x79
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Alors il
+      a regardé la
+      carte. Et là, il
+      a compris...\stop
+      Le masque,
+      c'était le
+      donjon!
+  - name: TX_5c7a
+    index: 0x7a
+    text: |-
+      \pos(2)\col(1)Tarkin\col(0): Depuis,
+      il passe sa vie
+      à taper sur tous
+      les murs avec
+      son épée!\stop
+      Au cas où il y
+      aurait une salle
+      secrète...
+  - name: TX_5c7b
+    index: 0x7b
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): ...Et on
+      est où, là,
+      Tarkin?\stop
+      \col(1)Tarkin\col(0): ...Ah.
+      Oui. Bon.
+  - name: TX_5c7c
+    index: 0x7c
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Et puis,
+      le Poisson-Rêve
+      s'est réveillé.\stop
+      L'île a disparu.
+      Et moi avec.\stop
+      Ses premières
+      larmes sur un
+      jeu.
+  - name: TX_5c7d
+    index: 0x7d
+    text: |-
+      \pos(2)\col(1)Tarkin\col(0): Une si
+      jolie île, et
+      une fin si
+      triste...\stop
+      Quel sombre
+      dessein!
+  - name: TX_5c7e
+    index: 0x7e
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Alors il
+      a gardé une
+      histoire dans sa
+      tête, longtemps.\stop
+      Une histoire...
+      où je reviens.
+  - name: TX_5c7f
+    index: 0x7f
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): Et un
+      jour, il a eu
+      les bons outils.\stop
+      Il s'est lancé
+      un défi: la
+      finir!
+  - name: TX_5c80
+    index: 0x80
+    text: |-
+      \pos(2)\col(1)Tarkin\col(0): Donc
+      voilà!
+  - name: TX_5c81
+    index: 0x81
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): Il avait
+      plein d'idées.
+      Et toi, tu les
+      as TOUTES
+      trouvées!
+  - name: TX_5c82
+    index: 0x82
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Il
+      espère que
+      l'histoire,
+      l'humour et les
+      musiques t'ont
+      plu.\stop
+      Merci, \Link.
+  - name: TX_5c83
+    index: 0x83
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Tu
+      blagues, en
+      vrai?!\stop
+      Je suis sûre que
+      tu as sauvegardé
+      avant, pour voir
+      ma réaction!
+  - name: TX_5c84
+    index: 0x84
+    text: |-
+      \pos(2)Pour la peine,
+      je t'efface la
+      sauvegarde EN
+      ENTIER!\stop
+      Et tu
+      recommences
+      TOUT!
+  - name: TX_5c85
+    index: 0x85
+    text: |-
+      \pos(2)Sauvegarde
+      effacée à 33%...\stop
+      66%...\stop
+      99%...
+  - name: TX_5c86
+    index: 0x86
+    text: |-
+      \pos(2)\col(1)Marine\col(0): ...Moi
+      aussi, je
+      blague! Hi hi!\stop
+      Si tu voyais ta
+      tête!
+  - name: TX_5c87
+    index: 0x87
+    text: |-
+      \pos(2)\col(1)Marine\col(0): De toute
+      façon, Zelda est
+      juste là.\stop
+      Vous êtes liés,
+      tous les deux:
+      l'Oracle du
+      Courage, et
+      celle de la
+      Sagesse.
+  - name: TX_5c88
+    index: 0x88
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Sauf si
+      moi, je suis
+      l'Oracle de la
+      Volonté...\stop
+      Mais on peut pas
+      être quatre sur
+      la Triforce! Ça
+      la casserait!
+  - name: TX_5c89
+    index: 0x89
+    text: |-
+      \pos(2)\col(1)Marine\col(0): Donc on
+      peut pas être
+      ensemble. Et
+      c'est pas moi
+      qui veux pas...\stop
+      C'est Big N!
+  - name: TX_5c8a
+    index: 0x8a
+    text: |-
+      \pos(2)\col(1)Zelda\col(0):
+      ...J'entends
+      tout, vous
+      savez.
+  - name: TX_5c8b
+    index: 0x8b
+    text: |-
+      \pos(2)\col(1)Marine\col(0):
+      ...Vraiment?! \heart\stop
+      Alors viens. On
+      va regarder le
+      soleil se
+      coucher.
+  - name: TX_5c8c
+    index: 0x8c
+    text: |-
+      \pos(2)\col(1)Tout le monde\col(0):
+      Oooooh! \heart
+  - name: TX_5c8d
+    index: 0x8d
+    text: |-
+      La grille fait 7
+      de large.\stop
+      En bas: 3 et 3.
+      Donc 3 noires,
+      FORCÉMENT un
+      trou, 3 noires.\stop
+      3+1+3=7: toute
+      la rangée! Rien
+      à deviner.\stop
+      Noircis les
+      cases jaunes
+      avec A.
+  - name: TX_5c8e
+    index: 0x8e
+    text: |-
+      On part de cette
+      rangée, colonne
+      par colonne.\stop
+      La 1re: un 1. Et
+      on l'a déjà, en
+      bas. C'est
+      validé!\stop
+      Mets des petites
+      croix au-dessus,
+      avec B. Pareil à
+      droite.\stop
+      Laisse B appuyé:
+      ça va plus vite.
+  - name: TX_5c8f
+    index: 0x8f
+    text: |-
+      Colonne d'après:
+      un 2. Donc 2 à la
+      suite.\stop
+      On a celle du
+      bas. L'autre est
+      FORCÉMENT juste
+      au-dessus!
+  - name: TX_5c90
+    index: 0x90
+    text: |-
+      La 2e rangée veut
+      un 3... Et il
+      reste pile 3
+      cases!
+  - name: TX_5c91
+    index: 0x91
+    text: |-
+      Les colonnes 1 et
+      1: une noire, un
+      trou, une noire.
+      C'est validé!\stop
+      Plus qu'une case!
+      La colonne du
+      milieu veut un 2.\stop
+      Je te laisse
+      trouver.
+  - name: TX_5c92
+    index: 0x92
+    text: |-
+      La Triforce!\stop
+      Tu vois? Jamais
+      de hasard: que
+      du cerveau.\stop
+      Et pour les
+      grandes, une
+      astuce.\stop
+      Un 8 dans une
+      rangée de 10...
+      Pousse-le à
+      gauche, puis à
+      droite.\stop
+      Les 6 du milieu
+      restent noires:
+      c'est sûr!\stop
+      Attention à tes
+      trois cœurs: une
+      case fausse, et
+      tu en perds un!\stop
+      Allez, à toi! Et
+      si tu oublies,
+      redemande-moi.
+  - name: TX_5c93
+    index: 0x93
+    text: |-
+      Hé, pas là! A,
+      sur les cases
+      jaunes.
+  - name: TX_5c94
+    index: 0x94
+    text: |-
+      Mais non! B, sur
+      les cases jaunes.
+  - name: TX_5c95
+    index: 0x95
+    text: |-
+      Non! Au milieu.
+      Et la 3e rangée a
+      déjà ses deux
+      noires.
+  - name: TX_5c96
+    index: 0x96
+    text: |-
+      Elle a ses deux
+      noires: validé!
+      Des croix dans le
+      reste, avec B.
+  - name: TX_5c97
+    index: 0x97
+    text: |-
+      Marine n'est pas
+      avec toi! Sur son
+      île, dis-lui de
+      venir.\stop
+      Elle lance les
+      bombes super
+      loin!
+  # Zelda, quand on perd un picross (trois fautes)
+  - name: TX_5c98
+    index: 0x98
+    text: |-
+      J'en attendais
+      peut-être trop
+      de toi.\stop
+      Tu es le courage,
+      pas la
+      réflexion...
+  # ... et quand les 20 sont finis : son ocarina (la vanne)
+  - name: TX_5c99
+    index: 0x99
+    text: |-
+      \col(1)Zelda\col(0): Tiens,
+      mon ocarina. Tu
+      l'as bien mérité!\stop
+      Joue ce que tu
+      veux, où tu veux!\stop
+      Ne donne pas cet
+      Ocarina à Saria!
+      Respecte-le, stp!
+
+- group: 0x30
+  data:
+  # Les cinq anneaux du jeu : leur nom, ce qu'ils font
+  - name: TX_3041
+    index: 0x41
+    text: |-
+      Anneau de Force
+  - name: TX_3081
+    index: 0x81
+    text: |-
+      Épée \up
+      Blessures \up
+  - name: TX_3044
+    index: 0x44
+    text: |-
+      Anneau d'Armure
+  - name: TX_3084
+    index: 0x84
+    text: |-
+      Blessures \down
+      Épée \down
+  - name: TX_3056
+    index: 0x56
+    text: |-
+      Anneau Tornade
+  - name: TX_3096
+    index: 0x96
+    text: |-
+      Le tourbillon
+      se charge vite
+  - name: TX_3078
+    index: 0x78
+    text: |-
+      Anneau Caméléon
+  - name: TX_30b8
+    index: 0xb8
+    text: |-
+      Ta tunique,
+      ta couleur
+  - name: TX_3073
+    index: 0x73
+    text: |-
+      Bague Easter Egg
+  - name: TX_30b3
+    index: 0xb3
+    text: |-
+      Donnée par
+      Marine.
+
+- group: 0x00
+  data:
+  # La sacoche (en anglais jusque-là)
+  - name: TX_0052
+    index: 0x52
+    text: |-
+      Ta \col(1)sacoche\col(0)
+      est pleine!
+  - name: TX_0080
+    index: 0x80
+    text: |-
+      Ta \col(1)sacoche\col(0)
+      peut porter plus
+      de \col(1)graines\col(0)!
+  # Nos anneaux (des textes d'Ages inutilisés : la boîte à anneaux, la poudre de fée...)
+  - name: TX_0057
+    index: 0x57
+    text: |-
+      L'\col(1)Anneau de
+      Force\col(0)!\stop
+      Ton épée frappe
+      plus fort, mais
+      tu prends plus
+      cher. A dans le
+      menu pour le
+      porter.
+  - name: TX_0058
+    index: 0x58
+    text: |-
+      L'\col(1)Anneau
+      d'Armure\col(0)!\stop
+      Tu prends moins
+      cher, mais ton
+      épée frappe
+      moins fort.
+  - name: TX_0059
+    index: 0x59
+    text: |-
+      L'\col(1)Anneau
+      Tornade\col(0)!\stop
+      Ton attaque
+      tourbillon se
+      charge bien plus
+      vite.
+  - name: TX_0055
+    index: 0x55
+    text: |-
+      L'\col(1)Anneau
+      Caméléon\col(0)!\stop
+      Mets-le dans le
+      menu: tu choisis
+      la couleur de ta
+      tunique!
+  - name: TX_0056
+    index: 0x56
+    text: |-
+      La \col(1)bague
+      Easter Egg\col(0)!
+  # Un anneau (il est identifié tout de suite)
+  - name: TX_0054
+    index: 0x54
+    text: |-
+      Tu as un
+      \col(1)anneau\col(0)!
+      Il est dans ta
+      boîte (menu).
+  # L'essence du 2e donjon : le deuxième couplet
+  - name: TX_000f
+    index: 0x0f
+    text: |-
+      \pos(2)\slow()Le Pantin n'a
+      plus de fils.
+      Les jouets de
+      Lila dansent!\stop
+      Tu as trouvé le
+      \col(1)deuxième couplet\col(0)
+      de la chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): Deux
+      couplets...\stop
+      Celui-là parle
+      d'une petite
+      fille qui rêve
+      d'un chevalier.\stop
+      ...Il te
+      ressemble un
+      peu, non?
+
+  - name: TX_0022
+    index: 0x22
+    text: |-
+      Le \col(1)Boomerang-
+      Toupie\col(0)! Il
+      frappe de loin
+      et revient!\stop
+      Il atteint les
+      cristaux qu'on
+      ne touche pas
+      à l'épée.
+  # La Lagune : la bouteille (objet d'échange 1, l'ancien papier à lettres d'Ages)
+  - name: TX_005b
+    index: 0x5b
+    text: |-
+      Une \col(1)bouteille
+      à la mer\col(0)!\stop
+      Dedans, une
+      vieille lettre,
+      toute roulée.
+
+  - name: TX_0031
+    index: 0x31
+    text: |-
+      Les \col(1)Palmes de
+      Zora\col(0)! Tu sais
+      nager!\stop
+      Va dans l'eau,
+      et \bbtn pour
+      plonger.
+
+  # Les Écailles de Sirène (le costume de sirène d'Ages)
+  - name: TX_0036
+    index: 0x36
+    text: |-
+      Les \col(1)Écailles de
+      Sirène\col(0)!\stop
+      Tu nages dans
+      l'eau profonde,
+      et \bbtn: tu
+      plonges!
+
+  # L'essence du 3e donjon : le troisième couplet
+  - name: TX_0010
+    index: 0x10
+    text: |-
+      \pos(2)\slow()La Murène a
+      rendu les mots
+      doux qu'elle
+      avait avalés.\stop
+      Tu as trouvé le
+      \col(1)troisième
+      couplet\col(0) de la
+      chanson de
+      Marine!
+
+
+
+  - name: TX_005a
+    index: 0x5a
+    text: |-
+      Tu as retrouvé
+      \col(1)Sire Bouchon\col(0)!\stop
+      Le chevalier de
+      bois de Lila...
+      Il a l'air de
+      s'ennuyer.
+
+  - name: TX_0067
+    index: 0x67
+    text: |-
+      Le \col(1)Sablier\col(0)!\stop
+      Retourne-le: le
+      temps s'arrête
+      un instant.\stop
+      Les coups donnés
+      pendant ce temps
+      éclatent tous à
+      la fin, de plus
+      en plus fort!
+
+  - name: TX_0072
+    index: 0x72
+    text: |-
+      L'\col(1)Ocarina de
+      Zelda\col(0)!\stop
+      Mets-le sur un
+      bouton (Start):
+      nos musiques,
+      partout!
+
+  - name: TX_004d
+    index: 0x4d
+    text: |-
+      Tu as eu dix
+      \col(1)bombes\col(0)!
+
+  - name: TX_004c
+    index: 0x4c
+    text: |-
+      Tu as eu trois
+      \col(1)cœurs\col(0)!
+  - name: TX_006d
+    index: 0x6d
+    text: |-
+      Une \col(1)fée en
+      bouteille\col(0)! Elle
+      te relèvera si
+      tu n'as plus de
+      cœurs!
+
+  # L'essence du 1er donjon devient le premier couplet de la chanson de Marine
+  - name: TX_000e
+    index: 0x0e
+    text: |-
+      \pos(2)\slow()Le Veilleur dort
+      enfin. Il rêve
+      de sa femme, qui
+      lui apporte la
+      soupe...\stop
+      Tu as trouvé le
+      \col(1)premier couplet\col(0)
+      de la chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): Tu
+      l'entends? Ce
+      n'est pas la
+      Ballade du
+      Poisson-Rêve...\stop
+      C'est la mienne.
+      Ma chanson à
+      moi!
+
+  - name: TX_0016
+    index: 0x16
+    text: |-
+      Tu as trouvé un
+      \col(1)réceptacle de
+      cœur\col(0)!
+
+  - name: TX_001a
+    index: 0x1a
+    text: |-
+      Tu as trouvé une
+      \col(1)petite clé\col(0)!\stop
+      Elle ouvre une
+      porte ou un bloc
+      verrouillé de ce
+      donjon.
+
+  - name: TX_001b
+    index: 0x1b
+    text: |-
+      Tu as trouvé la
+      \col(1)clé du boss\col(0)!
+
+  - name: TX_001c
+    index: 0x1c
+    text: |-
+      Tu as retrouvé
+      ton \col(1)épée\col(0)!\stop
+      Garde \abtn ou \bbtn
+      enfoncé pour la
+      charger, puis
+      lâche pour une
+      attaque
+      tournoyante.
+
+  - name: TX_001e
+    index: 0x1e
+    text: |-
+      Tu as trouvé la
+      \col(1)Master Sword\col(0)!\stop
+      Elle peut
+      blesser ce que
+      rien d'autre ne
+      touche.
+
+  - name: TX_0071
+    index: 0x71
+    text: |-
+      Tu as trouvé la
+      \col(1)Lanterne des
+      Songes\col(0)!\stop
+      Dans un donjon,
+      sa flamme allume
+      les torches.\stop
+      Dehors, sa
+      lumière t'ouvre
+      le chemin du
+      \col(1)Songe\col(0): le
+      monde des rêves!
+
+  # Rubis, cœurs, carte, boussole (traduits pour la démo)
+  - name: TX_0000
+    index: 0x00
+    text: |-
+      Tu as trouvé
+      \col(1)1 rubis\col(0)!\stop
+      ...
+      C'est un début.
+  - name: TX_0002
+    index: 0x02
+    text: |-
+      Tu as trouvé
+      \col(1)5 rubis\col(0)!
+  - name: TX_0003
+    index: 0x03
+    text: |-
+      Tu as trouvé
+      \col(1)10 rubis\col(0)!
+  - name: TX_0004
+    index: 0x04
+    text: |-
+      Tu as trouvé
+      \col(1)20 rubis\col(0)!
+      Pas mal!
+  - name: TX_0005
+    index: 0x05
+    text: |-
+      Tu as trouvé
+      \col(1)30 rubis\col(0)!
+      Joli!
+  - name: TX_0006
+    index: 0x06
+    text: |-
+      Tu as trouvé
+      \col(1)50 rubis\col(0)!
+      Quelle chance!
+  - name: TX_0007
+    index: 0x07
+    text: |-
+      Tu as trouvé
+      \col(1)100 rubis\col(0)!
+      Tu dois être
+      ravi!
+  - name: TX_0008
+    index: 0x08
+    text: |-
+      Tu as trouvé
+      \col(1)150 rubis\col(0)!
+      Bravo!!!
+  - name: TX_0009
+    index: 0x09
+    text: |-
+      Tu as trouvé
+      \col(1)200 rubis\col(0)!
+      Le bonheur!
+  - name: TX_0017
+    index: 0x17
+    text: |-
+      Tu as trouvé un
+      \col(1)quart de cœur\col(0)!
+      \heartpiece
+      Réunis-en quatre
+      pour gagner un
+      cœur de plus!
+  - name: TX_0018
+    index: 0x18
+    text: |-
+      C'est la \col(1)carte
+      du donjon\col(0)!
+      Appuie sur
+      \col(1)SELECT\col(0) pour la
+      voir.
+  - name: TX_0019
+    index: 0x19
+    text: |-
+      Tu as trouvé la
+      \col(1)boussole\col(0)!\stop
+      Elle montre les
+      coffres et le
+      repaire du boss.
+  - name: TX_0051
+    index: 0x51
+    text: |-
+      Tu n'as récupéré
+      qu'un cœur.
+  - name: TX_0053
+    index: 0x53
+    text: |-
+      Ta vie est
+      au maximum!
+
+  # Le Bracelet de force (Brasia)
+  - name: TX_0026
+    index: 0x26
+    text: |-
+      \pos(2)Le \col(1)Bracelet de
+      force\col(0)!\stop
+      Face à un
+      rocher, garde
+      le bouton
+      enfoncé et
+      tire: tu le
+      soulèves!
+
+  # Le tableau de la mer (Pinceau, l'objet d'échange 2 : l'ancien sac puant d'Ages)
+  - name: TX_005c
+    index: 0x5c
+    text: |-
+      Le \col(1)tableau de
+      la mer\col(0)!\stop
+      Des vagues, un
+      soleil rouge...
+      La peinture est
+      encore fraîche.
+
+  # La Canne des Songes (la canne de Somaria d'Ages)
+  - name: TX_0073
+    index: 0x73
+    text: |-
+      La \col(1)Canne des
+      Songes\col(0)!\stop
+      Elle fait
+      apparaître un
+      bloc devant toi.
+      Un seul à la
+      fois!
+
+  # L'essence du 4e donjon : le quatrième couplet
+  - name: TX_0011
+    index: 0x11
+    text: |-
+      \pos(2)\slow()La Forge s'est
+      réveillée. Plus
+      deux épées
+      pareilles!\stop
+      Tu as trouvé le
+      \col(1)quatrième
+      couplet\col(0) de la
+      chanson de
+      Marine!\stop
+      \col(1)Marine\col(0):
+      "Invente-moi un
+      chemin que
+      personne n'a
+      pris."\stop
+      ...C'est joli,
+      hein? C'est de
+      moi!
+
+  # La Pelle (Bêche)
+  - name: TX_0025
+    index: 0x25
+    text: |-
+      La \col(1)Pelle\col(0)!\stop
+      Face au sol,
+      utilise-la:
+      tu creuses!
+
+  # La clé de la cathédrale (la clé du cimetière d'Ages)
+  - name: TX_0023
+    index: 0x23
+    text: |-
+      La \col(1)clé de la
+      cathédrale\col(0)!\stop
+      Une vieille clé,
+      toute rouillée.
+
+  # L'essence du 5e donjon : le cinquième couplet
+  - name: TX_0012
+    index: 0x12
+    text: |-
+      \pos(2)\slow()Le souvenir
+      s'est refermé,
+      tout doux.\stop
+      Tu as trouvé le
+      \col(1)cinquième
+      couplet\col(0) de la
+      chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): "Si un
+      jour tu
+      m'oublies,
+      écoute la mer:
+      je chante
+      encore."\stop
+      ...Celui-là, je
+      l'ai écrit pour
+      lui.
+
+  # Le Grappin-Écho (le Switch Hook d'Ages)
+  - name: TX_0030
+    index: 0x30
+    text: |-
+      Le \col(1)Grappin-
+      Écho\col(0)!\stop
+      Vise un objet:
+      tu prends sa
+      place, et lui
+      la tienne.
+
+  # La Plume de Roc (Mère Plume)
+  - name: TX_0027
+    index: 0x27
+    text: |-
+      La \col(1)Plume de
+      Roc\col(0)!\stop
+      Appuie sur le
+      bouton: tu
+      sautes!
+
+  # L'essence du 6e donjon : le sixième couplet
+  - name: TX_0013
+    index: 0x13
+    text: |-
+      \pos(2)\slow()L'Ombre s'est
+      envolée. Le vent
+      est revenu!\stop
+      Tu as trouvé le
+      \col(1)sixième
+      couplet\col(0) de la
+      chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): "Ouvre
+      les bras: le
+      vent sait le
+      chemin."\stop
+      ...Celui-là, le
+      vent me l'a
+      soufflé.
+
+  # La Cape de Roc (la plume, niveau 2)
+  - name: TX_00_GET_ROCSCAPE
+    index: auto
+    text: |-
+      La \col(1)Cape de
+      Roc\col(0)!\stop
+      Saute, et garde
+      le bouton
+      appuyé: un
+      deuxième saut!
+
+  # Le Lance-Graines (le veilleur)
+  - name: TX_002e
+    index: 0x2e
+    text: |-
+      Le
+      \col(1)Lance-Graines\col(0)!\stop
+      Choisis tes
+      graines, tire:
+      elles
+      rebondissent sur
+      les murs.
+
+  # La Clochette d'Aube (le Palais Givré)
+  - name: TX_003b
+    index: 0x3b
+    text: |-
+      La \col(1)Clochette
+      d'Aube\col(0)!\stop
+      Son tintement
+      réveille les
+      dormeurs.
+
+  # L'essence du 7e donjon : le septième couplet
+  - name: TX_0014
+    index: 0x14
+    text: |-
+      \pos(2)\slow()Givrolin a
+      fondu. L'île se
+      réveille!\stop
+      Tu as trouvé le
+      \col(1)septième
+      couplet\col(0) de la
+      chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): "Même
+      la nuit la plus
+      longue finit
+      par un matin."
+  # L'essence de Dark Link (la Tour, 5F) : le huitième couplet
+  - name: TX_0015
+    index: 0x15
+    text: |-
+      \pos(2)\slow()Ton reflet
+      s'est effacé.\stop
+      Tu as trouvé le
+      \col(1)huitième
+      couplet\col(0) de la
+      chanson de
+      Marine!\stop
+      \col(1)Marine\col(0): "Il ne
+      manque plus que
+      la fin..."
+  - name: TX_001f
+    index: 0x1f
+    text: |-
+      Tu as eu un
+      \col(1)bouclier\col(0)!
+  - name: TX_0020
+    index: 0x20
+    text: |-
+      Tu as eu le
+      \col(1)bouclier de fer\col(0)!
+  - name: TX_0021
+    index: 0x21
+    text: |-
+      Tu as eu le
+      \col(1)bouclier miroir\col(0)!
+  - name: TX_0024
+    index: 0x24
+    text: |-
+      Tu as eu des
+      \col(1)bombes\col(0)! Elles
+      font sauter les
+      murs fissurés.
+      Pose-en une
+      avec \abtn ou \bbtn.
+  - name: TX_0029
+    index: 0x29
+    text: |-
+      Tu as eu des
+      \col(1)graines
+      odorantes\col(0)!
+      Leur odeur
+      attire les
+      monstres.
+  - name: TX_002a
+    index: 0x2a
+    text: |-
+      Tu as eu des
+      \col(1)graines
+      mystère\col(0)! Leur
+      effet est un
+      mystère...
+  - name: TX_002b
+    index: 0x2b
+    text: |-
+      Tu as eu des
+      \col(1)graines
+      Pégase\col(0)! Elles
+      te rendent vif
+      comme le vent!
+  - name: TX_002c
+    index: 0x2c
+    text: |-
+      Tu as eu des
+      \col(1)graines de
+      vent\col(0)! Leur
+      bourrasque
+      t'emporte.
+  - name: TX_002d
+    index: 0x2d
+    text: |-
+      \pos(2)Tu as eu une
+      \col(1)sacoche\col(0)! Et
+      20 \col(1)graines de
+      feu\col(0) dedans!
+  - name: TX_0049
+    index: 0x49
+    text: |-
+      Quatre \col(1)quarts
+      de cœur\col(0)! Ça
+      fait un \col(1)cœur
+      de plus\col(0)!
+  - name: TX_004f
+    index: 0x4f
+    text: |-
+      Tu as eu quatre
+      \col(1)graines de feu\col(0)!
+  - name: TX_0050
+    index: 0x50
+    text: |-
+      Tu as eu dix
+      \col(1)graines Pégase\col(0)!
+  - name: TX_007e
+    index: 0x7e
+    text: |-
+      Tu as eu
+      \col(1)20 bombes\col(0)!
+
+# Noms des lieux sur la carte (SELECT) : trois noms d'Ages repris pour l'île de la Brume
+# (data/ages/mapTextAndPopups.s)
+- group: 0x03
+  data:
+  # Les noms sur la carte (Select) : nos îles (tools/make_minimap.py écrit les tables)
+  - name: TX_0302
+    index: 0x02
+    text: |-
+      2. Hameau-Grelot
+  - name: TX_0303
+    index: 0x03
+    text: |-
+      3. Lagune des
+      Serments
+  - name: TX_0304
+    index: 0x04
+    text: |-
+      4. Mont-Braise
+  - name: TX_0305
+    index: 0x05
+    text: |-
+      5. Île des Échos
+  - name: TX_0306
+    index: 0x06
+    text: |-
+      6. Nid des Vents
+  - name: TX_0307
+    index: 0x07
+    text: |-
+      7. Île du Grand
+      Sommeil
+  - name: TX_0308
+    index: 0x08
+    text: |-
+      8. Œil de
+      l'Insomnis
+  - name: TX_0309
+    index: 0x09
+    text: |-
+      9. Nid de la
+      Mouette
+  - name: TX_030a
+    index: 0x0a
+    text: |-
+      La mer
+  - name: TX_0336
+    index: 0x36
+    text: |-
+      1. Île de la
+      Brume
+  - name: TX_0337
+    index: 0x37
+    text: |-
+      1. Port-Veille
+  - name: TX_0338
+    index: 0x38
+    text: |-
+      1. Cap du Phare
+
+# Nom du donjon (en entrant, et sur sa carte)
+- group: 0x02
+  data:
+  - name: TX_0203
+    index: 0x03
+    text: |2-
+       Niveau 3
+       Récif Murmurant
+
+  - name: TX_0202
+    index: 0x02
+    text: |2-
+       Niveau 2
+       Coffre à Jouets
+
+  - name: TX_0201
+    index: 0x01
+    text: |-
+       Niveau 1
+        Phare Éteint
+
+  - name: TX_0204
+    index: 0x04
+    text: |2-
+       Niveau 4
+       Forge Endormie
+
+  - name: TX_0205
+    index: 0x05
+    text: |2-
+       Niveau 5
+       Cathédrale
+       des Échos
+
+  - name: TX_0206
+    index: 0x06
+    text: |2-
+       Niveau 6
+       Spirale Céleste
+
+  - name: TX_0207
+    index: 0x07
+    text: |2-
+       Niveau 7
+       Palais Givré
+
+  - name: TX_0208
+    index: 0x08
+    text: |2-
+       Niveau 8
+       Tour Sans-Nuit
+
+  # Le Terrier des Serpents (donjon facultatif, index $0b)
+  - name: TX_020b
+    index: 0x0b
+    text: |2-
+        Le Terrier
+       des Serpents
+
+
+
+
+# Description des objets (inventaire)
+- group: 0x09
+  data:
+  # La sacoche et les graines (en anglais dans le menu)
+  - name: TX_092d
+    index: 0x2d
+    text: |-
+      Sacoche
+      Pour porter des
+      graines.
+  - name: TX_0932
+    index: 0x32
+    text: |-
+      Graines de feu
+      Une gerbe de
+      flammes.
+  - name: TX_0937
+    index: 0x37
+    text: |-
+      Graines de feu
+      Une gerbe de
+      flammes!
+  - name: TX_0933
+    index: 0x33
+    text: |-
+      Graines odeur
+      Un parfum qui
+      attire.
+  - name: TX_0938
+    index: 0x38
+    text: |-
+      Graines odeur
+      Un parfum qui
+      attire!
+  - name: TX_0934
+    index: 0x34
+    text: |-
+      Graines Pégase
+      Pour courir
+      vite.
+  - name: TX_0939
+    index: 0x39
+    text: |-
+      Graines Pégase
+      Pour courir
+      vite!
+  - name: TX_0935
+    index: 0x35
+    text: |-
+      Graines vent
+      Un grand coup
+      de vent.
+  - name: TX_093a
+    index: 0x3a
+    text: |-
+      Graines vent
+      Un grand coup
+      de vent!
+  - name: TX_0936
+    index: 0x36
+    text: |-
+      Graines mystère
+      On ne sait
+      jamais.
+  - name: TX_093b
+    index: 0x3b
+    text: |-
+      Graines mystère
+      On ne sait
+      jamais!
+  # La boîte à anneaux (donnée d'office : cinq places)
+  - name: TX_0917
+    index: 0x17
+    text: |-
+      Anneau
+      On le porte
+      depuis le menu.
+  - name: TX_091d
+    index: 0x1d
+    text: |-
+      Boîte à anneaux
+      A sur un anneau
+      pour le porter.
+  - name: TX_091e
+    index: 0x1e
+    text: |-
+      Boîte à anneaux
+      A sur un anneau
+      pour le porter.
+  - name: TX_091f
+    index: 0x1f
+    text: |-
+      Boîte à anneaux
+      A sur un anneau
+      pour le porter.
+  - name: TX_0902
+    index: 0x02
+    text: |-
+      Deuxième couplet
+      Une fille qui
+      rêve d'un
+      chevalier.
+
+  - name: TX_0927
+    index: 0x27
+    text: |-
+      Boomerang-Toupie
+      Il frappe de
+      loin, et
+      revient.
+  - name: TX_090a
+    index: 0x0a
+    text: |-
+      Bouteille
+      Une lettre
+      dedans.
+
+  - name: TX_0918
+    index: 0x18
+    text: |-
+      Palmes de Zora
+      Pour nager.
+
+  - name: TX_0903
+    index: 0x03
+    text: |-
+      Troisième
+      couplet
+      Quelqu'un qui
+      attend.
+
+  - name: TX_0945
+    index: 0x45
+    text: |-
+      Écailles de
+      Sirène
+      Pour plonger.
+
+
+
+  - name: TX_0909
+    index: 0x09
+    text: |-
+      Sire Bouchon
+      Le chevalier de
+      bois de Lila.
+
+  - name: TX_0943
+    index: 0x43
+    text: |-
+      Sablier
+      Temps arrêté,
+      coups décuplés.
+
+  - name: TX_0942
+    index: 0x42
+    text: |-
+      Ocarina de Zelda
+      Nos musiques,
+      où tu veux.
+
+  - name: TX_0926
+    index: 0x26
+    text: |-
+      Bombes
+      Ça explose!
+      Tiens-en une et
+      appuie sur
+      SELECT: Marine
+      la porte loin.
+
+  - name: TX_0919
+    index: 0x19
+    text: |-
+      Fée en bouteille
+      Elle te relève
+      si tu tombes.
+  - name: TX_0901
+    index: 0x01
+    text: |-
+      Premier couplet
+      La chanson de
+      Marine, qui
+      commence à
+      revenir.
+  - name: TX_0923
+    index: 0x23
+    text: |-
+      Épée de bois
+      Repêchée en mer
+      par un vieux
+      pêcheur.
+  # Les descriptions du menu des objets d'Ages restées en anglais
+  - name: TX_0920
+    index: 0x20
+    text: |-
+      Bouclier de bois
+      Un petit
+      bouclier.
+  - name: TX_0921
+    index: 0x21
+    text: |-
+      Bouclier de fer
+      Un grand
+      bouclier.
+  - name: TX_0922
+    index: 0x22
+    text: |-
+      Bouclier miroir
+      Il renvoie les
+      tirs.
+  - name: TX_0924
+    index: 0x24
+    text: |-
+      Épée noble
+      Une lame sacrée.
+  - name: TX_0925
+    index: 0x25
+    text: |-
+      Master Sword
+      Elle blesse ce
+      que rien d'autre
+      ne touche.
+  - name: TX_093e
+    index: 0x3e
+    text: |-
+      Grappin long
+      Échange de place
+      de loin.
+  - name: TX_093f
+    index: 0x3f
+    text: |-
+      Gants de force
+      Pour soulever
+      les gros objets.
+  - name: TX_0960
+    index: 0x60
+    text: |-
+      Sauvegarder
+      Aller à l'écran
+      de sauvegarde.
+  - name: TX_0961
+    index: 0x61
+    text: |-
+      Quarts de cœur
+      4 font un cœur.
+  - name: TX_0962
+    index: 0x62
+    text: |-
+      Quarts de cœur
+      Encore 3 pour
+      un cœur.
+  - name: TX_0963
+    index: 0x63
+    text: |-
+      Quarts de cœur
+      Encore 2 pour
+      un cœur.
+  - name: TX_0964
+    index: 0x64
+    text: |-
+      Quarts de cœur
+      Encore 1 pour
+      un cœur!
+  - name: TX_0965
+    index: 0x65
+    text: |-
+      Tu es dans le
+      \col(1)Songe\col(0).
+  - name: TX_0966
+    index: 0x66
+    text: |-
+      Tu es dans le
+      monde réel.
+  - name: TX_0941
+    index: 0x41
+    text: |-
+      Lanterne des
+      Songes
+      Dehors, sa
+      lumière ouvre
+      le chemin des
+      rêves.
+
+  - name: TX_090b
+    index: 0x0b
+    text: |-
+      Tableau de la
+      mer
+      Peint en rêve.
+
+  - name: TX_092b
+    index: 0x2b
+    text: |-
+      Bracelet de
+      force
+      Pour soulever.
+
+  - name: TX_0904
+    index: 0x04
+    text: |-
+      Quatrième
+      couplet
+      Un chemin que
+      personne n'a
+      pris.
+
+  - name: TX_093c
+    index: 0x3c
+    text: |-
+      Canne des Songes
+      Un bloc, rien
+      qu'un.
+
+  - name: TX_092a
+    index: 0x2a
+    text: |-
+      Pelle
+      Pour creuser.
+
+  - name: TX_094a
+    index: 0x4a
+    text: |-
+      Clé de la
+      cathédrale
+      Toute rouillée.
+
+  - name: TX_0905
+    index: 0x05
+    text: |-
+      Cinquième
+      couplet
+      La mer qui
+      chante encore.
+
+  - name: TX_093d
+    index: 0x3d
+    text: |-
+      Grappin-Écho
+      On échange sa
+      place.
+
+  - name: TX_092c
+    index: 0x2c
+    text: |-
+      Plume de Roc
+      Pour sauter.
+
+  - name: TX_0906
+    index: 0x06
+    text: |-
+      Sixième couplet
+      Le vent sait le
+      chemin.
+
+  - name: TX_09_ROCSCAPE
+    index: auto
+    text: |-
+      Cape de Roc
+      Pour sauter deux
+      fois.
+
+  - name: TX_092e
+    index: 0x2e
+    text: |-
+      Clochette d'Aube
+      Réveille les
+      dormeurs.
+
+  - name: TX_0940
+    index: 0x40
+    text: |-
+      Lance-Graines
+      Les graines
+      rebondissent.
+
+  - name: TX_0907
+    index: 0x07
+    text: |-
+      Septième couplet
+      La nuit finit
+      par un matin.
+
+  - name: TX_0908
+    index: 0x08
+    text: |-
+      Huitième couplet
+      La berceuse
+      qu'on chante à
+      ceux qui ne
+      dorment plus.
+
+
+
+
+
+
+
+
+
+# Pancartes clouées sur les portes de la place de Port-Veille (data/ages/signText.s)
+- group: 0x2e
+  data:
+  # Mont-Braise : la pancarte du belvédère (1:2c) et celle de la source chaude (1:1b)
+  - name: TX_2e03
+    index: 0x03
+    text: |-
+      "Belvédère"\stop
+      Danger: lave!
+      Elle ne dort
+      que dans les
+      rêves...
+  - name: TX_2e04
+    index: 0x04
+    text: |-
+      "Source chaude"\stop
+      Eau soufrée.
+      Baignade avec
+      palmes
+      seulement!
+  - name: TX_2e1f
+    index: 0x1f
+    text: |-
+      "Baraque du
+      forain"\stop
+      FERMÉ!
+      Je reviens vite,
+      avec mes pelles
+      et mes monstres.
+  - name: TX_2e20
+    index: 0x20
+    text: |-
+      "Ne pas
+      déranger."\stop
+      Derrière la
+      porte, on entend
+      quelqu'un
+      tourner en rond.
+
+  # Le Récif Murmurant (5:3a), la pancarte de l'énigme du reflet
+  - name: TX_2e1a
+    index: 0x1a
+    text: |-
+      L'eau ne ment
+      jamais: à droite
+      comme à gauche.
+  # Le cimetière de l'ouest (1:60) : la tombe-chapelle de travers cache l'entrée du Terrier
+  - name: TX_2e1e
+    index: 0x1e
+    text: |-
+      Une tombe n'est
+      pas à sa place
+      ici.
+
+  # La Lagune (1:35)
+  - name: TX_2e05
+    index: 0x05
+    text: |-
+      "Plage des
+      bouteilles"\stop
+      La mer rend tout
+      ce qu'on lui
+      confie.
+  # Mont-Braise (1:19)
+  - name: TX_2e06
+    index: 0x06
+    text: |-
+      "Point de vue"\stop
+      Silence!
+      Un artiste peint
+      le volcan.
+  # Les Échos (1:52)
+  - name: TX_2e07
+    index: 0x07
+    text: |-
+      "Île des Échos"\stop
+      Parlez bas:
+      ici, tout ce
+      qu'on dit
+      revient.
+  # Une pancarte sans texte (code/interactableTiles.s)
+  - name: TX_2e08
+    index: 0x08
+    text: |-
+      Le sel a effacé
+      les lettres.
+
+# Messages du donjon et des objets (traduits pour la démo)
+- group: 0x51
+  data:
+  - name: TX_5100
+    index: 0x00
+    text: |-
+      Il faut une
+      \col(1)clé\col(0) pour cette
+      porte!
+  - name: TX_5101
+    index: 0x01
+    text: |-
+      Cette serrure
+      est différente!
+  - name: TX_5102
+    index: 0x02
+    text: |-
+      Hein? Ce bloc
+      a une serrure.
+  - name: TX_5103
+    index: 0x03
+    text: |-
+      Ouf! C'est
+      lourd!
+  - name: TX_5104
+    index: 0x04
+    text: |-
+      Ouf! C'est dur
+      comme de la
+      pierre!
+  - name: TX_5105
+    index: 0x05
+    text: |-
+      Ce bloc est
+      fissuré.
+      \jump(TX_5107)
+  - name: TX_5106
+    index: 0x06
+    text: |-
+      Ce mur est
+      fissuré.\n
+  - name: TX_5107
+    index: 0x07
+    text: |-
+      On dirait qu'il
+      peut se casser!
+  - name: TX_5108
+    index: 0x08
+    text: |-
+      Il faut allumer
+      cette torche.
+  - name: TX_5109
+    index: 0x09
+    text: |-
+      Hein? Il y a
+      une serrure.
+  - name: TX_510a
+    index: 0x0a
+    text: |-
+      Ouf! Bien trop
+      lourd à bouger!
+  - name: TX_510b
+    index: 0x0b
+    text: |-
+      Ton \col(1)bouclier\col(0)
+      a été mangé!
+  - name: TX_510c
+    index: 0x0c
+    text: |-
+      Ta \col(1)flûte\col(0) sonne
+      faux.
+  - name: TX_510d
+    index: 0x0d
+    text: |-
+      Ça ne s'ouvre
+      pas de ce coté!
+  - name: TX_510e
+    index: 0x0e
+    text: |-
+      Impossible de
+      lire d'ici!
+  - name: TX_510f
+    index: 0x0f
+    text: |-
+      Ta mélodie
+      résonne dans
+      le vide...
+  - name: TX_5110
+    index: 0x10
+    text: |-
+      La \col(1)Lanterne\col(0)
+      ne brille pas,
+      ici.
+  - name: TX_5111
+    index: 0x11
+    text: |-
+      On dirait que
+      quelque chose
+      rentre dans ce
+      trou.
+  - name: TX_5112
+    index: 0x12
+    text: |-
+      Une force
+      étrange t'a
+      renvoyé!
+
+# La boutique de Port-Veille (le marchand de Lynna, en français)
+- group: 0x0e
+  data:
+  - name: TX_0e00
+    index: 0x00
+    text: |-
+      Bienvenue!
+      Apporte-moi ce
+      que tu veux
+      acheter.
+  - name: TX_0e02
+    index: 0x02
+    text: |-
+      \col(1)3 cœurs\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e05
+    index: 0x05
+    text: |-
+      Tu en as déjà
+      une. Une autre
+      ne servirait à
+      rien.
+  - name: TX_0e06
+    index: 0x06
+    text: |-
+      Tu n'as pas
+      assez de rubis.
+  - name: TX_0e07
+    index: 0x07
+    text: |-
+      Hé! On ne prend
+      pas comme ça!
+      Voleur! Rends ça
+      tout de suite!
+  - name: TX_0e08
+    index: 0x08
+    text: |-
+      Bienvenue!
+      Tu as l'air
+      d'aimer ma
+      boutique.
+  - name: TX_0e11
+    index: 0x11
+    text: |-
+      Reviens quand
+      tu veux!
+  - name: TX_0e1d
+    index: 0x1d
+    text: |-
+      \col(1)Fée en
+      bouteille\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e2b
+    index: 0x2b
+    text: |-
+        \opt()OK \opt()Non merci\cmd8(0x0f)
+  - name: TX_0e01
+    index: 0x01
+    text: |-
+      \col(1)Quart de cœur\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e03
+    index: 0x03
+    text: |-
+      \col(1)Bouclier\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e04
+    index: 0x04
+    text: |-
+      \col(1)10 bombes\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e29
+    index: 0x29
+    text: |-
+      \col(1)Bouclier de
+      fer\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+  - name: TX_0e2a
+    index: 0x2a
+    text: |-
+      \col(1)Bouclier
+      miroir\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
+
+# Le Soldat de Plomb (l'Armos Warrior, mini-boss du Coffre à Jouets)
+- group: 0x2f
+  data:
+  # L'Ombre de Marine (le Swoop d'Ages, boss de la Spirale Céleste)
+  - name: TX_2f00
+    index: 0x00
+    text: |-
+      Reste endormi,
+      Link. Reste
+      avec moi...
+  # Le Fouisseur (le Subterror, mini-boss de la Spirale) : la Pelle le déterre
+  - name: TX_2f03
+    index: 0x03
+    text: |-
+      \pos(2)Tant que je suis
+      sous terre, tes
+      coups ne me font
+      rien!
+  # La Suie (le mini-boss de la Forge Endormie : l'Ombre-Sorcière d'Ages, Shadow Hag) : elle
+  # surgit de l'ombre de Link ; la flamme de la Lanterne la brûle
+  - name: TX_2f2b
+    index: 0x2b
+    text: |-
+      Hé hé hé!\stop
+      Je suis la Suie.
+      Je dors dans les
+      ombres de la
+      Forge...\stop
+      Ton ombre fera
+      très bien
+      l'affaire!\stop
+      Tu me cherches?
+      Je suis toujours
+      derrière toi!\stop
+      Le feu? Bah!
+      Plus personne ne
+      rallume la
+      Forge...
+
+  - name: TX_2f01
+    index: 0x01
+    text: |-
+      \pos(1)Garde à vous!
+      Épée de plomb,
+      bouclier de
+      plomb!\stop
+      Je suis le
+      \col(1)Soldat de Plomb\col(0)!
+      Nul ne passe!
+
+  - name: TX_2f02
+    index: 0x02
+    text: |-
+      NON!\stop
+      Mon épée de
+      plomb... cassée!
+      Rompez!
+
+  # Vire, le démon des grottes (mini-boss du Récif Murmurant)
+  - name: TX_2f12
+    index: 0x12
+    text: |-
+      \pos(2)Hi hi hi! Un
+      petit chevalier,
+      tout seul? Sans
+      sa mouette?\stop
+      Les rêves d'ici,
+      on les a déjà
+      mangés! Viens
+      jouer!
+
+  - name: TX_2f13
+    index: 0x13
+    text: |-
+      \pos(2)Hi hi hi! Un
+      petit chevalier,
+      tout seul? Sans
+      sa mouette?\stop
+      Les rêves d'ici,
+      on les a déjà
+      mangés! Viens
+      jouer!
+
+  - name: TX_2f14
+    index: 0x14
+    text: |-
+      \slow()AÏE! Sale
+      gamin! Tiens!
+
+  - name: TX_2f15
+    index: 0x15
+    text: |-
+      \slow()Brute! Cette
+      fois, c'est
+      sérieux!
+
+  - name: TX_2f16
+    index: 0x16
+    text: |-
+      \slow()Bon! Adieu!
+
+  - name: TX_2f17
+    index: 0x17
+    text: |-
+      \slow()AÏE..!\stop
+      Trop sûr de
+      moi... Celui qui
+      ne dort jamais
+      le saura!
+      Hi hi hi!
+
+  - name: TX_2f18
+    index: 0x18
+    text: |-
+      \slow()AÏE..!\stop
+      Trop sûr de
+      moi... Celui qui
+      ne dort jamais
+      le saura!
+      Hi hi hi!
+
+  # Grisaille (Smog d'Ages, le boss de la Forge Endormie) : la fumée du volcan qui rend tout
+  # gris et pareil (c'était Copiator) ; Marine lui répond en chantant
+  - name: TX_2f26
+    index: 0x26
+    text: |-
+      \pos(2)Fffff... Tout
+      est gris. Tout
+      se ressemble.\stop
+      Quatre cent
+      douze épées...
+      Un seul volcan.
+      Rien de neuf.\stop
+      \col(1)Marine\col(0): On va
+      y remettre de la
+      couleur!\stop
+      La la laaa...
+      la la LAAA!\stop
+      \col(1)Grisaille\col(0):
+      Fffff...!\stop
+      Je me disperse!
+      Rassemble-moi,
+      puis souffle-
+      moi... si tu
+      peux!
+
+  # Ganon (la Tour Sans-Nuit, 3F) : il se lève ; sa défaite
+  - name: TX_2f0d
+    index: 0x0d
+    text: |-
+      \pos(2)Gwoh hoh hoh!\stop
+      Encore toi,
+      petit héros?\stop
+      Dans tes rêves,
+      c'est MOI qui
+      gagne!
+
+  - name: TX_2f0e
+    index: 0x0e
+    text: |-
+      \pos(2)Grrr... Tu ne
+      pourras pas...
+      toujours te
+      réveiller...
+
+# Maple, l'apprentie de la sorcière Syrup (Ages) : elle percute Link en volant, leurs affaires
+# tombent. Traduction à nous
+- group: 0x07
+  data:
+  - name: TX_0700
+    index: 0x00
+    text: |-
+      Aie! Aie! Aie!!!\stop
+      Regarde où tu
+      vas! Tu viens de
+      percuter \col(3)Maple\col(0),
+      l'apprentie de
+      la grande
+      sorcière Syrup!
+      Par ta faute,
+      tout est tombé
+      de mon sac! La
+      sorcière va être
+      furieuse!
+      Et il me faut ce
+      \col(1)livre d'images\col(0).
+      Qui peut bien
+      avoir ce \col(0x84)\item(0x09)
+      \col(1)livre\col(0)?\stop
+      Bref, ça m'a
+      mise en colère!
+      Alors je prends
+      tes affaires
+      aussi!
+
+  - name: TX_0701
+    index: 0x01
+    text: |-
+      Encore toi?\stop
+      Par ta faute,
+      tout mon sac
+      s'est vidé!
+      Il faut du
+      courage pour
+      percuter \col(3)Maple\col(0)
+      comme ça!
+      Je prends tes
+      affaires aussi!
+      C'est parti!
+
+  - name: TX_0702
+    index: 0x02
+    text: |-
+      A-I-E-!!!
+      ENCORE toi?
+      Tu m'en veux ou
+      quoi? Par ta
+      faute, tout mon
+      sac s'est vidé!
+      Bon, je prends
+      tes affaires
+      aussi!
+
+  - name: TX_0703
+    index: 0x03
+    text: |-
+      AH! Toutes mes
+      affaires sont
+      tombées! Je
+      prends aussi ce
+      que tu as fait
+      tomber! Voilà ce
+      qui arrive quand
+      on énerve
+      \col(3)Maple\col(0)!
+
+  - name: TX_0704
+    index: 0x04
+    text: |-
+      Aie...
+      Encore là?
+      Mon sac s'est
+      vidé! Je prends
+      aussi ce que tu
+      as fait tomber!
+
+  - name: TX_0705
+    index: 0x05
+    text: |-
+      On se retrouve!
+      Tu connais la
+      règle! Le plus
+      rapide gagne.
+      Prêt..? Partez!
+
+  - name: TX_0706
+    index: 0x06
+    text: |-
+      Ha ha ha ha!
+      Tu fais moins le
+      malin! J'ai plus
+      de choses qu'au
+      début!
+      Salut!
+
+  - name: TX_0707
+    index: 0x07
+    text: |-
+      Espèce de...
+      Je m'en
+      souviendrai!
+
+  - name: TX_0708
+    index: 0x08
+    text: |-
+      Hmm! Pas mal!\stop
+      Mais c'est tout
+      pour aujourd'hui
+
+  - name: TX_0709
+    index: 0x09
+    text: |-
+      Aie...\stop
+      Regarde où tu
+      vas! Tu viens de
+      percuter \col(3)Maple\col(0),
+      l'apprentie de
+      la grande
+      sorcière Syrup!\stop
+      Oh là là!
+
+  - name: TX_070a
+    index: 0x0a
+    text: |-
+      Ça, c'est pour
+      m'avoir foncé
+      dedans! Salut!
+
+  - name: TX_070c
+    index: 0x0c
+    text: |-
+      Ah!
+      . . . . . . . .\stop
+      Salut!\heart
+
+  - name: TX_070d
+    index: 0x0d
+    text: |-
+      Hé! Ce livre!
+
+  - name: TX_070e
+    index: 0x0e
+    text: |-
+      C'est le \col(0x84)\item(0x09)
+      \col(1)Livre Touchant\col(0)
+      que je dois
+      rapporter à
+      Syrup! Pourquoi
+      tu l'as? Fais-le
+      moi lire!
+
+  - name: TX_070f
+    index: 0x0f
+    text: |-
+      Quoi..?\stop
+      Oh là là...\stop
+      .........\stop
+      Ooh! ...........
+
+  - name: TX_0710
+    index: 0x10
+    text: |-
+      Ouiiiinnn!\stop
+      Snif... C'est
+      si touchant!
+
+  - name: TX_0711
+    index: 0x11
+    text: |-
+      Merci... (snif)
+      C'était beau...
+      Tiens, prends
+      ça. C'est le
+      premier que j'ai
+      fait. Syrup ne
+      m'a jamais fait
+      un compliment
+      dessus. Je garde
+      ce livre.
+      (Snif!)
+
+  - name: TX_0712
+    index: 0x12
+    text: |-
+      Aie...\stop
+      Regarde où tu
+      marches!
+      Je suis passée
+      par un tunnel
+      bizarre, je
+      volais toute
+      contente, et tu
+      me fonces
+      dedans! Je suis
+      \col(3)Maple\col(0),
+      l'apprentie de
+      la grande
+      sorcière Syrup!
+      Pourquoi ça
+      tombe sur moi?
+      La sorcière est
+      si méchante.
+      Elle m'a même
+      pris mon \col(1)livre
+      d'images\col(0)!
+      Personne n'a ce
+      \col(0x84)\item(0x09)\col(1)livre\col(0)?\stop
+      Et toi, tu me
+      fais tout
+      tomber!
+      Bref, ça m'a
+      mise en colère!
+      Je prends tes
+      affaires aussi!
+
+  - name: TX_0713
+    index: 0x13
+    text: |-
+      Aie...\stop
+      Regarde où tu
+      marches!
+      Je suis passée
+      par un tunnel
+      bizarre, je
+      volais toute
+      contente... Et
+      toi, qu'est-ce
+      que tu fais là?
+      Bon, je prends
+      tes affaires
+      aussi!

@@ -134,6 +134,52 @@ Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
 - ✅ Retouches des donjons et des dialogues
 - ⬜ New Game+
 
+<details>
+<summary><b>Code source</b></summary>
+
+Le jeu est ouvert : on peut le copier, le modifier, le traduire. Attention, les
+textes et les plans racontent toute l'histoire, fin comprise.
+
+Le jeu repose sur le **moteur d'Oracle of Ages**, grâce au désassemblage
+complet [oracles-disasm](https://github.com/Stewmath/oracles-disasm) de
+Stewmath (branche `hack-base`, prévue pour les hacks). Le passage
+présent/passé d'*Ages* sert au Réel et au Songe.
+
+| Quoi | Où |
+| --- | --- |
+| Code, scripts, données | Branche [`hack/gulls-of-life`](https://github.com/soaresden/oracles-disasm/tree/hack/gulls-of-life) du fork (ajouts marqués `BALLADE`) : `scripts/ages/ballade.s`, `object_code/ages/interactions/marine.s` |
+| Dialogues | `story/textes.yaml` en français normal, `story/textes.en.yaml` en anglais ; `tools/make_text.py` les ajoute au jeu, `tools/check_text.py` vérifie la largeur des lignes (16 caractères) |
+| Sprites | Dessins en texte dans `art/` ; `tools/make_sprites.py` les convertit |
+| Film d'ouverture | `code/ages/cutscenes/film.s` (fork) ; décor et sprites fabriqués par `tools/make_film.py` (ciel et nuages, soleil, mer, rondin, poses de Link prises dans le jeu, visage de Marine) ; `tools/preview_film.py` en donne un aperçu sans compiler |
+| Salles | Plans texte dans `story/salles/` (10 x 8 briques par écran) et leurs objets dans `story/salles/objets.txt` ; `tools/make_rooms.py` les met dans le jeu ; `tools/catalog.py` photographie les briques d'un décor ou des salles avec leurs numéros |
+| Tests | `tools/play.py` joue la ROM dans PyBoy et prend des captures ; `tools/test_temple.py`, `tools/test_lanterne.py`, `tools/test_fin.py` |
+| Musique | Partitions en texte dans `music/` ; `tools/make_music.py` les convertit pour le moteur d'*Ages*, `tools/record_music.py` enregistre un aperçu `.wav`, `tools/make_page_music_douce.py` la version douce de l'écran titre jouée sur la page (`docs/titre.ogg` : flûte, harpe, la mer, sans batterie) |
+| Patch | `tools/make_patch.py` fabrique `out/gulls_of_life.bps` à partir de la ROM *Ages* (USA) |
+
+Aucune ROM n'est distribuée ici : seulement le patch, à appliquer sur sa propre
+ROM *Oracle of Ages* (USA).
+
+</details>
+
+<details>
+<summary><b>Compiler (Windows)</b></summary>
+
+Prérequis : [MSYS2](https://www.msys2.org/) dans `C:\msys64` (avec `cmake`,
+`make`, `mingw-w64-x86_64-gcc`) et Python 3 avec
+`pip install pyyaml pillow pyboy`. Depuis Git Bash :
+
+```bash
+./setup.sh
+```
+
+```bash
+./build.sh
+```
+
+La ROM sort dans `out/gulls_of_life.gbc`.
+
+</details>
+
 ## Crédits
 
 - Moteur et désassemblage : [oracles-disasm](https://github.com/Stewmath/oracles-disasm) de Stewmath et ses contributeurs.

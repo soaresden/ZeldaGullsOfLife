@@ -1,0 +1,19 @@
+# Les petits sprites de l'image du second générique (tools/make_image_merci.py) : k contour ; b, w le ballon
+# de volley ; h rouge (le cœur de Marine).
+@ballon
+..kkkk..
+.kwwbbk.
+kwwbbbwk
+kwbbbwwk
+kbbbwwwk
+kbbwwwbk
+.kwwwbk.
+..kkkk..
+@coeur
+.kk.kk.
+khhkhhk
+khwhhhk
+khhhhhk
+.khhhk.
+..khk..
+...k...

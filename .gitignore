@@ -1,9 +1,20 @@
+out/
+tools-build/
+oracles-disasm/
+LADX-Disassembly-main/
+__pycache__/
+
+# Jamais de ROM ni d'archive : seulement le patch BPS, dans les versions
+*.gbc
+*.sav
+*.zip
+*.iso
+*.bin
+
+# L'appli Android : la clé de signature, le patch et l'appli fabriquée
 android/cle.jks
 android/cle.txt
 android/keystore.properties
 android/jeu/gulls.bps
 android/jeu/jeu.gbc
 *.apk
-*.gbc
-*.sav
-out/

@@ -1,0 +1,82 @@
+# Les Corons (paroles : Jean-Pierre Lang ; musique : Pierre Bachelet) — pour les Gorons de Mont-Braise.
+#
+# Le chant est relevé dans une partition (la majeur, 65 à la noire) ;
+# l'accompagnement est à nous : l'accordéon en arpèges, puis à la tierce au dernier refrain, la
+# basse qui marche, une batterie de bal discrète.
+# Même notation que music/phare.txt, mais l'unité est la double croche : 16 par mesure.
+
+tempo 14         # images par double croche (64 à la noire)
+mesure 16
+
+== INTRO ==
+melodie:   [v5] [duty 1] [vib 32] [gate .95] [detune 0]
+melodie:   a4:8 g#4:8 | f#4:8 e4:8 | f#4:8 a4:8 | a4:8 g#4:4 -:2 [v7] b4:2 |
+accordeon: [v3] [duty 2] [vib 00] [gate .7] [detune 1]
+accordeon: -:2 c#4:2 e4:2 c#4:2 -:2 b3:2 e4:2 b3:2 | -:2 a3:2 c#4:2 a3:2 -:2 c#4:2 a3:2 c#4:2 |
+accordeon: -:2 a3:2 d4:2 a3:2 -:2 c#4:2 e4:2 c#4:2 | -:2 b3:2 e4:2 b3:2 d4:2 b3:2 e4:4 |
+basse:     [onde 0e] [vib 00] [gate .85]
+basse:     a2:8 g#2:8 | f#2:8 e2:8 | d2:8 a2:4 c#3:4 | b2:8 e2:8 |
+batterie:  ( [v1] h:4 h:4 h:4 h:4 | )x3 [v1] h:4 h:4 [v2] s:2 s:2 [v1] h:4 |
+
+== REFRAIN ==
+# « Au nord, c'étaient les corons ; la terre, c'était le charbon ; le ciel, c'était l'horizon ; les
+# hommes, des mineurs de fond. »
+melodie:   [v7] [duty 1] [vib 32] [gate .95]
+melodie:   c#5:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | a4:12 -:2 c#5:2 |
+melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | f#4:12 -:2 e4:2 |
+melodie:   f#4:8 -:2 g#4:1 a4:1 b4:3 e4:1 | c#5:12 -:2 e4:2 |
+melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | c#5:12 -:3 f#4:1 |
+accordeon: [v3] [duty 2] [gate .7]
+accordeon: -:2 c#4:2 e4:2 c#4:2 -:2 b3:2 e4:2 b3:2 | -:2 c#4:2 e4:2 c#4:2 d4:2 f#4:2 e4:4 |
+accordeon: -:2 b3:2 e4:2 b3:2 -:2 d4:2 e4:2 d4:2 | -:2 a3:2 c#4:2 a3:2 -:2 a3:2 c#4:2 a3:2 |
+accordeon: -:2 a3:2 d4:2 a3:2 -:2 b3:2 d4:2 b3:2 | -:2 c#4:2 e4:2 c#4:2 d4:2 f#4:2 e4:4 |
+accordeon: -:2 b3:2 e4:2 b3:2 -:2 b3:2 f4:2 b3:2 | -:2 a3:2 c#4:2 a3:2 f#4:2 e4:2 d4:2 c#4:2 |
+basse:     [gate .7]
+basse:     a2:4 e2:4 g#2:4 e2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 e2:4 g#2:4 | f#2:4 c#3:4 f#2:4 e2:4 |
+basse:     d2:4 a2:4 e2:4 b2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 c#3:4 g#2:4 | f#2:4 c#3:4 f#2:8 |
+batterie:  ( [v2] h:4 [v1] h:4 [v3] s:4 [v1] h:4 | )x7 [v2] h:4 [v1] h:4 [v3] s:2 s:2 [v2] s:4 |
+
+== COUPLET ==
+# « Nos fenêtres donnaient sur des f'nêtres semblables... »
+melodie:   [v6] [duty 2] [vib 00] [gate .9]
+melodie:   f#4:1 g#4:1 a4:1 g#4:1 f#4:3 f#4:1 g#4:1 a4:1 b4:1 a4:1 g#4:3 e4:1 |
+melodie:   e4:1 f#4:1 g#4:1 a4:1 g#4:3 e4:1 f#4:6 -:1 f#4:1 |
+melodie:   f#4:1 g#4:1 a4:1 g#4:1 f#4:3 f#4:1 g#4:1 a4:1 b4:1 a4:1 g#4:3 e4:1 |
+melodie:   e4:1 f#4:1 g#4:1 a4:1 b4:3 e4:1 c#5:6 -:1 a4:1 |
+melodie:   a4:1 b4:1 c#5:1 b4:1 a4:3 a4:1 b4:1 c#5:1 b4:1 a4:1 b4:3 g#4:1 |
+melodie:   g#4:1 a4:1 b4:1 c#5:1 d5:3 c#5:1 a4:6 -:1 f#4:1 |
+melodie:   f#4:1 g#4:1 a4:1 g#4:1 f#4:3 f#4:1 g#4:1 a4:1 b4:1 a4:1 g#4:3 e4:1 |
+melodie:   e4:1 f#4:1 g#4:1 a4:1 g#4:2 f#4:2 g#4:5 -:1 [v7] b4:2 |
+accordeon: [v3] [duty 1] [gate .4]
+accordeon: ( -:2 c#4:2 )x2 ( -:2 b3:2 )x2 | ( -:2 b3:2 )x2 ( -:2 a3:2 )x2 |
+accordeon: ( -:2 c#4:2 )x2 ( -:2 b3:2 )x2 | ( -:2 b3:2 )x2 ( -:2 e4:2 )x2 |
+accordeon: ( -:2 e4:2 )x2 ( -:2 e4:2 )x2 | ( -:2 e4:2 )x2 ( -:2 c#4:2 )x2 |
+accordeon: ( -:2 c#4:2 )x2 ( -:2 b3:2 )x2 | ( -:2 b3:2 )x2 [gate .7] f4:2 g#4:2 b4:2 d4:2 |
+basse:     [gate .8]
+basse:     f#2:8 e2:8 | e2:8 f#2:4 c#3:4 | f#2:8 e2:8 | e2:4 g#2:4 a2:8 |
+basse:     a2:8 e2:8 | e2:4 g#2:4 f#2:8 | f#2:8 e2:8 | e2:4 b2:4 c#3:4 e2:4 |
+batterie:  ( [v2] h:4 [v1] h:2 h:2 [v2] h:4 [v1] h:2 h:2 | )x7 [v2] h:4 [v1] h:4 [v3] s:2 s:2 s:2 s:2 |
+
+== REFRAIN2 ==
+# Tout le bal chante : l'accordéon à la tierce ; et on reprend « Le ciel, c'était l'horizon... »
+melodie:   [v8] [duty 2] [vib 32] [gate .95]
+melodie:   c#5:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | a4:12 -:2 c#5:2 |
+melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | f#4:12 -:2 e4:2 |
+melodie:   f#4:8 -:2 g#4:1 a4:1 b4:3 e4:1 | c#5:12 -:2 e4:2 |
+melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | c#5:12 -:2 e4:2 |
+melodie:   f#4:8 -:2 g#4:1 a4:1 b4:3 e4:1 | c#5:12 -:2 e4:2 |
+melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | c#5:12 -:2 [v7] b4:2 |
+accordeon: [v5] [duty 1] [gate .9]
+accordeon: a4:8 -:2 g#4:1 a4:1 b4:3 a4:1 | e4:8 f#4:4 e4:2 a4:2 |
+accordeon: g#4:8 -:2 g#4:1 a4:1 b4:3 a4:1 | c#4:4 d4:2 c#4:2 a3:4 -:2 c#4:2 |
+accordeon: d4:8 -:2 e4:1 f#4:1 g#4:3 b3:1 | a4:8 f#4:4 g#4:2 c#4:2 |
+accordeon: g#4:8 -:2 g#4:1 a4:1 b4:3 g#4:1 | a4:8 f#4:2 e4:2 d4:2 c#4:2 |
+accordeon: d4:8 -:2 e4:1 f#4:1 g#4:3 b3:1 | a4:8 f#4:4 g#4:2 c#4:2 |
+accordeon: g#4:8 -:2 g#4:1 a4:1 b4:3 g#4:1 | a4:8 g#4:4 -:2 g#4:2 |
+basse:     [gate .7]
+basse:     a2:4 e2:4 g#2:4 e2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 e2:4 g#2:4 | f#2:4 c#3:4 f#2:4 e2:4 |
+basse:     d2:4 a2:4 e2:4 b2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 c#3:4 g#2:4 | f#2:4 c#3:4 f#2:4 e2:4 |
+basse:     d2:4 a2:4 e2:4 b2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 c#3:4 g#2:4 | f#2:4 c#3:4 e2:8 |
+batterie:  ( [v3] h:4 [v1] h:2 h:2 [v4] s:4 [v1] h:2 h:2 | )x11 [v3] h:4 [v1] h:4 [v4] s:2 s:2 s:2 s:2 |
+
+ordre: INTRO | REFRAIN COUPLET REFRAIN2

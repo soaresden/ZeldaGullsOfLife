@@ -1,0 +1,246 @@
+# Le générique de fin, qui défile comme celui de Link's Awakening :
+# CUTSCENE_BALLADE_GENERIQUE (code/ages/cutscenes/generique.s), sur la musique de fin
+# (music/generique.txt). tools/make_credits.py en fait les tuiles (la police du jeu) et la carte.
+#
+# Une ligne = une ligne à l'écran (20 lettres au plus), centrée. « * » devant : un titre, en or ;
+# sinon en blanc. Une ligne vide = un blanc d'une ligne. La dernière ligne s'arrête au milieu de
+# l'écran ; puis la dernière image (tools/make_image_fin.py), avec FIN / END. Les deux langues ont
+# autant de lignes l'une que l'autre (la même vitesse). Lettres : celles de la police du jeu (pas de ô).
+
+== fr ==
+* THE LEGEND OF
+* ZELDA
+
+Gulls of Life
+
+
+Une idée de
+Soaresden
+
+
+* Histoire, énigmes
+Soaresden
+et Claudio
+
+
+* Programme
+Claudio
+
+
+* Dessins
+Claudio
+et les sprites de
+Link's Awakening DX
+
+
+* Testeur en chef
+Soaresden
+sur sa Retroid 5!
+
+
+* Merci à Batocera
+pour la passion
+
+
+* LES MUSIQUES
+Claudio, avec
+les partitions
+de Soaresden
+
+
+* Airs originaux
+L'île de la Brume
+L'auberge
+Phare Éteint
+Hameau-Grelot
+Coffre à Jouets
+Lagune des Serments
+Récif Murmurant
+Mont-Braise
+Forge Endormie
+Île des Échos
+Cathédrale des Échos
+Nid des Vents
+Spirale Céleste
+Le Grand Sommeil
+Palais Givré
+Les gardiens
+
+
+* Link's Awakening
+Ballade du
+Poisson-Rêve
+Village des Mouettes
+
+
+* Ocarina of Time
+Berceuse de Zelda
+Chant des Tempêtes
+Vallée Gerudo
+violon: Taylor Davis
+
+
+* Zelda II
+Le Temple
+
+
+* Skyward Sword
+Ballade de la Déesse
+
+
+* Link Between Worlds
+Lorule Castle
+
+
+* Et aussi
+Les Corons
+(Pierre Bachelet)
+Qui veut gagner
+des millions?
+Lift Off! (Euro-Mir)
+
+
+* Outils
+LynnaLab
+oracles-disasm
+hack-base
+
+
+* D'après
+Link's Awakening DX
+et Oracle of Ages
+Nintendo, Capcom
+
+
+
+Tout ce jeu est
+parti d'une volonté:
+créer son aventure.
+
+Avec des idées,
+on peut tout faire!
+
+
+
+
+
+Merci d'avoir joué!
+
+== en ==
+* THE LEGEND OF
+* ZELDA
+
+Gulls of Life
+
+
+An idea by
+Soaresden
+
+
+* Story, puzzles
+Soaresden
+and Claudio
+
+
+* Programming
+Claudio
+
+
+* Graphics
+Claudio
+and the sprites of
+Link's Awakening DX
+
+
+* Chief tester
+Soaresden
+on the Retroid 5!
+
+
+* Thanks to Batocera
+for the passion
+
+
+* THE MUSIC
+Claudio, with
+the scores
+of Soaresden
+
+
+* Original tunes
+Mist Island
+The Inn
+Dark Lighthouse
+Jingle Hamlet
+Toy Chest
+Lagoon of Vows
+Murmuring Reef
+Ember Peak
+Sleeping Forge
+Isle of Echoes
+Echo Cathedral
+Nest of Winds
+Sky Spiral
+The Great Sleep
+Frost Palace
+The Guardians
+
+
+* Link's Awakening
+Ballad of the
+Wind Fish
+Mabe Village
+
+
+* Ocarina of Time
+Zelda's Lullaby
+Song of Storms
+Gerudo Valley
+violin: Taylor Davis
+
+
+* Zelda II
+The Temple
+
+
+* Skyward Sword
+The Goddess's Ballad
+
+
+* Link Between Worlds
+Lorule Castle
+
+
+* And also
+Les Corons
+(Pierre Bachelet)
+Who Wants to Be
+a Millionaire?
+Lift Off! (Euro-Mir)
+
+
+* Tools
+LynnaLab
+oracles-disasm
+hack-base
+
+
+* Based on
+Link's Awakening DX
+and Oracle of Ages
+Nintendo, Capcom
+
+
+This whole game
+began with a wish:
+to create your own
+adventure.
+
+With ideas, you can
+do anything!
+
+
+
+
+
+Thanks for playing!

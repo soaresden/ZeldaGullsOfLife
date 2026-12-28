@@ -1,0 +1,209 @@
+# Le Songe de l'île de la Brume (groupe 0 dehors, groupe 2 dedans).
+# Chaque salle du Réel a sa copie bleutée automatique (tools/make_rooms.py) ; on ne redessine ici
+# que les salles qui changent dans le rêve.
+
+# Le sentier : dans le Songe, tout est possible... la mer s'ouvre en deux là où était le pont
+# (murs de vagues fe/ff, fond de la mer 1a/1b)
+salle 0:8a decor 7d
+cd cd cd cd fa fa fa 3b 3b cd
+cd 3b 3b cd fa fa fa 3b 3b cd
+cd 3b 3b 3b fe fe fe 3b 3b cd
+3b 3b 3b 3b 1a 1b 1a 3b 3b 3b
+3b 3b 3b 3b 1b 1a 1b 3b 3b 3b
+cd 3b 3b 3b ff ff ff 3b 3b cd
+cd cd 3b 3b fa fa fa cd cd cd
+cd cd 3b 3b fa fa fa cd cd cd
+
+# L'auberge du Songe : même disposition que l'auberge du Réel (3:9e), décor bleuté
+decor 2:9e 7f copie 3:9e
+
+# --- La Lagune des Serments (île 3) dans le Songe ---
+# Les portes restent fermées dans le rêve (les maisons n'ont pas d'intérieur du Songe).
+# La maison d'Héloïse et Gaspard : porte fermée
+salle 0:06 decor 7e
+fc fc fc fc fc fc fc fc fc fc
+21 21 21 21 21 21 21 21 21 21
+bf c5 bf c0 c1 c2 bf c5 bf bf
+bf bf bf d3 d3 d3 bf bf bf bf
+bf bf bf bf bf bf bf bf bf bf
+bf bf bf bf bf bf bf bf bf bf
+24 24 24 24 24 24 24 24 24 24
+fa fa fa fa fa fa fa fa fa fa
+
+# Le club de plongée : porte fermée
+salle 0:17 decor 7e
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 c2 c3 c4 27 fc
+fa fa fa fa 26 d2 d2 d2 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+
+# La grotte des amoureux : bouchée
+salle 0:27 decor 7e
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa fa 26 05 06 07 27 fc
+fa fa fa fa 26 15 16 17 27 fc
+fa fa fa fa 26 bf bf bf 27 fc
+fa fa fa f4 28 24 24 24 2a fc
+fa fa fa f4 fc fc fc fc fc fc
+fa fa fa f4 fc fc fc fc fc fc
+
+# Le Récif Murmurant : le visage de corail a la bouche fermée (un bloc de pierre)
+salle 0:36 decor 7e
+21 21 21 21 21 21 21 21 22 fa
+bf bf bf 82 83 84 bf bf 27 fa
+bf bf bf 92 93 94 bf bf 27 fa
+bf bf bf a2 d3 a4 bf bf 27 fa
+24 24 24 24 24 24 24 24 2a fa
+fa fa fa fa fa fa fa fa fa fa
+f4 f4 f4 f4 f4 f4 f4 f4 f4 f4
+fc fc fc fc fc fc fc fc fc fc
+
+# Les rochers aux coquillages : le chemin dans la lagune ouverte commence ici (colonnes 8-9)
+salle 0:14 decor 7e
+fc fc 26 bf bf bf bf 27 fa fa
+fc fc 26 bf bf bf bf 27 fa fa
+fc fc 26 88 89 8a bf 27 fe fe
+fc fc 26 98 99 9a bf 27 1a 1b
+fc fc 26 bf bf bf bf 27 1b 1a
+fc fc 26 bf bf c3 bf 27 ff ff
+fc fc 26 bf bf bf bf 27 fa fa
+fc fc 26 bf bf bf bf 27 fa fa
+
+# La lagune : dans le rêve, elle s'ouvre en deux depuis la côte ouest (murs de vagues fe / ff,
+# fond de la mer 1a 1b) jusqu'à l'îlot de la bouteille
+salle 0:15 decor 7e
+fa fa fa fa fa fa fa fa fa fa
+fa fa fa fa fa fa fa fa fa fa
+fe fe fe fa fa fa fa fa fa fa
+1a 1b 1a 20 22 fa fa fa fa fa
+1b 1a 1b 28 2a fa fa fa fa fa
+ff ff ff fa fa fa fa fa fa fa
+fa fa fa fa fa fa fa fa fa fa
+fa fa fa fa fa fa fa fa fa fa
+
+# --- Mont-Braise (île 4) dans le Songe : la porte de la Forge et la mine sont murées (la lave du
+# cratère y dort : 9f = de la pierre froide) ---
+salle 0:0a decor 06
+60 60 de de de de de 60 60 60
+60 60 df d8 60 d9 df 60 60 60
+60 9f 9f d2 1a d2 9f 9f 60 60
+60 9f 9f 9f 1a 1a 9f 9f 9f 60
+60 c5 9f 9f 1a 1a 9f 9f c5 60
+60 1a 1b 9f 1a 1a 9f 1a 1a 60
+60 1a 1a 9f 1a 1a 9f 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+
+salle 0:28 decor 06
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 1a 1a 1a 1a 1b 1a 1a 1a 60
+60 1b 1a 1a 1a 1b 1a 08 09 1b
+60 1a 1b 1a 1a 1a 1a 2c 3c 1a
+60 1a b0 b1 1a 1a 1a 1a 1a 60
+60 1a 1a b2 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+
+
+# --- L'île des Échos (île 5) dans le Songe : la cabane et la cathédrale fermées ; sur la
+# place du silence, rien ne change (la grand-mère de Noé y est, un objet) ---
+salle 0:42 decor 07
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 87 ec 87 60 60 60 60
+60 02 3a 3a 3a 3a 11 3a 02 60
+60 3a 3a 3a 3a 3a 3a 3a 3a 60
+60 3a 3a 3a 3a 3a 1b 1b 11 60
+
+# Le cimetière de l'ouest dans le Songe : ni la pancarte ni la tombe de travers (l'entrée du
+# Terrier des Serpents n'est que dans le Réel, 1:60)
+salle 0:60 decor 07
+60 60 60 60 60 60 60 60 60 60
+60 3a 3a 3a 3a 1b 3a 3a 3a 60
+60 3a 02 3a 3a 02 3a 13 3a 60
+60 3a 13 3a 1b 11 11 3a 3a 3a
+60 3a 3a 3a 10 3a 3a 3a 10 3a
+60 3a 02 3a 3a 02 11 ad ae 60
+60 3a 3a 3a 3a 3a 3a bd be 60
+60 60 60 60 60 60 60 60 60 60
+
+salle 0:61 decor 07
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 3a 1b 3a 3a 3a 3a 13 3a 60
+3a 3a 13 3a 1b 11 11 84 3a 3a
+1b 3a 3a 3a 10 3a 3a 3a 10 3a
+60 3a 02 3a 3a 3a 11 3a 3a 60
+60 3a 3a 3a 3a 3a 3a 3a 3a 60
+60 60 60 60 3a 3a 60 60 60 60
+
+# Le Nid des Vents : le pont de nuages dans le Songe : les nuages tiennent (les trous du Réel,
+# colonnes 5 et 7 de la ligne 4, sont du pont)
+salle 0:57 decor 08
+f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+f3 f3 f3 3a 3a f3 f3 f3 3a 3a
+f3 f3 f3 3a 3a 1f 1f 1f 1f 3a
+f3 f3 f3 3a 3a f3 f3 f3 f3 f3
+f3 f3 f3 f3 3a 3a f3 f3 f3 f3
+f3 f3 f3 f3 3a 3a f3 f3 f3 f3
+
+# L'île du Grand Sommeil : le Palais Givré dans le Songe. L'étang n'est pas gelé (eau) ; le cristal
+# sur l'îlot (5,4) (la brique 9e de PART_SWITCH, dessinée par make_songe.py) ; des buissons sur les
+# rives en face de lui : on ne le touche qu'en biais, d'une graine du Lance-Graines tirée depuis la
+# rive (3,2), (3,6) ou (7,6) ; la porte reste un mur (on n'entre pas par le rêve) ; deux buissons à
+# couper, de chaque côté du toit : toujours des graines de feu
+salle 0:b2 decor 0e
+08 09 99 99 99 99 99 99 08 09
+2c 3c 99 99 99 99 99 99 2c 3c
+cd c5 f6 f6 f6 f6 f6 f6 c5 cd
+3b 3b 3b 3b cd 3b 3b 3b 3b 3b
+3b 3b fa fa fa fa fa fa 3b 3b
+cd cd fa fa 9e fa fa fa cd cd
+cd 3b fa fa fa fa fa fa 3b cd
+cd cd cd 3b cd 3b 3b cd cd cd
+
+# --- Hameau-Grelot (île 2), décor 7c ---
+# La place du Grelot : un jeu de l'oie géant (des cases 0c / 3b, les cases de l'oie 2a (fleuries), au centre
+# le plateau rond 9e) ; les passages ne changent pas (nord et sud colonnes 4-5, ouest et est
+# lignes 3-4)
+salle 0:11 decor 7c
+2e 2f f7 f7 0c 0c 3a 3a 2e 2f
+3e 3f 0c 3b 2a 3b 0c 3b 3e 3f
+f7 3a 3b 0c 3b 0c 3b 0c 3a 3a
+f7 0c 2a 3b 9e 9e 0c 3b 0c 0c
+0c 0c 3b 0c 9e 9e 3b 2a 0c 0c
+3a 3a 0c 3b 0c 3b 0c 3b 3a 3a
+2e 2f 3b 0c 3b 2a 3b 0c 2e 2f
+3e 3f 3a 3a 0c 0c 3a 3a 3e 3f
+
+# La plage aux châteaux de sable : le pont-levis est baissé (le ponton 1d / 1e, lignes 3-4) ; sur
+# l'îlot, pas de coffre (il n'est que dans le Réel) : un château de sable à sa place
+salle 0:13 decor 7c
+fa fa fa fa fa fa fa fa fa fa
+f7 31 31 32 fa 30 31 31 32 fa
+3b 3b 3b 37 fa 36 d3 d3 37 fa
+3b 3b 3b 3b 1d 3b d3 3b 37 fa
+3b 3b d3 3b 1e 3b 3b 3b 37 fa
+3b 3b 3b 37 fa 33 34 34 35 fa
+f7 3b 3b 37 fa fa fa fa fa fa
+f7 3b 3b 3b 31 31 31 32 fa fa
+
+# La plage du forain (1:ac), dans le Songe : pas de coffres (ses briques $41-$42 n'existent que dans
+# le décor $68 du Réel ; ici c'étaient des morceaux de four)
+salle 0:ac decor 7e
+fc fc fc fc fc fc fc fc fc fc
+bf 21 21 21 21 21 21 21 22 fc
+bf bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc bf bf bf bf bf bf bf 27 fc
+fc 24 24 24 24 24 24 24 2a fc
+fc fc fc fc fc fc fc fc fc fc

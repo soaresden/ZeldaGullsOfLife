@@ -1,0 +1,242 @@
+# Mont-Braise (île 4), le Réel (groupe 1, écrans 1:08-3c).
+# Un volcan endormi : des rochers (60), des lacets, un village goron, une plage noire au sud.
+# Décor 1e = la Crête Roulante d'Ages, côté passé (son Songe : le 06, copie bleutée).
+#
+# Briques : 1a 1b sol ; 60 roche (pas 64 : une falaise, Link saute) ; fc mer ; fa eau (la source chaude) ; c5 buisson ; c0 rocher
+#   (Bracelet de force : il devient 3a) ; dd entrée de grotte ; 90 91 92 / a0 a1 a2 visage de
+#   pierre goron ; 85 86 87 / 95 96 97 grand visage (96 bouche) ; 08 09 / 2c 3c gros rocher ;
+#   b0 b1 b2 cailloux ; f2 pancarte (ou chevalet) ; 0e planches ; 9f lave (solide ; dans le Songe,
+#   de la lave froide où l'on marche : make_songe.py, PATCHES).
+# Passages : nord / sud colonnes 4-5, est / ouest lignes 3-4.
+#
+# Plan (une case = un écran) :
+#   08 roche | 09 roche            | 0a Cratère (la Forge) | 0b roche            | 0c roche
+#   18 roche | 19 Atelier          | 1a Lacets (cratère)   | 1b Source chaude    | 1c roche
+#   28 Mine  | 29 Lacets (ouest)   | 2a Village goron      | 2b Lacets (est)     | 2c Belvédère
+#   38 Ponton| 39 Plage noire      | 3a Marché des copies  | 3b Plage noire      | 3c mer
+
+# --- Roche ---
+salle 08 decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- Roche ---
+salle 09 decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- Le cratère : la porte de la Forge Endormie (dd, ligne 1, colonne 4), une façade (linteau de,
+# piliers df d8 d9, socles d2) au bout d'une chaussée entre deux bras de lave (9f) ; sud -> les
+# lacets ---
+salle 0a decor 1e
+60 60 de de de de de 60 60 60
+60 60 df d8 dd d9 df 60 60 60
+60 9f 9f d2 1a d2 9f 9f 60 60
+60 9f 9f 9f 1a 1a 9f 9f 9f 60
+60 c5 9f 9f 1a 1a 9f 9f c5 60
+60 1a 1b 9f 1a 1a 9f 1a 1a 60
+60 1a 1a 9f 1a 1a 9f 1a 1a 60
+60 60 60 60 1a 1a 1a 1a 60 60
+
+# --- Roche ---
+salle 0b decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- Roche ---
+salle 0c decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- Roche ---
+salle 18 decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- L'atelier des peintres : Pinceau (ligne 3, colonne 5) et son chevalet (f2) ; sud -> les lacets ---
+salle 19 decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 c5 c5 1a 1a 1b 1a 1a 1a 60
+60 1b 1a 1a 1a 1b f2 1a 1a 60
+60 1a 1b 1a 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a c5 1a 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- Les lacets : du village (sud, derrière les rochers c0 de 2a) au cratère (nord) ---
+salle 1a decor 1e
+60 60 60 60 1a 1a 1a 1a 60 60
+60 60 60 60 1a 1b 1a 1a 60 60
+60 60 60 60 60 60 1a 1a 60 60
+60 60 1a 1a 1a 1b 1a 1a 60 60
+60 60 1b 1a 1a 1a 1a 1a 60 60
+60 60 1a 1a c5 1a 60 60 60 60
+60 60 1a 1a 1a 1a 60 60 60 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- La source chaude : un bassin (fa) ; au milieu, le cristal de soufre (le jaune de Pinceau, $45 :
+# à la nage, avec les Palmes) ; une pancarte (f2, TX_2e04) ; sud -> les lacets de l'est ---
+salle 1b decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 1a 1a 1a 1a 1b 1a 1a f2 60
+60 1b 1a fa fa fa fa 1a 1a 60
+60 1a 1b fa fa fa fa 1a 1a 60
+60 1a 1a fa fa fa fa 1a 1a 60
+60 c5 1a 1a 1a 1a 1a 1a 1a 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- Roche ---
+salle 1c decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- La mine abandonnée : son entrée (dd, ligne 1, colonne 3) -> 5:b2 ; est -> les lacets ---
+salle 28 decor 1e
+60 60 60 60 60 60 60 60 60 60
+60 60 60 dd 60 60 60 60 60 60
+60 1a 1a 1a 1a 1b 1a 1a 1a 60
+60 1b 1a 1a 1a 1b 1a 08 09 1b
+60 1a 1b 1a 1a 1a 1a 2c 3c 1a
+60 1a b0 b1 1a 1a 1a 1a 1a 60
+60 1a 1a b2 1a 1a 1a 1a 1a 60
+60 60 60 60 60 60 60 60 60 60
+
+# --- Les lacets de l'ouest : nord -> l'atelier, ouest -> la mine, est -> le village, sud -> la plage ---
+salle 29 decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+60 c5 1a 1b 1a 1b 1a 1a 1a 60
+60 1a 1a 1a 1a 1b 1a 08 09 60
+1a 1b 1a 1a 1a 1b 1a 2c 3c 1b
+1a 1a 1b 1a 1a 1a 1a 1a 1a 1a
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a c5 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- Le village goron : la forge de Brasia ; au nord, deux rochers (c0) à soulever (Bracelet de force) -> les lacets du cratère ---
+salle 2a decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+60 90 91 92 c0 c0 90 91 92 60
+60 a0 a1 a2 1a 1b a0 a1 a2 60
+1a 1b 1a 1a 1a 1b 1a 1a 1a 1b
+1a 1a 1b 1a 1a 1a 1a 1a 1a 1a
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- Les lacets de l'est : nord -> la source chaude, est -> le belvédère, ouest -> le village, sud -> la plage ---
+salle 2b decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+60 1b 1a 1b 1a 1b 1a 08 09 60
+60 1a 1a 1a 1a 1b 1a 2c 3c 60
+1a 1b 1a 1a 1a 1b 1a 1a 1a 1b
+1a 1a 1b 1a 1a 1a 1a 1a 1a 1a
+60 1a c5 c5 1a 1a 1a 1a 1a 60
+60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 60 60 60 1a 1a 60 60 60 60
+
+# --- Le belvédère : une coulée de lave (9f, solide) sort de la roche et file vers la mer ; au
+# milieu, un îlot (ligne 3, colonnes 5-6) et la pierre de lave (le rouge de Pinceau, $47). Dans le
+# Songe, la lave dort (9f = sol froid) : on marche jusqu'à l'îlot, puis la Lanterne. Pancarte (f2,
+# ligne 2, colonne 2 : TX_2e03) ; ouest -> les lacets ---
+salle 2c decor 1e
+60 60 60 60 60 60 60 60 fc fc
+60 1b 1a 1a 1a 9f 9f 60 fc fc
+60 1a f2 1a 9f 9f 9f 9f fc fc
+1a 1b 1a 1a 9f 1a 1a 9f fc fc
+1a 1a 1b 1a 9f 9f 9f 9f fc fc
+60 1a 1a 1a 1a 9f 9f 60 fc fc
+60 1a 1a 1a 1a 1a 9f 9f fc fc
+60 60 60 60 60 60 60 60 fc fc
+
+# --- Le ponton : planches 0e vers le sud (lignes 5-6, colonnes 3-4), le Bateau-Rondin à leur droite (ligne 6, colonne 5) ; est -> la plage ---
+salle 38 decor 1e
+60 60 60 60 60 60 60 60 60 60
+fc 1b 1a 1b 1a 1b 1a 1a 1a fc
+fc 1a 1a 1a 1a 1b 1a 1a 1a fc
+fc 1b 1a 1a 1a 1b 1a 1a 1a 1b
+fc 1a 1b 1a 1a 1a 1a 1a 1a 1a
+fc fc fc fc 0e fc fc fc fc fc
+fc fc fc fc 0e fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- La plage noire de l'ouest : nord -> les lacets ---
+salle 39 decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+fc 1b 1a 1b 1a 1b 1a 1a 1a fc
+fc 1a 1a 1a 1a 1b 1a c5 1a fc
+1a 1b 1a 1a 1a 1b 1a 1a 1a 1b
+1a 1a 1b 1a 1a 1a 1a 1a 1a 1a
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- Le marché des copies : le marchand ; nord -> le village ---
+salle 3a decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+fc 1b b0 b1 1a 1b b0 b1 1a fc
+fc 1a 1a 1a 1a 1b 1a 1a 1a fc
+1a 1b 1a 1a 1a 1b 1a 1a 1a 1b
+1a 1a 1b 1a 1a 1a 1a 1a 1a 1a
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- La plage noire de l'est : nord -> les lacets ---
+salle 3b decor 1e
+60 60 60 60 1a 1a 60 60 60 60
+fc 1b 1a 1b 1a 1b 1a 1a 1a fc
+fc 1a c5 1a 1a 1b 1a 1a 1a fc
+1a 1b 1a 1a 1a 1b 1a 1a 1a fc
+1a 1a 1b 1a 1a 1a 1a 1a 1a fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- La mer ---
+salle 3c decor 1e
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc

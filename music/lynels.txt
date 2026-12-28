@@ -1,0 +1,53 @@
+# Le Labyrinthe des Lynels (le 3e jeu du forain) : « Lift Off! » de Project Euro Mir,
+# d'après une partition (Lift Off! – Project Euro Mir.mscz, arr. Ch. Baumann, 140 à la
+# noire, la mineur). Ce qu'on reconnaît : le vibraphone, « TUM... TULUM TUM TUM » (la, silence,
+# la-mi, silence, do), sur La m (4 mesures) | Ré m (2) | Do (2) ; le synthé qui bat les noires ;
+# la basse en 3 + 3 + 2 ; la batterie qui arrive (charleston en doubles croches, puis grosse caisse
+# sur les temps).
+# Ici 150 à la noire (6 images par double croche : le moteur compte en images), pour une poursuite.
+# Même notation que music/phare.txt, mais l'unité est la double croche : 16 par mesure.
+#   melodie   = le vibraphone        accordeon = le synthé (une octave plus bas)
+#   basse     = la basse              batterie  = la batterie
+
+tempo 6          # images par double croche
+mesure 16
+
+== INTRO ==
+# Mesures 1-8 : le vibraphone et le synthé ; la basse tient l'accord
+melodie:   [v5] [duty 2] [vib 00] [gate .7] [detune 0]
+melodie:   ( a4:4 -:2 a4:2 e5:2 -:2 c5:2 -:2 | )x4
+melodie:   ( a4:4 -:2 a4:2 f5:2 -:2 d5:2 -:2 | )x2
+melodie:   ( g4:4 -:2 g4:2 e5:2 -:2 c5:2 -:2 | )x2
+accordeon: [v2] [duty 2] [vib 00] [gate .5] [detune 0]
+accordeon: ( a3:4 a3:4 a3:4 a3:4 | )x3 a3:4 a3:4 a3:4 c4:4 |
+accordeon: ( d4:4 d4:4 d4:4 d4:4 | )x2 ( c4:4 c4:4 c4:4 c4:4 | )x2
+basse:     [onde 0e] [vib 00] [gate .95]
+basse:     a2:16 | a2:16 | a2:16 | a2:16 | d2:16 | d2:16 | c2:16 | c2:16 |
+batterie:  ( -:16 | )x8
+
+== A ==
+# Mesures 9-16 : la basse prend son rythme (3 + 3 + 2, puis tenue) ; le charleston en doubles croches
+melodie:   ( a4:4 -:2 a4:2 e5:2 -:2 c5:2 -:2 | )x4
+melodie:   ( a4:4 -:2 a4:2 f5:2 -:2 d5:2 -:2 | )x2
+melodie:   ( g4:4 -:2 g4:2 e5:2 -:2 c5:2 -:2 | )x2
+accordeon: ( a3:4 a3:4 a3:4 a3:4 | )x3 a3:4 a3:4 a3:4 c4:4 |
+accordeon: ( d4:4 d4:4 d4:4 d4:4 | )x2 ( c4:4 c4:4 c4:4 c4:4 | )x2
+basse:     [gate .8]
+basse:     ( a2:3 a2:3 a2:10 | )x4 ( d2:3 d2:3 d2:10 | )x2 ( c2:3 c2:3 c2:10 | )x2
+batterie:  ( -:16 | )x4
+batterie:  ( [v2] h:1 [v1] h:1 h:1 h:1 [v2] h:1 [v1] h:1 h:1 h:1 [v2] h:1 [v1] h:1 h:1 h:1 [v2] h:1 [v1] h:1 h:1 h:1 | )x3
+batterie:  -:16 |
+
+== B ==
+# Mesures 17-24 : tout le monde ; la grosse caisse sur les temps, le charleston entre ; un roulement
+# de caisse claire à la fin
+melodie:   ( a4:4 -:2 a4:2 e5:2 -:2 c5:2 -:2 | )x4
+melodie:   ( a4:4 -:2 a4:2 f5:2 -:2 d5:2 -:2 | )x2
+melodie:   ( g4:4 -:2 g4:2 e5:2 -:2 c5:2 -:2 | )x2
+accordeon: ( a3:4 a3:4 a3:4 a3:4 | )x3 a3:4 a3:4 a3:4 c4:4 |
+accordeon: ( d4:4 d4:4 d4:4 d4:4 | )x2 ( c4:4 c4:4 c4:4 c4:4 | )x2
+basse:     ( a2:3 a2:3 a2:2 a2:8 | )x4 ( d2:3 d2:3 d2:2 d2:8 | )x2 ( c2:3 c2:3 c2:2 c2:8 | )x2
+batterie:  ( [v6] n24:2 [v2] h:2 [v6] n24:2 [v2] h:2 [v6] n24:2 [v2] h:2 [v6] n24:2 [v2] h:2 | )x7
+batterie:  [v6] n24:2 [v2] h:2 [v6] n24:2 [v2] h:2 [v6] n24:2 [v2] h:2 [v3] s:1 [v4] s:1 [v5] s:1 [v6] s:1 |
+
+ordre: INTRO | A B B

@@ -1,0 +1,115 @@
+# Le Nid de la Mouette : l'île de Marine, après la fin du jeu ; groupe 1,
+# écrans 1:5b-6c (libres, entre les îles). On y vient en Bateau-Rondin une fois le jeu fini
+# (GLOBALFLAG_BALLADE_FIN). Code : code/ages/balladeFin.s.
+#
+#   5b la maison de Marine (sa porte dd -> 3:2a ; à droite dedans, la maison de Tarkin 3:2b), le téléphone qui appelle Zelda (et Zelda, si on l'a invitée)
+#   5c la plage du volley ; Marine (la partie : 3:2c, tools/make_terrain_volley.py)
+#   6b le ponton (le Bateau-Rondin)
+#   6c la plage aux palmiers
+#
+# Briques (décor 18, la plage de l'île Croissant) : bf sable, c5 plante, fc mer ; rivages 21 (l'eau
+# au-dessus), 26 (à gauche), 27 (à droite), coins 20 22 ; c0 c1 c2 / d3 dd d3 la hutte (dd : la
+# porte) ; 80 81 / a0 a1 un palmier ; 0e planches.
+
+# --- La maison de Marine (nord-ouest) : une vraie maison, le toit a6 a7 a8, les murs a9 aa,
+# la porte de (tools/make_maison_ile.py, art/maison_marine.txt) ; le téléphone devant. Un gros
+# coquillage (99 : rien ne le casse, la plante c5 se coupe) juste sous Zelda : on lui parle par le
+# côté, l'ocarina que Link brandit ne lui cache pas la tête ---
+salle 5b decor 18
+fc fc fc fc fc fc fc fc fc fc
+fc 20 21 21 21 21 21 21 21 21
+fc 26 bf bf a6 a7 a8 bf 80 81
+fc 26 bf bf a9 de aa bf a0 a1
+fc 26 bf bf bf bf bf bf bf bf
+fc 26 bf bf bf bf bf bf bf bf
+fc 26 bf c5 bf bf bf 99 c5 bf
+fc 26 bf bf bf bf bf bf bf bf
+
+# --- La plage du volley (nord-est) : du sable nu ; Marine y propose une partie (son écran : 3:2c) ---
+salle 5c decor 18
+fc fc fc fc fc fc fc fc fc fc
+21 21 21 21 21 21 21 21 22 fc
+81 bf bf bf bf bf bf bf 27 fc
+a1 bf bf bf bf bf bf bf 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+
+# --- Le ponton (sud-ouest) : les planches vers la mer, le Bateau-Rondin à leur droite ---
+salle 6b decor 18
+fc 26 bf bf bf bf bf bf bf bf
+fc 26 bf bf bf bf bf bf bf bf
+fc 26 bf bf c5 bf bf bf bf bf
+fc 26 bf bf bf bf bf bf bf bf
+fc 26 bf bf bf bf bf bf bf bf
+fc fc fc fc 0e fc fc fc fc fc
+fc fc fc fc 0e fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- La plage aux palmiers (sud-est) ---
+salle 6c decor 18
+bf bf bf bf bf bf bf bf 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+bf bf c5 bf bf bf 80 81 27 fc
+bf bf bf bf bf bf a0 a1 27 fc
+bf bf bf bf bf bf bf bf 27 fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+fc fc fc fc fc fc fc fc fc fc
+
+# --- La maison de Marine (dedans) : la même disposition que sa maison de Mabe (le souvenir, 3:26),
+# plus une ouverture à droite (ligne 3) : la maison de Tarkin, à côté (3:2b)
+# ---
+salle 3:2a decor 2b
+b8 b0 b0 b0 b0 b0 b0 c4 b0 b9
+b3 cb cb cb cb cb a0 c7 c8 b1
+b3 c0 cb c0 cb cb a0 a0 c8 b1
+b3 c1 cb c1 cb cb a0 a0 a0 a0
+b3 cb cb cb cb cb a0 a0 c9 b1
+b3 a0 a0 a0 a0 a0 a0 c2 c3 b1
+b3 ca ca a0 a0 a0 a0 a0 c9 b1
+ba b2 b2 b2 e0 e1 b2 b2 b2 bb
+
+# --- La maison de Tarkin, à côté de celle de Marine (on y entre par l'ouverture de gauche, ligne
+# 3) : son lit, sa table et son tabouret, ses jarres ; Tarkin, le voisin (INTERAC_BALLADE_CREUSE $25)
+# ---
+salle 3:2b decor 2b
+b8 b0 c4 b0 b0 b0 b0 b0 b0 b9
+b3 a0 c7 a0 cb cb cb cb a0 b1
+b3 a0 a0 a0 cb c0 cb cb a0 b1
+a0 a0 a0 a0 cb c1 cb cb a0 b1
+b3 a0 a0 a0 cb cb cb cb a0 b1
+b3 c2 c3 a0 a0 a0 a0 a0 a0 b1
+b3 c9 a0 a0 a0 a0 a0 ca ca b1
+ba b2 b2 b2 b2 b2 b2 b2 b2 bb
+
+# --- L'écran du volley : vu de côté, comme Blobby Volley ; dessiné par tools/make_terrain_volley.py (il
+# donne ces rangées et les vérifie). On n'y vient que pour la partie (code/ages/balladeFin.s) ---
+salle 3:2c decor 18
+b0 b0 b0 b0 b0 b0 b0 b0 b0 b0
+b1 b2 b3 b0 b0 b0 b0 b4 b5 b6
+b7 b8 b9 b0 b0 b0 b0 ba bb bc
+bd be 8b 8c 8d 8e 9b 9c 9d 9e
+9f ab ac ab ad ae 70 71 74 76
+77 79 79 79 7a 7b 7d 7e 79 7f
+79 79 79 79 7a 46 79 79 79 79
+79 47 79 79 48 49 4a 79 4b 79
+
+# --- Derrière le miroir de Marine (l'Easter Egg : la bague portée, on fonce dans le miroir de sa
+# maison, code/ages/balladeObjects.s easterMirror) : la salle secrète, une plage au coucher du soleil, un feu
+# de camp, tous les habitants autour (code/ages/balladeFoule.s). En bas : les musiques et les
+# bruitages dans deux coquillages, le panneau des remerciements, la porte du retour dans la palissade ---
+# (le décor et la foule : des briques du décor 7a, tools/make_foule.py, qui vérifie cette salle)
+salle 5:ef decor 7a
+11 12 13 15 16 17 19 1a 1b 19 1f 21 22 23 24
+25 26 27 2b 2b 2b 42 47 49 2b 2b 2b 4a 4b 62
+63 64 65 80 80 80 8a 94 95 80 80 b2 b3 c1 c2
+14 40 41 43 4f 58 66 67 78 79 7a 7b 81 82 83
+84 85 86 87 88 87 87 89 87 87 8b 87 8c 8d 8e
+8f 90 90 91 92 93 96 97 98 99 90 9a 90 9b 9c
+a2 90 a4 90 a5 a6 a7 a8 a9 aa ab 90 ac 90 b4
+a2 90 90 b5 90 b6 b7 b8 b9 ba 90 bb 90 bc b4
+a2 bd 90 90 90 be bf c7 c8 90 ca cb cd 90 b4
+a2 ce cf ce 90 92 d1 d3 90 d8 e5 90 90 e6 b4
+e7 e7 e7 e7 e7 e7 e7 e7 e7 e7 e7 e7 e7 e7 e7

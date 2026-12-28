@@ -1,0 +1,84 @@
+# Gulls of Life — la fête sur la plage (MUS_BALLADE_FETE $24 ; la salle secrète, code/ages/balladeFoule.s)
+#
+# Esprit : Tout le monde est là, autour du feu : un bal de
+# marins, une polka à l'accordéon, qui saute ; on tape des mains. Mélodie à nous. 4/4 en ré majeur, vif.
+# - INTRO : on accorde l'accordéon, un roulement.
+# - A : la danse ; la basse fait « poum », l'accordéon « tchac ». A2 : la même, l'accordéon à la tierce.
+# - B : on chante, bras dessus, bras dessous (sol majeur, puis ré).
+# - C : on tape des mains, la mélodie et l'accordéon se répondent.
+# Même notation que music/phare.txt (l'unité est la croche : 8 par mesure).
+
+tempo 10         # images par croche (noire = 20 images, 180 à la minute)
+mesure 8
+
+ordre: INTRO | A A2 B C
+
+== INTRO ==
+melodie:   [v6] [duty 1] [vib e1] [gate .8] [detune 0]
+melodie:   a4:1 a4:1 -:1 a4:1 d5:2 f#5:2 | a5:1 a5:1 -:1 a5:1 a5:2 -:2 |
+accordeon: [v3] [duty 2] [vib 00] [gate .6] [detune 0]
+accordeon: f#4:1 f#4:1 -:1 f#4:1 a4:2 d5:2 | e5:1 e5:1 -:1 e5:1 e5:2 -:2 |
+basse:     [onde 0e] [vib 00] [gate .7]
+basse:     d3:2 a2:2 d3:2 a2:2 | a2:2 e2:2 a2:1 b2:1 c#3:2 |
+batterie:  [v2] s:2 s:2 s:2 s:2 | [v2] s:1 s:1 [v1] h:1 [v2] s:1 [v3] s:1 s:1 s:1 s:1 |
+
+== A ==
+melodie:   [v6] [duty 1] [gate .8]
+melodie:   d5:1 f#5:1 a5:1 f#5:1 b5:2 a5:2 | g5:1 f#5:1 e5:1 g5:1 f#5:2 d5:2 |
+melodie:   e5:1 g5:1 b5:1 g5:1 c#6:2 b5:2 | a5:1 b5:1 a5:1 g5:1 f#5:3 -:1 |
+melodie:   d5:1 f#5:1 a5:1 f#5:1 d6:2 b5:2 | a5:1 g5:1 f#5:1 a5:1 g5:2 e5:2 |
+melodie:   f#5:1 e5:1 d5:1 f#5:1 e5:1 c#5:1 a4:1 c#5:1 | d5:2 a5:1 a5:1 d5:2 -:2 |
+accordeon: [v3] [duty 2] [gate .45]
+accordeon: -:1 f#4:1 -:1 a4:1 -:1 g4:1 -:1 a4:1 | -:1 g4:1 -:1 a4:1 -:1 f#4:1 -:1 a4:1 |
+accordeon: -:1 g4:1 -:1 b4:1 -:1 e4:1 -:1 a4:1 | -:1 e4:1 -:1 g4:1 -:1 f#4:1 -:1 a4:1 |
+accordeon: -:1 f#4:1 -:1 a4:1 -:1 g4:1 -:1 b4:1 | -:1 f#4:1 -:1 a4:1 -:1 g4:1 -:1 b4:1 |
+accordeon: -:1 e4:1 -:1 g4:1 -:1 e4:1 -:1 g4:1 | -:1 f#4:1 e5:1 e5:1 f#4:2 -:2 |
+basse:     [gate .7]
+basse:     d3:2 a2:2 g2:2 d3:2 | a2:2 c#3:2 d3:2 a2:2 | e3:2 b2:2 a2:2 e3:2 | a2:2 c#3:2 d3:2 a2:2 |
+basse:     d3:2 a2:2 g2:2 b2:2 | d3:2 a2:2 e3:2 b2:2 | a2:2 e2:2 a2:2 c#3:2 | d3:2 a2:2 d3:2 c#3:2 |
+batterie:  ( [v3] h:1 [v1] h:1 [v3] s:1 [v1] h:1 [v3] h:1 [v1] h:1 [v3] s:1 [v1] h:1 | )x7
+batterie:  [v3] h:1 [v1] h:1 [v3] s:1 s:1 [v3] s:2 [v1] h:1 h:1 |
+
+== A2 ==
+# On y retourne : l'accordéon danse avec la mélodie
+melodie:   [v6] [duty 1] [gate .8]
+melodie:   d5:1 f#5:1 a5:1 f#5:1 b5:2 a5:2 | g5:1 f#5:1 e5:1 g5:1 f#5:2 d5:2 |
+melodie:   e5:1 g5:1 b5:1 g5:1 c#6:2 b5:2 | a5:1 b5:1 a5:1 g5:1 f#5:3 -:1 |
+melodie:   d5:1 f#5:1 a5:1 f#5:1 d6:2 b5:2 | a5:1 g5:1 f#5:1 a5:1 g5:2 e5:2 |
+melodie:   f#5:1 e5:1 d5:1 f#5:1 e5:1 c#5:1 a4:1 c#5:1 | d5:2 a5:1 a5:1 d6:2 -:2 |
+accordeon: [v4] [duty 2] [gate .7]
+accordeon: a4:1 d5:1 f#5:1 d5:1 g5:2 f#5:2 | e5:1 d5:1 c#5:1 e5:1 d5:2 a4:2 |
+accordeon: b4:1 e5:1 g5:1 e5:1 e5:2 g5:2 | f#5:1 g5:1 f#5:1 e5:1 d5:3 -:1 |
+accordeon: a4:1 d5:1 f#5:1 d5:1 b5:2 g5:2 | f#5:1 e5:1 d5:1 f#5:1 e5:2 b4:2 |
+accordeon: d5:1 c#5:1 a4:1 d5:1 c#5:1 a4:1 e4:1 a4:1 | f#4:2 e5:1 e5:1 f#5:2 -:2 |
+basse:     [gate .7]
+basse:     d3:2 a2:2 g2:2 d3:2 | a2:2 c#3:2 d3:2 a2:2 | e3:2 b2:2 a2:2 e3:2 | a2:2 c#3:2 d3:2 a2:2 |
+basse:     d3:2 a2:2 g2:2 b2:2 | d3:2 a2:2 e3:2 b2:2 | a2:2 e2:2 a2:2 c#3:2 | d3:2 a2:2 d3:2 f#2:2 |
+batterie:  ( [v3] h:1 [v1] h:1 [v3] s:1 [v1] h:1 [v3] h:1 [v1] h:1 [v3] s:1 [v1] h:1 | )x7
+batterie:  [v3] h:1 [v1] h:1 [v3] s:1 s:1 [v3] s:1 [v2] s:1 s:1 s:1 |
+
+== B ==
+melodie:   [v6] [duty 2] [gate .95]
+melodie:   b5:3 a5:1 g5:2 b5:2 | a5:3 f#5:1 d5:4 | g5:3 f#5:1 e5:2 g5:2 | f#5:6 a5:2 |
+melodie:   b5:3 c#6:1 d6:2 b5:2 | a5:3 f#5:1 d5:2 f#5:2 | e5:2 f#5:1 g5:1 a5:1 g5:1 f#5:1 e5:1 | a5:1 a5:1 -:1 a5:1 a5:2 -:2 |
+accordeon: [v3] [duty 2] [gate .6]
+accordeon: g4:1 b4:1 d5:1 b4:1 g4:1 b4:1 d5:1 b4:1 | f#4:1 a4:1 d5:1 a4:1 f#4:1 a4:1 d5:1 a4:1 |
+accordeon: e4:1 g4:1 b4:1 g4:1 e4:1 g4:1 c#5:1 g4:1 | f#4:1 a4:1 d5:1 a4:1 f#4:1 a4:1 d5:1 a4:1 |
+accordeon: g4:1 b4:1 d5:1 b4:1 g4:1 b4:1 d5:1 b4:1 | f#4:1 a4:1 d5:1 a4:1 f#4:1 a4:1 d5:1 a4:1 |
+accordeon: e4:1 a4:1 c#5:1 a4:1 e4:1 a4:1 c#5:1 a4:1 | e5:1 e5:1 -:1 e5:1 e5:2 -:2 |
+basse:     [gate .85]
+basse:     g2:4 d3:4 | d3:4 a2:4 | e3:4 a2:4 | d3:4 f#2:4 | g2:4 b2:4 | d3:4 a2:4 | a2:4 e2:4 | a2:1 a2:1 -:1 a2:1 a2:2 -:2 |
+batterie:  ( [v2] h:2 [v3] s:2 [v2] h:1 [v1] h:1 [v3] s:2 | )x7 [v3] s:1 s:1 [v1] h:1 [v3] s:1 s:2 [v2] s:1 s:1 |
+
+== C ==
+# On tape des mains
+melodie:   [v6] [duty 1] [gate .75]
+melodie:   d5:1 d5:1 -:1 f#5:1 a5:2 -:2 | -:8 | e5:1 e5:1 -:1 g5:1 b5:2 -:2 | -:8 |
+melodie:   f#5:1 f#5:1 -:1 a5:1 d6:2 -:2 | b5:1 a5:1 g5:1 b5:1 a5:2 f#5:2 | g5:1 f#5:1 e5:1 d5:1 c#5:1 d5:1 e5:1 g5:1 | f#5:1 d5:1 a4:1 f#5:1 d5:2 -:2 |
+accordeon: [v4] [duty 2] [gate .7]
+accordeon: -:8 | f#5:1 a5:1 f#5:1 d5:1 e5:2 d5:2 | -:8 | g5:1 b5:1 g5:1 e5:1 f#5:2 e5:2 |
+accordeon: -:8 | g5:1 f#5:1 e5:1 g5:1 f#5:2 d5:2 | e5:1 d5:1 c#5:1 b4:1 a4:1 b4:1 c#5:1 e5:1 | d5:1 a4:1 f#4:1 d5:1 f#4:2 -:2 |
+basse:     [gate .6]
+basse:     d3:2 -:2 d3:2 a2:2 | d3:2 -:2 a2:2 d3:2 | e3:2 -:2 e3:2 b2:2 | e3:2 -:2 a2:2 c#3:2 |
+basse:     d3:2 -:2 d3:2 f#2:2 | g2:2 b2:2 d3:2 a2:2 | e3:2 g2:2 a2:2 c#3:2 | d3:2 a2:2 d3:2 -:2 |
+batterie:  ( [v1] h:2 [v4] s:1 [v1] h:1 [v4] s:1 s:1 [v1] h:2 | )x7 [v3] s:1 s:1 s:1 s:1 [v4] s:2 [v1] h:2 |

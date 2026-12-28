@@ -1,0 +1,9 @@
+# Les huit palettes de art/image_merci.png (tools/make_image_merci.py) : quatre couleurs chacune
+140f3a fac492 f8bc40 64a048
+140f3a fac492 f87c28 bc6c58
+140f3a 6040b0 ac68bc fce0a4
+140f3a fac492 f8bc40 d43854
+140f3a fac492 64a048 bc6c58
+140f3a fac492 8c5a6a 4874e8
+140f3a fac492 8c5a6a bc6c58
+140f3a fac492 8c5a6a f8bc40

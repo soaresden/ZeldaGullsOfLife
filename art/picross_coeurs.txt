@@ -1,0 +1,29 @@
+# Les picross de Zelda, quand on se trompe :
+# des sprites de 8 x 16.
+# Un cœur, un cœur perdu (palette 3 : w blanc  r rouge  k noir)
+@coeur
+.kk.kk..
+krrkrrk.
+krwrrrk.
+krrrrrk.
+.krrrk..
+..krk...
+...k....
+@perdu
+.kk.kk..
+k..k..k.
+k.....k.
+k.....k.
+.k...k..
+..k.k...
+...k....
+# La colère, à côté de la grande Zelda (art/zelda_lecon.png)
+@colere
+..r..r..
+..r..r..
+rrr..rrr
+........
+........
+rrr..rrr
+..r..r..
+..r..r..

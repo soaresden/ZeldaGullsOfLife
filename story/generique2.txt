@@ -1,0 +1,197 @@
+# Le second générique, la vraie fin : dans la salle secrète, si on
+# répond oui à la question de Marine (code/ages/balladeFoule.s). Le même écran que le premier
+# (story/generique.txt : les mêmes règles, 20 lettres au plus, « * » : en or), sur l'ancienne musique du
+# générique (music/generique2.txt) ; puis la photo de famille (tools/make_image_merci.py), « Merci! » signé
+# Soaresden, « FIN! (Je jure) » / « THE END! (I swear) ».
+
+== fr ==
+* LA VRAIE FIN
+
+Gulls of Life
+
+
+* Avec, par ordre
+* de sagesse
+
+Zelda
+(c'est elle qui a
+écrit la liste)
+
+Marine
+la mouette
+
+Link
+le héros muet
+
+Tarkin
+et ses oignons
+
+
+* Autour du feu
+
+L'aubergiste
+a bien dormi
+
+Pinceau
+a peint le ciel
+
+Noé
+a tapé les murs
+
+Mme Bonnet
+a tout raconté
+
+Gaspard
+a gardé le secret
+
+Le marchand
+n'a rien vendu
+
+Lila
+et Sire Bouchon
+
+Héloïse
+est restée tard
+
+Bulle
+a pleuré. Glou!
+
+Le facteur
+a livré la lettre
+
+Brasia
+a fait Bong!
+
+Bêche
+a tout déterré
+
+Le sonneur
+a joué deux notes
+
+Le roi
+a signé le décret
+
+Le meunier
+a trouvé le vent
+
+La fée
+a dit: Hé! Écoute!
+
+Tic
+cherche encore Tac
+
+
+* Introuvable
+Tac
+
+
+* Les chiffres
+Murs tapés: tous
+Mouettes blessées: 0
+Sauvegardes
+effacées: 0
+Oignons: trop
+
+
+* A dit non
+Big N
+
+
+* A dit oui
+Toi
+
+== en ==
+* THE REAL END
+
+Gulls of Life
+
+
+* Starring, in order
+* of wisdom
+
+Zelda
+(she wrote the list
+herself)
+
+Marin
+the seagull
+
+Link
+the silent hero
+
+Tarin
+and his onions
+
+
+* Around the fire
+
+The innkeeper
+slept very well
+
+Pinceau
+painted the sky
+
+Noah
+hit all the walls
+
+Mrs. Bonnet
+told the whole story
+
+Gaspard
+kept the secret
+
+The merchant
+sold nothing
+
+Lila
+and Sir Cork
+
+Heloise
+stayed up late
+
+Bulle
+cried. Blub!
+
+The postman
+brought the letter
+
+Brasia
+went Bong!
+
+Spade
+dug it all up
+
+The bell-ringer
+played two notes
+
+The king
+signed the decree
+
+The miller
+found the wind
+
+The fairy
+said: Hey! Listen!
+
+Tic
+still looks for Tac
+
+
+* Nowhere to be found
+Tac
+
+
+* In numbers
+Walls hit: all
+Seagulls harmed: 0
+Save files
+erased: 0
+Onions: too many
+
+
+* Said no
+Big N
+
+
+* Said yes
+You

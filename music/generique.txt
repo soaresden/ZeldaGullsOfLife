@@ -1,0 +1,42 @@
+# Gulls of Life — le générique de fin (MUS_BALLADE_GENERIQUE $1d ; l'épilogue, code/ages/balladeFin.s)
+#
+# La musique de la page web, sur la Game Boy.
+# C'est docs/titre.ogg
+# (tools/make_page_music_douce.py) note pour note : la chanson de l'écran titre (music/titre.txt), la
+# mélodie une octave plus bas, pas de batterie, plus lente, la même boucle.
+# - la flûte ronde : l'onde ([onde 30], WF_BALLADE_FLUTE) ; elle chante sur la voix « basse » ;
+# - la harpe pincée : le premier carré, chaque note s'éteint ([env]) ;
+# - la basse, ronde et tenue : le deuxième carré, sur la voix « melodie ».
+
+tempo 15.6       # images par croche : celui de la page (0,26 s)
+mesure 8
+
+== VAGUES ==
+basse:     [onde 30] [vib 21] [gate .97]
+basse:     -:8 | -:6 b3:1 c#4:1 |
+accordeon: [v5] [env 4] [duty 2] [vib 00] [gate 1] [detune 0]
+accordeon: -:8 | ( f#3:1 a#3:1 c#4:1 a#3:1 )x2 |
+melodie:   [v3] [env 0] [duty 2] [vib 00] [gate .95] [detune 0]
+melodie:   b2:3 b2:3 f#3:2 | f#2:3 f#2:3 c#3:2 |
+batterie:  ( -:8 | )x2
+
+== A ==
+basse:     [onde 30] [vib 21] [gate .97]
+basse:     d4:6 b3:1 c#4:1 | d4:6 c#4:1 b3:1 | f#3:1 a3:3 b3:8 -:2 b3:1 c#4:1 |
+basse:     d4:6 a3:1 d4:1 | g4:6 f#4:1 e4:1 | f#4:8 | -:8 |
+basse:     -:3 c#5:2 b4:2 f#4:2 f#4:3 g4:8 e5:1 d5:1 c#5:1 b4:1 f#4:1 e4:1 f#4:1 b4:1 g4:3 g4:1 a4:4 -:1 c4:1 e4:1 a4:1 f#4:6 -:1 d4:1 b4:8 -:1 a#4:3 g5:3 f#5:3 -:3 -:8 -:3 |
+accordeon: [v5] [env 4] [duty 2] [vib 00] [gate 1] [detune 0]
+accordeon: ( b3:1 d4:1 f#4:1 d4:1 )x2 | ( g3:1 b3:1 d4:1 b3:1 )x2 | ( e4:1 g4:1 b4:1 g4:1 )x2 | ( f#3:1 a#3:1 c#4:1 a#3:1 )x2 |
+accordeon: ( b3:1 d4:1 f#4:1 d4:1 )x2 | ( g3:1 b3:1 d4:1 b3:1 )x2 | ( d4:1 f#4:1 a4:1 f#4:1 )x2 | -:8 |
+accordeon: ( f#3:1 a#3:1 c#4:1 a#3:1 )x2 | ( g3:1 b3:1 d4:1 b3:1 )x2 | ( a3:1 c#4:1 e4:1 c#4:1 )x2 | ( e4:1 g4:1 b4:1 g4:1 )x2 |
+accordeon: ( a3:1 c4:1 e4:1 c4:1 )x2 | ( d4:1 f#4:1 a4:1 f#4:1 )x2 | ( g3:1 b3:1 d4:1 b3:1 )x2 | ( f#3:1 a#3:1 c#4:1 a#3:1 )x2 |
+accordeon: ( b3:1 d4:1 f#4:1 d4:1 )x2 | -:8 |
+melodie:   [v3] [env 0] [duty 2] [vib 00] [gate .95] [detune 0]
+melodie:   b2:3 b2:3 f#3:2 | g2:3 g2:3 d3:2 | e3:3 e3:3 b3:2 | f#2:3 f#2:3 c#3:2 |
+melodie:   b2:3 b2:3 f#3:2 | g2:3 g2:3 d3:2 | d3:3 d3:3 a3:2 | a2:3 a2:3 e3:2 |
+melodie:   f#2:3 f#2:3 c#3:2 | g2:3 g2:3 d3:2 | a2:3 a2:3 e3:2 | e3:3 e3:3 b3:2 |
+melodie:   a2:3 a2:3 e3:2 | d3:3 d3:3 a3:2 | g2:3 g2:3 d3:2 | f#2:3 f#2:3 c#3:2 |
+melodie:   b2:3 b2:3 f#3:2 | f#2:3 f#2:3 c#3:2 |
+batterie:  ( -:8 | )x18
+
+ordre: | VAGUES A
