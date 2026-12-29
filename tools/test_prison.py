@@ -454,6 +454,7 @@ g.w(30)
 check(g.tile(0x57) == 0x45, "l'entrée : l'escalier direct du 6F")
 check(g.tile(0x97) != 0x1d, 'la herse levée')
 shoot('p16_raccourci', "L'escalier direct")
+g.text_through()          # (le nom du donjon : trois lignes attendent A)
 check(stairs(5, 7, (5, 0xcc)), "l'escalier : 6F (5:cc)")
 check(g.tile(0x50) == 0xa0, "la porte de Ganon reste ouverte")
 g.m[SWORD_LEVEL] = 3

@@ -97,6 +97,15 @@ F.LETTERS.update({
     'h': ['w...', 'w...', 'w...', 'www.', 'w..w', 'w..w', 'w..w', 'w..w'],
     'k': ['w...', 'w...', 'w..w', 'w.w.', 'ww..', 'w.w.', 'w..w', 'w..w'],
     '!': ['w', 'w', 'w', 'w', 'w', 'w', '.', 'w'],
+    # (les autres langues : « (Lo juro) », « ¡Gracias! », « (Ehrlich!) », « Danke! », « (Eu juro) », « Valeu! »)
+    '¡': ['.', '.', 'w', '.', 'w', 'w', 'w', 'w'],
+    'L': ['w...'] * 7 + ['wwww'],
+    'G': ['.www', 'w...', 'w...', 'w...', 'w.ww', 'w..w', 'w..w', '.www'],
+    'E': ['wwww', 'w...', 'w...', 'www.', 'w...', 'w...', 'w...', 'wwww'],
+    'D': ['www.', 'w..w', 'w..w', 'w..w', 'w..w', 'w..w', 'w..w', 'www.'],
+    'V': ['w...w', 'w...w', 'w...w', 'w...w', 'w...w', '.w.w.', '.w.w.', '..w..'],
+    'l': ['w'] * 8,
+    't': ['...', '.w.', '.w.', 'www', '.w.', '.w.', '.w.', '..w'],
 })
 
 
@@ -186,7 +195,8 @@ def main():
 
     def centered(rows, y, pal):
         return letters.layout(rows, (W - max(map(len, rows))) // 2, y, pal, 8)
-    for lang, end, swear, thanks in (('Fr', 'FIN!', '(Je jure)', 'Merci!'), ('En', 'THE END!', '(I swear)', 'Thanks!')):
+    for lang, end, swear, thanks in (('Fr', *F.langue.words().get('fin', ('', 'FIN!', '(Je jure)', 'Merci!'))[1:]),
+                                     ('En', 'THE END!', '(I swear)', 'Thanks!')):
         lists['fin' + lang] = centered(F.capitals(end), -2, 5) + centered(F.handwriting(swear), 14, 3)
         rows = written(thanks, big=True)
         # (calé en bas de ses sprites : ceux de la signature, dessous, commencent juste après)

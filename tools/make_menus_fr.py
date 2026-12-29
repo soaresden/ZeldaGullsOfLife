@@ -1,4 +1,4 @@
-"""Menus graphiques en français (choix du fichier, nom, sauvegarde, Game Over).
+"""Menus graphiques en français, ou dans l'autre deuxième langue (choix du fichier, nom, sauvegarde, Game Over).
 
 On ne prend PAS les images de la version européenne de Nintendo : les mots français sont
 recomposés avec les lettres des menus anglais d'Ages (mêmes traits, même hauteur), les lettres
@@ -11,8 +11,12 @@ Aperçu : out/menus_fr.png.
 """
 import os
 import random
+import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GFX = os.path.join(ROOT, 'oracles-disasm', 'gfx_compressible', 'common')
@@ -41,6 +45,8 @@ IMAGES = [
     ('gfx_quit', [(0, 5, 'QUIT', 'FIN')]),
     ('gfx_name', [(0, 5, 'NAME', 'NOM')]),
 ]
+if langue.L2 != 'fr':
+    IMAGES = [(name, [(c0, nc, en, langue.words()['menus'][en]) for c0, nc, en, _ in segs]) for name, segs in IMAGES]
 
 # Lettres absentes des menus anglais, dessinées dans le même style (traits de 2 pixels).
 # 12 lignes de haut ; la version à 11 lignes enlève la 6e ligne.
@@ -56,7 +62,7 @@ DRAWN = {
 }
 # Accents : une ligne au-dessus de la lettre, séparée par une ligne vide.
 ACCENTS = {'É': ('E', '...@@.'), 'È': ('E', '.@@...'), 'Ù': ('U', '.@@...'),
-           'À': ('A', '.@@...'), 'Ê': ('E', '.@@@@.')}
+           'À': ('A', '.@@...'), 'Ê': ('E', '.@@@@.'), 'Ó': ('O', '...@@.'), 'Ä': ('A', '@@..@@'), 'Ö': ('O', '@@..@@')}
 
 GAP = 2      # entre deux lettres
 SPACE = 8    # entre deux mots
@@ -246,7 +252,7 @@ def quilt(seg, a, b, pool, rnd):
 
 # « Message Speed » (écran du fichier choisi) : police des dialogues (gfx_font.png), fond = couleur 2,
 # encre = 3. « Slow » / « Fast » : petite police (couleur 1), dessinée ici.
-SPEED_TITLE = 'Vitesse du texte'
+SPEED_TITLE, SLOW, FAST = langue.word('vitesse', ('Vitesse du texte', 'Lent', 'Vite'))
 TINY = {
     'L': [':...', ':...', ':...', ':...', ':...', ':...', '::::'],
     'e': ['.....', '.....', '.:::.', ':...:', ':::::', ':....', '.::::'],
@@ -254,7 +260,19 @@ TINY = {
     't': ['...', '.:.', ':::', '.:.', '.:.', '.:.', '..:'],
     'V': [':...:', ':...:', ':...:', ':...:', '.:.:.', '.:.:.', '..:..'],
     'i': [':', '.', ':', ':', ':', ':', ':'],
+    # (Lento, Veloz ; Ruhig, Flott)
+    'o': ['....', '....', '.::.', ':..:', ':..:', ':..:', '.::.'],
+    'l': [':'] * 7,
+    'z': ['....', '....', '::::', '...:', '.::.', ':...', '::::'],
+    'R': [':::.', ':..:', ':..:', ':::.', ':.:.', ':..:', ':..:'],
+    'F': ['::::', ':...', ':...', ':::.', ':...', ':...', ':...'],
+    'u': ['....', '....', ':..:', ':..:', ':..:', ':..:', '.:::'],
+    'h': [':...', ':...', ':::.', ':..:', ':..:', ':..:', ':..:'],
+    'g': ['....', '....', '.:::', ':..:', ':..:', '.:::', '...:', '.::.'],
 }
+if langue.L2 != 'fr':       # (cinq lettres : plus serrées)
+    TINY['L'] = [r[:3] for r in TINY['L']]
+    TINY['e'] = ['....', '....', '.::.', ':..:', '::::', ':...', '.:::']
 
 
 def make_messagespeed():
@@ -287,7 +305,7 @@ def make_messagespeed():
                         px[y - 5][x + i] = 3
         x += gw + 1
     # Lent / Vite : tuiles de 24x8 en (104, 0) et (104, 8)
-    for word, y0 in (('Lent', 0), ('Vite', 8)):
+    for word, y0 in ((SLOW, 0), (FAST, 8)):
         for y in range(8):
             for xx in range(104, 128):
                 px[y0 + y][xx] = 2
@@ -310,6 +328,34 @@ def make_messagespeed():
 # Bouton rouge « SAVE » de l'inventaire (gfx_save : 8 tuiles 8x8, haut/bas de chaque colonne) :
 # « SAUV ». S et A gardés, U dessiné à partir du V (bas arrondi), V décalé à la place du E.
 U_BOTTOM = ['@:#@.@:#@', '@:#@@@:#@', '@:#:::##@', '.@#####@.', '..@@@@@..']
+
+
+def make_button(fonts, word):
+    """Le bouton de l'inventaire, dans une autre langue : le mot, avec les lettres des menus (traits de 2 pixels,
+    le gauche clair, le droit ombré) et un contour."""
+    src = Image.open(os.path.join(GFX, 'gfx_save.png'))
+    px, x = [[0] * 32 for _ in range(16)], 1
+    masks = [glyph(fonts, c, 12)[0] for c in word]
+    x = (32 - sum(len(g[0]) + 1 for g in masks) + 1) // 2
+    assert x >= 1, 'bouton trop long : ' + word
+    ink = set()
+    for g in masks:
+        ink |= {(x + i, 2 + y) for y, r in enumerate(g) for i, on in enumerate(r) if on}
+        x += len(g[0]) + 1
+    for X, Y in ink:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if 0 <= X + dx < 32:
+                    px[Y + dy][X + dx] = 3
+    for X, Y in ink:
+        px[Y][X] = 2 if (X - 1, Y) in ink and (X + 1, Y) not in ink or (X, Y + 1) not in ink else 1
+    im = Image.new('P', src.size)
+    im.putpalette(src.getpalette())
+    for x in range(32):
+        for y in range(16):
+            im.putpixel((((x // 8) * 2 + y // 8) * 8 + x % 8, y % 8), px[y][x])
+    im.save(os.path.join(GFX, 'gfx_save_fr.png'))
+    return px
 
 
 def make_save_button():
@@ -398,6 +444,8 @@ def build():
     en = [[src.getpixel((x, y)) for x in range(src.size[0])] for y in range(src.size[1])]
     previews.append(('gfx_messagespeed', make_messagespeed(), en))
     new, old = make_save_button()
+    if langue.L2 != 'fr':
+        new = make_button(fonts, langue.words()['bouton'])
     previews.append(('gfx_save', new, old))
 
     # Aperçu : anglais / français, en bandes, couleurs de l'écran de sauvegarde
@@ -415,8 +463,8 @@ def build():
                 im.putpixel((x, y + yy), colors[v])
         y += len(r) + 2
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
-    im.resize((W * 3, H * 3), Image.NEAREST).save(os.path.join(ROOT, 'out', 'menus_fr.png'))
-    print('menus FR :', ', '.join(n + '_fr' for n, _ in IMAGES), '+ gfx_messagespeed_fr, gfx_save_fr')
+    im.resize((W * 3, H * 3), Image.NEAREST).save(os.path.join(ROOT, 'out', 'menus_%s.png' % langue.L2))
+    print('menus', langue.NAMES[langue.L2], ':', ', '.join(n + '_fr' for n, _ in IMAGES), '+ gfx_messagespeed_fr, gfx_save_fr')
 
 
 build()

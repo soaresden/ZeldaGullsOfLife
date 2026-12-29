@@ -20,8 +20,12 @@ en sections alignées sur 16 octets (la copie DMA du GBC ignore les 4 bits bas d
 """
 import os
 import re
+import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
@@ -34,7 +38,7 @@ PICTURE_FRAME = A2_FRAME - 60         # le fondu au noir commence, un peu avant
 STOP_FRAME = PICTURE_FRAME - 150      # la dernière ligne reste 2 s et demie au milieu
 SCREEN_ROWS, WIDTH = 18, 20
 # L'écran de la progression : le titre, puis les six sortes (une toutes les deux rangées), le total
-PROGRESS = {'fr': ('PROGRESSION', ['Couplets', 'Cœurs', 'Quarts', 'Objets', 'Anneaux', 'Coffres'], 'Total'),
+PROGRESS = {'fr': langue.word('progression', ('PROGRESSION', ['Couplets', 'Cœurs', 'Quarts', 'Objets', 'Anneaux', 'Coffres'], 'Total')),
             'en': ('PROGRESS', ['Verses', 'Hearts', 'Pieces', 'Items', 'Rings', 'Chests'], 'Total')}
 PROGRESS_FIRST_ROW, PROGRESS_TOTAL_ROW, PROGRESS_SLASH_COL = 3, 16, 16
 # Les lettres spéciales (oracles-disasm/tools/build/parseText.py, US_available)
@@ -46,8 +50,12 @@ SPECIAL = dict(zip("ÀÂÄÆÇÈÉÊËÎÏÑÖŒÙÛÜàâäæçèéêëîïñö
 
 def read_credits(name):
     langs, cur = {}, None
-    for line in open(os.path.join(ROOT, 'story', name), encoding='utf-8'):
-        line = line.rstrip('\n')
+    lines = open(os.path.join(ROOT, 'story', name), encoding='utf-8').read().split('\n')
+    if langue.L2 != 'fr':
+        # La deuxième langue à la place du français (son fichier n'a pas de « == fr == »)
+        theirs = open(os.path.join(langue.folder(), name), encoding='utf-8').read().split('\n')
+        lines = ['== fr =='] + [langue.encode(l) for l in theirs if l[:1] != '#'] + lines[lines.index('== en =='):]
+    for line in lines:
         if line.startswith('#'):
             continue
         m = re.match(r'== (\w+) ==$', line)

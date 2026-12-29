@@ -1,0 +1,44 @@
+# Español: las palabras dibujadas en los menús (en mots.yaml, los nombres; en textes.txt, los diálogos).
+# Los menús del archivo y de guardar: mayúsculas; « _ » medio espacio, « ^ » sin espacio
+menus:
+  'PICK A FILE': 'ELIGE PARTIDA'
+  'GAME OVER': 'FIN DE PARTIDA'
+  'DONE': 'LISTO'
+  'ERROR': 'ERROR'
+  'COPY WHAT? WHERE?': 'COPIAR PARTIDA'
+  'SAVE': 'GUARDAR'
+  'CONTINUE': 'CONTINUAR'
+  'SAVE & CONT.': 'GUAR.^&^CONT.'
+  'SAVE & QUIT': 'GUAR.^&^SALIR'
+  'NEW GAME': 'EMPEZAR'
+  'SECRETS': 'SECRETOS'
+  'GAME LINK': 'CONEXIÓN'
+  'COPY': 'COPIA'
+  'ERASE': 'BORRA'
+  'QUIT': 'SALIR'
+  'NAME': 'ALIAS'
+# El botón del inventario (4 letras y un punto)
+bouton: 'GUAR.'
+vitesse: ['Ritmo del texto', 'Lento', 'Veloz']
+# El nombre de las mazmorras en el mapa: dos líneas
+niveau: 'N'
+donjons:
+  1: ['Faro', 'Apagado']
+  2: ['Baúl de', 'Juguetes']
+  3: ['Arrecife', 'Murmurante']
+  4: ['Forja', 'Dormida']
+  5: ['Catedral', 'de los Ecos']
+  6: ['Espiral', 'Celeste']
+  7: ['Palacio', 'Helado']
+  8: ['Torre', 'Sin Sueño']
+  terrier: ['Guarida de', 'Serpientes']
+  fosse: ['Fosa de', 'Burbuja']
+# El progreso, después de los créditos (10 letras como mucho)
+progression: ['PROGRESO', ['Estrofas', 'Corazones', 'Cuartos', 'Objetos', 'Anillos', 'Cofres'], 'Total']
+# Debajo de la lección de picross: la tecla, lo que hace, la tecla, lo que hace
+lecon:
+- ['A', ': rellenar   ', 'B', ': una cruz']
+- ['Start', ': fin  ', 'Select', ': música']
+# Las palabras de las últimas imágenes, y la firma de Marin
+fin: ['¿FIN?', '¡FIN!', '(Lo juro)', '¡Gracias!']
+signature: 'Marin'

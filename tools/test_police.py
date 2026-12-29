@@ -5,7 +5,8 @@ la boîte, et chaque texte doit se fermer.
 
 Les textes sont partagés entre plusieurs processus (--part i/n : un seul morceau).
 
-Usage : python tools/test_police.py DOSSIER   (ROM=chemin pour une autre ROM)
+Usage : python tools/test_police.py DOSSIER   (ROM=chemin pour une autre ROM ; après L2=es ./build.sh :
+ROM=out/gulls_of_life_es.gbc, les mêmes textes dans la langue compilée)
 """
 import glob
 import json

@@ -65,6 +65,9 @@ SONGS = [
     ('MUS_BALLADE_GENERIQUE', 'etoile', 'Le générique', 'The credits'),
 ]
 COUNT = 34
+if V.langue.L2 != 'fr':
+    TITLE['Fr'] = V.langue.word('titres', None)[1]
+    SONGS = [(*s[:2], name, s[3]) for s, name in zip(SONGS, V.langue.word('musiques', None), strict=True)]
 IN_BANK = 32                                 # les noms d'une langue dans sa banque ; les autres : avec les dessins
 TEXT_X, NAME_X = 32, 2                       # la place d'un nom ; le nom, dedans
 ROW_W = W - TEXT_X

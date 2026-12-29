@@ -1,0 +1,79 @@
+# Le modèle des mots dessinés, pour story/langues/<langue>/mots.yaml : l'anglais, le français à côté.
+# Mêmes listes, même ordre, même nombre de noms. La place est comptée en pixels (tools/traduire.py verifier).
+
+# Les titres de l'écran de voyage et de la liste des musiques
+titres:
+- 'Where to?'  # Où va-t-on?
+- 'Our music'  # Nos musiques
+
+# Les îles (100 pixels au plus ; 112 pour la 3e à la 7e)
+iles:
+- 'Mist Island'  # Île de la Brume
+- 'Jingle Hamlet'  # Hameau-Grelot
+- 'Lagoon of Vows'  # Lagune des Serments
+- 'Ember Peak'  # Mont-Braise
+- 'Isle of Echoes'  # Île des Échos
+- 'Nest of Winds'  # Nid des Vents
+- 'The Great Sleep'  # Île du Grand Sommeil
+- 'Eye of Insomnis'  # Œil de l'Insomnis
+- 'Gull''s Nest'  # Nid de la Mouette
+
+# La liste des musiques (116 pixels au plus)
+musiques:
+- 'The usual'  # Comme d'habitude
+- 'Title screen'  # Écran titre
+- 'Ballad of the Gull'  # Ballade de la Mouette
+- 'Mist Island'  # Île de la Brume
+- 'The inn'  # L'auberge
+- 'Dark Lighthouse'  # Phare Éteint
+- 'Jingle Hamlet'  # Hameau-Grelot
+- 'Toy Chest'  # Coffre à Jouets
+- 'Lagoon of Vows'  # Lagune des Serments
+- 'Murmuring Reef'  # Récif Murmurant
+- 'Ember Peak'  # Mont-Braise
+- 'Les Corons'  # Les Corons
+- 'Sleeping Forge'  # Forge Endormie
+- 'Isle of Echoes'  # Île des Échos
+- 'Echo Cathedral'  # Cathédrale des Échos
+- 'Tarin''s house'  # Chez Tarkin
+- 'Nest of Winds'  # Nid des Vents
+- 'Sky Spiral'  # Spirale Céleste
+- 'Song of Storms'  # Chant des Tempêtes
+- 'The Great Sleep'  # Grand Sommeil
+- 'Frost Palace'  # Palais Givré
+- 'Sleepless Tower'  # Tour Sans-Nuit
+- 'The guardians'  # Les gardiens
+- 'Dark Link'  # Dark Link
+- 'Gerudo Valley'  # Vallée Gerudo
+- 'Lift Off!'  # Lift Off!
+- 'Marin''s quiz'  # Le quiz de Marine
+- 'Zelda''s Lullaby'  # Berceuse de Zelda
+- 'Goddess''s Ballad'  # Ballade de la Déesse
+- 'Lorule Castle'  # Lorule Castle
+- 'Zelda''s picross'  # Picross de Zelda
+- 'Hollow Watcher'  # Veilleur Creux
+- 'Marin and Zelda'  # Marine et Zelda
+- 'The credits'  # Le générique
+
+# Les picross de Zelda : ce qu'on découvre (150 pixels au plus)
+picross:
+- 'The kite'  # Le cerf-volant
+- 'A heart'  # Un cœur
+- 'A ghost'  # Un fantôme
+- 'The hourglass'  # Le sablier
+- 'The jingle bell'  # Le grelot
+- 'A rupee'  # Un rubis
+- 'Marin''s sword'  # L'épée de Marine
+- 'A Passage Tree'  # Un Arbre-Passage
+- 'The minecart'  # Le wagonnet
+- 'The telephone'  # Le téléphone
+- 'The Toy Chest'  # Le Coffre à Jouets
+- 'The gull'  # La mouette
+- 'Bulle'  # Bulle
+- 'The Water mask'  # Le masque des Eaux
+- 'A masked Moblin'  # Un Moblin masqué
+- 'The volleyball'  # Le ballon de volley
+- 'Link'  # Link
+- 'Tarin'  # Tarkin
+- 'Marin'  # Marine
+- 'Zelda'  # Zelda

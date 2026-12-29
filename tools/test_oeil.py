@@ -64,6 +64,9 @@ def moon():
 g = Game()
 g.level(8, 'Ville')
 g.m[INV_A] = 0x05
+if g.m[0xc6b9] < 4:                                 # (dépensées en route : le veilleur de l'île 7 en redonne)
+    print('  (plus que %x graines de feu : comme après un passage chez le veilleur)' % g.m[0xc6b9])
+    g.m[0xc6b9] = 0x20
 # (Marine a déjà demandé à revenir à l'auberge : sinon sa réplique, dehors, arrive au milieu)
 g.m[GLOBAL_FLAGS + 0x64 // 8] |= 1 << (0x64 % 8)
 for _ in range(4):

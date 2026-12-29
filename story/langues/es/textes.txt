@@ -1,0 +1,3476 @@
+=== TX_5a6f
+\col(1)Molinero\col(0): Mi hermano espera el viento. ¡Yo lo llamo!\stop
+Pero ya no contesta. Él también se ha dormido.
+
+=== TX_5a8f
+\col(1)Molinero\col(0): ¡Lo has despertado!\stop
+¡Escucha cómo silba en las aspas!
+
+=== TX_5a00
+El Pez del Viento había despertado. La isla Koholint se había desvanecido en la espuma.\stop
+Aferrado a los restos de su barco, el héroe fue a la deriva largos días...\stop
+...hasta llegar a unas islas donde ya nadie soñaba.
+
+=== TX_5a01
+¡Eh! ¡Despierta, dormilón!\stop
+...\stop
+¿No me reconoces?\stop
+Pues ya te saqué del agua una vez, ¿sabes?\stop
+¡Se está volviendo costumbre!
+
+=== TX_5a02
+¡Soy yo, \col(1)Marin\col(0)!\stop
+¿Te acuerdas? En la playa te dije que, si fuera una gaviota, volaría más allá del mar...\stop
+Antes de despertar, el Pez del Viento oyó mi deseo.\stop
+Me dijo: "Lo que se sueña con fuerza nunca desaparece del todo."\stop
+Y aquí me tienes: ¡deseo concedido al pie de la letra!\stop
+Tendría que haber dicho que quería conservar las manos...\stop
+¡Pero no me quejo!\stop
+¿Te alegras de verme?
+\opt()Sí \opt()¡Mucho!
+
+=== TX_5a03
+¿Solo "sí"?\stop
+Tan hablador como siempre, ¿eh?\stop
+Me hacía falta, que lo sepas.\stop
+Anda, ven. Hay algo raro en esta isla...
+
+=== TX_5a04
+¡Ji, ji! Yo también, ¿sabes?\stop
+Anda, ven. Hay algo raro en esta isla...
+
+=== TX_5a18
+\col(1)Marin\col(0): Una guarida... Parece un nido de serpientes.\stop
+Avanza sin hacer ruido, \Link. ¡Como una serpiente!
+
+=== TX_5a19
+¡Has encontrado el \col(1)Guantelete de Almas\col(0)!\stop
+Cuando cae un enemigo, absorbe su alma.\stop
+\col(1)Marin\col(0): Brr... Este guante tiene hambre. ¡Y las puertas de aquí, también!
+
+=== TX_5a1a
+Una puerta de almas. Aún le faltan \num1.
+
+=== TX_5a1b
+\col(1)Marin\col(0): ¡Salen almas de todas partes!\stop
+Hacen falta más... Algo nos espera al fondo.
+
+=== TX_5a1c
+\col(1)Marin\col(0): ¿¡Una máquina de guerra!?\stop
+No... ¡Hay un espíritu dentro! ¡Es él quien la hace andar!
+
+=== TX_5a1e
+\col(1)Marin\col(0): Ese cristal está bien guardado...\stop
+Tú no puedes pasar entre las estatuas. Pero yo vuelo, ¿recuerdas?
+
+=== TX_5a1f
+\col(1)Marin\col(0): ¡Una sala oculta!\stop
+Esa pared sonaba a hueco. ¡Qué buen oído, Link!
+
+=== TX_5a1d
+El guantelete ha absorbido su alma.\stop
+Se convierte en una reliquia: ¡el \col(1)Brazalete de Almas\col(0)!\stop
+Tu ataque giratorio atrae las almas de los enemigos cercanos.
+
+=== TX_5a15
+Espera... ¿Y todos tus trastos?\stop
+Tu pluma, tu brazalete, tus botas, tus aletas...\stop
+El gancho, el bumerán, el escudo espejo, la vara de fuego...\stop
+El arco, las bombas, ¿¡y hasta los polvos mágicos!?\stop
+¿¡Lo has perdido todo en el mar!?\stop
+...\stop
+Bueno. Me tienes a mí, que no es poco, ¿no?
+
+=== TX_5a05
+¿Lo notas, \Link? Estas islas están demasiado tranquilas.\stop
+¡Brr! Y el viento del mar está helado...\stop
+Nada, ¡yo me meto en tu túnica, que está calentita!\stop
+¡Y sin comentarios!
+
+=== TX_5a06
+Mmm... Aquí dentro huele a sal y a aventura.\stop
+Vamos a ver si hay alguien.\stop
+¡Y esta vez no les rompas todas las vasijas!\stop
+Si quieres hablar conmigo, mantén pulsado \col(1)SELECT\col(0).\stop
+Para ver el mapa, basta con un toquecito.
+
+=== TX_5a07
+Nadie en la playa...\stop
+La gente vivirá más adentro. ¡Vamos a ver!
+
+=== TX_5a08
+¡Una posada!\stop
+Tendrán camas, ¿no? Las camas son para dormir...\stop
+Y cuando tú duermes, sueñas. Ese es tu verdadero talento.
+
+=== TX_5a09
+Tienen todos unas ojeras hasta la barbilla...\stop
+¿Nadie duerme en esta isla? Brr. Me da escalofríos.
+
+=== TX_5a0a
+Niños que no juegan... Eso no es normal.\stop
+¡En Koholint nos pasábamos el día inventando aventuras!
+
+=== TX_5a0b
+Un faro... ¿Lo has visto, al norte? Está apagado del todo.\stop
+Un faro apagado es como una canción que ya nadie canta.
+
+=== TX_5a0c
+El puente se ha hundido... ¡No queda nada!\stop
+La isla está partida en dos, con el mar en medio.\stop
+¡Y ni un solo obrero en toda la isla para rehacerlo!\stop
+¡Ojalá pudiéramos cruzar en sueños!\stop
+...Espera. ¿Y si pudiéramos?
+
+=== TX_5a0d
+¡La cama, ahí! Ponte delante y pulsa \col(1)A\col(0) para acostarte.\stop
+Yo de aquí no me muevo. ¡Se está tan bien en tu túnica!
+
+=== TX_5a0f
+\col(1)Marin\col(0): ¿Salimos de aquí? ¡Volveremos con la espada!
+\opt()Sí \opt()No
+
+=== TX_5a10
+¿Sí? ¿Me necesitas?\stop
+Estaba echando una siestecita...
+
+=== TX_5a11
+¡Eh! ¡Deja de sacudirme!\stop
+¡Con lo bien que estoy aquí!
+
+=== TX_5a12
+¿Sabes que roncas cuando duermes?\stop
+Igual que mi padre.\stop
+...La verdad, me reconforta un poco.
+
+=== TX_5a13
+¿Perdido? Un toque a \col(1)SELECT\col(0): el mapa.\stop
+Y para hablar conmigo, ¡mantenlo pulsado!
+
+=== TX_5a20
+Bienvenido a la Posada de la Bruma...\stop
+¿Una habitación? ¿Para qué...?\stop
+Aquí ya nadie duerme. No desde que se apagó el faro.\stop
+Cerramos los ojos y... nada. Negro. Como si nos hubieran vaciado la cabeza.\stop
+Pero tú pareces agotado. La cama está al fondo. Gratis: ya no la usa nadie.
+
+=== TX_5a21
+Antes, la luz del faro guiaba nuestros barcos...\stop
+...y acunaba nuestras noches.\stop
+Desde que se apagó, la bruma no se va de la isla.\stop
+Y el insomnio, tampoco.\stop
+El faro está al norte, pasando los acantilados. Pero el puente del sendero se vino abajo.\stop
+No queda nada: ¡la isla está partida en dos!\stop
+¿Obreros, aquí? No hay. Somos pescadores.
+
+=== TX_5a22
+¿Jugar? ¿Qué es jugar?\stop
+Mamá dice que antes jugábamos a ser caballeros.\stop
+A mí ya no me sale jugar a ser nada.
+
+=== TX_5a23
+Quería hacer un castillo de arena.\stop
+Pero ya no me acuerdo de cómo es un castillo...\stop
+Tendría que soñar con uno.
+
+=== TX_5a24
+Tres semanas sin pegar ojo.\stop
+He contado las estrellas, las olas, los granos de arena...\stop
+Siempre me faltaba uno.
+
+=== TX_5a25
+Ciento cuarenta y dos ovejas... Ciento cuarenta y tres...\stop
+¡Ah! ¡Me has hecho perder la cuenta!\stop
+¡Y en esta isla ni siquiera hay ovejas!\stop
+\col(1)Marin\col(0): ¡Pff! ¡Ji, ji!
+
+=== TX_5a26
+Dicen que en lo alto del faro ardía una linterna que hacía soñar a todas las islas.\stop
+Yo quiero ser marino.\stop
+Pero antes tendría que soñarlo, ¿no?
+
+=== TX_5a27
+...\stop
+Oh.\stop
+¡Oh!\stop
+¡Tengo manos! ¡Y pies!\stop
+¡Ya no me acordaba de lo mal que se guarda el equilibrio con pies!\stop
+¡\Link!
+
+=== TX_5a2c
+...\stop
+Estoy aquí. Estoy viva. ¡Tengo cuerpo!\stop
+¡Así que por fin puedo abrazarte!
+
+=== TX_5a2f
+¡Estoy tan, tan, tan contenta!\stop
+No te muevas. Un ratito más.\stop
+...\stop
+¡Bueno! Perdona. Es que... tenía tanto miedo de desaparecer para siempre.
+
+=== TX_5a32
+Pero, oye...\stop
+¡Estoy en TU sueño!\stop
+¿Y eso qué significa, eh?\stop
+¿¡Sueñas conmigo!?
+¡Ji, ji!
+
+=== TX_5a2d
+¿Sabes? En Koholint nunca supe si de verdad me veías.\stop
+O si yo solo era la chica que cantaba en la playa.
+\opt()Te veía
+\opt()...
+
+=== TX_5a28
+...Tonto.\stop
+Voy a llorar, y hasta en sueños eso moja.
+
+=== TX_5a29
+Tan hablador como siempre.\stop
+No importa. Te he entendido igual.
+
+=== TX_5a2a
+Esto es el \col(1)Mundo Onírico\col(0), el Sueño: el mundo tal como lo soñamos.\stop
+Solo puedo ser yo misma cuando duermes. Así que no te acuestes muy tarde, ¿de acuerdo?\stop
+¡En el mundo de los sueños todo es posible!\stop
+¡Hasta abrir el mar en dos, como Moisés!\stop
+¡Ve a mirar donde estaba el puente!\stop
+¡Ji, ji! ¡Ahora eres sonámbulo: paseas dormido!\stop
+Y te despertarás justo donde estés.\stop
+¡Pero date prisa! Ahí fuera amanece muy pronto...\stop
+¡Corre, no te entretengas!
+
+=== TX_5a16
+Qué cama tan mullida... ¿Dormir un poco?
+\opt()Sí \opt()No
+
+=== TX_5a14
+¿Quieres despertar?
+\opt()Sí \opt()No
+
+=== TX_5a2b
+¡Eh, tú! Eres el náufrago, ¿no?\stop
+Ayer salió esto en mis redes.\stop
+¡Una espada! Será tuya.\stop
+¿El resto de tus cosas? Sí que vi trastos flotando, a lo lejos...\stop
+Pero ¿remar hasta allí? ¡Qué pereza!\stop
+¡Je, je! ¡Te toca empezar de cero, muchacho!\stop
+Tómala. El faro del norte no es seguro desde que se apagó.
+
+=== TX_5a2e
+\col(1)Marin\col(0): Espera... ¿Tu espada no era de nivel 3?\stop
+¡Aquí dice nivel 1!\stop
+¿La ha oxidado la sal del mar? ¿O la guardaste mal...?\stop
+¡Claro, sin mochila pasan estas cosas!
+
+=== TX_5a0e
+Brr... Aquí dentro hace frío.\stop
+El faro debería brillar allá arriba. ¿Subimos?
+
+=== TX_5a30
+\col(1)Marin\col(0): ¡Link! ¡Mira! ¡El faro vuelve a brillar!\stop
+Esta noche, todo Puerto Vela va a soñar...\stop
+¡Ven, vamos a verlo!
+
+=== TX_5a31
+~Continuará...
+
+=== TX_5a33
+\col(1)Marin\col(0): Ya amanece... ¡Estás a punto de despertar!
+
+=== TX_5a34
+\col(2)Jack\col(0): Je, je, je... ¿Un heroecito y su gaviota?\stop
+¡Este faro es mío! ¡Seguirá apagado para siempre!\stop
+¡Los voy a apagar a los dos como a velas!
+
+=== TX_5a35
+\col(1)Marin\col(0): ¿Ah, sí? ¡No me gusta la calabaza, pero te vamos a trinchar igual, Jack!
+
+=== TX_5a36
+¡Vamos, dame el 'La'!\wait(120)
+
+=== TX_5a37
+Sí... ¡Esta me la sé!\wait(120)
+
+=== TX_5a38
+Estoy tomando aire...\wait(120)
+
+=== TX_5a39
+¡Te acordaste \heart!\wait(120)
+
+=== TX_5a3a
+¡Ya es mío!\wait(120)
+
+=== TX_5a3b
+¡VUELVE POR DONDE VINISTE!\wait(120)
+
+=== TX_5a3c
+¡Eso es! ¡Más fuerte!\wait(120)
+
+=== TX_5a3d
+Mi voz... ¡Está volviendo!\wait(120)
+
+=== TX_5a3e
+Zzz... Zzz...\stop
+Mmm... Estoy durmiendo... ¡DURMIENDO!\stop
+Gracias... muchacho... Zzz...
+
+=== TX_5a3f
+Ya no hace falta contar ovejas...\stop
+Cierro los ojos y... ¡zas! Sueño con un prado enorme, muy verde...\stop
+...Zzz...
+
+=== TX_5a40
+¡Juguemos a los caballeros! ¡Yo soy Link!\stop
+¡Y yo, la gaviota que habla! ¡Ji, ji!
+
+=== TX_5a41
+¡Clientes! ¡Tengo todas las habitaciones ocupadas!\stop
+¡Todo el mundo quiere dormir en la Posada de la Bruma!\stop
+Y yo... qué bostezo... ¡Uaaah!
+
+=== TX_5a42
+\col(1)Marin\col(0): ¡Bien hecho! ¡Hemos salvado a esta gente!\stop
+¿Así que a esto te dedicabas mientras yo estaba en el pueblo?\stop
+¿A superar mazmorras y resolver enigmas?\stop
+Pero... ¡si es emocionante!\stop
+¡Al final no me arrepiento de haber venido contigo!\stop
+¡Al abordajeeee!
+
+=== TX_5a43
+¡Acércate! ¡Tres juegos para ti!\stop
+\opt()Cavar \opt()Mamono
+\opt()Lynels \opt()No
+
+=== TX_5a44
+¡Link sube de nivel! De pronto, los monstruos parecen más pequeños.
+
+=== TX_5a45
+¡No te alcanzan las rupias, pequeño! ¡Vuelve cuando seas más rico!
+
+=== TX_5a46
+\col(1)Marin\col(0): El número: las bombas de alrededor.\stop
+¡Cuantas más hay, más gorda es la rupia!
+
+=== TX_5a47
+¡BUM!\stop
+Je, je... ¡La casa siempre gana!
+
+=== TX_5a48
+¿¡Qué!? ¿¡Lo has encontrado todo!?\stop
+Bueno... bien hecho, pequeño.
+
+=== TX_5a4a
+Cada número: los niveles de los monstruos de alrededor.
+
+=== TX_5a4b
+Fácil: 10 rupias. Difícil: 30, ¡y el premio gordo!\stop
+\opt()Fácil
+\opt()Difícil \opt()No
+
+=== TX_5a4d
+¡Ay! ¡Ya no te quedan fuerzas!\stop
+Je, je... ¡La casa siempre gana!
+
+=== TX_5a4c
+¡10 rupias! ¡Con una gema puedes vencer a los Lynels!\stop
+\opt()¡Vamos! \opt()No
+
+=== TX_5a4e
+¿¡Todas las rupias!?\stop
+Toma, 20 más... ¡y largo, antes de que se enfaden los Lynels!
+
+=== TX_5a4f
+¡Te han atrapado los Lynels!\stop
+Je, je... ¡La casa siempre gana!
+
+=== TX_5a53
+\col(1)Marin\col(0): ¡Pero si ya estamos aquí, tonto!
+
+=== TX_5a54
+\col(1)Marin\col(0): ¡Shh! Escucha...\stop
+El viento... Huele a caramelo.\stop
+¡Y suena a cascabeles!\stop
+¡Hay una isla allá, al norte! Su gente ha perdido los sueños, lo noto.\stop
+Tu viejo tronco sigue flotando en el Embarcadero, al oeste del pueblo.\stop
+¡Con unas cuerdas, tendremos una balsa!\stop
+Yo leeré el viento... ¡y tú remarás!
+
+=== TX_5a55
+\col(1)Marin\col(0): ¡Tierra!\stop
+Casas de todos los colores... ¡y ese sonido de cascabeles!\stop
+Pero está muy callado para ser un pueblo lleno de niños.
+
+=== TX_5a56
+\col(1)Marin\col(0): ¡Oh! ¡Un cascabel, al otro lado del abismo!\stop
+¿Y si lo hacemos sonar?\stop
+¡Tengo una idea! ¡Levanta una bomba sobre la cabeza y pulsa \col(1)SELECT\col(0)!\stop
+Yo la llevaré por encima del hueco. ¡Pero rápido, que quema!
+
+=== TX_5a57
+\col(1)Marin\col(0): Unas rocas tapan una cueva...\stop
+Con una bomba se arregla. ¿Venderán en la tienda del pueblo?
+
+=== TX_5a58
+Toma, muchacho: mi viejo libro de visitas.\stop
+Antes, mis clientes escribían en él sus sueños.\stop
+¡Apunta los que le devuelvas a la gente!
+
+=== TX_5a59
+\col(1)Lila\col(0): Ya no sé jugar.\stop
+Antes, Sir Corcho y yo cazábamos dragones...\stop
+Pero se cayó en la Cueva de la Caja. Y las rocas la taparon.\stop
+Sin él, ya no sé imaginar nada.
+
+=== TX_5a5a
+\col(1)Lila\col(0): ¡Sir Corcho! ¡Lo has encontrado!\stop
+Oh... dice que ha visto un dragón...\stop
+*bosteza* Qué sueño me ha entrado, de repente...\stop
+Ven a jugar en mi sueño tú también... Zzz...
+
+=== TX_5a5b
+\col(1)Marin\col(0): ¡Se ha dormido!\stop
+Échate en la cama de al lado: ¡entraremos en su sueño!
+
+=== TX_5a5c
+\col(1)Lila\col(0): Zzz... Al ataque, Sir Corcho... Zzz...
+
+=== TX_5a5d
+\col(1)Lila\col(0): ¡Has venido! ¡Bienvenido a mi sueño!\stop
+Mis juguetes están en el baúl grande...\stop
+¡Pero un Títere malvado los vigila a todos! Ya no deja jugar a nadie.\stop
+Los salvarás, ¿verdad?
+
+=== TX_5a5e
+El \col(1)Baúl de Juguetes\col(0). ¿Entrar?
+\opt()Sí \opt()No
+
+=== TX_5a60
+\col(1)Cuaderno de Sueños\col(0)\stop
+\col(1)Bruma\col(0): la señora duerme, el viejo ya no cuenta. ¡Devueltos!\stop
+\col(1)Cascabel\col(0): Lila ya no sabe imaginar. Los niños no juegan...
+
+=== TX_5a61
+\col(1)Cuaderno de Sueños\col(0)\stop
+\col(1)Bruma\col(0): la señora duerme, el viejo ya no cuenta. ¡Devueltos!\stop
+\col(1)Cascabel\col(0): Lila inventa caballeros. ¡Los niños vuelven a jugar!
+
+=== TX_5a62
+\col(1)Marin\col(0): ¡Otro cascabel, al otro lado del hueco!\stop
+Ya sabes qué hacer: una bomba, ¡y \col(1)SELECT\col(0)!
+
+=== TX_5a63
+\col(2)Títere\col(0): ¿Quién mueve mis hilos? ¡Nadie!\stop
+Así que bailo solo... ¡y te aplasto!\stop
+\col(1)Marin\col(0): Bailas fatal.\stop
+Link, está muy alto para ti. Ponte debajo, una bomba, \col(1)SELECT\col(0): ¡yo se la hago tragar!\stop
+¡Pero tiene que estar \col(1)rojo\col(0) cuando yo llegue!\stop
+¡Ten lista la bomba y lánzame en cuanto se ponga morado!
+
+=== TX_5a64
+\col(1)Lila\col(0): ¡Oh! ¡Estás aquí!\stop
+He soñado con un caballero todo verde...\stop
+¡Llevaba una gaviota en la túnica! ¡Y cortó los hilos de un títere malvado!\stop
+¡Sir Corcho y él ya son amigos!
+
+=== TX_5a65
+\col(1)Marin\col(0): Ji, ji... Un caballero todo verde, ¿eh?\stop
+¡Ven, vamos a ver ahí fuera!
+
+=== TX_5a66
+¡Los niños juegan otra vez! Se oyen risas por todas partes.\stop
+\col(1)Marin\col(0): ¡El cascabel vuelve a sonar!
+
+=== TX_5a67
+\col(1)Marin\col(0): Shh... el viento ha cambiado.\stop
+Huele a sal y a azahar.\stop
+Una isla con forma de anillo, al sureste...\stop
+Allí, alguien espera a alguien. Lo noto.
+
+=== TX_5a68
+Esperamos.\stop
+No nos dejan jugar.\stop
+¿Quién lo dijo? Ya no nos acordamos...\stop
+¡Antes, cuando dormía, podía hablar con las cosas!\stop
+¡Deberías probarlo!
+
+=== TX_5a69
+¡Jugamos a los caballeros! ¡Tú haces de Títere!
+
+=== TX_5a6a
+Antes jugábamos al escondite...\stop
+Pero ¿para qué esconderse? Nadie viene a buscarte.\stop
+Mi cometa se quedó enganchada en el árbol.\stop
+Qué curioso... ¡Era como si estuviera viva!
+
+=== TX_5a6b
+¡Shh! ¡Me estoy escondiendo!\stop
+No me has visto, ¿eh?
+
+=== TX_5a6c
+\col(1)Sra. Bonete\col(0): Dos por dos, cuatro. Tres por dos, seis.\stop
+Antes contaba cuentos...\stop
+Ya no recuerdo cómo empiezan.
+
+=== TX_5a6d
+\col(1)Sra. Bonete\col(0): Érase una vez... ¡un caballero verde y una gaviota que cantaba!\stop
+¡Ya me acuerdo!
+
+=== TX_5a6e
+\col(1)Lila\col(0): ¡Sir Corcho y yo nos vamos a cazar al dragón!\stop
+¿Vienes?
+
+=== TX_5a70
+\col(1)Marin\col(0): ¡Una laguna! El agua es toda turquesa...\stop
+Hay una casa ahí arriba. ¿Vamos a saludar?
+
+=== TX_5a71
+\col(1)Gaspar\col(0): Hola, joven. Soy Gaspar.\stop
+¿Esa señora? No la conozco. Me hace té cada mañana.\stop
+Un día lancé una botella al mar. Para alguien...\stop
+Se quedó en el islote, en medio de la laguna.\stop
+Pero ya no sé para quién era. Ni cómo se nada.\stop
+\col(1)Marin\col(0): La laguna es muy honda...\stop
+¡Pero en un sueño, el mar se aparta! ¿Por el lado oeste, quizás?
+
+=== TX_5a72
+\col(1)Gaspar\col(0): ¡Mi botella! Hay una carta...\stop
+"Eloísa, volveré a encontrarte, aunque me olvides. G."\stop
+Eloísa... ¡Eloísa! ¡Es mi mujer!\stop
+Ten, mis \col(1)Aletas de Zora\col(0).\stop
+Son para quien todavía tiene a alguien a quien encontrar.\stop
+\col(1)Marin\col(0): ...¿Tú crees que habla de mí?
+
+=== TX_5a73
+\col(1)Gaspar\col(0): Cada mañana le pido a Eloísa que se case conmigo.\stop
+¡Y siempre me dice que sí!
+
+=== TX_5a74
+\col(1)Eloísa\col(0): ¡Buenos días! ¿Ese señor? Un vecino, creo.\stop
+Tiene unos ojos tristes muy bonitos. Le hago té. Eso le ayuda.
+
+=== TX_5a75
+\col(1)Eloísa\col(0): Nos casamos en la playa de ahí arriba. ¡Me acuerdo!\stop
+Él se puso unas aletas. Para bailar. ¡Qué tonto!
+
+=== TX_5a76
+\col(1)Burbuja\col(0): ¡Bienvenido al club de buceo!\stop
+Bueno... está cerrado. Ya nadie sueña con ver el fondo.
+
+=== TX_5a77
+\col(1)Burbuja\col(0): ¡El fondo de la laguna vuelve a brillar!\stop
+Vuelve pronto: ¡iremos a bucear!
+
+=== TX_5a78
+\col(1)Cartero\col(0): Recojo las botellas del mar.\stop
+Pero ya no sé para quién son las cartas...\stop
+A mí nunca me ha escrito nadie.
+
+=== TX_5a79
+\col(1)Cartero\col(0): ¡Una botella, esta mañana! ¡Para mí!\stop
+"Gracias por guardar nuestras palabras. E. y G."\stop
+Y esta otra no lleva nombre... Solo un mapa.\stop
+¡Quédatela tú, que viajas!\stop
+Una cruz, entre dos rocas, delante de un peñasco...\stop
+Frente a la Isla de los Ecos.\stop
+\col(1)Marin\col(0): ¡Un tesoro bajo el mar! Habrá que bucear... ¡un buen rato!
+
+=== TX_5a5f
+\col(1)Marin\col(0): ¡La cruz está aquí!\stop
+¡Pero hay que aguantar abajo más de 10 segundos!\stop
+Como una sirena...
+
+=== TX_5a7a
+\col(1)Marin\col(0): Corazones grabados por todas partes...\stop
+"G + E, para siempre."\stop
+¡Gaspar y Eloísa!\stop
+...¡Eh! ¡No me mires así!
+
+=== TX_5a7b
+\col(1)Marin\col(0): El Arrecife Murmurante... ¿Lo oyes susurrar?\stop
+Ahí dentro es todo agua. Y las gaviotas no bucean.\stop
+Te espero aquí, \Link. Vuelve pronto.
+
+=== TX_5a7f
+\col(1)Cuaderno de Sueños\col(0)\stop
+\col(1)Bruma\col(0): la señora duerme, el viejo ya no cuenta. ¡Devueltos!\stop
+\col(1)Cascabel\col(0): Lila inventa caballeros. ¡Los niños vuelven a jugar!\stop
+\col(1)Laguna\col(0): Eloísa y Gaspar se acuerdan. ¡Boda todas las mañanas!
+
+=== TX_5a7c
+\col(1)Marin\col(0): ¡\Link!\stop
+Cuánto has tardado. No vuelvas a hacerme eso.\stop
+...¿Sabes qué? Es lo que dice la tercera estrofa. Palabra por palabra.\stop
+Ven. ¡Hay novedades en casa de Gaspar!
+
+=== TX_5a7d
+\col(1)Eloísa\col(0): ¡Gaspar! Aquel día te pusiste las aletas para bailar...\stop
+\col(1)Gaspar\col(0): Y tú lloraste de risa. Buenos días, esposa mía.
+
+=== TX_5a7e
+\col(1)Marin\col(0): Shh... el viento ha girado.\stop
+Huele a humo y a hierro caliente.\stop
+Una montaña que humea, al norte... Se oyen martillazos.
+
+=== TX_5af0
+\opt()Español
+\opt()English
+
+=== TX_5af1
+\opt()1 \opt()2 \opt()3 \opt()4
+\opt()5 \opt()6 \opt()7 \opt()8
+
+=== TX_5af2
+\opt()Playa \opt()Pueblo
+\opt()Mazmorra \opt()Fin
+
+=== TX_5af3
+\opt()Inicio \opt()Mini
+\opt()Jefe
+
+=== TX_5a17
+\opt()Español
+\opt()English
+
+=== TX_5a80
+\col(1)Marin\col(0): ¡Puaj, huele a huevo podrido!\stop
+Un volcán... Duerme, pero ronca.\stop
+Allá arriba martillean. Siempre el mismo golpe. Bong. Bong. Bong.
+
+=== TX_5a81
+\col(1)Brasia\col(0): ¡Bong! ¡Cuatrocientas doce espadas! ¡Todas iguales!\stop
+Ya no tengo ideas, pequeño. Ni una. El volcán duerme, y mi cabeza también.\stop
+Si alguien me enseñara algo que no he visto nunca...
+
+=== TX_5a82
+\col(1)Brasia\col(0): ¿Eso es... el mar? ¡Al atardecer! ¡Moviéndose, sin parar quieto!\stop
+¡Una espada con forma de ola! ¡Tengo una idea! ¡UNA IDEA!\stop
+Toma mi \col(1)Brazalete de Fuerza\col(0). Ya no lo necesito: ¡tengo una idea!
+
+=== TX_5a83
+\col(1)Brasia\col(0): ¡Bong! ¡Una ola! ¡Bong! ¡Otra ola! ¡No hay dos iguales!
+
+=== TX_5a84
+\col(1)Pincel\col(0): El volcán. Otra vez el volcán.\stop
+¡Y se me han secado las pinturas! Ni amarillo, ni naranja, ni rojo.\stop
+El amarillo: el azufre de la fuente termal.\stop
+El naranja: las brasas de la forja de Brasia.\stop
+El rojo: la lava, junto al mirador.\stop
+Pero la lava quema... Habría que soñarla fría.
+
+=== TX_5a85
+\col(1)Pincel\col(0): Pinto el mar, la laguna, una gaviota...\stop
+¡Tu gaviota se parece a ti!
+
+=== TX_5a86
+\col(1)Pincel\col(0): ¡El mar! ¡Lo veo! ¡Y el sol, que se está poniendo!\stop
+Tu amarillo, tu naranja, tu rojo... Rápido, rápido... ¡Ya está!\stop
+Toma este cuadro. Enséñaselo a quien le haga falta.
+
+=== TX_5a87
+\col(1)Pincel\col(0): Sigo pintando el mar. Y el cielo. ¡Y a ti!
+
+=== TX_5a88
+\col(1)La Charanga\col(0): Tuu. Tuu. Tuu.\stop
+Llevamos cien años tocando la misma nota. Es bonita, ¿no?
+
+=== TX_5a89
+\col(1)La Charanga\col(0): ¡Tuu-tararí-tuu! ¡Hemos encontrado una segunda nota!
+
+=== TX_5a8a
+\col(1)Mercader\col(0): ¡Copias! ¡Copias de copias!\stop
+¿Un cuarto de corazón? ¡Nuevecito! Bueno... el dibujo de un cuarto de corazón.
+
+=== TX_5a8b
+\col(1)Mercader\col(0): Ya nadie compra mis copias...\stop
+¡Mejor! Estoy harto de copiar.
+
+=== TX_5a8c
+\col(1)Marin\col(0): ¡Escucha! Ya no martillean igual. ¡Bong! ¡Bing! ¡Cataplum!\stop
+¡Y se ha ido el humo gris!\stop
+El volcán ha despertado... pero con suavidad.
+
+=== TX_5a8d
+\col(1)Brasia\col(0): ¡Una espada ola! ¡Una espada nube! ¡Una espada gaviota!\stop
+\col(1)La Charanga\col(0): ¡Tuu-tararí-chimpún!\stop
+\col(1)Marin\col(0): ¿Una espada gaviota? ¡Me gusta!
+
+=== TX_5a8e
+\col(1)Marin\col(0): Shh... el viento ha girado.\stop
+Huele a campana, a papel viejo...\stop
+Una isla, al oeste, donde todo pasa dos veces. Dos veces.
+
+=== TX_5a90
+\col(1)Marin\col(0): ...Aquí todo es gris.\stop
+¿Las oyes? Las campanas. El viento las toca él solo.\stop
+Es como si la isla entera se acordara de alguien.
+
+=== TX_5a91
+\col(1)Marin\col(0): Una tumba con flores frescas.\stop
+Alguien aún viene a hablar con ella...
+
+=== TX_5a92
+\col(1)Pala\col(0): ¿Una visita? ¿Aquí? Ya no viene nadie.\stop
+Yo cavo. Todos los días. Para no pensar.\stop
+Toma mi \col(1)pala\col(0). Sí, se llama como yo. Desentierra lo que haya que desenterrar.
+
+=== TX_5a93
+\col(1)Pala\col(0): Mi pala te queda bien. Cava despacio: la tierra se acuerda.
+
+=== TX_5a94
+\col(1)Noé\col(0): La abuela cantaba a todas horas.\stop
+Pero ya no me acuerdo de su voz.\stop
+Ni cerrando los ojos. Sobre todo cerrando los ojos.
+
+=== TX_5a95
+\col(1)Noé\col(0): ¡La oigo! La la laa...\stop
+Es su canción. ¡La tenía en la cabeza todo el tiempo!
+
+=== TX_5a96
+\col(1)Abuela Rosa\col(0): ¡Oh! ¡Un caballerito en el sueño de mi Noé!\stop
+El campanero cerró la catedral. Le daba miedo el silencio.\stop
+Yo enterré la llave. Delante de la tumba con flores, en el cementerio del este.\stop
+Es mi tumba. Las flores son de Noé.
+
+=== TX_5a97
+\col(1)Abuela Rosa\col(0): ¿Encontraste la llave? Pues toma.\stop
+Lo tenía escondido en mi costurero. Para un día como hoy.
+
+=== TX_5a98
+\col(1)Abuela Rosa\col(0): Dile a Noé que sigo cantando. Solo tiene que escuchar.
+
+=== TX_5a99
+La verja está cerrada con llave. Una cerradura vieja y oxidada.
+
+=== TX_5a9a
+\col(1)Marea\col(0): Mi marido era pescador. Salía antes del alba.\stop
+Antes lo veía en sueños. Ahora ya no sueño.
+
+=== TX_5a9b
+\col(1)Marea\col(0): Anoche me saludó. Desde lejos. Sonreía.\stop
+Creo que voy a dormir bien.
+
+=== TX_5a9c
+\col(1)Campanero\col(0): ¡Ding! ¡Dong! ¡Toco y toco!\stop
+Si paro, solo queda el silencio. Y en el silencio, uno se acuerda.
+
+=== TX_5a9d
+\col(1)Campanero\col(0): Esta noche toco más bajito.\stop
+El silencio, en el fondo, también se escucha.
+
+=== TX_5a9e
+\col(1)Marin\col(0): ¡Shh! Aquí alguien vigila.\stop
+Los Vigías de Insomnis. No duermen nunca.\stop
+Si te ven, despertarás en la entrada de la sala.\stop
+Pasa por detrás de ellos. Escóndete tras las estatuas.
+
+=== TX_5a9f
+\col(1)Marin\col(0): Esta escalera...\stop
+Huele a sal. Y a sopa caliente.\stop
+...Conozco ese olor.
+
+=== TX_5aa0
+\col(1)Tarin\col(0): ¡OH! ¡LINK! ¡Qué alegría!\stop
+¿Has visto a Marin? Seguirá en el pueblo de los animales.\stop
+¿Y tu escudo, el que te recogí en el mar?\stop
+¿¡Qué!? ¿¡Lo has vuelto a perder!?\stop
+¡Qué cara más dura! ¡Yo no vuelvo por otro!
+
+=== TX_5aa1
+\col(1)Marin\col(0): ...Papá.\stop
+No puede verme. Aquí solo soy una gaviota.\stop
+No importa. Voy a cantarle la estrofa.
+
+=== TX_5aa2
+\col(1)Tarin\col(0): ¡Anda! Esa gaviota canta igual que mi Marin.\stop
+"Si un día me olvidas, escucha el mar: yo sigo cantando."\stop
+...Eso es suyo. Estoy seguro.
+
+=== TX_5aa3
+\col(1)Tarin\col(0): Marin volverá pronto. Siempre vuelve.
+
+=== TX_5aa4
+\col(1)Noé\col(0): ¡Escuchen! Las campanas... ¡están cantando!\stop
+La la laa... ¡Es la canción de la abuela!\stop
+\col(1)Campanero\col(0): ¡Yo no he tocado nada! Es el viento.
+
+=== TX_5aa5
+\col(1)Marin\col(0): Shh... el viento ha girado.\stop
+Sube. Todo recto, hacia las nubes.\stop
+Huele a plumas... ¿Una isla allá arriba, en el cielo?
+
+=== TX_5aa6
+\col(1)Cuaderno de Sueños\col(0)\stop
+\col(1)Bruma\col(0): la señora duerme, el viejo ya no cuenta. ¡Devueltos!\stop
+\col(1)Cascabel\col(0): Lila inventa caballeros. ¡Los niños vuelven a jugar!\stop
+\col(1)Laguna\col(0): Eloísa y Gaspar se acuerdan. ¡Boda todas las mañanas!\stop
+\col(1)Brasa\col(0): Pincel pinta el mar. ¡Ya no hay dos espadas iguales!
+
+=== TX_5aa7
+\col(1)Cuaderno de Sueños\col(0)\stop
+\col(1)Bruma\col(0): la señora duerme, el viejo ya no cuenta. ¡Devueltos!\stop
+\col(1)Cascabel\col(0): Lila inventa caballeros. ¡Los niños vuelven a jugar!\stop
+\col(1)Laguna\col(0): Eloísa y Gaspar se acuerdan. ¡Boda todas las mañanas!\stop
+\col(1)Brasa\col(0): Pincel pinta el mar. ¡Ya no hay dos espadas iguales!\stop
+\col(1)Ecos\col(0): Noé oye cantar a su abuela. Marea vuelve a soñar.
+
+=== TX_5adf
+\col(1)Burbuja\col(0): ¡Has hecho callar a la Anguila!\stop
+Toma: mi aleta de carbono. ¡Con ella volarás sobre el agua!
+
+=== TX_5ae0
+¡La \col(1)aleta de carbono\col(0)!\stop
+¡Sobre el agua vas el doble de rápido!
+
+=== TX_5ae1
+\col(1)Burbuja\col(0): ¡Hola, \Link! ¿Quieres entrar en el Equipo Burbuja?\stop
+Pues tírate a mi piscina: lleva a la Fosa.\stop
+¡Necesitarás mucha fuerza para llegar hasta el fondo!\stop
+Bajo el agua, tus corazones son tu aire: ¡se van vaciando!\stop
+Cada estrofa de Marin te da valor para un metro más.\stop
+En el fondo, a 7 m, una espada duerme en la arena...\stop
+¡Pero serás un Burbujo de verdad!\stop
+¿Nos zambullimos?
+\opt()Sí \opt()No
+
+=== TX_5ae2
+¡Sin aire!\stop
+\col(1)Burbuja\col(0) tira de la cuerda y te sube.
+
+=== TX_5ae3
+\col(1)Burbuja\col(0): ¡Cuando quieras! ¡Salta a la piscina!
+
+=== TX_5ae4
+La espada brilla en el agua oscura...\stop
+\col(1)Burbuja\col(0) tira de la cuerda: ¡arriba!
+
+=== TX_5ae5
+\col(1)Marin\col(0): ¡Nuestros golpes no le hacen nada!\stop
+Tu espada... da pena, \Link.\stop
+Bueno. Escucha. Yo que tú le daba a \col(1)Guardar y Salir\col(0).\stop
+¡Y esta conversación nunca ha existido!\stop
+¡Busca la \col(1)Master Sword\col(0)! ¡Seguro que la Zora sabe algo!
+
+=== TX_5ae6
+\col(1)Burbuja\col(0): ¿Volvemos a la Fosa?
+\opt()Sí \opt()No
+
+=== TX_5ae7
+Más abajo, el agua es negra como la tinta...\stop
+Todo se vuelve oscuro...
+
+=== TX_5ae8
+\col(1)Marin\col(0): ¡MIRA LO QUE HABÍA EN TUS BOLSILLOS!\stop
+¡Oh! ¡Nuestras fotos!\stop
+¿Cómo haces para cargar con tantas cosas? ¡Si ni siquiera tienes mochila!\stop
+...Pero guardaste un huequito para nuestras fotos.\stop
+¡Vamos a verlas!
+
+=== TX_5ae9
+\col(1)Marin\col(0): Oh, no... ¡Esa!\stop
+De esa NO se habla.
+
+=== TX_5aea
+\col(1)Marin\col(0): ¡Papá! ¡Y Bow Wow!\stop
+Papá le tenía tanto miedo... Mira: ¡y aun así sonríe!
+
+=== TX_5aeb
+\col(1)Marin\col(0): Aquí te enseñaba el mar... ¿Te acuerdas?\stop
+...Espera.\stop
+¡Ese día no había nadie más con nosotros!\stop
+¿¡Quién sacó esta foto!?\stop
+...Y esas gaviotas, en lo alto...\stop
+Ya estaban ahí.
+
+=== TX_5aec
+\col(1)Marin\col(0): ¿Link? ¿¡Link!? ¡LIIIIIIINK!
+
+=== TX_5aed
+\col(1)Marin\col(0): ¡Está oscurísimo!\stop
+Puedo alumbrar dos pasos, ni uno más.\stop
+Hay tres antorchas por aquí. ¡Búscalas!\stop
+Y esos ojos... No los mires.
+
+=== TX_5aee
+\col(1)Marin\col(0): Bueno... ¡A ver si te acuerdas de todo!
+
+=== TX_5aef
+\col(1)¡PREGUNTA!\col(0)\stop
+¿Cómo se llama el pueblo donde yo cantaba?\stop
+\opt()Mabe \opt()Ukuku
+\opt()Animal
+
+=== TX_5af4
+Y cuando le canté a la morsa, ¿qué hizo?\stop
+\opt()Bailó \opt()Buceó
+\opt()Se durmió
+
+=== TX_5af5
+¿Qué noble tiene un castillo en la isla?\stop
+\opt()Richard
+\opt()Tarin \opt()Kanalet
+
+=== TX_5af6
+¿Cuál es el animal tótem de Koholint?\stop
+\opt()Gallo Volador
+\opt()Búho \opt()Morsa
+
+=== TX_5af7
+¿Y mi madre? ¿Tú sabes quién es?
+\opt()Sí... \opt()No
+
+=== TX_5af8
+...Yo tampoco.\stop
+Papá dice que cantaba frente al mar, como yo...\stop
+Y que una mañana se fue con el viento.\stop
+...Creo que me parezco a ella.
+
+=== TX_5af9
+¡La última! ¿A quién te recuerda papá?\stop
+\opt()Mario \opt()Wario
+\opt()Luigi
+
+=== TX_5afa
+¿Mario? ¿Y ese quién es?\stop
+¿¡Un fontanero!? ¿¡Que rompe ladrillos con la cabeza!?\stop
+¡Papá nunca ha roto un ladrillo!\stop
+...Aunque es verdad que ve muchas estrellas.
+
+=== TX_5afb
+¿¡Cómo!? ¿¡Que su hermano Luigi vive en las montañas!?\stop
+¿¡Y hasta viste un Kirby en la Torre del Águila!?\stop
+¿¡Pero de qué hablas!? ¡Como si tu vida fuera un juego!\stop
+¿¡Te quedas sin vidas y vuelves a empezar!?\stop
+¡La vida no es eso!\stop
+Deja de creer que estás en un juego.\stop
+No juegues con mi corazón...\stop
+Esto es de verdad.
+
+=== TX_5afc
+¡Sí! ¡Muy bien!
+
+=== TX_5afd
+Que no... ¡Se te ha olvidado todo!
+
+=== TX_5afe
+\col(1)Marin\col(0): ...Bueno. No has olvidado nada.\stop
+Entonces... cierra los ojos.
+
+=== TX_5aff
+\col(1)*¡Muac!*\col(0)\stop
+\col(1)Marin\col(0): ¡Ji, ji! ¡Te has puesto rojo!
+
+=== TX_5a49
+\col(1)Marin\col(0): Mmm... Se te han olvidado cosas.\stop
+¡Otra vez será! ¡Y la próxima, estudia!
+
+=== TX_5aad
+\col(1)Marin\col(0): ¡Volamos!\stop
+...No: la que vuela es la isla. Agárrate, que hay viento.\stop
+Y mira dónde pisas. Ahí abajo solo hay nubes.
+
+=== TX_5aae
+\col(1)Marin\col(0): Faltan tablas...\stop
+¿Te acuerdas? En el Sueño nada se cae. Allí las nubes aguantan.
+
+=== TX_5aaf
+\col(1)Rito\col(0): Soy un Rito. Creo.\stop
+Olvidé el camino a casa...\stop
+Y cómo se vuela. Qué tontería, para un pájaro.
+
+=== TX_5ab0
+\col(1)Rito\col(0): ¡El viento canta! ¡Me acuerdo!\stop
+Abres los brazos y te dejas llevar. ¡Adiós!
+
+=== TX_5ab1
+\col(1)Céfiro\col(0): Estas alas las hice yo mismo.\stop
+Pero saltar... ¿Y si no funcionan?\stop
+Estoy entrenando. Miro hacia abajo. Mucho.
+
+=== TX_5ab2
+\col(1)Céfiro\col(0): ¡He saltado!\stop
+¡Planeé hasta los molinos! ¡Mis alas funcionan!
+
+=== TX_5ab3
+\col(1)Céfiro\col(0): ¡En mis sueños vuelo!\stop
+Y las nubes te sostienen. El puente también: se puede caminar por él.
+
+=== TX_5ab4
+\col(1)Molinero\col(0): El viento se ha parado.\stop
+Las aspas del molino duermen. Y el grano también.
+
+=== TX_5ab5
+\col(1)Molinero\col(0): ¡Gira! ¡Canta!\stop
+Nunca habíamos molido tan fino.
+
+=== TX_5ab6
+\col(1)Madre Pluma\col(0): ¿Un humanito, sin alas, hasta mi nido?\stop
+Toma. Una pluma de Roc: te enseñará a saltar.
+
+=== TX_5ab7
+\col(1)Madre Pluma\col(0): El Nido te espera. Salta, pequeño.\stop
+El cielo recoge a los que saltan.
+
+=== TX_5ab8
+\col(1)Marin\col(0): Una espiral... Damos vueltas alrededor del corazón del nido.\stop
+Agujeros por todas partes. No mires abajo: ¡salta!
+
+=== TX_5ab9
+\col(1)Sombra\col(0): Sigue durmiendo, \Link.\stop
+Quédate conmigo. Aquí nadie se va nunca.\stop
+\col(1)Marin\col(0): ...No.\stop
+Yo canto para que despierte.
+
+=== TX_5aba
+\col(1)Molinero\col(0): ¡Giran! ¡Los molinos giran!\stop
+\col(1)Céfiro\col(0): Ha vuelto el viento. ¡Voy a saltar!\stop
+...¡Planea! ¡Planea hasta los molinos!\stop
+\col(1)Rito\col(0): ¡Gracias! ¡Me voy a casa!
+
+=== TX_5abb
+\col(1)Marin\col(0): Shh... el viento ha girado.\stop
+Está frío. Huele a nieve... y a sueño.\stop
+Una isla donde todos duermen. Sin despertar.
+
+=== TX_5abc
+\col(1)Marin\col(0): Brrr... Está todo helado.\stop
+Y qué silencio... Escucha. Alguien ronca.\stop
+¡La isla entera está dormida!
+
+=== TX_5abd
+\col(1)Dormilón\col(0): Zzz... De rodillas ante tu rey...\stop
+Zzz... Mi palacio... Zzz...
+
+=== TX_5abe
+\col(1)El rey\col(0): ¿Quién me ha despertado? ¡En mi sueño yo era rey!\stop
+...Bueno. Al menos hace buen día.
+
+=== TX_5abf
+\col(1)Sereno\col(0): ¡Un visitante! ¡Y despierto!\stop
+Soy el sereno: el único que no duerme.\stop
+Escarchín canta su nana en el Palacio Helado.\stop
+Lo congela todo. Y todos se duermen.\stop
+Toma mi Lanzasemillas. Yo tengo las manos heladas.
+
+=== TX_5ac0
+\col(1)Sereno\col(0): La puerta del palacio está atrapada en el hielo.\stop
+Pero en los sueños no hay hielo...\stop
+El rey habla de eso en sueños. Ve a escucharlo.
+
+=== TX_5ac1
+\col(1)Niña\col(0): Mi familia lleva tres años durmiendo.\stop
+Yo no quiero dormir.\stop
+Si me duermo, ¿quién los despertará?
+
+=== TX_5ac2
+\col(1)Niña\col(0): ¡Se han despertado!\stop
+Mamá dice que he crecido. Yo digo que han dormido de más.
+
+=== TX_5ac3
+\col(1)Madre\col(0): Zzz... mi cielo... qué bien se está aquí... Zzz...
+
+=== TX_5ac4
+\col(1)Madre\col(0): ¿¡Tres años!? ...Ven aquí, tú. Ven.
+
+=== TX_5ac5
+\col(1)Padre\col(0): Zzz... cinco minutitos más... Zzz...
+
+=== TX_5ac6
+\col(1)Padre\col(0): ¡Qué noche! Pesqué un pez tan grande como una isla.
+
+=== TX_5ac7
+(Canta dormida. Una melodía dulce.)\stop
+La la... laaa...
+
+=== TX_5ac8
+\col(1)Cantante\col(0): Ese sonido tan claro... ¡me ha despertado!\stop
+Gracias. Toma: lo guardaba para quien viniera.
+
+=== TX_5ac9
+\col(1)Cantante\col(0): Tu gaviota afina muy bien. ¡Dile que sostenga la nota!
+
+=== TX_5aca
+\col(1)El rey\col(0): ¡Bienvenido a mi reino!\stop
+Aquí no hay hielo: ¡mi palacio brilla!\stop
+¿Ves el cristal del islote?\stop
+Mi guardia le daba desde lejos con semillas.\stop
+¡En diagonal, así! ¡Hop!
+
+=== TX_5acb
+La puerta está atrapada en un hielo muy grueso.\stop
+No hay nada que hacer.
+
+=== TX_5acc
+\col(1)Marin\col(0): ¡El cristal ha cantado!\stop
+En el Mundo Real, algo habrá cedido...
+
+=== TX_5acd
+\col(1)Marin\col(0): El Palacio Helado... La puerta está congelada.\stop
+Alguien de aquí sabrá cómo entrar.
+
+=== TX_5ace
+\col(1)Marin\col(0): Cristales por todas partes...\stop
+Y el suelo está helado. ¡Cuidado, que resbala!
+
+=== TX_5acf
+(Un guardia duerme de pie. Ronca muy fuerte. No hay forma de pasar.)
+
+=== TX_5ad0
+\col(1)Guardia\col(0): ¿Eh? ¿Ya es de día?\stop
+...Perdón, dormía de pie. ¡Me voy a casa!
+
+=== TX_5ad1
+\col(1)Escarchín\col(0): ¡Déjenlos dormir!\stop
+El frío es suave. El frío no duele.\stop
+\col(1)Marin\col(0): Sí que duele.\stop
+Duele cuando se acaba.
+
+=== TX_5ad2
+\col(1)Niña\col(0): ¡Se despiertan!\stop
+¡Se despiertan todos! ¡El frío se va!\stop
+\col(1)El rey\col(0): Bueno. Ya no soy rey. Pero he dormido bien.
+
+=== TX_5ad3
+\col(1)Marin\col(0): Shh... el viento.\stop
+No viene de ninguna parte. Da vueltas y vueltas.\stop
+Allá, una torre negra, en medio del mar.\stop
+Nunca duerme.
+
+=== TX_5ad4
+\col(1)Marin\col(0): Una torre negra...\stop
+Y el cielo: el sol y la luna, a la vez.\stop
+Aquí nunca es de noche.
+
+=== TX_5ad5
+Una puerta negra, sin picaporte.\stop
+Tiene siete marcas grabadas. Parecen notas.
+
+=== TX_5ad6
+\col(1)Marin\col(0): Siete marcas... Siete estrofas.\stop
+Las tengo todas. Escucha.
+
+=== TX_5ad7
+\col(1)Marin\col(0): ...Se abre.\stop
+\Link, no te separes de mí.
+
+=== TX_5ad8
+\col(1)Marin\col(0): ¿Oyes eso? Una música...\stop
+Casi nada. Un latido.
+
+=== TX_5ad9
+\col(1)Marin\col(0): ¡Mira arriba!\stop
+La luna... ¡se cae!\stop
+¡Rápido! ¡Los cuatro fuegos a la vez!
+
+=== TX_5ada
+\col(1)Marin\col(0): ¿\Link? ...No. Es tu sombra.\stop
+Aquí no puedo ayudarte. Contra ti, no.
+
+=== TX_5adb
+\col(1)Marin\col(0): Esa risa...\stop
+Ya lo venciste, ¿no?\stop
+¿Por qué vuelve en tus sueños, entonces?
+
+=== TX_5adc
+\col(1)Marin\col(0): Un abismo... No se ve el otro lado.\stop
+¿Y si lanzamos una llama a la oscuridad?
+
+=== TX_5add
+\col(1)Marin\col(0): ¡Uf! La luna vuelve a subir...\stop
+¡Se le ha caído algo!
+
+=== TX_5b73
+\col(1)¡Gracias!\col(0)\stop
+A Soaresden: las ideas, las pruebas, las risas.\stop
+A Drenn y a los autores de oracles-disasm.\stop
+A Nintendo y Capcom: Oracle of Ages, Link's Awakening.\stop
+Los guiños: Konami, Pierre Bachelet, Taylor Davis, Euro-Mir.\stop
+¡Y a ti, por haberlo visto todo!
+
+=== TX_5b74
+Música \num1
+\opt()+1 \opt()-1
+\opt()Oír \opt()Fin
+
+=== TX_5b75
+Sonido \num1
+\opt()+1 \opt()-1
+\opt()Oír \opt()Fin
+
+=== TX_5b76
+\col(1)Marin\col(0): ¡Un cubo de colores! Empújalo y rueda...\stop
+¡Su sitio, entre los 4 braseros, quiere el azul arriba!\stop
+¿Cara equivocada? Da un rodeo.
+
+=== TX_5b77
+\col(1)Marin\col(0): Brrr, ¡qué frías están estas losas!\stop
+¡Empieza por la amarilla y caliéntalas todas de un solo trazo!\stop
+¿Fallaste? Sal y vuelve a entrar.
+
+=== TX_5b7d
+\col(1)Marin\col(0): Un botón, ahí, y un diamante.\stop
+¿Y si te cambias de sitio con él? ¡Dos veces!
+
+=== TX_5b72
+\col(1)Marin\col(0): Lo has hecho todo, visto todo, ganado todo.\stop
+Toma. Es... como un anillo de compromiso.\stop
+¡No te rías! Llévalo siempre contigo.
+
+=== TX_5b71
+Arriba, abajo: rojo, verde, azul. Izquierda, derecha: más o menos.
+A: ¡listo!
+
+=== TX_5b00
+\col(1)Zelda\col(0): ¿\Link...? ¿Eres tú...?\stop
+Te esperé tanto... que olvidé cómo se duerme.
+
+=== TX_5b01
+\col(1)Marin\col(0): Es ella, ¿verdad? La que te esperaba en casa...\stop
+Era ella quien no dormía. Insomnis se alimentaba de su inquietud.
+
+=== TX_5b02
+\col(1)Marin\col(0): Duerme, princesa. Sé una canción.\stop
+La mía. Con su octava estrofa.
+
+=== TX_5b03
+\col(1)Marin\col(0): "Duerme, lucecita.\wait(200)
+
+=== TX_5b04
+¡La \col(1)Balada de la Gaviota\col(0) está completa!
+
+=== TX_5b05
+\col(1)Zelda\col(0): Gracias... \Link... Por fin puedo... dormir...
+
+=== TX_5b06
+Aquella noche, por primera vez, todo el archipiélago se durmió.\stop
+Y por la mañana...
+
+=== TX_5b07
+\col(1)Marin\col(0): ¡\Link! ¡Mira! Mis manos... ¡a plena luz del día!\stop
+La canción completa... ¡El Pez del Viento ha cumplido su palabra!
+
+=== TX_5b08
+\col(1)Marin\col(0): ¿Sabes qué voy a hacer?\stop
+Primero, ir a ver a papá. ¡Sigue poniendo tres platos!\stop
+¿Te acuerdas del islote donde me posaba cuando era gaviota?\stop
+Allí le cantaba al mar por las noches. Ahí quiero vivir.\stop
+El Nido de la Gaviota... ¡y papá justo al lado!\stop
+Tú, ve a ver a tu princesa...\stop
+¡Pero antes, un partido de vóley!
+
+=== TX_5b09
+~THE LEGEND OF
+~ZELDA
+~Gulls of Life
+
+=== TX_5b10
+\col(1)Marin\col(0): ¿Qué hacemos?\stop
+\opt()Vóley \opt()Hablar
+\opt()¡Ven! \opt()Nada
+
+=== TX_5b11
+\col(1)Marin\col(0): ¡Un toque cada uno! Dos seguidos: ¡punto para el otro!\stop
+A para saltar. ¡Gana quien llegue a 5! ¡Zelda arbitra!
+
+=== TX_5b12
+\col(1)Marin\col(0): ¿¡Has ganado!?\stop
+Bueno... ¡eso merece un beso doble!
+
+=== TX_5b13
+\col(1)Marin\col(0): ¡Je, je! ¡La gaviota siempre gana!
+
+=== TX_5b14
+Una caracola... Canta muy bajito.\stop
+Parece que llama muy, muy lejos.\stop
+\opt()Llamar \opt()No
+
+=== TX_5b15
+\col(1)Zelda\col(0): ¡Link! ¡Te oigo!\stop
+Aquí ya todos duermen bien.\stop
+Vuelve cuando quieras. Te espero... ¡de día!
+
+=== TX_5b16
+\col(1)Zelda\col(0): ¡Link! ¿Sigues en casa de Marin?\stop
+Dale las gracias. Por la canción.
+
+=== TX_5b17
+\col(1)Marin\col(0): ¡Ahora sí que estás perdido!
+
+=== TX_5b19
+\col(1)Marin\col(0): ¡Manos, \Link! ¡Por fin puedo pellizcarte!
+
+=== TX_5b1a
+\col(1)Marin\col(0): Mi casa se parece a la de Mabe. Me gusta.
+
+=== TX_5b1b
+\col(1)Marin\col(0): Por la mañana canto para las gaviotas. Desafinan un montón.
+
+=== TX_5b1c
+\col(1)Marin\col(0): ¿Cuándo vuelves a Hyrule? ...No, nada. Por curiosidad.
+
+=== TX_5b1d
+¡Anoche soñamos contigo!\stop
+¡Luchabas contra una sombra enorme!
+
+=== TX_5b1e
+\col(1)Eloísa\col(0): Soñé con una chica que llevaba una lámpara.\stop
+Esperaba a alguien. ¿A ti, tal vez?
+
+=== TX_5b1f
+\col(1)Cartero\col(0): ¡Una carta para ti! ¡De Hyrule!\stop
+Solo dice: "De día."
+
+=== TX_5b20
+\col(1)Noé\col(0): Anoche, la abuela cantó en mi sueño.\stop
+Una canción de gaviota.
+
+=== TX_5b21
+\col(1)Marea\col(0): He dormido de un tirón.\stop
+Mi marido me sonreía, en sueños.
+
+=== TX_5b22
+¡Ahora todo el mundo duerme de noche!\stop
+Hasta yo. Sobre todo yo.
+
+=== TX_5b23
+¡Soñé que perseguías a un monstruo enorme que no dormía nunca!
+
+=== TX_5b24
+\col(1)Marin\col(0): ¡Voy contigo! ¡Mira, tengo mi espada!\stop
+Adonde tú vayas, voy yo. ¡Hasta a las mazmorras!
+
+=== TX_5b25
+\col(1)Marin\col(0): ¡Mi casa! Me quedo un rato aquí.\stop
+¡Ven a buscarme a la playa!
+
+=== TX_5b26
+\col(1)Marin\col(0): El Nido de los Vientos...\stop
+Por aquí pasan los sueños de quienes querían volar.\stop
+¡Y los de los héroes que vinieron antes que tú! ¡Toca una burbuja y verás!
+
+=== TX_5b27
+\col(1)Hada\col(0): ¡Eh! ¡Oye! ¡Escúchame!
+
+=== TX_5b28
+\col(1)Hada\col(0): ¡Mira! ¡Mira por ahí!
+
+=== TX_5b29
+\col(1)Hada\col(0): ¡Link! ¡Link! ¿Me escuchas?
+
+=== TX_5b2a
+\col(1)Hada\col(0): ¡Eh! ¡Oye! ¡Es por aquí!
+
+=== TX_5b2b
+\col(1)Marin\col(0): ¿¡Te hablaba así TODO el tiempo!?\stop
+Yo solo hablo cuando es útil.\stop
+...Bueno, casi.
+
+=== TX_5b2c
+\col(1)Marin\col(0): ¡Máscaras! ¡Pruébatelas, a ver!\stop
+Pulsa A delante de cada una. ¡Las tres!
+
+=== TX_5b2d
+\col(1)Marin\col(0): \col(1)¡CHISPEANTE!\col(0)\stop
+¡Pareces una nuez enfurruñada!
+
+=== TX_5b2e
+\col(1)Marin\col(0): \col(1)¡CHISPEANTE!\col(0)\stop
+Se te ve... robusto.\stop
+Y un poco pesado. ¡Perdón!
+
+=== TX_5b2f
+\col(1)Marin\col(0): \col(1)¡CHISPEANTE!\col(0)\stop
+¡Oh! ¡Esa te queda bien! Un chico del mar...
+
+=== TX_5b30
+\col(1)Marin\col(0): ¡Bueno, devuélvelas! Me dan un poco de miedo esas máscaras...
+
+=== TX_5b31
+\col(1)Zelda\col(0): ¡Link! ¿Aún te dan miedo las alturas?\stop
+¡Vamos, salta! ¡Tu pájaro te recogerá!
+
+=== TX_5b32
+\col(1)Marin\col(0): ¡Te tengo! Uf...\stop
+¡Tu princesa está loca!\stop
+Si vuelves a caer, silba. Iré por ti.
+
+=== TX_5b33
+El Silbato de Marin: ¡cuando te caes, ella te atrapa!
+
+=== TX_5b34
+\col(1)Burbuja\col(0): ¡Has bajado muy hondo!\stop
+Ahí abajo se aprende la calma. La de verdad.\stop
+Guárdala en combate: cuando un enemigo ataque, saca la espada en el último momento.\stop
+Ni antes ni después. Justo a tiempo: ¡pasas a través de él!\stop
+¡Has aprendido la \col(1)parada perfecta\col(0)!
+
+=== TX_5b35
+\col(1)Marin\col(0): ¡Bien hecho! ¡Eres todo un caballero!
+
+=== TX_5b36
+\col(1)Marin\col(0): ¡Guau! ¡Lo has roto como un juguete!\stop
+¡Lila va a estar muy orgullosa de ti!
+
+=== TX_5b37
+\col(1)Marin\col(0): Lo volvía todo gris...\stop
+¡Mira! ¡Vuelven los colores!
+
+=== TX_5b38
+\col(1)Marin\col(0): Tenía mi voz...\stop
+Pero tú reconociste la de verdad. Gracias.
+
+=== TX_5b39
+\col(1)Marin\col(0): ¡Has roto el hielo!\stop
+¡Al gran Link ya nada lo asusta!
+
+=== TX_5b3a
+\col(1)Marin\col(0): Tu propia sombra... ¡y la has vencido!\stop
+No hay nadie como tú, Link.
+
+=== TX_5b3b
+\col(1)Marin\col(0): ¡Ganon! ¡Lo has vencido otra vez!\stop
+¡Eres una leyenda, Link!
+
+=== TX_5b3c
+\col(1)Marin\col(0): ¡Oh! ¡Mira! ¡La espada ahuyenta la oscuridad!\stop
+Y adiós a esos ojos. ¡Qué alivio!
+
+=== TX_5b3d
+\col(1)Marin\col(0): ¡Una máquina embrujada, vencida!\stop
+¡Ni una serpiente lo haría mejor!
+
+=== TX_5b3e
+¡Nada mal!\stop
+¡Pero el premio gordo es sin un solo rasguño! Vuelve cuando quieras, campeón.
+
+=== TX_5b3f
+¡Ni un rasguño!\stop
+¡Increíble! ¡El premio gordo es tuyo!
+
+=== TX_5b40
+¡No está mal, pequeño!\stop
+Ahora, el laberinto de verdad: ¡son más rápidos!
+
+=== TX_5b41
+~Isla 1
+~Isla de la Bruma
+
+=== TX_5b42
+~Isla 2
+~Aldea Cascabel
+
+=== TX_5b43
+~Isla 3
+~Laguna de
+~los Votos
+
+=== TX_5b44
+~Isla 4
+~Monte Brasa
+
+=== TX_5b45
+~Isla 5
+~Isla de los Ecos
+
+=== TX_5b46
+~Isla 6
+~Nido de
+~los Vientos
+
+=== TX_5b47
+~Isla 7
+~Isla del
+~Gran Sueño
+
+=== TX_5b48
+~Isla 8
+~Ojo de Insomnis
+
+=== TX_5b49
+~Isla 9
+~Nido de
+~la Gaviota
+
+=== TX_5b4e
+\col(1)Marin\col(0): ¡Qué pitido tan pesado!\stop
+¡Toma, un beso!
+
+=== TX_5b4f
+Tic: ¡Juguemos al escondite!\stop
+Tac: Pero ya no sabemos escondernos...\stop
+Tic: Así que nos quedamos aquí, con los ojos abiertos.\stop
+\col(1)Marin\col(0): ¡Apuesto a que en el Sueño sí se atreven!\stop
+Cinco escondites, Link. ¡Te toca!
+
+=== TX_5b50
+Tic: ¡En tus sueños nos has encontrado \num1 de 5 veces!\stop
+Tic: ¡Sigue buscando! Somos buenos, ¿eh?
+
+=== TX_5b51
+Tic: ¡Nos has encontrado en todas partes!\stop
+¡Hasta en el castillo de arena!\stop
+Toma, es nuestro tesoro.
+
+=== TX_5b52
+Tic: ¡Ahora nos escondemos de verdad!\stop
+Cuenta hasta diez... ¡Y sin mirar!
+
+=== TX_5b53
+Tac: Cerramos los ojos... pero seguimos viendo a todos.
+
+=== TX_5b54
+Tac: ¡El castillo de arena era mi escondite!\stop
+Nadie lo encontraba nunca.
+
+=== TX_5b55
+¡Encontrado! ¡Rayos!\stop
+¡Escondites que quedan: \num1!
+
+=== TX_5b56
+¡Encontrado! ¡Era el último!\stop
+¡Ven a vernos al parque, despierto!
+
+=== TX_5b57
+Una cometa vieja, enganchada en el árbol.\stop
+Ya no se mueve.
+
+=== TX_5b58
+Cometa: ¡Ah! ¡Alguien que sueña!\stop
+Desde aquí veo toda la isla.\stop
+Los gemelos del parque se aburren. ¡Ve a verlos!
+
+=== TX_5b59
+Cometa: ¡Los veo desde aquí!\stop
+En el bosque, en el carrusel, entre los trompos...\stop
+¡Bajo mi árbol y en el castillo de arena!
+
+=== TX_5b5a
+Cometa: ¡Bravo! Algún día, yo también volveré al viento.
+
+=== TX_5b5b
+\col(1)Marin\col(0): ¡Oh! ¡La plaza es un juego de la oca gigante!\stop
+¡En el Sueño, hasta los adoquines quieren jugar!
+
+=== TX_5b5c
+\col(1)Marin\col(0): ¡El puente levadizo está bajado!\stop
+En el Mundo Real solo hay agua.\stop
+¿Y si despertaras en el islote?
+
+=== TX_5b5d
+Un brasero con forma de sol. Está frío.
+
+=== TX_5b5e
+¡El sol brilla en el párpado del oeste!
+
+=== TX_5b5f
+Un brasero con forma de luna. Está frío.
+
+=== TX_5b60
+¡La luna brilla en el párpado del este!
+
+=== TX_5b61
+\col(1)Marin\col(0): ¡El sol y la luna brillan juntos!\stop
+El Ojo va a abrirse. ¡La torre nos espera!
+
+=== TX_5b62
+\col(1)Marin\col(0): ¡La llama se ha apagado!\stop
+Este brasero espera a la luna.\stop
+Una luna de noche... ¿en un sueño, quizás?
+
+=== TX_5b63
+\col(1)Marin\col(0): ¡La llama se ha apagado!\stop
+En los sueños no hay sol...
+
+=== TX_5b64
+\col(1)Marin\col(0): El Ojo sigue cerrado.\stop
+El sol y la luna tienen que brillar juntos en el cielo.\stop
+Al oeste, un brasero de sol...\stop
+Al este, un brasero de luna.
+
+=== TX_5b65
+Caracolas eco...\stop
+La grande canta una melodía (A delante de ella).\stop
+Las pequeñas la repiten, en el mismo orden.
+
+=== TX_5b66
+\col(1)Pincel\col(0): Me falta el amarillo: el azufre de la fuente termal, al este.
+
+=== TX_5b67
+\col(1)Pincel\col(0): Me falta el naranja: las brasas de la forja de Brasia, en el pueblo.
+
+=== TX_5b68
+\col(1)Pincel\col(0): Me falta el rojo: la lava del mirador.\stop
+¡Quema! Habría que soñarla fría...
+
+=== TX_5b69
+\col(1)Pincel\col(0): ¡Amarillo, naranja, rojo! ¡Gracias!\stop
+Pero sigo viendo solo el volcán...\stop
+Si pudiera soñar con el mar, aunque fuera una vez...
+
+=== TX_5b6a
+\col(1)Pincel\col(0): ¡El mar! ¡Lo veo! ¡Con los ojos cerrados, lo veo!\stop
+Pero mi paleta está vacía... Necesito los colores del volcán.
+
+=== TX_5b6b
+¡Un \col(1)cristal de azufre\col(0)! Huele a huevo podrido...\stop
+¡Amarillo para Pincel!
+
+=== TX_5b6c
+Las brasas de la forja de Brasia. ¡Queman demasiado para tus manos!\stop
+Habría que atraparlas desde lejos...
+
+=== TX_5b6d
+¡El \col(1)Bumerán\col(0) trae una brasa! ¡Naranja para Pincel!
+
+=== TX_5b6e
+¡Una \col(1)piedra de lava\col(0), aún roja!\stop
+¡Rojo para Pincel!
+
+=== TX_5b6f
+Las brasas de Brasia brillan suavemente.
+
+=== TX_5b70
+\col(1)Pincel\col(0): Mi atardecer en el mar... ¿Se lo has enseñado a alguien?
+
+=== TX_5b78
+\col(1)Marin\col(0): ¡Vamos al
+\call($ff) por ciento!\stop
+Estrofas: \call($fe)/8
+Corazones: \call($fd)/11
+Cuartos: \call($fc)/4
+
+=== TX_5b79
+Objetos: \call($ff)/18
+Anillos: \call($fe)/5
+Cofres: \call($fd)/\call($fc)
+
+=== TX_5b7a
+\col(1)Marin\col(0): Link... ¿podemos volver a la posada?\stop
+Tengo algo que decirte...
+
+=== TX_5b7b
+\col(1)Marin\col(0): Link... tengo que decirte una cosa, cara a cara.\stop
+¡Vete a dormir! En el Sueño tengo cuerpo...
+
+=== TX_5b7c
+\col(1)Marin\col(0): ¡Ahí estás! No te muevas... ¡A ver esos bolsillos!
+
+=== TX_5b80
+0
+
+=== TX_5b81
+1
+
+=== TX_5b82
+2
+
+=== TX_5b83
+3
+
+=== TX_5b84
+4
+
+=== TX_5b85
+5
+
+=== TX_5b86
+6
+
+=== TX_5b87
+7
+
+=== TX_5b88
+8
+
+=== TX_5b89
+9
+
+=== TX_5b8a
+10
+
+=== TX_5b8b
+11
+
+=== TX_5b8c
+12
+
+=== TX_5b8d
+13
+
+=== TX_5b8e
+14
+
+=== TX_5b8f
+15
+
+=== TX_5b90
+16
+
+=== TX_5b91
+17
+
+=== TX_5b92
+18
+
+=== TX_5b93
+19
+
+=== TX_5b94
+20
+
+=== TX_5b95
+21
+
+=== TX_5b96
+22
+
+=== TX_5b97
+23
+
+=== TX_5b98
+24
+
+=== TX_5b99
+25
+
+=== TX_5b9a
+26
+
+=== TX_5b9b
+27
+
+=== TX_5b9c
+28
+
+=== TX_5b9d
+29
+
+=== TX_5b9e
+30
+
+=== TX_5b9f
+31
+
+=== TX_5ba0
+32
+
+=== TX_5ba1
+33
+
+=== TX_5ba2
+34
+
+=== TX_5ba3
+35
+
+=== TX_5ba4
+36
+
+=== TX_5ba5
+37
+
+=== TX_5ba6
+38
+
+=== TX_5ba7
+39
+
+=== TX_5ba8
+40
+
+=== TX_5ba9
+41
+
+=== TX_5baa
+42
+
+=== TX_5bab
+43
+
+=== TX_5bac
+44
+
+=== TX_5bad
+45
+
+=== TX_5bae
+46
+
+=== TX_5baf
+47
+
+=== TX_5bb0
+48
+
+=== TX_5bb1
+49
+
+=== TX_5bb2
+50
+
+=== TX_5bb3
+51
+
+=== TX_5bb4
+52
+
+=== TX_5bb5
+53
+
+=== TX_5bb6
+54
+
+=== TX_5bb7
+55
+
+=== TX_5bb8
+56
+
+=== TX_5bb9
+57
+
+=== TX_5bba
+58
+
+=== TX_5bbb
+59
+
+=== TX_5bbc
+60
+
+=== TX_5bbd
+61
+
+=== TX_5bbe
+62
+
+=== TX_5bbf
+63
+
+=== TX_5bc0
+64
+
+=== TX_5bc1
+65
+
+=== TX_5bc2
+66
+
+=== TX_5bc3
+67
+
+=== TX_5bc4
+68
+
+=== TX_5bc5
+69
+
+=== TX_5bc6
+70
+
+=== TX_5bc7
+71
+
+=== TX_5bc8
+72
+
+=== TX_5bc9
+73
+
+=== TX_5bca
+74
+
+=== TX_5bcb
+75
+
+=== TX_5bcc
+76
+
+=== TX_5bcd
+77
+
+=== TX_5bce
+78
+
+=== TX_5bcf
+79
+
+=== TX_5bd0
+80
+
+=== TX_5bd1
+81
+
+=== TX_5bd2
+82
+
+=== TX_5bd3
+83
+
+=== TX_5bd4
+84
+
+=== TX_5bd5
+85
+
+=== TX_5bd6
+86
+
+=== TX_5bd7
+87
+
+=== TX_5bd8
+88
+
+=== TX_5bd9
+89
+
+=== TX_5bda
+90
+
+=== TX_5bdb
+91
+
+=== TX_5bdc
+92
+
+=== TX_5bdd
+93
+
+=== TX_5bde
+94
+
+=== TX_5bdf
+95
+
+=== TX_5be0
+96
+
+=== TX_5be1
+97
+
+=== TX_5be2
+98
+
+=== TX_5be3
+99
+
+=== TX_5be4
+100
+
+=== TX_5be5
+\col(1)Burbuja\col(0): ¡Hola, \Link! ¿Quieres entrar en el Equipo Burbuja?\stop
+Pues tírate a mi piscina: lleva a la Fosa.\stop
+¡Necesitarás mucha fuerza para llegar hasta el fondo!\stop
+Bajo el agua, tus corazones son tu aire: ¡se van vaciando!\stop
+Cada estrofa de Marin te da valor para un metro más.\stop
+En el fondo, a 7 m, una espada duerme en la arena...\stop
+¡Pero serás un Burbujo de verdad!\stop
+\col(1)Marin\col(0): Y a 3 m, a la izquierda, ¡algo brilla en un hueco!\stop
+¡Seguro que es un cuarto de corazón!\stop
+\col(1)Burbuja\col(0): ¿Nos zambullimos?
+\opt()Sí \opt()No
+
+=== TX_5be6
+\col(1)Burbuja\col(0): ¡Ja, ja! ¡Tú no eres un Burbujo de verdad, no tienes aguante!\stop
+¡He tenido que salvarte de un desmayo!\stop
+¡Cuidado con la narcosis!\stop
+¡Para bajar más, te hace falta otra estrofa de Marin!
+
+=== TX_5be7
+En la cómoda, un vestido de flores rojas...\stop
+El que Marin llevaba en Koholint.
+
+=== TX_5be8
+Un champiñón seco, en el tarro...\stop
+Tarin se comió uno, un día: ¡se convirtió en mapache!
+
+=== TX_5be9
+Una caja de caracolas secretas.\stop
+Marin las ha contado todas: ¡hay cincuenta!
+
+=== TX_5bea
+En la mesa, un huevo tallado...\stop
+Dentro, una caja de música toca la Balada del Pez del Viento.
+
+=== TX_5beb
+Tu túnica huele a pescado.\stop
+...Ah, no, que soy yo. ¡Perdón!
+
+=== TX_5bec
+Si vuelves a dejarme en el bolsillo con tus bombas, ¡renuncio!
+
+=== TX_5bed
+Más vale gaviota en mano que ciento volando.\stop
+...¿No se dice así? Bueno.
+
+=== TX_5bee
+Los he contado: llevas 347 arbustos cortados desde esta mañana.\stop
+Los arbustos te odian, Link.
+
+=== TX_5bef
+Cuando sea humana del todo, me llevarás las caracolas.\stop
+Es la ley.
+
+=== TX_5bf0
+Roncas, ¿sabes? Hasta en el Sueño.
+
+=== TX_5bf1
+Una gaviota que no para de hablar, un chico que nunca dice nada.\stop
+¡El dúo perfecto!
+
+=== TX_5bf2
+Tengo hambre. ¿No tendrás una sardina? ¿Una miguita? ¿Una rupia para picar?
+
+=== TX_5bf3
+Si te caes en otro agujero, no te recojo más.\stop
+...Bueno, sí. Pero protestando.
+
+=== TX_5bf4
+Tarin diría: "¿Otro champiñón?"\stop
+No, Link. Nada de champiñones.
+
+=== TX_5bf5
+Ahora en serio...\stop
+El Faro Apagado, al norte: ¡hay que encenderlo!\stop
+Quizás el pescador del puerto te preste una espada...
+
+=== TX_5bf6
+Ahora en serio...\stop
+¡La balsa nos espera en el Embarcadero!\stop
+Aldea Cascabel: allí los niños ya no juegan...
+
+=== TX_5bf7
+Ahora en serio...\stop
+La Laguna: esa pareja de ancianos que se olvida cada mañana...\stop
+Y tendrás que nadar: ¡las Aletas de Zora!
+
+=== TX_5bf8
+Ahora en serio...\stop
+Monte Brasa: la herrera tiene un Brazalete de Fuerza.\stop
+Y la Forja duerme en el cráter.
+
+=== TX_5bf9
+Ahora en serio...\stop
+La Isla de los Ecos: el sepulturero tiene una pala...\stop
+Y la catedral está cerrada con llave.
+
+=== TX_5bfa
+Ahora en serio...\stop
+El viento sube, en algún lugar...\stop
+¡Tengo que leerlo para encontrar el Nido de los Vientos!
+
+=== TX_5bfb
+Ahora en serio...\stop
+La Isla del Gran Sueño: allí todos duermen.\stop
+Quizás una campanita los despierte...
+
+=== TX_5bfc
+Ahora en serio...\stop
+¡Siete estrofas! El Ojo de Insomnis...\stop
+El sol y la luna juntos: ¡el Mundo Real y el Sueño!
+
+=== TX_5bfd
+Ahora en serio...\stop
+¡Ven a mi isla! El vóley, mis anillos...\stop
+¡Y quizás te falte algún cuarto de corazón!
+
+=== TX_5c00
+¡Un teléfono, como las cabinas de Koholint!\stop
+¿Llamar a Zelda?
+\opt()Sí \opt()No
+
+=== TX_5c01
+\col(1)Zelda\col(0): ¿Hola? ¿Link? ¿Me llamas desde una caracola?\stop
+...Ah, un teléfono. Claro.
+
+=== TX_5c02
+\col(1)Zelda\col(0): ¡Desde la nana de Marin, duermo como un bebé!\stop
+Gracias a los dos.
+
+=== TX_5c03
+\col(1)Zelda\col(0): Impa pregunta si comes bien.\stop
+...Le he dicho que sí.
+
+=== TX_5c04
+\col(1)Zelda\col(0): Hyrule está bien. El castillo está tranquilo...\stop
+Demasiado, sin ti.
+
+=== TX_5c05
+\col(1)Zelda\col(0): Dile a Marin que les canto su canción a los pájaros del jardín.
+
+=== TX_5c06
+\col(1)Zelda\col(0): ¿Has vuelto a perder el escudo? ¡Lo sabía!
+
+=== TX_5c07
+\col(1)Zelda\col(0): Oye... ¿puedo ir a visitarlos a la isla?
+\opt()Sí \opt()No
+
+=== TX_5c08
+\col(1)Zelda\col(0): ¡Ya voy! ¡Tomo el primer barco!
+
+=== TX_5c09
+\col(1)Zelda\col(0): Otra vez será. ¡Un beso, Link!
+
+=== TX_5c0a
+\col(1)Zelda\col(0): Estoy aquí al lado, Link...\stop
+¡Date la vuelta!
+
+=== TX_5c0b
+\col(1)Zelda\col(0): ¡Qué isla tan bonita! Qué suerte tiene Marin.
+
+=== TX_5c0c
+\col(1)Zelda\col(0): ¿Vóley? Gané el torneo del castillo tres años seguidos.
+
+=== TX_5c0d
+\col(1)Zelda\col(0): Por fin duermo de noche.\stop
+¡Nunca más Insomnis!
+
+=== TX_5c0e
+\col(1)Zelda\col(0): No le digas a Impa que estoy aquí, ¿de acuerdo?
+
+=== TX_5c0f
+\col(1)Tarin\col(0): ¡Oh! ¡Link! ¡Pasa, pasa!\stop
+Me he mudado al lado de Marin.
+
+=== TX_5c10
+\col(1)Tarin\col(0): Mi niña canta todas las mañanas.\stop
+¡Y las gaviotas le responden!
+
+=== TX_5c11
+\col(1)Tarin\col(0): He plantado champiñones ahí detrás.\stop
+...No te los comas.
+
+=== TX_5c12
+\col(1)Tarin\col(0): ¿Sabes, Link...?\stop
+Gracias por traerme de vuelta a mi Marin.
+
+=== TX_5c13
+\col(1)Tarin\col(0): ¿Un mapache? ¿Qué mapache?\stop
+No sé de qué me hablas.
+
+=== TX_5c28
+Lo que se sueña con fuerza...\wait(200)
+
+=== TX_5c29
+...nunca se pierde."\wait(200)
+
+=== TX_5c2a
+\col(1)Zelda\col(0): Y yo tengo la mía...\wait(200)
+
+=== TX_5c2b
+Sus dos melodías se entrelazaron...\wait(200)
+
+=== TX_5c2c
+\col(1)Marin\col(0): ¡Mi voz! ¡Mis brazos!\wait(200)
+
+=== TX_5c2d
+¡Canto con mi voz de verdad!\wait(200)
+
+=== TX_5c2e
+Y sus voces se hicieron una.\wait(200)
+
+=== TX_5c2f
+¡Lástima! Esta vez te quedas sin el premio gordo...\stop
+¡Pero sigue!
+
+=== TX_5c30
+¡Eh! ¡Que el juego no ha terminado!
+
+=== TX_5c31
+¿¡Qué!? ¿¡Todo, y en Difícil!?\stop
+El cofre de la bomba, en la playa: ¡ábrelo!
+
+=== TX_5c32
+¡Ni un rasguño!\stop
+El cofre del monstruo, en la playa: ¡ábrelo!
+
+=== TX_5c33
+¿¡Todas las rupias!?\stop
+El cofre del Lynel, en la playa: ¡ábrelo!
+
+=== TX_5c34
+Cerrado... ¡Gana el juego del Feriante en Difícil!
+
+=== TX_5c35
+\col(1)Marin\col(0): ¿¡\Link!? ¡\Link!\stop
+¡Suéltenme! ¡SUÉLTENME!\stop
+¡¡¡\Link!!! ¡¡¡\Link!!!
+
+=== TX_5c36
+Ay... qué dolor de cabeza...\stop
+Ni espada, ni escudo... ¡No queda nada!\stop
+Y Marin no está.\stop
+¡Hay que salir de aquí! Esa estatua, en la pared...
+
+=== TX_5c37
+¡Eh! ¡El prisionero! ¡AL CALABOZO!
+
+=== TX_5c38
+¡Tu \col(1)escudo\col(0)! Lo habían guardado aquí.
+
+=== TX_5c39
+¡Tu morral y el \col(1)Lanzasemillas\col(0)!
+
+=== TX_5c3a
+¡El \col(1)Bumerán Trompo\col(0), tus \col(1)bombas\col(0) y la \col(1)Capa de Roc\col(0)!
+
+=== TX_5c3b
+¡El \col(1)Bastón\col(0), el \col(1)Gancho\col(0), el \col(1)Brazalete\col(0), la \col(1)Pala\col(0) y la \col(1)Linterna\col(0)!
+
+=== TX_5c3c
+La \col(1)Campana del Alba\col(0)... ¡Y todo lo demás!
+
+=== TX_5c3d
+¡Tu \col(1)espada\col(0)! ¡Lo has recuperado todo!\stop
+Marin está ahí arriba...
+
+=== TX_5c3e
+\col(1)Marin\col(0): ¡\Link! ¡Estoy aquí, en la jaula!\stop
+Es tu propio reflejo... ¡Dark Link!\stop
+¡Puedes vencerlo! ¡VAMOS!
+
+=== TX_5c3f
+\col(1)Marin\col(0): ¡\Link! ¡Le has ganado!\stop
+Creí que no volvería a verte...\stop
+¡Vamos, arriba! ¡Insomnis está en lo más alto!
+
+=== TX_5c40
+\col(1)Marin\col(0): ¿¡Está bailando!?\stop
+Sigue las flechas con la cruceta,\stop
+¡justo cuando toquen las grises!
+
+=== TX_5c41
+Ronda 1 de 5: ¡\col(1)Nana de Zelda\col(0)!\wait(120)
+
+=== TX_5c42
+Ronda 2 de 5: ¡\col(1)Balada de la Diosa\col(0)!\wait(120)
+
+=== TX_5c43
+Ronda 3 de 5: ¡\col(1)Canto de Tormentas\col(0)!\wait(120)
+
+=== TX_5c44
+Ronda 4 de 5: ¡\col(1)Valle Gerudo\col(0)!\wait(120)
+
+=== TX_5c45
+Última ronda: ¡\col(1)Lorule Castle\col(0)!\wait(120)
+
+=== TX_5c46
+\col(1)Marin\col(0): ¡Eso le ha dolido!\wait(120)
+
+=== TX_5c47
+\col(1)Marin\col(0): ¡Fallaste! ¡Otra vez!\wait(120)
+
+=== TX_5c48
+¡Fallaste! Escucha, te la canto...\wait(120)
+
+=== TX_5c49
+¡Te toca! ¡Golpea si la roja toca la azul!\wait(100)
+
+=== TX_5c4a
+¡Casi! ¡Una vez más!\wait(90)
+
+=== TX_5c4b
+\col(1)Marin\col(0): ¡No, no, no!\stop
+¡No llevas nada de ritmo en la sangre!\stop
+¡Pon de tu parte! ¡Un golpe a la vez!
+
+=== TX_5c4c
+\col(1)Zelda\col(0): ¡He traído música y picross!\stop
+¿Qué hacemos?\stop
+\opt()Música \opt()Picross
+\opt()Tutorial \opt()Nada
+
+=== TX_5c4d
+\col(1)Zelda\col(0): ¿No queda una sala oculta por ahí?
+
+=== TX_5c4e
+\col(1)Zelda\col(0): ¡Has encontrado la sala oculta! ¡Lo sabía!
+
+=== TX_5c4f
+\col(1)Marin\col(0): Un pajarito me ha dicho que este juego no ha terminado...\stop
+El desarrollador no es más que su propio reflejo, hasta que lo encuentres.\stop
+Yo ya lo sé todo... ¡Pero tú no eres yo! ¡Ji, ji!
+
+=== TX_5c50
+\col(1)Marin\col(0): ¡Un toque cada uno! Dos seguidos: ¡punto para el otro!\stop
+A para saltar. ¡Gana quien llegue a 5! Sin árbitro...
+
+=== TX_5c51
+\col(1)Marin\col(0): ¡Ji, ji! ¡Qué lento!
+
+=== TX_5c52
+\col(1)Marin\col(0): ¿Te has dormido, Link?
+
+=== TX_5c53
+\col(1)Marin\col(0): ¡La pelota es la cosa redonda, eh!
+
+=== TX_5c54
+\col(1)Marin\col(0): ¿Juegas o cavas un hoyo?
+
+=== TX_5c55
+\col(1)Marin\col(0): ¿Te falta la espada o qué?
+
+=== TX_5c56
+\col(1)Marin\col(0): ¡Hasta una gaviota juega mejor que tú!
+
+=== TX_5c57
+\col(1)Marin\col(0): ¡Uno más y gano! ¿Estás llorando?
+
+=== TX_5c58
+\col(1)Marin\col(0): ¿Y este es el héroe?
+
+=== TX_5c59
+Un picross es un dibujo escondido.\stop
+Cada número: casillas negras seguidas.\stop
+Entre dos números siempre hay un hueco.
+
+=== TX_5c5a
+\col(1)Zelda\col(0): ¡20 de 20! Y yo que los creía difíciles...\stop
+¡Qué calladito te lo tenías, \Link!
+
+=== TX_5c5f
+\col(1)Zelda\col(0): ¿Sabes? Soy el Oráculo de la Sabiduría.\stop
+Así que yo sí tengo cerebro.\stop
+Y como estoy de vacaciones, ¡he traído mi cuaderno de picross!\stop
+¿Me ayudas a resolverlos? También tengo música.\stop
+¿Qué hacemos?\stop
+\opt()Música \opt()Picross
+\opt()Tutorial \opt()Nada
+
+=== TX_5c5b
+\col(1)Todos\col(0): ¡BRAVO! ¡100 %!\stop
+¡Lo has encontrado todo, \Link! ¡Soaresden está orgulloso de ti!
+
+=== TX_5c5c
+\col(1)Marin\col(0): Como llevas mi anillo...\stop
+¿Quiere decir que...?\stop
+Ya sabes... ¿\heart?
+\opt()Sí \opt()No
+
+=== TX_5c5d
+\col(1)Zelda\col(0): Tenía muchísimas ideas. Y tú las has encontrado todas.\stop
+¡Todas! ...Yo habría tardado menos.
+
+=== TX_5c5e
+\col(1)Tarin\col(0): Yo no he llorado.\stop
+Eran las cebollas.
+
+=== TX_5c60
+Las hogueras son para quedarse dormido.\stop
+¡Pero esta noche nadie tiene sueño!
+
+=== TX_5c61
+\col(1)Pincel\col(0): He pintado el sol, el mar, el cielo...\stop
+¡Menudo cuadro! Cuadro... ¡porque soy pintor! ¿Lo captas?
+
+=== TX_5c62
+\col(1)Noé\col(0): ¡Yo también golpeo todas las paredes!\stop
+Papá dice que pare.
+
+=== TX_5c63
+\col(1)Sra. Bonete\col(0): Por las noches les cuento esta historia a los pequeños.\stop
+Luego no hay quien los duerma.
+
+=== TX_5c64
+\col(1)Gaspar\col(0): Guardar una historia en el corazón tanto tiempo...\stop
+Sé lo que es.
+
+=== TX_5c65
+Una historia así no se vende.\stop
+¡Se comparte! ...Y eso que soy mercader.
+
+=== TX_5c66
+\col(1)Lila\col(0): ¡Terminar lo que empiezas es difícil!\stop
+Sir Corcho dice que eres un caballero de verdad.
+
+=== TX_5c67
+\col(1)Eloísa\col(0): Esta vez, la isla no va a desaparecer.\stop
+¿Nos quedamos un poquito más?
+
+=== TX_5c68
+\col(1)Burbuja\col(0): Una isla entera, perdida en la espuma...\stop
+Tengo los ojos empapados. ¡Glu!
+
+=== TX_5c69
+\col(1)Cartero\col(0): ¡Una carta de Soaresden!\stop
+"Gracias."\stop
+Nada más. Y la firma con un corazón.
+
+=== TX_5c6a
+\col(1)Brasia\col(0): ¡Bong! Antes tenía la idea, ¡pero no el martillo!\stop
+Y cuando encontró el martillo... ¡Bong!
+
+=== TX_5c6b
+\col(1)Pala\col(0): Había enterrado ideas por todas partes.\stop
+Las has desenterrado todas. Buen trabajo.
+
+=== TX_5c6c
+\col(1)Campanero\col(0): ¡Ding! ¡Dong! ¿Y la música, te ha gustado?\stop
+Yo solo tengo dos notas.
+
+=== TX_5c6d
+\col(1)El rey\col(0): Soaresden está orgulloso de ti.\stop
+¡Es un decreto real!
+
+=== TX_5c6e
+\col(1)Tic\col(0): ¡Lo has encontrado todo... menos a Tac! ¡Sigue escondido!
+
+=== TX_5c6f
+\col(1)Molinero\col(0): Su historia esperaba un buen viento.\stop
+¡Y mira! ¡Ya gira!
+
+=== TX_5c70
+\col(1)Hada\col(0): ¡Eh! ¡Oye! ¡Escúchame!\stop
+...Gracias por jugar. ¡Eso es todo!
+
+=== TX_5c72
+\pos(2)\col(1)Marin\col(0): Listo. Esta vez ya no queda nada que ver. ¡Prometido!\stop
+Da una vuelta al fuego y luego ven a hablar conmigo, \Link.\stop
+Tengo una pregunta para ti.
+
+=== TX_5c73
+\pos(2)\col(1)Marin\col(0): Listo. Esta vez ya no queda nada que ver. ¡Prometido!\stop
+\col(1)Zelda\col(0): ¿¡Y mis picross, qué!? ¡Te quedan \num1 por terminar!\stop
+\col(1)Marin\col(0): ...Y ven a hablar conmigo, \Link. Tengo una pregunta.
+
+=== TX_5c74
+\col(1)Zelda\col(0): Tenía muchísimas ideas. Y tú las has encontrado todas.\stop
+Bueno, casi. Te quedan \num1 picross. ¡Que los cuento!
+
+=== TX_5c75
+\pos(2)\col(1)Marin\col(0): Siéntate, \Link. Te vamos a contar una historia.\stop
+La de Soaresden.
+
+=== TX_5c76
+\pos(2)\col(1)Zelda\col(0): 1996. Enciende su Game Boy...\stop
+Y despierta en Koholint. ¡Su primerísima aventura!
+
+=== TX_5c77
+\pos(2)\col(1)Tarin\col(0): Y ahí, en la mazmorra de la Máscara... ¡Paf! ¡Atascado!\stop
+No una hora. ¡SEMANAS!
+
+=== TX_5c78
+\pos(2)\col(1)Zelda\col(0): El búho decía: "¡Mira en los ojos de la máscara!"\stop
+¿¡Pero qué máscara!?
+
+=== TX_5c79
+\pos(2)\col(1)Marin\col(0): Entonces miró el mapa. Y lo entendió...\stop
+¡La máscara era la propia mazmorra!
+
+=== TX_5c7a
+\pos(2)\col(1)Tarin\col(0): ¡Desde entonces se pasa la vida golpeando todas las paredes con la espada!\stop
+Por si hay una sala secreta...
+
+=== TX_5c7b
+\pos(2)\col(1)Zelda\col(0): ...¿Y dónde estamos ahora, Tarin?\stop
+\col(1)Tarin\col(0): ...Ah. Claro. Bueno.
+
+=== TX_5c7c
+\pos(2)\col(1)Marin\col(0): Y entonces, el Pez del Viento despertó.\stop
+La isla desapareció. Y yo con ella.\stop
+Sus primeras lágrimas por un juego.
+
+=== TX_5c7d
+\pos(2)\col(1)Tarin\col(0): Una isla tan bonita y un final tan triste...\stop
+¡Qué cuadro tan negro!
+
+=== TX_5c7e
+\pos(2)\col(1)Marin\col(0): Así que guardó una historia en la cabeza, mucho tiempo.\stop
+Una historia... en la que yo vuelvo.
+
+=== TX_5c7f
+\pos(2)\col(1)Zelda\col(0): Y un día tuvo las herramientas adecuadas.\stop
+Se puso un reto: ¡terminarla!
+
+=== TX_5c80
+\pos(2)\col(1)Tarin\col(0): ¡Y aquí estamos!
+
+=== TX_5c81
+\pos(2)\col(1)Zelda\col(0): Tenía muchísimas ideas. ¡Y tú las has encontrado TODAS!
+
+=== TX_5c82
+\pos(2)\col(1)Marin\col(0): Espera que te hayan gustado la historia, el humor y la música.\stop
+Gracias, \Link.
+
+=== TX_5c83
+\pos(2)\col(1)Marin\col(0): ¿¡Me tomas el pelo!?\stop
+¡Seguro que guardaste antes, solo para ver mi reacción!
+
+=== TX_5c84
+\pos(2)¡Pues ahora te borro la partida ENTERA!\stop
+¡Y a empezar TODO de nuevo!
+
+=== TX_5c85
+\pos(2)Borrando partida... 33%...\stop
+66%...\stop
+99%...
+
+=== TX_5c86
+\pos(2)\col(1)Marin\col(0): ...¡Yo también bromeo! ¡Ji, ji!\stop
+¡Tendrías que verte la cara!
+
+=== TX_5c87
+\pos(2)\col(1)Marin\col(0): De todos modos, Zelda está aquí mismo.\stop
+Ustedes dos están unidos: el Oráculo del Valor y el de la Sabiduría.
+
+=== TX_5c88
+\pos(2)\col(1)Marin\col(0): A no ser que yo sea el Oráculo de la Voluntad...\stop
+¡Pero en la Trifuerza no caben cuatro! ¡Se rompería!
+
+=== TX_5c89
+\pos(2)\col(1)Marin\col(0): Así que no podemos estar juntos. Y no soy yo la que no quiere...\stop
+¡Es la Gran N!
+
+=== TX_5c8a
+\pos(2)\col(1)Zelda\col(0): ...Que los estoy oyendo, ¿eh?
+
+=== TX_5c8b
+\pos(2)\col(1)Marin\col(0): ...¿¡De verdad!? \heart\stop
+Entonces ven. Vamos a ver la puesta de sol.
+
+=== TX_5c8c
+\pos(2)\col(1)Todos\col(0): ¡Ooooooh! \heart
+
+=== TX_5c8d
+La cuadrícula mide 7 de ancho.\stop
+Abajo: 3 y 3. O sea, 3 negras, SIEMPRE un hueco, 3 negras.\stop
+3+1+3=7: ¡toda la fila! Nada que adivinar.\stop
+Rellena las casillas amarillas con A.
+
+=== TX_5c8e
+Partimos de esta fila, columna por columna.\stop
+La primera: un 1. Ya lo tenemos, abajo. ¡Listo!\stop
+Pon crucecitas encima, con B. A la derecha, igual.\stop
+Mantén B pulsado: es más rápido.
+
+=== TX_5c8f
+Siguiente columna: un 2. O sea, 2 seguidas.\stop
+Tenemos la de abajo. ¡La otra va justo encima, SEGURO!
+
+=== TX_5c90
+La segunda fila pide un 3... ¡Y quedan justo 3 casillas!
+
+=== TX_5c91
+Las columnas 1 y 1: negra, hueco, negra. ¡Listo!\stop
+¡Solo falta una! La columna del medio pide un 2.\stop
+Te dejo encontrarla.
+
+=== TX_5c92
+¡La Trifuerza!\stop
+¿Ves? Nada de suerte: solo cabeza.\stop
+Y un truco para las grandes.\stop
+Un 8 en una fila de 10... Empújalo a la izquierda y luego a la derecha.\stop
+Las 6 del medio siguen negras: ¡seguro!\stop
+Cuida tus tres corazones: ¡cada casilla equivocada te quita uno!\stop
+¡Te toca! Y si se te olvida, pregúntame.
+
+=== TX_5c93
+¡Eh, ahí no! A, en las casillas amarillas.
+
+=== TX_5c94
+¡Que no! B, en las casillas amarillas.
+
+=== TX_5c95
+¡No! En el medio. Y la tercera fila ya tiene sus dos negras.
+
+=== TX_5c96
+Ya tiene sus dos negras: ¡listo! Cruces en el resto, con B.
+
+=== TX_5c97
+¡Marin no está contigo! Pídele que venga, en su isla.\stop
+¡Lanza las bombas lejísimos!
+
+=== TX_5c98
+Quizás esperaba demasiado de ti.\stop
+Tú eres el valor, no la sabiduría...
+
+=== TX_5c99
+\col(1)Zelda\col(0): Toma, mi ocarina. ¡Te la has ganado!\stop
+¡Toca lo que quieras, donde quieras!\stop
+¡No le des esta Ocarina a Saria! ¡Respétala, porfa!
+
+=== TX_3041
+Anillo de Fuerza
+
+=== TX_3081
+Espada \up
+Daño sufrido \up
+
+=== TX_3044
+Anillo Protector
+
+=== TX_3084
+Daño sufrido \down
+Espada \down
+
+=== TX_3056
+Anillo Tornado
+
+=== TX_3096
+El ataque giratorio carga rápido
+
+=== TX_3078
+Anillo Camaleón
+
+=== TX_30b8
+Tu túnica, tu color
+
+=== TX_3073
+Anillo de Pascua
+
+=== TX_30b3
+Regalo de Marin.
+
+=== TX_0052
+¡Tu \col(1)morral\col(0) está lleno!
+
+=== TX_0080
+¡Ahora caben más \col(1)semillas\col(0) en tu \col(1)morral\col(0)!
+
+=== TX_0057
+¡El \col(1)Anillo de Fuerza\col(0)!\stop
+Tu espada golpea más fuerte, pero también te hacen más daño. A en el menú para ponértelo.
+
+=== TX_0058
+¡El \col(1)Anillo Protector\col(0)!\stop
+Te hacen menos daño, pero tu espada golpea más flojo.
+
+=== TX_0059
+¡El \col(1)Anillo Tornado\col(0)!\stop
+Tu ataque giratorio se carga mucho más rápido.
+
+=== TX_0055
+¡El \col(1)Anillo Camaleón\col(0)!\stop
+Póntelo en el menú: ¡tú eliges el color de tu túnica!
+
+=== TX_0056
+¡El \col(1)Anillo de Pascua\col(0)!
+
+=== TX_0054
+¡Tienes un \col(1)anillo\col(0)! Está en tu caja (menú).
+
+=== TX_000f
+\pos(2)\slow()El Títere se ha quedado sin hilos. ¡Los juguetes de Lila vuelven a bailar!\stop
+¡Has encontrado la \col(1)segunda estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): Dos estrofas...\stop
+Esta habla de una niña que sueña con un caballero.\stop
+...Se parece un poco a ti, ¿no?
+
+=== TX_0022
+¡El \col(1)Bumerán Trompo\col(0)! ¡Golpea desde lejos y vuelve!\stop
+Alcanza los cristales a los que tu espada no llega.
+
+=== TX_005b
+¡Un \col(1)mensaje en una botella\col(0)!\stop
+Dentro, una vieja carta enrollada.
+
+=== TX_0031
+¡Las \col(1)Aletas de Zora\col(0)! ¡Ya sabes nadar!\stop
+Métete en el agua, y \bbtn para bucear.
+
+=== TX_0036
+¡Las \col(1)Escamas de Sirena\col(0)!\stop
+Nadas en aguas profundas y, con \bbtn, ¡buceas!
+
+=== TX_0010
+\pos(2)\slow()La Anguila ha devuelto las palabras dulces que se había tragado.\stop
+¡Has encontrado la \col(1)tercera estrofa\col(0) de la canción de Marin!
+
+=== TX_005a
+¡Has encontrado a \col(1)Sir Corcho\col(0)!\stop
+El caballero de madera de Lila... Parece aburrido.
+
+=== TX_0067
+¡El \col(1)Reloj de Arena\col(0)!\stop
+Dale la vuelta: el tiempo se detiene un momento.\stop
+¡Los golpes que des mientras tanto estallan todos al final, cada vez más fuerte!
+
+=== TX_0072
+¡La \col(1)Ocarina de Zelda\col(0)!\stop
+Ponla en un botón (Start): ¡nuestra música, en todas partes!
+
+=== TX_004d
+¡Tienes diez \col(1)bombas\col(0)!
+
+=== TX_004c
+¡Tienes tres \col(1)corazones\col(0)!
+
+=== TX_006d
+¡Un \col(1)hada en botella\col(0)! ¡Te reanimará si te quedas sin corazones!
+
+=== TX_000e
+\pos(2)\slow()El Vigía por fin duerme. Sueña con su mujer, que le trae la sopa...\stop
+¡Has encontrado la \col(1)primera estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): ¿La oyes? No es la Balada del Pez del Viento...\stop
+Es la mía. ¡Mi propia canción!
+
+=== TX_0016
+¡Has conseguido un \col(1)corazón nuevo\col(0)!
+
+=== TX_001a
+¡Has encontrado una \col(1)llave pequeña\col(0)!\stop
+Abre una puerta o un bloque con cerradura en esta mazmorra.
+
+=== TX_001b
+¡Has encontrado la \col(1)llave del jefe\col(0)!
+
+=== TX_001c
+¡Has recuperado tu \col(1)espada\col(0)!\stop
+Mantén pulsado \abtn o \bbtn para cargarla y suelta para hacer un ataque giratorio.
+
+=== TX_001e
+¡Has encontrado la \col(1)Master Sword\col(0)!\stop
+Hiere a lo que nada más puede tocar.
+
+=== TX_0071
+¡Has encontrado la \col(1)Linterna Onírica\col(0)!\stop
+En una mazmorra, su llama enciende las antorchas.\stop
+Fuera, su luz te abre el camino del \col(1)Sueño\col(0): ¡el mundo de los sueños!
+
+=== TX_0000
+¡Has encontrado \col(1)1 rupia\col(0)!\stop
+...
+Por algo se empieza.
+
+=== TX_0002
+¡Has encontrado \col(1)5 rupias\col(0)!
+
+=== TX_0003
+¡Has encontrado \col(1)10 rupias\col(0)!
+
+=== TX_0004
+¡Has encontrado \col(1)20 rupias\col(0)! No está mal.
+
+=== TX_0005
+¡Has encontrado \col(1)30 rupias\col(0)! ¡Qué bien!
+
+=== TX_0006
+¡Has encontrado \col(1)50 rupias\col(0)! ¡Vaya suerte!
+
+=== TX_0007
+¡Has encontrado \col(1)100 rupias\col(0)! ¡Estarás dando saltos!
+
+=== TX_0008
+¡Has encontrado \col(1)150 rupias\col(0)! ¡¡¡Así se hace!!!
+
+=== TX_0009
+¡Has encontrado \col(1)200 rupias\col(0)! ¡Qué felicidad!
+
+=== TX_0017
+¡Has encontrado un \col(1)cuarto de corazón\col(0)!
+\heartpiece
+¡Reúne cuatro y tendrás un corazón más!
+
+=== TX_0018
+¡El \col(1)mapa de la mazmorra\col(0)! Pulsa \col(1)SELECT\col(0) para verlo.
+
+=== TX_0019
+¡Has encontrado la \col(1)brújula\col(0)!\stop
+Muestra los cofres y la guarida del jefe.
+
+=== TX_0051
+Solo has recuperado un corazón.
+
+=== TX_0053
+¡Tu energía vital está al máximo!
+
+=== TX_0026
+\pos(2)¡El \col(1)Brazalete de Fuerza\col(0)!\stop
+Frente a una roca, mantén el botón y tira hacia atrás: ¡la levantas!
+
+=== TX_005c
+¡El \col(1)cuadro del mar\col(0)!\stop
+Olas, un sol rojo... La pintura aún está fresca.
+
+=== TX_0073
+¡El \col(1)Bastón Onírico\col(0)!\stop
+Hace aparecer un bloque delante de ti. ¡Solo uno a la vez!
+
+=== TX_0011
+\pos(2)\slow()La Forja ha despertado. ¡Ya no hay dos espadas iguales!\stop
+¡Has encontrado la \col(1)cuarta estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): "Invéntame un camino que nadie haya tomado."\stop
+...Es bonito, ¿eh? ¡Lo escribí yo!
+
+=== TX_0025
+¡La \col(1)Pala\col(0)!\stop
+Úsala mirando al suelo: ¡cavas!
+
+=== TX_0023
+¡La \col(1)llave de la catedral\col(0)!\stop
+Una llave vieja, toda oxidada.
+
+=== TX_0012
+\pos(2)\slow()El recuerdo se ha cerrado, con dulzura.\stop
+¡Has encontrado la \col(1)quinta estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): "Si un día me olvidas, escucha el mar: yo sigo cantando."\stop
+...Esta la escribí para él.
+
+=== TX_0030
+¡El \col(1)Gancho Eco\col(0)!\stop
+Apunta a un objeto para cambiarte de sitio con él.
+
+=== TX_0027
+¡La \col(1)Pluma de Roc\col(0)!\stop
+Pulsa el botón: ¡saltas!
+
+=== TX_0013
+\pos(2)\slow()La Sombra se ha ido volando. ¡Ha vuelto el viento!\stop
+¡Has encontrado la \col(1)sexta estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): "Abre los brazos: el viento sabe el camino."\stop
+...Esta me la sopló el viento.
+
+=== TX_00_GET_ROCSCAPE
+¡La \col(1)Capa de Roc\col(0)!\stop
+Salta y mantén pulsado el botón: ¡un segundo salto!
+
+=== TX_002e
+¡El \col(1)Lanzasemillas\col(0)!\stop
+Elige tus semillas y dispara: rebotan en las paredes.
+
+=== TX_003b
+¡La \col(1)Campana del Alba\col(0)!\stop
+Su tintineo despierta a los dormidos.
+
+=== TX_0014
+\pos(2)\slow()Escarchín se ha derretido. ¡La isla despierta!\stop
+¡Has encontrado la \col(1)séptima estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): "Hasta la noche más larga acaba en una mañana."
+
+=== TX_0015
+\pos(2)\slow()Tu reflejo se ha desvanecido.\stop
+¡Has encontrado la \col(1)octava estrofa\col(0) de la canción de Marin!\stop
+\col(1)Marin\col(0): "Ya solo falta el final..."
+
+=== TX_001f
+¡Tienes un \col(1)escudo de madera\col(0)!
+
+=== TX_0020
+¡Tienes un \col(1)escudo de hierro\col(0)!
+
+=== TX_0021
+¡Tienes el \col(1)escudo espejo\col(0)!
+
+=== TX_0024
+¡Tienes \col(1)bombas\col(0)! Revientan las paredes agrietadas. Pon una con \abtn o \bbtn.
+
+=== TX_0029
+¡Tienes \col(1)semillas de aroma\col(0)! Su olor atrae a los monstruos.
+
+=== TX_002a
+¡Tienes \col(1)semillas enigma\col(0)! Su efecto es un misterio...
+
+=== TX_002b
+¡Tienes \col(1)semillas Pegaso\col(0)! ¡Te hacen veloz como el viento!
+
+=== TX_002c
+¡Tienes \col(1)semillas de viento\col(0)! Su ráfaga te lleva lejos.
+
+=== TX_002d
+\pos(2)¡Tienes un \col(1)morral\col(0)! ¡Con 20 \col(1)semillas de fuego\col(0) dentro!
+
+=== TX_0049
+¡Cuatro \col(1)cuartos de corazón\col(0)! ¡Eso hace un \col(1)corazón más\col(0)!
+
+=== TX_004f
+¡Tienes cuatro \col(1)semillas de fuego\col(0)!
+
+=== TX_0050
+¡Tienes diez \col(1)semillas Pegaso\col(0)!
+
+=== TX_007e
+¡Tienes \col(1)20 bombas\col(0)!
+
+=== TX_0302
+2. Aldea Cascabel
+
+=== TX_0303
+3. Laguna de los Votos
+
+=== TX_0304
+4. Monte Brasa
+
+=== TX_0305
+5. Isla de los Ecos
+
+=== TX_0306
+6. Nido de los Vientos
+
+=== TX_0307
+7. Isla del Gran Sueño
+
+=== TX_0308
+8. Ojo de Insomnis
+
+=== TX_0309
+9. Nido de la Gaviota
+
+=== TX_030a
+El mar
+
+=== TX_0336
+1. Isla de la Bruma
+
+=== TX_0337
+1. Puerto Vela
+
+=== TX_0338
+1. Cabo del Faro
+
+=== TX_0203
+~Nivel 3
+~Arrecife
+~Murmurante
+
+=== TX_0202
+~Nivel 2
+~Baúl de Juguetes
+
+=== TX_0201
+~Nivel 1
+~Faro Apagado
+
+=== TX_0204
+~Nivel 4
+~Forja Dormida
+
+=== TX_0205
+~Nivel 5
+~Catedral
+~de los Ecos
+
+=== TX_0206
+~Nivel 6
+~Espiral Celeste
+
+=== TX_0207
+~Nivel 7
+~Palacio Helado
+
+=== TX_0208
+~Nivel 8
+~Torre Sin Sueño
+
+=== TX_020b
+~Guarida de
+~Serpientes
+
+=== TX_092d
+Morral
+Para llevar semillas.
+
+=== TX_0932
+Semillas Fuego
+Una llamarada.
+
+=== TX_0937
+Semillas Fuego
+¡Una llamarada!
+
+=== TX_0933
+Semillas Aroma
+Un olor que atrae.
+
+=== TX_0938
+Semillas Aroma
+¡Un olor que atrae!
+
+=== TX_0934
+Semillas Pegaso
+Para correr mucho.
+
+=== TX_0939
+Semillas Pegaso
+¡Para correr mucho!
+
+=== TX_0935
+Semillas Viento
+Un buen vendaval.
+
+=== TX_093a
+Semillas Viento
+¡Un buen vendaval!
+
+=== TX_0936
+Semillas Enigma
+Nunca se sabe.
+
+=== TX_093b
+Semillas Enigma
+¡Nunca se sabe!
+
+=== TX_0917
+Anillo
+Póntelo desde el menú.
+
+=== TX_091d
+Caja de Anillos
+A en un anillo para ponértelo.
+
+=== TX_091e
+Caja de Anillos
+A en un anillo para ponértelo.
+
+=== TX_091f
+Caja de Anillos
+A en un anillo para ponértelo.
+
+=== TX_0902
+Segunda estrofa
+Una niña que sueña con un caballero.
+
+=== TX_0927
+Bumerán Trompo
+Golpea de lejos y vuelve.
+
+=== TX_090a
+Botella
+Con una carta dentro.
+
+=== TX_0918
+Aletas de Zora
+Para nadar.
+
+=== TX_0903
+Tercera estrofa
+Alguien que espera.
+
+=== TX_0945
+Escamas de Sirena
+Para bucear.
+
+=== TX_0909
+Sir Corcho
+El caballero de madera de Lila.
+
+=== TX_0943
+Reloj de Arena
+Detiene el tiempo y suma los golpes.
+
+=== TX_0942
+Ocarina de Zelda
+Nuestra música, donde quieras.
+
+=== TX_0926
+Bombas
+¡Explotan! Toma una y pulsa SELECT: Marin la lleva lejos.
+
+=== TX_0919
+Hada en Botella
+Te levanta si caes.
+
+=== TX_0901
+Primera estrofa
+La canción de Marin, que empieza a volver.
+
+=== TX_0923
+Espada de Madera
+La pescó en el mar un viejo pescador.
+
+=== TX_0920
+Escudo de Madera
+Un escudo pequeño.
+
+=== TX_0921
+Escudo de Hierro
+Un escudo grande.
+
+=== TX_0922
+Escudo Espejo
+Devuelve los disparos.
+
+=== TX_0924
+Espada Noble
+Una hoja sagrada.
+
+=== TX_0925
+Master Sword
+Hiere a lo que nada más toca.
+
+=== TX_093e
+Gancho Largo
+Cambia de sitio desde lejos.
+
+=== TX_093f
+Guantes de Fuerza
+Para levantar cosas enormes.
+
+=== TX_0960
+Guardar
+Ir a la pantalla de guardado.
+
+=== TX_0961
+Cuartos de Corazón
+4 hacen un corazón.
+
+=== TX_0962
+Cuartos de Corazón
+Faltan 3 para un corazón.
+
+=== TX_0963
+Cuartos de Corazón
+Faltan 2 para un corazón.
+
+=== TX_0964
+Cuartos de Corazón
+¡Falta 1 para un corazón!
+
+=== TX_0965
+Estás en el \col(1)Mundo Onírico\col(0).
+
+=== TX_0966
+Estás en el Mundo Real.
+
+=== TX_0941
+Linterna Onírica
+Fuera, su luz abre el camino de los sueños.
+
+=== TX_090b
+Cuadro del Mar
+Pintado en sueños.
+
+=== TX_092b
+Brazalete de Fuerza
+Para levantar.
+
+=== TX_0904
+Cuarta estrofa
+Un camino que nadie ha tomado.
+
+=== TX_093c
+Bastón Onírico
+Un bloque, solo uno.
+
+=== TX_092a
+Pala
+Para cavar.
+
+=== TX_094a
+Llave de la Catedral
+Toda oxidada.
+
+=== TX_0905
+Quinta estrofa
+El mar que sigue cantando.
+
+=== TX_093d
+Gancho Eco
+Te cambia de sitio con el objeto.
+
+=== TX_092c
+Pluma de Roc
+Para saltar.
+
+=== TX_0906
+Sexta estrofa
+El viento sabe el camino.
+
+=== TX_09_ROCSCAPE
+Capa de Roc
+Para saltar dos veces.
+
+=== TX_092e
+Campana del Alba
+Despierta a los dormidos.
+
+=== TX_0940
+Lanzasemillas
+Las semillas rebotan.
+
+=== TX_0907
+Séptima estrofa
+La noche acaba en una mañana.
+
+=== TX_0908
+Octava estrofa
+La nana para quien ya no puede dormir.
+
+=== TX_2e03
+"Mirador"\stop
+¡Peligro: lava! Solo duerme en los sueños...
+
+=== TX_2e04
+"Fuente termal"\stop
+Agua con azufre. ¡Baño solo con aletas!
+
+=== TX_2e1f
+"Barraca del Feriante"\stop
+¡CERRADO! Vuelvo pronto, con mis palas y mis monstruos.
+
+=== TX_2e20
+"No molestar."\stop
+Tras la puerta se oye a alguien dar vueltas y vueltas.
+
+=== TX_2e1a
+El agua nunca miente: a la derecha, como a la izquierda.
+
+=== TX_2e1e
+Una de estas tumbas no está en su sitio.
+
+=== TX_2e05
+"Playa de las Botellas"\stop
+El mar devuelve todo lo que se le confía.
+
+=== TX_2e06
+"Punto panorámico"\stop
+¡Silencio! Un artista pinta el volcán.
+
+=== TX_2e07
+"Isla de los Ecos"\stop
+Hablen bajito: aquí, todo lo que se dice vuelve.
+
+=== TX_2e08
+La sal ha borrado las letras.
+
+=== TX_5100
+¡Hace falta una \col(1)llave\col(0) para esta puerta!
+
+=== TX_5101
+¡Esta cerradura es diferente!
+
+=== TX_5102
+¿Eh? Este bloque tiene cerradura.
+
+=== TX_5103
+¡Uf! ¡Cómo pesa!
+
+=== TX_5104
+¡Uf! ¡Está duro como una piedra!
+
+=== TX_5105
+Este bloque está agrietado.
+\jump(TX_5107)
+
+=== TX_5106
+Esta pared está agrietada.\n
+
+=== TX_5107
+¡Parece que se puede romper!
+
+=== TX_5108
+Hay que encender esta antorcha.
+
+=== TX_5109
+¿Eh? Hay una cerradura.
+
+=== TX_510a
+¡Uf! ¡Pesa demasiado para moverlo!
+
+=== TX_510b
+¡Se han comido tu \col(1)escudo\col(0)!
+
+=== TX_510c
+Tu \col(1)flauta\col(0) desafina.
+
+=== TX_510d
+¡No se abre desde este lado!
+
+=== TX_510e
+¡Desde aquí no se puede leer!
+
+=== TX_510f
+Tu melodía resuena en el vacío...
+
+=== TX_5110
+La \col(1)Linterna\col(0) no brilla aquí.
+
+=== TX_5111
+Parece que algo encaja en este hueco.
+
+=== TX_5112
+¡Una fuerza extraña te ha hecho volver!
+
+=== TX_0e00
+¡Bienvenido! Tráeme lo que quieras comprar.
+
+=== TX_0e02
+\col(1)3 corazones\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e05
+Eso ya lo tienes. Uno más no te serviría de nada.
+
+=== TX_0e06
+No te alcanzan las rupias.
+
+=== TX_0e07
+¡Eh! ¡Eso no se toma sin pagar! ¡Ladrón! ¡Devuelve eso ahora mismo!
+
+=== TX_0e08
+¡Bienvenido! Parece que te gusta mi tienda.
+
+=== TX_0e11
+¡Vuelve cuando quieras!
+
+=== TX_0e1d
+\col(1)Hada en botella\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e2b
+\opt()Sí \opt()No, gracias\cmd8(0x0f)
+
+=== TX_0e01
+\col(1)Cuarto de corazón\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e03
+\col(1)Escudo de madera\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e04
+\col(1)10 bombas\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e29
+\col(1)Escudo de hierro\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0e2a
+\col(1)Escudo espejo\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_2f00
+Sigue durmiendo, Link. Quédate conmigo...
+
+=== TX_2f03
+\pos(2)¡Mientras esté bajo tierra, tus golpes no me hacen nada!
+
+=== TX_2f2b
+¡Je, je, je!\stop
+Soy el Hollín. Duermo en las sombras de la Forja...\stop
+¡Tu sombra me vendrá de perlas!\stop
+¿Me buscas? ¡Siempre estoy detrás de ti!\stop
+¿Fuego? ¡Bah! Ya nadie enciende la Forja...
+
+=== TX_2f01
+\pos(1)¡Firmes! ¡Espada de plomo, escudo de plomo!\stop
+¡Soy el \col(1)Soldado de Plomo\col(0)! ¡De aquí no pasa nadie!
+
+=== TX_2f02
+¡NO!\stop
+Mi espada de plomo... ¡rota! ¡Rompan filas!
+
+=== TX_2f12
+\pos(2)¡Ji, ji, ji! ¿Un caballerito, solo? ¿Sin su gaviota?\stop
+¡Los sueños de por aquí ya nos los comimos! ¡Ven a jugar!
+
+=== TX_2f13
+\pos(2)¡Ji, ji, ji! ¿Un caballerito, solo? ¿Sin su gaviota?\stop
+¡Los sueños de por aquí ya nos los comimos! ¡Ven a jugar!
+
+=== TX_2f14
+\slow()¡AY! ¡Mocoso! ¡Toma!
+
+=== TX_2f15
+\slow()¡Bruto! ¡Ahora va en serio!
+
+=== TX_2f16
+\slow()¡Está bien! ¡Adiós!
+
+=== TX_2f17
+\slow()¡AAAY...!\stop
+Me confié demasiado... ¡El que nunca duerme se enterará! ¡Ji, ji, ji!
+
+=== TX_2f18
+\slow()¡AAAY...!\stop
+Me confié demasiado... ¡El que nunca duerme se enterará! ¡Ji, ji, ji!
+
+=== TX_2f26
+\pos(2)Fffff... Todo es gris. Todo se parece.\stop
+Cuatrocientas doce espadas... Un solo volcán. Nada nuevo.\stop
+\col(1)Marin\col(0): ¡Vamos a devolverle el color!\stop
+La la laaa... ¡la la LAAA!\stop
+\col(1)Grisalla\col(0): ¡Fffff...!\stop
+¡Me disperso! Reúneme y luego sóplame... ¡si puedes!
+
+=== TX_2f0d
+\pos(2)¡Juo, jo, jo!\stop
+¿Otra vez tú, heroecito?\stop
+¡En tus sueños, el que gana soy YO!
+
+=== TX_2f0e
+\pos(2)Grrr... No podrás... despertar siempre...
+
+=== TX_0700
+¡Ay! ¡Ay! ¡¡¡Ay!!!\stop
+¡Mira por dónde vas! ¡Acabas de chocar con \col(3)Maple\col(0), la aprendiz de la gran bruja Syrup! ¡Por tu culpa se me ha caído todo de la bolsa! ¡La gran bruja se pondrá furiosa!
+Y encima tengo que encontrar ese \col(1)libro ilustrado\col(0). ¿Quién tendrá ese \col(0x84)\item(0x09) \col(1)libro\col(0)?\stop
+¡En fin, me he enfadado! ¡Así que también me llevo tus cosas!
+
+=== TX_0701
+¿Otra vez tú?\stop
+¡Por tu culpa se me ha vaciado toda la bolsa! ¡Hay que ser valiente para chocar así con \col(3)Maple\col(0)! ¡También me llevo tus cosas! ¡Allá voy!
+
+=== TX_0702
+¡¡¡A-A-A-Y!!! ¿¡OTRA VEZ tú!? ¿La has tomado conmigo o qué? ¡Por tu culpa se me ha vaciado la bolsa! ¡Pues también me llevo tus cosas!
+
+=== TX_0703
+¡AH! ¡Se me ha caído todo! ¡Me llevo también lo que has soltado! ¡Así aprenderás qué pasa cuando haces enfadar a \col(3)Maple\col(0)!
+
+=== TX_0704
+Ay... ¿Otra vez aquí? ¡Se me ha vaciado la bolsa! ¡Me llevo también lo que has soltado!
+
+=== TX_0705
+¡Nos volvemos a ver! ¡Ya sabes cómo va! Gana el más rápido. ¿Listo...? ¡Ya!
+
+=== TX_0706
+¡Ja, ja, ja, ja! ¡Ya no presumes tanto! ¡Tengo más cosas que antes! ¡Adiós!
+
+=== TX_0707
+Serás... ¡Me acordaré de esto!
+
+=== TX_0708
+¡Mmm! ¡Nada mal!\stop
+Pero es todo por hoy.
+
+=== TX_0709
+Ay...\stop
+¡Mira por dónde vas! ¡Acabas de chocar con \col(3)Maple\col(0), la aprendiz de la gran bruja Syrup!\stop
+¡Madre mía!
+
+=== TX_070a
+¡Esto, por chocar conmigo! ¡Adiós!
+
+=== TX_070c
+¡Ah!
+. . . . . . . .\stop
+¡Adiós!\heart
+
+=== TX_070d
+¡Eh! ¡Ese libro!
+
+=== TX_070e
+¡Es el \col(0x84)\item(0x09) \col(1)Libro Conmovedor\col(0) que tengo que llevarle a Syrup! ¿Por qué lo tienes tú? ¡Déjame leerlo!
+
+=== TX_070f
+¿Qué...?\stop
+Ay, madre...\stop
+.........\stop
+¡Oooh! ...........
+
+=== TX_0710
+¡Buaaaah!\stop
+Aaah... (snif) ¡Qué conmovedor!
+
+=== TX_0711
+Gracias... (snif) Qué bonito... Toma, quédate esto. Es lo primero que hice. Syrup nunca me lo ha elogiado. Yo me quedo el libro. (¡Snif!)
+
+=== TX_0712
+Ay...\stop
+¡Mira por dónde andas! Pasé por un túnel muy raro, iba volando tan contenta, ¡y tú vas y chocas conmigo! ¡Soy \col(3)Maple\col(0), la aprendiz de la gran bruja Syrup!
+¿Por qué me pasa esto a mí? La gran bruja es muy mala. ¡Hasta me quitó mi \col(1)libro ilustrado\col(0)! ¿Nadie tiene ese \col(0x84)\item(0x09) \col(1)libro\col(0)?\stop
+¡Y ahora llegas tú y me haces soltarlo todo!
+¡En fin, me he enfadado! ¡También me llevo tus cosas!
+
+=== TX_0713
+Ay...\stop
+¡Mira por dónde andas! Pasé por un túnel muy raro, iba volando tan contenta... Y tú, ¿qué haces aquí? ¡Bueno, también me llevo tus cosas!
+

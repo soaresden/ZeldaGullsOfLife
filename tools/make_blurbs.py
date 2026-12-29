@@ -18,8 +18,12 @@ import io
 import os
 import shutil
 import subprocess
+import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
@@ -57,6 +61,15 @@ DRAWN = {
     'd': ['.....', '...##', '...#o', '...#o', ':####', '#o.#o', '#o.#o', '#o.#o', ':##oo', '.....', '.....'],
     # (le Terrier des Serpents : « Snakes Burrow »)
     'B': ['#####:', '#o.:##', '#o..#o', '#####:', '#o..#o', '#o.:##', '#####:'],
+    # (les autres langues)
+    'A': [':###:.', '##:##o', '#o..#o', '#o..#o', '######', '#o..#o', '#o..#o'],
+    'H': ['#o..#o', '#o..#o', '#o..#o', '######', '#o..#o', '#o..#o', '#o..#o'],
+    'I': ['##', '#o', '#o', '#o', '#o', '#o', '#o'],
+    'K': ['#o..#o', '#o.#o.', '#o#o..', '###:..', '#o##..', '#o.#o.', '#o..#o'],
+    'z': ['....', '....', '####', '..#o', ':#o.', '#o..', '####'],
+    'b': ['.....', '##...', '#o...', '#o...', '###:.', '#o.#o', '#o.#o', '#o.#o', '###:.', '.....', '.....'],
+    'j': ['...', '.##', '.#o', '...', '.##', '.#o', '.#o', '.#o', '.#o', '.#o', '#o.'],
+    'q': ['.....', '.....', '.....', '.....', ':####', '#o.#o', '#o.#o', '#o.#o', ':###o', '...#o', '...#o'],
 }
 
 # Le Terrier des Serpents (donjon facultatif $0b) : sur la carte, il prenait le nom d'Ages de ce
@@ -64,9 +77,16 @@ DRAWN = {
 TERRIER = {'en': ('Snakes', 'Burrow'), 'fr': ('Terrier des', 'Serpents')}
 # La Fosse de Bulle (donjon $09) : « Black Tower Turret » d'Ages
 FOSSE = {'en': ('Diving', 'Pit'), 'fr': ('Fosse de', 'Bulle')}
+LEVEL = 'N'                  # « N-1 » (niveau) au lieu de « L-1 »
+if langue.L2 != 'fr':
+    WORDS = langue.words()
+    LEVEL = WORDS['niveau']
+    for key, pair in WORDS['donjons'].items():
+        {'terrier': TERRIER, 'fosse': FOSSE}.get(key, NAMES.get(key))['fr'] = pair
 GRAVE = ['.#o..', '..:#.']        # l'accent grave, au-dessus d'une minuscule (à)
 ACUTE = ['..:#.', '.#o..']        # l'accent aigu, au-dessus d'une minuscule (é)
 ACCENT = ['...:#', '..#o.']        # l'accent aigu, au-dessus d'une majuscule
+OTHERS = {'á': ('a', ACUTE), 'ú': ('u', ACUTE), 'ü': ('u', ['#o.#o', '.....']), 'ñ': ('n', ['.:#:#', '#:#:.'])}
 SMALL_N = ['##o.#o', '#o#o#o', '#o.##o', '#o..#o', '#o..#o']   # « N » de « N-1 », petite police
 
 
@@ -136,20 +156,29 @@ def font():
     for i, r in enumerate(ACUTE):
         e[1 + i] = [code[c] for c in r.ljust(len(e[1 + i]), '.')]
     glyphs['é'] = e
+    for c, (base, accent) in OTHERS.items():
+        g = [list(r) for r in glyphs[base]]
+        for i, r in enumerate(accent):
+            g[1 + i] = [code[k] for k in r.ljust(len(g[0]), '.')[:len(g[0])]]
+        glyphs[c] = g
     return glyphs
 
 
 def write_line(px, glyphs, text, x0, x1, base):
     letters = [glyphs[c] if c != ' ' else [[0] * 3] * 11 for c in text]
     width = sum(len(g[0]) for g in letters) + len(letters) - 1
-    assert width <= x1 - x0, (text, width, x1 - x0)
+    # Trop long de peu : des lettres collées, là où elles se touchent le moins
+    pairs = sorted(range(len(letters) - 1), key=lambda i: sum(a[-1] > 1 and b[0] > 1 for a, b in zip(letters[i], letters[i + 1])))
+    tight = set(pairs[:max(0, width - (x1 - x0))])
+    width -= len(tight)
+    assert width <= x1 - x0 and len(tight) <= 3, (text, width, x1 - x0)
     x = x0 + (x1 - x0 - width) // 2
-    for g in letters:
+    for i, g in enumerate(letters):
         for dy, row in enumerate(g):
             for dx, v in enumerate(row):
                 if v:
                     px[x + dx, base - 8 + dy] = v
-        x += len(g[0]) + 1
+        x += len(g[0]) + (i not in tight)
 
 
 def make(n, lang, glyphs):
@@ -172,7 +201,7 @@ def make(n, lang, glyphs):
     line1, line2 = NAMES[n][lang]
     write_line(px, glyphs, line1, 3, 61, 21)
     write_line(px, glyphs, line2, 67, 125, 8)
-    if lang == 'fr':
+    if lang == 'fr' and LEVEL == 'N':
         # « L-1 » -> « N-1 » (le L de la petite police est en x 21-26, lignes 2-7)
         for y in range(2, 8):
             for x in range(20, 28):

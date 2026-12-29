@@ -40,7 +40,7 @@ TEXT = [(248, 184, 56), (248, 120, 64), (255, 250, 232), (0, 0, 0)]
 CELLS = [P.PAPER, (208, 200, 224), (152, 136, 192), P.INK]
 FIRST_SPRITE = 4                    # (les quatre premières : le curseur)
 HINT = 176                          # l'aide : ses 80 tuiles, à la fin de la banque 1 (une vraie grille : son nom)
-HINTS = {'Fr': (('A', ': noircir     ', 'B', ': une croix'), ('Start', ': fin   ', 'Select', ': musique')),
+HINTS = {'Fr': V.langue.word('lecon', (('A', ': noircir     ', 'B', ': une croix'), ('Start', ': fin   ', 'Select', ': musique'))),
          'En': (('A', ': fill in     ', 'B', ': a cross'), ('Start', ': quit   ', 'Select', ': music'))}
 
 GRID = ['...x...',

@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = ('Plage', 'Ville', 'Donjon', 'M-boss', 'Boss', 'Fin')
 ISLANDS = ('Brume', 'Grelot', 'Lagune', 'Braise', 'Échos', 'Nid', 'Sommeil', 'Œil')
 
+# Les noms et les adresses de la dernière compilation (SYM=chemin : ceux d'une autre, avec ROM=chemin)
+SYM = os.environ.get('SYM') or os.path.join(ROOT, 'oracles-disasm', 'ages.sym')
 # Adresses (oracles-disasm/ages.sym)
 GROUP, ROOM = 0xcc2d, 0xcc30
 TEXT_ACTIVE = 0xcba0
@@ -82,7 +84,7 @@ class Game:
     @staticmethod
     def symbol(name):
         """(banque, adresse) d'une étiquette du jeu."""
-        for line in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym'), encoding='utf-8', errors='replace'):
+        for line in open(SYM, encoding='utf-8', errors='replace'):
             if line.rstrip().endswith(name) and line.rstrip()[7:].split('.')[-1].strip() == name:
                 return int(line[:2], 16), int(line[3:7], 16)
         raise KeyError(name)

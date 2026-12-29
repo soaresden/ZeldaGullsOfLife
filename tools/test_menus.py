@@ -12,7 +12,7 @@ from pyboy import PyBoy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 LANG = sys.argv[2] if len(sys.argv) > 2 else 'fr'
-ROM = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
+ROM = sys.argv[3] if len(sys.argv) > 3 else os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
 os.makedirs(OUT, exist_ok=True)
 pb = PyBoy(ROM, window='null', sound_emulated=True)
 pb.set_emulation_speed(0)

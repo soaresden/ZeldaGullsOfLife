@@ -1,7 +1,8 @@
-"""Prépare les textes du jeu dans les deux langues, à partir du texte (anglais) d'Oracle of Ages.
+"""Prépare les textes du jeu dans ses deux langues, à partir du texte (anglais) d'Oracle of Ages.
 
 - text/ages/text.yaml    : anglais (langue 0), avec story/textes.en.yaml
-- text/ages/text_fr.yaml : français (langue 1), avec story/textes.yaml
+- text/ages/text_fr.yaml : français (langue 1), avec story/textes.yaml ; ou, avec L2=es, de ou pt, cette
+  langue à la place du français (tools/langue.py, story/langues/)
 
 Dans chaque fichier de story/ :
 - les groupes 0x5a et 0x5b (libres dans Ages) contiennent tous nos textes ; ils sont ajoutés à la
@@ -18,14 +19,17 @@ Usage : python tools/make_text.py   (depuis la racine du dépôt)
 import os
 import re
 import subprocess
+import sys
 
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 BASE = 'text/ages/text.yaml'
 OUR_GROUPS = (0x5a, 0x5b, 0x5c)    # le 0x5b : la fin du jeu et l'après-jeu (le 0x5a est plein) ; le 0x5c : la suite
-LANGUAGES = (('textes.en.yaml', 'text/ages/text.yaml'), ('textes.yaml', 'text/ages/text_fr.yaml'))
 
 
 def entry_block(text):
@@ -37,8 +41,29 @@ def entry_block(text):
     return '\n'.join(lines) + '\n'
 
 
+def translated():
+    """Le fichier YAML de la deuxième langue, comme story/textes.yaml."""
+    import traduire
+    out = ['groups:']
+    for g in traduire.document(L.L2)['groups']:
+        out += ['- group: 0x%02x' % g['group'], '  data:']
+        for e in g['data']:
+            index = e.get('index')
+            out += ['  - name: %s' % e['name']]
+            out += ['    index: %s' % (index if index == 'auto' else '0x%02x' % index)] * (index is not None)
+            out += [entry_block(e['text'])]
+    return '\n' + '\n'.join(out)
+
+
 def build(base, source_name, out_name):
-    source = open(os.path.join(ROOT, 'story', source_name), encoding='utf-8').read()
+    if source_name:
+        source = open(os.path.join(ROOT, 'story', source_name), encoding='utf-8').read()
+        # (le choix de la langue : en anglais aussi, le nom de la deuxième langue)
+        source = source.replace(L.NAMES['fr'], L.encode(L.NAMES[L.L2]))
+        used = {c for l in source.split('\n') if l.strip()[:1] != '#' for c in l}
+        assert not used & set(L.PLACES[L.L2].values()), 'une lettre que la deuxième langue dessine autrement'
+    else:
+        source, source_name = translated(), 'langues/%s/textes.txt' % L.L2
     doc = yaml.safe_load(source)
 
     # Remplacements de textes d'Ages
@@ -78,8 +103,8 @@ def build(base, source_name, out_name):
 def main():
     base = subprocess.run(['git', 'show', 'upstream/hack-base:' + BASE], cwd=DISASM,
                           capture_output=True, check=True).stdout.decode('utf-8')
-    for source_name, out_name in LANGUAGES:
-        build(base, source_name, out_name)
+    build(base, 'textes.en.yaml', BASE)
+    build(base, 'textes.yaml' if L.L2 == 'fr' else None, 'text/ages/text_fr.yaml')
 
 
 main()

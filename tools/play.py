@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def main():
     script, outdir = sys.argv[1].split(), sys.argv[2]
     os.makedirs(outdir, exist_ok=True)
-    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+    pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
     pb.set_emulation_speed(0)
     for cmd in script:
         if cmd[0] == 'w':

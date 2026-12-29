@@ -27,7 +27,7 @@ CHANNEL_PTRS, CHANNEL_BANKS = 0xffe2, 0xffda
 GLOBALFLAG_FIN, GLOBALFLAG_ZELDA = 0x5d, 0x66
 ILE, COUNT = 0x44, 34          # (la musique des salles de l'île de Marine : la Ballade)
 SYM = {}
-for line in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym'), encoding='utf-8'):
+for line in open(os.environ.get('SYM') or os.path.join(ROOT, 'oracles-disasm', 'ages.sym'), encoding='utf-8'):
     p = line.split()
     if len(p) == 2 and ':' in p[0]:
         SYM[p[1]] = tuple(int(x, 16) for x in p[0].split(':'))

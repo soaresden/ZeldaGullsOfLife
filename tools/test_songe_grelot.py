@@ -66,7 +66,9 @@ def more_time():
 def say(face, label=None, name=None):
     """Se tourner, A, attendre le texte ; la capture quand il est écrit ; vrai si un texte s'ouvre."""
     more_time()
-    g.face(face)
+    g.wait_until(lambda: not g.m[0xc4ab], 120)      # (l'image apparaît encore : le jeu n'écoute pas les touches)
+    g.hold(face, 6)                                 # (tout contre le personnage, comme un joueur)
+    g.w(4)
     g.press('a', 10)
     ok = g.wait_text(90)
     if ok and name:

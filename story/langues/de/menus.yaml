@@ -1,0 +1,44 @@
+# Deutsch: die gezeichneten Wörter der Menüs (in mots.yaml die Namen, in textes.txt die Dialoge).
+# Die Menüs für Dateien und Speichern: Großbuchstaben; « _ » halber Abstand, « ^ » kein Abstand
+menus:
+  'PICK A FILE': 'DATEI WÄHLEN'
+  'GAME OVER': 'GAME OVER'
+  'DONE': 'FERTIG'
+  'ERROR': 'FEHLER'
+  'COPY WHAT? WHERE?': 'WAS^? WOHIN^?'
+  'SAVE': 'SPEICHERN'
+  'CONTINUE': 'WEITER'
+  'SAVE & CONT.': 'SICH.^&^WEITER'
+  'SAVE & QUIT': 'SICH.^&^ENDE'
+  'NEW GAME': 'NEUES SPIEL'
+  'SECRETS': 'GEHEIMNISSE'
+  'GAME LINK': 'LINKKABEL'
+  'COPY': 'KOPIE'
+  'ERASE': 'LÖSCH'
+  'QUIT': 'ENDE'
+  'NAME': 'NAME'
+# Der Knopf im Inventar (4 Buchstaben und ein Punkt)
+bouton: 'SICH.'
+vitesse: ['Texttempo', 'Ruhig', 'Flott']
+# Die Namen der Verliese auf der Karte: zwei Zeilen
+niveau: 'L'
+donjons:
+  1: ['Dunkler', 'Leuchtturm']
+  2: ['Spielzeug-', 'truhe']
+  3: ['Flüster-', 'riff']
+  4: ['Schlafende', 'Schmiede']
+  5: ['Kathedrale', 'der Echos']
+  6: ['Himmels-', 'spirale']
+  7: ['Frost-', 'palast']
+  8: ['Schlafloser', 'Turm']
+  terrier: ['Schlangen-', 'bau']
+  fosse: ['Blubbs', 'Grube']
+# Der Fortschritt nach dem Abspann (höchstens 10 Buchstaben)
+progression: ['FORTSCHRITT', ['Strophen', 'Herzen', 'Teile', 'Objekte', 'Ringe', 'Truhen'], 'Gesamt']
+# Unter der Picross-Lektion: die Taste, was sie tut, die Taste, was sie tut
+lecon:
+- ['A', ': ausmalen   ', 'B', ': ein Kreuz']
+- ['Start', ': Ende   ', 'Select', ': Musik']
+# Die Wörter der letzten Bilder und Marins Unterschrift
+fin: ['ENDE?', 'ENDE!', '(Ehrlich!)', 'Danke!']
+signature: 'Marin'

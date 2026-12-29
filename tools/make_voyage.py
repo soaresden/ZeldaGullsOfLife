@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DISASM, 'tools', 'build'))
+import langue  # noqa: E402
 import make_image_fin as F  # noqa: E402
 import tightText as T  # noqa: E402
 
@@ -30,6 +31,8 @@ NAMES = {
     'En': ('Where to?', ['Mist Island', 'Jingle Hamlet', 'Lagoon of Vows', 'Ember Peak', 'Isle of Echoes',
                          'Nest of Winds', 'The Great Sleep', 'Eye of Insomnis', "Gull's Nest"]),
 }
+if langue.L2 != 'fr':
+    NAMES['Fr'] = langue.word('titres', None)[0], langue.word('iles', None)
 ICON_X, TEXT_X = 12, 34
 # Le décor, comme la carte (Select) : le ciel et ses
 # nuages, la mer ; l'île choisie : la boîte noire de son nom. Quatre palettes (le fond, les vagues ou les

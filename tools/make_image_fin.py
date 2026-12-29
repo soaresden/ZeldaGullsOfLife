@@ -21,6 +21,9 @@ import sys
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 GFX = os.path.join(DISASM, 'gfx_compressible', 'ages')
@@ -322,7 +325,10 @@ CAPITALS = {
     'H': ['##..##'] * 3 + ['######'] * 2 + ['##..##'] * 4,
     'E': ['######', '######', '##....', '#####.', '#####.', '##....', '##....', '######', '######'],
     'D': ['#####.', '######'] + ['##..##'] * 5 + ['######', '#####.'],
+    'M': ['##...##', '###.###', '#######', '#######', '##.#.##', '##.#.##', '##...##', '##...##', '##...##'],
     '?': ['.####.', '######', '##..##', '....##', '...##.', '..##..', '..##..', '......', '..##..'],
+    '¿': ['..##..', '......', '..##..', '..##..', '.##...', '##....', '##..##', '######', '.####.'],
+    '¡': ['##', '##', '..'] + ['##'] * 6,
     '!': ['##'] * 6 + ['..', '##', '##'], ' ': ['...'] * 9,
 }
 
@@ -423,9 +429,9 @@ def main():
 
     def words(rows, y):
         return [(sy, sx, t, p | 8) for sy, sx, t, p in letters.layout(rows, (W - max(map(len, rows))) // 2, y)]
-    lists.update({'fin': words(capitals('FIN?'), -2), 'end': words(capitals('THE END?'), -2)})
+    lists.update({'fin': words(capitals(langue.words()['fin'][0] if langue.L2 != 'fr' else 'FIN?'), -2), 'end': words(capitals('THE END?'), -2)})
     # La signature, qui s'écrit : un sprite de plus à chaque fois
-    for lang, name in (('Fr', '♥Marine'), ('En', '♥Marin')):
+    for lang, name in (('Fr', '♥' + langue.words().get('signature', 'Marine')), ('En', '♥Marin')):
         rows = signature(name)
         cells = spr.layout(rows, W - 3 - len(rows[0]), 130)
         for n in range(1, len(cells) + 1):

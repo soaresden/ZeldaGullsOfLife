@@ -51,6 +51,8 @@ LEVELS = [
     ('marine_human', 0, 10, '23', (BLACK, ORANGE, CREAM), 'Marine', 'Marin'),
     ('zelda_1', 0, 0, '23', (BLACK, (248, 200, 32), (248, 208, 160)), 'Zelda', 'Zelda'),
 ]
+if V.langue.L2 != 'fr':
+    LEVELS = [(*lv[:5], name, lv[6]) for lv, name in zip(LEVELS, V.langue.word('picross', None), strict=True)]
 COUNT = 20
 # La grille, les chiffres, les chiffres d'une ligne juste, les mêmes sur la ligne du curseur, le tour. (À
 # l'écran : la grille est la palette 5, le tour la 6 ; la 7 : Zelda quand elle gronde, ou le sprite trouvé ;
@@ -215,18 +217,18 @@ def names(lang):
         text = lv[5 if lang == 'Fr' else 6]
         row = [[0] * W for _ in range(16)]
         size = lambda c: widths[V.T.chars(c)[0]]
-        # la police n'a ni « ô » (un o, le chapeau du ê), ni « œ » (un o et un e collés)
-        steps = {'ô': size('o'), 'œ': size('o') + size('e') - 2}
+        # en français, la police n'a pas de « ô » (un o, le chapeau du ê), et son « œ » est large (un o et un e collés)
+        steps = {'ô': size('o'), 'œ': size('o') + size('e') - 2} if V.langue.L2 == 'fr' else {}
         x = (W - sum(steps.get(c) or size(c) for c in text)) // 2
         for c in text:
-            if c == 'ô':
+            if c in steps and c == 'ô':
                 V.write(row, x, 'o', 3, glyphs, widths)
                 hat, e = (glyphs[V.T.chars(k)[0] * 16:][:16] for k in 'êe')
                 for y in range(16):
                     for i in range(8):
                         if (hat[y] & ~e[y]) >> (7 - i) & 1:
                             row[y - V.UP][x + i] = 3
-            elif c == 'œ':
+            elif c in steps:
                 V.write(row, x, 'o', 3, glyphs, widths)
                 V.write(row, x + size('o') - 2, 'e', 3, glyphs, widths)
             else:

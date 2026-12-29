@@ -15,7 +15,7 @@ from pyboy import PyBoy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
 pb.set_emulation_speed(0)
 m = pb.memory
 HEALTH, MAX_HEALTH, RUPEES = 0xc6aa, 0xc6ab, 0xc6ad
@@ -174,7 +174,8 @@ check(all(l[3] == 0 and l[1] == 0x58 for l in ls if l[0] != 3) and
 m[LINK_Y], m[LINK_X] = 0x78, 0x78
 w(150)
 m[LEFT] = 1
-m[LINK_Y], m[LINK_X] = 0x38, 0x18
+row = next(r for r in range(3, 8) if m[LAYOUT + 16 * r + 1] == 0xa3)       # (un rubis encore là)
+m[LINK_Y], m[LINK_X] = 16 * row + 8, 0x18
 w(10)
 check(m[STATE] == 2, 'gagné')
 w(30)
