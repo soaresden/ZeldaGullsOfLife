@@ -1,9 +1,9 @@
 """Test de l'écran de progression vers le 100 % (balladeTracker.s, MENU_BALLADE_PROGRESS) : menu,
-3e page, B ; un écran comme les secrets d'Ages : les couplets, les cœurs (et les quarts), les
+3e page, B ; un écran comme les secrets d'Ages : les couplets, les cœurs, les quarts trouvés, les
 objets, les anneaux, les coffres, le total ; A : retour au jeu.
 
 Depuis le menu de test caché (6. Ville) ; puis un coffre de la Spirale marqué ouvert (drapeau $20 de
-4:3f) et un anneau : les compteurs bougent. Enfin pendant un mini-boss (le Ghini géant) : le combat
+4:3f) et un anneau : les compteurs bougent ; les quarts de cœur notés un par un, jusqu'à 12. Enfin pendant un mini-boss (le Ghini géant) : le combat
 continue où il en était (l'écran rechargeait la salle : portes fermées, Link figé pour toujours).
 
 Usage : python tools/test_progression.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from debug_menu import Game, sheet
+from make_map_marks import HEARTS
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -77,6 +78,22 @@ print('     ', b)
 check(b[5] == chests + 1, 'un coffre ouvert de plus (%s)' % b)
 check(b[4] == rings + 1, 'un anneau de plus (%s)' % b)
 check(b[6] > pct, 'le pour cent monte (%d -> %d)' % (pct, b[6]))
+
+# Les quarts de cœur : chacun des 12 compte pour un (le bit qui dit « pris »)
+flags = []
+for _, name, mask, what in HEARTS:
+    base, _, off = name.partition('+$')
+    flags.append((Game.symbol(base)[1] + int(off or '0', 16), int(mask[1:], 16)))
+check(len(flags) == 12, 'il y a 12 quarts de cœur (%d)' % len(flags))
+check(pieces == sum(bool(g.m[a] & f) for a, f in flags), 'les quarts trouvés au départ (%d)' % pieces)
+for a, f in flags:
+    g.m[a] &= ~f & 0xff
+seen = [tracker('quarts_0')[2]]
+for n, (a, f) in enumerate(flags):
+    g.m[a] |= f
+    if n in (0, 8, 11):
+        seen.append(tracker('quarts_%d' % (n + 1))[2])
+check(seen == [0, 1, 9, 12], 'les quarts notés un par un : 0, 1, 9, 12 (%s)' % seen)
 
 # Pendant un mini-boss : Link vient d'entrer chez le Ghini géant (4:18), il est au milieu de la salle
 g.stop()

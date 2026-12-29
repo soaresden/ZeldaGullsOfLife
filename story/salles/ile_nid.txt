@@ -60,14 +60,15 @@ f3 20 3a 3a 3a 3a 3a 3a 20 f3
 f3 f3 21 20 c5 c5 20 21 f3 f3
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 
-# --- Le pont de nuages : un pont (1f, ligne 4) avec deux trous (colonnes 5 et 7) : la Plume de Roc, ou le Songe (les nuages tiennent) ; sud -> le village, est -> la corniche ---
+# --- Le pont de nuages : un pont (1f, ligne 4) avec deux trous (colonnes 5 et 7) : la Plume de Roc, ou le Songe (les nuages tiennent) ; sud -> le village, est -> la corniche ;
+# à gauche, un îlot (lignes 4-5, colonne 1) et son quart de cœur : la Plume aussi ---
 salle 57 decor 1a
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 f3 f3 f3 3a 3a f3 f3 f3 3a 3a
-f3 f3 f3 3a 3a f3 1f f3 1f 3a
-f3 f3 f3 3a 3a f3 f3 f3 f3 f3
+f3 3a f3 3a 3a f3 1f f3 1f 3a
+f3 3a f3 3a 3a f3 f3 f3 f3 f3
 f3 f3 f3 f3 3a 3a f3 f3 f3 f3
 f3 f3 f3 f3 3a 3a f3 f3 f3 f3
 

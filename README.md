@@ -51,7 +51,7 @@ donjons, de nouvelles musiques. Et une mouette qui a son mot à dire.
 
 ## Jouer
 
-**[▶ Jouer : version 1.0.6, le jeu complet](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+**[▶ Jouer : version 1.0.7, le jeu complet](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
 (huit îles, huit temples, deux donjons cachés). Il faut sa propre ROM *The Legend of
 Zelda: Oracle of Ages* (USA) : aucune ROM n'est fournie.
 
@@ -70,7 +70,7 @@ jouer. Tout se passe dans le navigateur : la ROM n'est envoyée nulle part.
 
 ![L'appli Android, en portrait et en paysage](docs/shots/appli_android.png)
 
-**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk)** (Android 8 ou plus récent, sans la ROM)
+**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.7/GullsOfLife-v1.0.7-android.apk)** (Android 8 ou plus récent, sans la ROM)
 
 1. Installer l'appli. Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.
 2. Choisir sa propre ROM *Oracle of Ages* version **USA**, en `.gbc` ou en `.zip` : l'appli applique le patch toute seule, et s'en souvient.
@@ -85,13 +85,13 @@ jeu ; elle la propose alors dans son menu, et la télécharge si vous le voulez.
 <details>
 <summary><b>Appliquer le patch soi-même</b></summary>
 
-1. Télécharger **un** des deux patchs de la [version 1.0.6](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
+1. Télécharger **un** des deux patchs de la [version 1.0.7](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
    `gulls_of_life.bps` (les cœurs en haut, comme dans *Ages*) ou
    `gulls_of_life_bottom_bar.bps` (les cœurs en bas, comme dans *Link's Awakening*).
    Ils contiennent le français et l'anglais ; les autres langues sont dans le zip.
 2. Avoir sa propre ROM *Oracle of Ages* version **USA** (CRC32 `3800a387`).
 3. Appliquer le patch avec un outil BPS, par exemple [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) en ligne.
-4. Jouer le fichier obtenu (CRC32 `5cf5a06d`, ou `461244ef` avec la barre en bas) dans n'importe quel émulateur Game Boy Color.
+4. Jouer le fichier obtenu (CRC32 `bb8642f7`, ou `84e3f05d` avec la barre en bas) dans n'importe quel émulateur Game Boy Color.
 
 Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.
 
@@ -112,6 +112,7 @@ Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde pe
 - Encore plus à faire après la fin, et une appli Android qui se met à jour toute seule (nouveau en 1.0.4)
 - Du nouveau après la fin, et on nage sans marteler la direction (nouveau en 1.0.5)
 - L'espagnol, l'allemand et le portugais du Brésil, et une page qui fabrique le jeu dans sa langue (nouveau en 1.0.6)
+- Le 100 % est enfin possible, avec deux quarts de cœur de plus à trouver (nouveau en 1.0.7)
 
 </details>
 
@@ -125,7 +126,7 @@ Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
 - ✅ Le premier donjon : un vrai temple, son objet et son boss
 - ✅ L'écran titre *Gulls of Life*
 - ✅ Français, anglais, espagnol, allemand et portugais du Brésil, menus compris
-- ✅ Le jeu complet, version 1.0.6
+- ✅ Le jeu complet, version 1.0.7
 - ✅ Les huit îles de l'archipel, leurs donjons et leurs boss
 - ✅ Des musiques originales : l'écran titre, l'île de la Brume, l'auberge, le Phare Éteint, le miniboss et le boss
 - ✅ Un premier mini-jeu : le Creuse-Rubis du forain

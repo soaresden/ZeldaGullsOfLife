@@ -1,4 +1,5 @@
-"""La liste des coffres du jeu pour l'écran de progression (balladeObjects.progressTracker).
+"""La liste des coffres et des quarts de cœur du jeu pour l'écran de progression
+(balladeObjects.progressTracker).
 
 Les coffres de la Ballade sont les entrées commentées de data/ages/chestData.s (les autres sont des
 restes d'Ages, dans des salles où l'on ne va pas), sauf les coffres d'Ages modifiés pour retirer
@@ -7,11 +8,15 @@ salle : on écrit (groupe, salle) pour chacun, sans doublon. Les trésors flotta
 côté) sont des lignes en commentaire marquées « trésor flottant » : comptées, mais sans coffre (le
 jeu poserait un coffre ouvert à leur place).
 
+Les quarts de cœur : la liste HEARTS de tools/make_map_marks.py (l'octet et le bit qui disent « pris »).
+
 Usage : python tools/make_tracker.py   (build.sh)
 Sortie : oracles-disasm/code/ages/balladeTrackerChests.s
 """
 import os
 import re
+
+from make_map_marks import HEARTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
@@ -41,9 +46,13 @@ def main():
              '; (groupe, salle), pour l\'écran de progression (balladeObjects.progressTracker).',
              '.define BALLADE_TRACKER_CHESTS %d' % len(rooms), '', 'progressTrackerChests:']
     lines += ['\t.db $%02x, $%02x' % r for r in rooms]
+    lines += ['', '; Les quarts de cœur : l\'octet, le bit (pris)', '.define BALLADE_TRACKER_HEARTS %d' % len(HEARTS), '',
+              'progressTrackerHearts:']
+    for _, byte, mask, what in HEARTS:
+        lines += ['\t.dw ' + byte, '\t.db %s ; %s' % (mask, what)]
     path = os.path.join(DISASM, 'code', 'ages', 'balladeTrackerChests.s')
     open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
-    print('progression : %d coffres -> %s' % (len(rooms), os.path.relpath(path, ROOT)))
+    print('progression : %d coffres, %d quarts de cœur -> %s' % (len(rooms), len(HEARTS), os.path.relpath(path, ROOT)))
 
 
 if __name__ == '__main__':

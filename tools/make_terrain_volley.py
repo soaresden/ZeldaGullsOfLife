@@ -34,11 +34,12 @@ GROUND = 112                   # les pieds des joueurs (VOLLEY_Y + 8)
 NET, TALL = 80, 48             # le poteau (VOLLEY_NET) : jusqu'au milieu de l'écran, comme Blobby
 CHAIR = 88                     # la chaise de l'arbitre, 16 pixels de large (VOLLEY_UMPIRE_X au milieu)
 SEAT = 62                      # Zelda y est assise (VOLLEY_UMPIRE_Y + 8)
-# Les briques libres du décor, sans effet dans les règles des îles (tile_properties, « overworld »)
+ROOM = (3, 0x2c)
+# Les briques libres du décor (pas $4e : le buisson épais au bord des plages), sans effet dans les règles des îles (tile_properties, « overworld »)
 POOL = [0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xb5, 0xb6, 0xb7, 0xb8, 0xb9, 0xba, 0xbb, 0xbc, 0xbd, 0xbe,
         0x8b, 0x8c, 0x8d, 0x8e, 0x9b, 0x9c, 0x9d, 0x9e, 0x9f, 0xab, 0xac, 0xad, 0xae,
         0x70, 0x71, 0x74, 0x76, 0x77, 0x79, 0x7a, 0x7b, 0x7d, 0x7e, 0x7f,
-        0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x51, 0x52, 0x53, 0x54]
+        0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4f, 0x51, 0x52, 0x53, 0x54]
 
 
 def paint():
@@ -110,8 +111,11 @@ def main():
     maps = bytearray(open(lay % ('Mappings', DECOR), 'rb').read())
     cols = bytearray(open(lay % ('Collisions', DECOR), 'rb').read())
 
+    others = used_bricks(but=(ROOM,))
+    clash = others & set(POOL)
+    assert not clash, 'volley : briques déjà prises par une autre salle : %s' % ' '.join('%02x' % b for b in sorted(clash))
     keep = set()
-    for mt in used_bricks() - set(POOL):
+    for mt in others:
         for q in range(4):
             if maps[mt * 8 + 4 + q] & 0x08:
                 keep.add(maps[mt * 8 + q] ^ 0x80)

@@ -231,7 +231,8 @@ def diamant():
         g.m[0xc688] = 0x0a
         g.press('b', 10)
         g.w(110)
-    g.stand(5, 9, y_first=True)
+    g.m[Game.symbol('wSwitchHookLevel')[1]] = 1    # (celui du jeu : il porte à cinq cases)
+    g.stand(5, 8, y_first=True)
     hook('left')
     check(cell() == (5, 4), "diamant : le Grappin-Écho échange (Link en %s)" % (cell(),))
     g.stand(5, 3)

@@ -219,11 +219,12 @@ fc fc fc fc fc fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 
-# --- La plage noire de l'est : nord -> les lacets ---
+# --- La plage noire de l'est : nord -> les lacets ; dans le coin (ligne 1, colonne 8), un quart de cœur
+# derrière trois rochers (c0) à soulever (le Bracelet de force) ---
 salle 3b decor 1e
 60 60 60 60 1a 1a 60 60 60 60
-fc 1b 1a 1b 1a 1b 1a 1a 1a fc
-fc 1a c5 1a 1a 1b 1a 1a 1a fc
+fc 1b 1a 1b 1a 1b 1a c0 1a fc
+fc 1a c5 1a 1a 1b 1a c0 c0 fc
 1a 1b 1a 1a 1a 1b 1a 1a 1a fc
 1a 1a 1b 1a 1a 1a 1a 1a 1a fc
 fc fc fc fc fc fc fc fc fc fc

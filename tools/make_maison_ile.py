@@ -24,12 +24,13 @@ PALETTE = 0
 LAYOUT_GROUP = {0: 0, 1: 2, 2: 1, 3: 3, 4: 4, 5: 5}
 
 
-def used_bricks():
+def used_bricks(but=()):
+    """Les briques des salles du décor (et du Songe, sa copie), sauf celles des salles « but »."""
     used = set()
     for g in range(6):
         ts = open(os.path.join(DISASM, 'rooms', 'ages', 'group%dTilesets.bin' % g), 'rb').read()
         for r in range(256):
-            if ts[r] & 0x7f not in (DECOR, SONGE):
+            if ts[r] & 0x7f not in (DECOR, SONGE) or (g, r) in but:
                 continue
             for size in ('small', 'large'):
                 p = os.path.join(DISASM, 'rooms', 'ages', size, 'room%02x%02x.bin' % (LAYOUT_GROUP[g], r))

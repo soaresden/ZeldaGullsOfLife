@@ -32,10 +32,12 @@ HEARTS = [
     (0x20, 'wGroup1RoomFlags+$20', '$20', 'Tic et Tac (les cinq cachettes)'),
     (0x12, 'wBoughtShopItems2', '$40', 'la boutique de Pépin'),
     (0x89, 'wGroup1RoomFlags+$89', '$40', 'enterré au milieu du motif'),
+    (0x3b, 'wGroup1RoomFlags+$3b', '$20', 'la plage noire, derrière les rochers'),
+    (0x57, 'wGroup1RoomFlags+$57', '$20', "l'îlot du pont de nuages"),
 ]
 # Les anneaux : la case, l'anneau, ce que c'est
 RINGS = [
-    (0xac, 'POWER_RING_L1', 'le 1er Labyrinthe des Lynels'),
+    (0xac, 'POWER_RING_L1', 'le 2e Labyrinthe des Lynels'),
     (0x20, 'ARMOR_RING_L1', 'Tic et Tac'),
     (0xac, 'CHARGE_RING', 'le Mamono'),
     (0xac, 'BALLADE_CAMELEON_RING', 'le Creuse-Rubis'),

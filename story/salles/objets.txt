@@ -414,6 +414,9 @@ salle 2c
 # Le marché des copies : le marchand
 salle 3a
 	obj_Interaction INTERAC_BALLADE_OBJECT $18 $28 $48
+# La plage noire de l'est : un quart de cœur dans le coin, derrière les rochers (drapeau $20 de la salle)
+salle 3b
+	obj_Interaction $dc $07 $18 $88
 
 # --- La Forge Endormie (donjon 4, groupe 4 ; story/salles/forge.txt) ---
 # L'entrée : « Niveau 4 - Forge Endormie » en entrant par l'arche (INTERAC_BALLADE_OBJECT $09)
@@ -545,6 +548,7 @@ salle 0:67
 # Le pont de nuages : Marine (dans le Songe, rien ne tombe)
 salle 57
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction $dc $07 $48 $18 ; un quart de cœur sur l'îlot (drapeau $20 de la salle)
 # Le Nid : Mère Plume (la Plume de Roc)
 salle 48
 	obj_Interaction INTERAC_BALLADE_OBJECT $25 $48 $68
