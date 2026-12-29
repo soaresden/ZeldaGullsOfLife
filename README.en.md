@@ -50,12 +50,14 @@ music. And a seagull who has plenty to say.
 
 ## Play
 
-**[▶ Play: version 1.0.5, the full game](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest)**
-(eight islands, eight temples, two hidden dungeons): a patch to apply to your own
-*The Legend of Zelda: Oracle of Ages* (USA) ROM. No ROM is provided.
+**[▶ Play: version 1.0.6, the full game](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+(eight islands, eight temples, two hidden dungeons). You need your own *The Legend of
+Zelda: Oracle of Ages* (USA) ROM: no ROM is provided.
 
-In **English or French**, menus included: you choose when you wake up on the
-beach, and the save remembers it (only the very first start is in English).
+In **English, French, Spanish, German or Brazilian Portuguese**, menus included. On
+[the game's page](https://soaresden.github.io/ZeldaGullsOfLife/#atelier), pick the
+language, choose where the hearts go, give your ROM, and the page builds your game,
+ready to play. It all happens in your browser: your ROM is never sent anywhere.
 
 | Button | |
 | --- | --- |
@@ -67,27 +69,28 @@ beach, and the save remembers it (only the very first start is in English).
 
 ![The Android app, in portrait and landscape](docs/shots/appli_android.png)
 
-**[▶ Download the Android app](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.5/GullsOfLife-v1.0.5-android.apk)** (Android 8 or later, no ROM included)
+**[▶ Download the Android app](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk)** (Android 8 or later, no ROM included)
 
 1. Install the app. Android asks you to allow the installation, as for any app outside the Play Store.
 2. Pick your own *Oracle of Ages* ROM, **USA** version, as `.gbc` or `.zip`: the app applies the patch by itself, and remembers it.
 3. Play! The game picks up right where you stopped, and the seagull opens the menu: four slots to save anywhere.
 
-The app sends nothing about you. It only goes online to ask GitHub whether there is a new version of the game; it then
+The app is in English and French. It sends nothing about you. It only goes online to ask GitHub whether there is a new version of the game; it then
 offers it in its menu, and downloads it if you want. The emulator is
 [binjgb](https://github.com/binji/binjgb), by Ben Smith (MIT license); the code and the [build guide](android/README.md) are in [`android/`](android).
 
 ### On a computer or a console
 
 <details>
-<summary><b>How to apply the patch</b></summary>
+<summary><b>Patch it yourself</b></summary>
 
-1. Download **one** of the two patches of [version 1.0.5](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
+1. Download **one** of the two patches of [version 1.0.6](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
    `gulls_of_life.bps` (hearts at the top, as in *Ages*) or
    `gulls_of_life_bottom_bar.bps` (hearts at the bottom, as in *Link's Awakening*).
+   They hold English and French; the other languages are in the zip.
 2. Have your own *Oracle of Ages* ROM, **USA** version (CRC32 `3800a387`).
 3. Apply the patch with a BPS patcher, for example [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) online.
-4. Play the result (CRC32 `661c49d8`, or `d6aa9d7d` with the bottom bar) in any Game Boy Color emulator.
+4. Play the result (CRC32 `5cf5a06d`, or `461244ef` with the bottom bar) in any Game Boy Color emulator.
 
 Coming from the demo? Start a new game: an old save can get stuck.
 
@@ -107,6 +110,7 @@ Coming from the demo? Start a new game: an old save can get stuck.
 - The names of places can be read on the map, and the bottom bar no longer garbles the inventory (fixed in 1.0.3)
 - Even more to do after the ending, and an Android app that updates itself (new in 1.0.4)
 - New things after the ending, and swimming without mashing the direction (new in 1.0.5)
+- Spanish, German and Brazilian Portuguese, and a page that builds the game in your language (new in 1.0.6)
 
 </details>
 
@@ -119,8 +123,8 @@ The full game is out. A bug, an idea? Tell us in the
 - ✅ Chapter 1: Mist Island
 - ✅ The first dungeon: a real temple, its key item and its boss
 - ✅ The *Gulls of Life* title screen
-- ✅ English and French, menus included
-- ✅ The full game, version 1.0.5
+- ✅ English, French, Spanish, German and Brazilian Portuguese, menus included
+- ✅ The full game, version 1.0.6
 - ✅ All eight islands of the archipelago, their dungeons and their bosses
 - ✅ Original music: the title screen, Mist Island, the inn, the Dark Lighthouse, the miniboss and the boss
 - ✅ A first minigame: the fairground man's Rupee Dig
@@ -147,7 +151,7 @@ the Real World / Dream World switch.
 | What | Where |
 | --- | --- |
 | Code, scripts, data | [`hack/gulls-of-life`](https://github.com/soaresden/oracles-disasm/tree/hack/gulls-of-life) branch of the fork (additions tagged `BALLADE`): `scripts/ages/ballade.s`, `object_code/ages/interactions/marine.s` |
-| Dialogue | `story/textes.yaml` in plain French, `story/textes.en.yaml` in English; `tools/make_text.py` adds it to the game, `tools/check_text.py` checks line width (16 characters) |
+| Dialogue | `story/textes.yaml` in plain French, `story/textes.en.yaml` in English, the other languages in [`story/langues/`](story/langues); `tools/make_text.py` adds it to the game, `tools/check_text.py` checks line width (16 characters) |
 | Sprites | Text drawings in `art/`; `tools/make_sprites.py` converts them |
 | Opening film | `code/ages/cutscenes/film.s` (fork); background and sprites made by `tools/make_film.py` (sky and clouds, sun, sea, log, Link poses taken from the game, Marin's face); `tools/preview_film.py` previews it without building |
 | Rooms | Text plans in `story/salles/` (10 x 8 metatiles per screen) and their objects in `story/salles/objets.txt`; `tools/make_rooms.py` puts them in the game; `tools/catalog.py` photographs a tileset's metatiles or rooms with their numbers |

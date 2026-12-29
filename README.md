@@ -51,13 +51,14 @@ donjons, de nouvelles musiques. Et une mouette qui a son mot à dire.
 
 ## Jouer
 
-**[▶ Jouer : version 1.0.5, le jeu complet](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest)**
-(huit îles, huit temples, deux donjons cachés) : un patch à appliquer sur sa propre
-ROM *The Legend of Zelda: Oracle of Ages* (USA). Aucune ROM n'est fournie.
+**[▶ Jouer : version 1.0.6, le jeu complet](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+(huit îles, huit temples, deux donjons cachés). Il faut sa propre ROM *The Legend of
+Zelda: Oracle of Ages* (USA) : aucune ROM n'est fournie.
 
-En **français ou en anglais**, menus compris : on choisit en se réveillant sur
-la plage, et la sauvegarde s'en souvient (seul le tout premier démarrage est en
-anglais).
+En **français, anglais, espagnol, allemand ou portugais du Brésil**, menus compris. Sur
+[la page du jeu](https://soaresden.github.io/ZeldaGullsOfLife/#atelier), on choisit la
+langue et la place des cœurs, on donne sa ROM, et la page fabrique le jeu, prêt à
+jouer. Tout se passe dans le navigateur : la ROM n'est envoyée nulle part.
 
 | Touche | |
 | --- | --- |
@@ -69,27 +70,28 @@ anglais).
 
 ![L'appli Android, en portrait et en paysage](docs/shots/appli_android.png)
 
-**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.5/GullsOfLife-v1.0.5-android.apk)** (Android 8 ou plus récent, sans la ROM)
+**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk)** (Android 8 ou plus récent, sans la ROM)
 
 1. Installer l'appli. Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.
 2. Choisir sa propre ROM *Oracle of Ages* version **USA**, en `.gbc` ou en `.zip` : l'appli applique le patch toute seule, et s'en souvient.
 3. Jouer ! La partie reprend là où on s'est arrêté, et la mouette ouvre le menu : quatre places pour sauver n'importe où.
 
-L'appli n'envoie rien sur vous. Elle ne va sur Internet que pour demander à GitHub s'il y a une nouvelle version du
+L'appli est en français et en anglais. Elle n'envoie rien sur vous. Elle ne va sur Internet que pour demander à GitHub s'il y a une nouvelle version du
 jeu ; elle la propose alors dans son menu, et la télécharge si vous le voulez. L'émulateur est
 [binjgb](https://github.com/binji/binjgb), de Ben Smith (licence MIT) ; le code et le [guide de fabrication](android/README.md) (en anglais) sont dans [`android/`](android).
 
 ### Sur ordinateur ou sur console
 
 <details>
-<summary><b>Comment appliquer le patch</b></summary>
+<summary><b>Appliquer le patch soi-même</b></summary>
 
-1. Télécharger **un** des deux patchs de la [version 1.0.5](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
+1. Télécharger **un** des deux patchs de la [version 1.0.6](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
    `gulls_of_life.bps` (les cœurs en haut, comme dans *Ages*) ou
    `gulls_of_life_bottom_bar.bps` (les cœurs en bas, comme dans *Link's Awakening*).
+   Ils contiennent le français et l'anglais ; les autres langues sont dans le zip.
 2. Avoir sa propre ROM *Oracle of Ages* version **USA** (CRC32 `3800a387`).
 3. Appliquer le patch avec un outil BPS, par exemple [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) en ligne.
-4. Jouer le fichier obtenu (CRC32 `661c49d8`, ou `d6aa9d7d` avec la barre en bas) dans n'importe quel émulateur Game Boy Color.
+4. Jouer le fichier obtenu (CRC32 `5cf5a06d`, ou `461244ef` avec la barre en bas) dans n'importe quel émulateur Game Boy Color.
 
 Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.
 
@@ -109,6 +111,7 @@ Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde pe
 - Les noms des lieux se lisent sur la carte, et la barre en bas ne brouille plus l'inventaire (corrigé en 1.0.3)
 - Encore plus à faire après la fin, et une appli Android qui se met à jour toute seule (nouveau en 1.0.4)
 - Du nouveau après la fin, et on nage sans marteler la direction (nouveau en 1.0.5)
+- L'espagnol, l'allemand et le portugais du Brésil, et une page qui fabrique le jeu dans sa langue (nouveau en 1.0.6)
 
 </details>
 
@@ -121,8 +124,8 @@ Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
 - ✅ Chapitre 1 : l'île de la Brume
 - ✅ Le premier donjon : un vrai temple, son objet et son boss
 - ✅ L'écran titre *Gulls of Life*
-- ✅ Français et anglais, menus compris
-- ✅ Le jeu complet, version 1.0.5
+- ✅ Français, anglais, espagnol, allemand et portugais du Brésil, menus compris
+- ✅ Le jeu complet, version 1.0.6
 - ✅ Les huit îles de l'archipel, leurs donjons et leurs boss
 - ✅ Des musiques originales : l'écran titre, l'île de la Brume, l'auberge, le Phare Éteint, le miniboss et le boss
 - ✅ Un premier mini-jeu : le Creuse-Rubis du forain
@@ -149,7 +152,7 @@ présent/passé d'*Ages* sert au Réel et au Songe.
 | Quoi | Où |
 | --- | --- |
 | Code, scripts, données | Branche [`hack/gulls-of-life`](https://github.com/soaresden/oracles-disasm/tree/hack/gulls-of-life) du fork (ajouts marqués `BALLADE`) : `scripts/ages/ballade.s`, `object_code/ages/interactions/marine.s` |
-| Dialogues | `story/textes.yaml` en français normal, `story/textes.en.yaml` en anglais ; `tools/make_text.py` les ajoute au jeu, `tools/check_text.py` vérifie la largeur des lignes (16 caractères) |
+| Dialogues | `story/textes.yaml` en français normal, `story/textes.en.yaml` en anglais, les autres langues dans [`story/langues/`](story/langues) ; `tools/make_text.py` les ajoute au jeu, `tools/check_text.py` vérifie la largeur des lignes (16 caractères) |
 | Sprites | Dessins en texte dans `art/` ; `tools/make_sprites.py` les convertit |
 | Film d'ouverture | `code/ages/cutscenes/film.s` (fork) ; décor et sprites fabriqués par `tools/make_film.py` (ciel et nuages, soleil, mer, rondin, poses de Link prises dans le jeu, visage de Marine) ; `tools/preview_film.py` en donne un aperçu sans compiler |
 | Salles | Plans texte dans `story/salles/` (10 x 8 briques par écran) et leurs objets dans `story/salles/objets.txt` ; `tools/make_rooms.py` les met dans le jeu ; `tools/catalog.py` photographie les briques d'un décor ou des salles avec leurs numéros |

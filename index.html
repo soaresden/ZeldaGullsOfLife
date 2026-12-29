@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="atelier/atelier.css" rel="stylesheet">
 <style>
   /* Les couleurs du film d'ouverture : ciel de l'aube, soleil, mer de Link's Awakening DX */
   :root {
@@ -276,7 +277,7 @@
       <figcaption><span class="led"></span><span data-en="Title screen">Écran titre</span></figcaption>
     </figure>
     <div class="say" id="hello"><span class="who">Marine</span><br><span id="helloText"></span></div>
-    <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-en="▶ Play&lt;small&gt;v1.0.5 · the full game · English / French&lt;/small&gt;">▶ Jouer<small>v1.0.5 · le jeu complet · français / anglais</small></a>
+    <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Play&lt;small&gt;v1.0.6 · the full game · five languages&lt;/small&gt;">▶ Jouer<small>v1.0.6 · le jeu complet · cinq langues</small></a>
   </div>
   <div class="sun" aria-hidden="true"></div>
 </header>
@@ -379,26 +380,26 @@
 <section id="jouer">
   <div class="wrap two" style="align-items:start">
     <div>
-      <h2><small data-en="Version 1.0.5">Version 1.0.5</small><span data-en="The full game is out">Le jeu complet est là</span></h2>
+      <h2><small data-en="Version 1.0.6">Version 1.0.6</small><span data-en="The full game is out">Le jeu complet est là</span></h2>
       <p data-en="The whole story, from the shipwreck to the ending: eight islands, eight temples and two hidden dungeons. It&#x27;s a &lt;b&gt;patch&lt;/b&gt; to apply to your own &lt;i&gt;Oracle of Ages&lt;/i&gt; (USA) ROM: no ROM is provided.">Toute l'histoire, du naufrage jusqu'à la fin : huit îles, huit temples et deux donjons cachés. C'est un <b>patch</b> à appliquer sur sa propre ROM <i>Oracle of Ages</i> (USA) : aucune ROM n'est fournie.</p>
-      <p data-en="&lt;b&gt;English or French&lt;/b&gt;, menus included: you choose when you wake up on the beach, and the save remembers it (only the very first start is in English).">En <b>français ou en anglais</b>, menus compris : on choisit en se réveillant sur la plage, et la sauvegarde s'en souvient (seul le tout premier démarrage est en anglais).</p>
-      <img class="shot" src="docs/shots/v02_2.png" alt="Choix de la langue : Français ou English" data-en-alt="Language choice: French or English" loading="lazy">
+      <p data-en="In &lt;b&gt;English, French, Spanish, German or Brazilian Portuguese&lt;/b&gt;, menus included. Pick the language, choose where the hearts go, give your ROM: the page builds your game, ready to play. Your ROM never leaves your device.">En <b>français, anglais, espagnol, allemand ou portugais du Brésil</b>, menus compris. On choisit la langue et la place des cœurs, on donne sa ROM : la page fabrique le jeu, prêt à jouer. La ROM ne quitte pas l'appareil.</p>
+      <img class="shot" src="atelier/img/es_haut.png" alt="Le jeu en espagnol" data-en-alt="The game in Spanish" loading="lazy">
     </div>
     <div class="card">
-      <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-en="▶ Download the patch&lt;small&gt;v1.0.5 · the full game&lt;/small&gt;">▶ Télécharger le patch<small>v1.0.5 · le jeu complet</small></a>
-      <a class="play android" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.5/GullsOfLife-v1.0.5-android.apk" data-en="▶ Android app&lt;small&gt;to play on your phone · no ROM included&lt;/small&gt;">▶ Appli Android<small>pour jouer sur son téléphone · sans la ROM</small></a>
+      <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Build my game&lt;small&gt;v1.0.6 · five languages · ready to play&lt;/small&gt;">▶ Fabriquer mon jeu<small>v1.0.6 · cinq langues · prêt à jouer</small></a>
+      <a class="play android" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk" data-en="▶ Android app&lt;small&gt;in English and French · no ROM included&lt;/small&gt;">▶ Appli Android<small>en français et en anglais · sans la ROM</small></a>
       <ul class="keys">
         <li><b data-en="Select">Select</b><span data-en="the map">la carte</span></li>
         <li><b data-en="Hold Select">Select maintenu</b><span data-en="Marin has something to say">Marine a son mot à dire</span></li>
         <li><b data-en="A, by a bed">A, devant un lit</b><span data-en="sleep">dormir</span></li>
       </ul>
       <details>
-        <summary data-en="How to apply the patch">Comment appliquer le patch</summary>
+        <summary data-en="Patch it yourself">Appliquer le patch soi-même</summary>
         <ol class="steps">
-          <li data-en="Download &lt;b&gt;one&lt;/b&gt; of the two patches of version 1.0.5: &lt;code&gt;gulls_of_life.bps&lt;/code&gt; (hearts at the top, as in &lt;i&gt;Ages&lt;/i&gt;) or &lt;code&gt;gulls_of_life_bottom_bar.bps&lt;/code&gt; (hearts at the bottom, as in &lt;i&gt;Link&#x27;s Awakening&lt;/i&gt;). It is the same game.">Télécharger <b>un</b> des deux patchs de la version 1.0.5 : <code>gulls_of_life.bps</code> (les cœurs en haut, comme dans <i>Ages</i>) ou <code>gulls_of_life_bottom_bar.bps</code> (les cœurs en bas, comme dans <i>Link's Awakening</i>). C'est le même jeu.</li>
+          <li data-en="Download &lt;b&gt;one&lt;/b&gt; of the two patches of version 1.0.6: &lt;code&gt;gulls_of_life.bps&lt;/code&gt; (hearts at the top, as in &lt;i&gt;Ages&lt;/i&gt;) or &lt;code&gt;gulls_of_life_bottom_bar.bps&lt;/code&gt; (hearts at the bottom, as in &lt;i&gt;Link&#x27;s Awakening&lt;/i&gt;). They hold English and French; the other languages are in the zip.">Télécharger <b>un</b> des deux patchs de la version 1.0.6 : <code>gulls_of_life.bps</code> (les cœurs en haut, comme dans <i>Ages</i>) ou <code>gulls_of_life_bottom_bar.bps</code> (les cœurs en bas, comme dans <i>Link's Awakening</i>). Ils contiennent le français et l'anglais ; les autres langues sont dans le zip.</li>
           <li data-en="Have your own &lt;i&gt;The Legend of Zelda: Oracle of Ages&lt;/i&gt; ROM, &lt;b&gt;USA&lt;/b&gt; version (CRC32 &lt;code&gt;3800a387&lt;/code&gt;).">Avoir sa propre ROM <i>The Legend of Zelda: Oracle of Ages</i>, version <b>USA</b> (CRC32 <code>3800a387</code>).</li>
           <li data-en="Apply the patch with a BPS patcher, for example &lt;a href=&quot;https://www.marcrobledo.com/RomPatcher.js/&quot;&gt;Rom Patcher JS&lt;/a&gt; online.">Appliquer le patch avec un outil BPS, par exemple <a href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS</a> en ligne.</li>
-          <li data-en="Play the result (CRC32 &lt;code&gt;661c49d8&lt;/code&gt;, or &lt;code&gt;d6aa9d7d&lt;/code&gt; with the bottom bar) in any Game Boy Color emulator.">Jouer le fichier obtenu (CRC32 <code>661c49d8</code>, ou <code>d6aa9d7d</code> avec la barre en bas) dans n'importe quel émulateur Game Boy Color.</li>
+          <li data-en="Play the result (CRC32 &lt;code&gt;5cf5a06d&lt;/code&gt;, or &lt;code&gt;461244ef&lt;/code&gt; with the bottom bar) in any Game Boy Color emulator.">Jouer le fichier obtenu (CRC32 <code>5cf5a06d</code>, ou <code>461244ef</code> avec la barre en bas) dans n'importe quel émulateur Game Boy Color.</li>
           <li data-en="&lt;b&gt;Coming from the demo?&lt;/b&gt; Start a new game: an old save can get stuck."><b>Vous aviez la démo ?</b> Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.</li>
         </ol>
       </details>
@@ -406,7 +407,7 @@
         <summary data-en="Play on an Android phone">Jouer sur un téléphone Android</summary>
         <img class="shot" src="docs/shots/appli_android.png" alt="L'appli Android, en portrait et en paysage : une croix en bois flotté, une fleur pour A, un coquillage pour B" data-en-alt="The Android app, in portrait and landscape: a driftwood d-pad, a flower for A, a shell for B" loading="lazy">
         <ol class="steps">
-          <li data-en="Download the &lt;a href=&quot;https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.5/GullsOfLife-v1.0.5-android.apk&quot;&gt;Android app&lt;/a&gt; on the phone and install it (Android 8 or later). Android asks you to allow the installation, as for any app outside the Play Store.">Télécharger l'<a href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.5/GullsOfLife-v1.0.5-android.apk">appli Android</a> sur le téléphone et l'installer (Android 8 ou plus récent). Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.</li>
+          <li data-en="Download the &lt;a href=&quot;https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk&quot;&gt;Android app&lt;/a&gt; on the phone and install it (Android 8 or later). Android asks you to allow the installation, as for any app outside the Play Store.">Télécharger l'<a href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.6/GullsOfLife-v1.0.6-android.apk">appli Android</a> sur le téléphone et l'installer (Android 8 ou plus récent). Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.</li>
           <li data-en="Pick your own &lt;i&gt;Oracle of Ages&lt;/i&gt; ROM, &lt;b&gt;USA&lt;/b&gt; version, as &lt;code&gt;.gbc&lt;/code&gt; or &lt;code&gt;.zip&lt;/code&gt;: the app applies the patch by itself, and remembers it.">Choisir sa propre ROM <i>Oracle of Ages</i>, version <b>USA</b>, en <code>.gbc</code> ou en <code>.zip</code> : l'appli applique le patch toute seule, et s'en souvient.</li>
           <li data-en="Play! The game picks up right where you stopped, and the seagull opens the menu: four slots to save anywhere.">Jouer ! La partie reprend là où on s'est arrêté, et la mouette ouvre le menu : quatre places pour sauver n'importe où.</li>
           <li data-en="When a new version of the game comes out, the app offers it in its menu.">Quand une nouvelle version du jeu sort, l'appli la propose dans son menu.</li>
@@ -427,6 +428,7 @@
           <li data-en="New things after the ending, and swimming without mashing the direction (new in 1.0.5)">Du nouveau après la fin, et on nage sans marteler la direction (nouveau en 1.0.5)</li>
           <li data-en="Tighter lettering in the dialogues: fewer boxes to go through">Des dialogues aux lettres resserrées : moins de boîtes à passer</li>
           <li data-en="Hearts at the top or at the bottom of the screen, as you like">Les cœurs en haut ou en bas de l'écran, au choix</li>
+          <li data-en="Spanish, German and Brazilian Portuguese, and a page that builds the game in your language (new in 1.0.6)">L'espagnol, l'allemand et le portugais du Brésil, et une page qui fabrique le jeu dans sa langue (nouveau en 1.0.6)</li>
         </ul>
       </details>
     </div>
@@ -444,8 +446,8 @@
         <li data-en="Chapter 1: Mist Island">Chapitre 1 : l'île de la Brume</li>
         <li data-en="The first dungeon: a real temple, its key item and its boss">Le premier donjon : un vrai temple, son objet et son boss</li>
         <li><span data-en="The &lt;i&gt;Gulls of Life&lt;/i&gt; title screen">L'écran titre <i>Gulls of Life</i></span></li>
-        <li data-en="English and French, menus included">Français et anglais, menus compris</li>
-        <li data-en="The full game, version 1.0.5">Le jeu complet, version 1.0.5</li>
+        <li data-en="English, French, Spanish, German and Brazilian Portuguese, menus included">Français, anglais, espagnol, allemand et portugais du Brésil, menus compris</li>
+        <li data-en="The full game, version 1.0.6">Le jeu complet, version 1.0.6</li>
         <li data-en="All eight islands of the archipelago, their dungeons and their bosses">Les huit îles de l'archipel, leurs donjons et leurs boss</li>
         <li data-en="Original music: title screen, Mist Island, the inn, the lighthouse, miniboss and boss">Des musiques originales : écran titre, île de la Brume, auberge, phare, miniboss et boss</li>
         <li data-en="A first minigame: the fairground man's Rupee Dig">Un premier mini-jeu : le Creuse-Rubis du forain</li>
@@ -469,6 +471,25 @@
 </div></footer>
 
 <dialog id="zoom"><img alt=""></dialog>
+
+<dialog id="atelier" aria-labelledby="atelierTitre">
+  <div class="dedans">
+    <h2 id="atelierTitre" data-mot="titre"></h2>
+    <button class="fermer" type="button">✕</button>
+    <figure class="image"><img class="apercu" alt=""></figure>
+    <div><h3><em>1.</em> <span data-mot="langue"></span></h3><div class="choix langues"></div></div>
+    <div><h3><em>2.</em> <span data-mot="coeurs"></span></h3>
+      <div class="choix coeurs">
+        <button type="button" data-coeurs="haut"><i class="ecran"></i><span data-mot="haut"></span></button>
+        <button type="button" data-coeurs="bas"><i class="ecran bas"></i><span data-mot="bas"></span></button>
+      </div>
+    </div>
+    <div><h3><em>3.</em> <span data-mot="rom"></span></h3>
+      <label class="donner"><b data-mot="donner"></b><small data-mot="aide"></small><input type="file" accept=".gbc,.gb,.zip"></label>
+    </div>
+    <div><button class="prendre" type="button" data-mot="prendre"></button><p class="verdict" role="status"></p></div>
+  </div>
+</dialog>
 
 <audio id="bgm" src="docs/titre.ogg" loop preload="auto"></audio>
 <button class="music" id="music" type="button" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel"></span></button>
@@ -574,5 +595,7 @@
   }));
   zoom.addEventListener('click', () => zoom.close());
 </script>
+<script src="android/jeu/rom.js"></script>
+<script src="atelier/atelier.js"></script>
 </body>
 </html>

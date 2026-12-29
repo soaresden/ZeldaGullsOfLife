@@ -1,0 +1,53 @@
+/* L'atelier (atelier.js) : une fenêtre qui tient toujours entière dans l'écran, sans défiler. Tout y est à
+   l'échelle de l'écran (--u), le plus petit des deux sens. */
+#atelier { --u: min(1vw, (97dvh - 16px) / 65, 8px); width: calc(96 * var(--u)); max-width: 96vw; max-height: 98dvh; margin: auto; padding: 0; overflow: hidden;
+  color: var(--ink); background: var(--sand); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 8px 0 var(--ink); }
+#atelier .dedans { display: grid; grid-template-columns: 1fr 1.25fr; gap: calc(1.6 * var(--u)) calc(3 * var(--u)); padding: calc(2.4 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); }
+#atelier h2 { grid-column: 1 / -1; margin: 0; padding-right: 2em; color: var(--ink); text-shadow: none; font-size: calc(4.6 * var(--u)); line-height: 1.1; }
+#atelier h3 { margin: 0 0 calc(.8 * var(--u)); font: 700 calc(2.4 * var(--u))/1.1 var(--pix); }
+#atelier h3 em { font-style: normal; color: var(--heart); }
+#atelier button, #atelier .donner { font: 600 calc(2.2 * var(--u))/1.1 var(--pix); color: var(--ink); cursor: pointer; }
+#atelier .fermer { position: absolute; top: calc(1.6 * var(--u)); right: calc(2 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); min-width: 34px; min-height: 34px;
+  padding: 0; font-size: calc(3 * var(--u)); background: none; border: 0; }
+#atelier .image { grid-row: 2 / span 4; margin: 0; align-self: center; background: #2b2b40; padding: calc(1.4 * var(--u)); border-radius: 12px 12px 34px 12px; box-shadow: 0 5px 0 var(--ink); }
+#atelier .apercu { display: block; width: 100%; aspect-ratio: 10 / 9; image-rendering: pixelated; border: 3px solid #111; border-radius: 4px; background: #000; }
+#atelier .langues { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(.9 * var(--u)); }
+#atelier .langues button { grid-column: span 2; font-size: calc(1.85 * var(--u)); }
+#atelier .langues button:nth-child(-n+2) { grid-column: span 3; }
+#atelier .choix button { display: flex; align-items: center; justify-content: center; gap: .4em; min-width: 0; min-height: calc(5.6 * var(--u)); padding: 0 .3em; white-space: nowrap;
+  background: #fff7e0; border: 3px solid rgba(29, 26, 43, .35); border-radius: 8px; }
+#atelier .choix button:hover { background: #fff; }
+#atelier .choix button[aria-pressed=true] { background: #ffe08a; border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+#atelier .coeurs { display: grid; grid-template-columns: 1fr 1fr; gap: calc(.9 * var(--u)); }
+#atelier .drapeau { flex: none; width: 1.5em; height: 1em; border: 1px solid var(--ink); border-radius: 2px; background-size: cover; }
+.drapeau.fr { background: linear-gradient(90deg, #26358f 33.4%, #fff 33.4% 66.7%, #d8303e 66.7%); }
+.drapeau.es { background: linear-gradient(#c8202f 25%, #ffc62b 25% 75%, #c8202f 75%); }
+.drapeau.de { background: linear-gradient(#1a1a1a 33.4%, #d8202a 33.4% 66.7%, #ffce2e 66.7%); }
+.drapeau.en { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath fill='%23223a7f' d='M0 0h30v20H0z'/%3E%3Cpath stroke='%23fff' stroke-width='4' d='M0 0l30 20M30 0L0 20'/%3E%3Cpath stroke='%23d0283a' stroke-width='1.6' d='M0 0l30 20M30 0L0 20'/%3E%3Cpath stroke='%23fff' stroke-width='6.6' d='M15 0v20M0 10h30'/%3E%3Cpath stroke='%23d0283a' stroke-width='4' d='M15 0v20M0 10h30'/%3E%3C/svg%3E"); }
+.drapeau.pt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath fill='%23189a48' d='M0 0h30v20H0z'/%3E%3Cpath fill='%23ffdb2e' d='M15 2l12 8-12 8L3 10z'/%3E%3Ccircle cx='15' cy='10' r='4.4' fill='%23262f7c'/%3E%3C/svg%3E"); }
+/* un petit écran, sa barre et ses cœurs */
+#atelier .ecran { flex: none; position: relative; width: 1.9em; height: 1.7em; border: 2px solid var(--ink); border-radius: 3px; background: #8fd09a; }
+#atelier .ecran::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30%; background: radial-gradient(circle, var(--heart) 32%, transparent 38%) 0 / .42em 100%, #fff; }
+#atelier .ecran.bas::before { top: auto; bottom: 0; }
+#atelier .donner { display: grid; gap: .25em; position: relative; padding: calc(1.3 * var(--u)); text-align: center; background: #fff7e0; border: 3px dashed var(--ink); border-radius: 8px; }
+#atelier .donner:hover, #atelier.survol .donner { background: #fff; }
+#atelier .donner.donnee { background: #c9f3d3; border-style: solid; }
+#atelier .donner b { font-weight: 700; }
+#atelier .donner small { font: 600 calc(1.75 * var(--u))/1.2 Nunito, system-ui, sans-serif; opacity: .8; }
+#atelier .donner input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#atelier .donner:focus-within { outline: 3px solid var(--sea1); outline-offset: 2px; }
+#atelier .prendre { width: 100%; min-height: calc(6.6 * var(--u)); font-size: calc(2.9 * var(--u)); font-weight: 700; background: #ffe08a; border: 4px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 var(--ink); }
+#atelier .prendre:disabled { opacity: .45; cursor: default; }
+#atelier .prendre:not(:disabled):hover { background: #fff3c8; }
+#atelier .verdict { min-height: 2.5em; margin: calc(1.2 * var(--u)) 0 0; font: 700 calc(1.85 * var(--u))/1.25 Nunito, system-ui, sans-serif; text-align: center; }
+#atelier .verdict.non { color: #a01024; } #atelier .verdict.oui { color: #17662f; }
+
+/* en hauteur (un téléphone) : une colonne, l'image au-dessus tant qu'il y a la place */
+@media (max-aspect-ratio: 1/1) {
+  #atelier { --u: min(1.85vw, .98dvh, 9px); width: calc(52 * var(--u)); }
+  #atelier .dedans { grid-template-columns: 1fr; padding: calc(1.6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); }
+  #atelier .image { grid-row: auto; justify-self: center; width: min(100%, calc(100dvh - 72 * var(--u))); padding: calc(1 * var(--u)); }
+  #atelier .langues button { font-size: calc(1.85 * var(--u)); }
+  #atelier h2 { font-size: calc(4 * var(--u)); }
+  #atelier .coeurs button { font-size: calc(2.1 * var(--u)); }
+}
