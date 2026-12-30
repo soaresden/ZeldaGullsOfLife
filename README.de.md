@@ -53,7 +53,7 @@ neue Musik. Und eine Möwe, die zu allem etwas zu sagen hat.
 
 ## Spielen
 
-**[▶ Spielen: Version 1.0.8, das komplette Spiel](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+**[▶ Spielen: Version 1.0.9, das komplette Spiel](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
 (acht Inseln, acht Tempel, zwei versteckte Dungeons). Du brauchst deine eigene ROM
 von *The Legend of Zelda: Oracle of Ages* (USA): Eine ROM ist nicht dabei.
 
@@ -79,7 +79,7 @@ alles hast.
 
 ![Die Android-App im Hoch- und im Querformat](docs/shots/appli_android.png)
 
-**[▶ Android-App herunterladen](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk)**
+**[▶ Android-App herunterladen](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.9/GullsOfLife-v1.0.9-android.apk)**
 (ab Android 8, ohne ROM)
 
 1. Installiere die App. Android bittet dich, die Installation zu erlauben, wie bei
@@ -101,13 +101,13 @@ Code und die [Build-Anleitung](android/README.md) (auf Englisch) liegen in
 <details>
 <summary><b>Selbst patchen</b></summary>
 
-1. Lade den Patch der [Version 1.0.8](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest)
+1. Lade den Patch der [Version 1.0.9](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest)
    herunter: `gulls_of_life.bps`. Alle fünf Sprachen sind drin.
 2. Halte deine eigene ROM von *Oracle of Ages* bereit, Version **USA** (CRC32
    `3800a387`).
 3. Wende den Patch mit einem BPS-Patcher an, zum Beispiel online mit
    [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
-4. Spiel das Ergebnis (CRC32 `1d53fe22`) in einem beliebigen Emulator für den Game
+4. Spiel das Ergebnis (CRC32 `b0da490e`) in einem beliebigen Emulator für den Game
    Boy Color.
 
 Du hattest die Demo? Fang ein neues Spiel an: Mit einem alten Spielstand kannst du
@@ -136,6 +136,8 @@ stecken bleiben.
 - 100 % sind endlich möglich, mit zwei weiteren Herzteilen (neu in 1.0.7)
 - Alle fünf Sprachen in einem Spiel, eine Seite „Optionen“, ein neuer Eispalast und
   zwei neue Minispiele (neu in 1.0.8)
+- Nach dem Ende kann man Dungeons fortsetzen oder von vorn beginnen; Marin springt und
+  schwimmt mit Link; Glatteis im Palast (neu in 1.0.9)
 
 </details>
 
@@ -149,7 +151,7 @@ Das komplette Spiel ist da. Ein Bug, eine Idee? Schreib uns in den
 - ✅ Der erste Dungeon: ein richtiger Tempel mit Gegenstand und Boss
 - ✅ Das Titelbild von *Gulls of Life*
 - ✅ Englisch, Französisch, brasilianisches Portugiesisch, Deutsch und Spanisch, samt Menüs
-- ✅ Das komplette Spiel, Version 1.0.8
+- ✅ Das komplette Spiel, Version 1.0.9
 - ✅ Alle acht Inseln des Archipels, ihre Dungeons und ihre Bosse
 - ✅ Eigene Musik: das Titelbild, die Nebelinsel, das Gasthaus, der Dunkle Leuchtturm,
   der Zwischenboss und der Boss

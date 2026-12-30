@@ -50,7 +50,7 @@ música nueva. Y una gaviota que siempre tiene algo que decir.
 
 ## Jugar
 
-**[▶ Jugar: versión 1.0.8, el juego completo](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+**[▶ Jugar: versión 1.0.9, el juego completo](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
 (ocho islas, ocho templos, dos mazmorras ocultas). Necesitas tu propia ROM de *The
 Legend of Zelda: Oracle of Ages* (USA): no se incluye ninguna ROM.
 
@@ -74,7 +74,7 @@ que se abren una a una, y casillas que marcar para completarlo todo.
 
 ![La app de Android, en vertical y en horizontal](docs/shots/appli_android.png)
 
-**[▶ Descargar la app de Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk)**
+**[▶ Descargar la app de Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.9/GullsOfLife-v1.0.9-android.apk)**
 (Android 8 o posterior, sin la ROM)
 
 1. Instala la app. Android te pide permiso para instalarla, como con cualquier app
@@ -96,12 +96,12 @@ su menú y la descarga si quieres. El emulador es
 <summary><b>Aplicar el parche por tu cuenta</b></summary>
 
 1. Descarga el parche de la
-   [versión 1.0.8](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
+   [versión 1.0.9](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
    `gulls_of_life.bps`. Incluye los cinco idiomas.
 2. Ten a mano tu propia ROM de *Oracle of Ages*, versión **USA** (CRC32 `3800a387`).
 3. Aplica el parche con una herramienta BPS, por ejemplo
    [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), en línea.
-4. Abre el archivo resultante (CRC32 `1d53fe22`) en cualquier emulador de Game Boy Color.
+4. Abre el archivo resultante (CRC32 `b0da490e`) en cualquier emulador de Game Boy Color.
 
 ¿Vienes de la demo? Empieza una partida nueva: una partida antigua puede quedarse
 bloqueada.
@@ -130,6 +130,8 @@ bloqueada.
   la 1.0.7)
 - Los cinco idiomas en un solo juego, una página de Opciones, un palacio de hielo nuevo y
   dos minijuegos más (nuevo en la 1.0.8)
+- Después del final, se puede seguir una mazmorra o empezarla de cero; Marin salta y nada
+  con Link; suelos helados en el palacio (nuevo en la 1.0.9)
 
 </details>
 
@@ -143,7 +145,7 @@ El juego completo ya está disponible. ¿Un bug, una idea? Cuéntanoslo en las
 - ✅ La primera mazmorra: un templo de verdad, su objeto clave y su jefe
 - ✅ La pantalla de título de *Gulls of Life*
 - ✅ Inglés, francés, portugués de Brasil, alemán y español, menús incluidos
-- ✅ El juego completo, versión 1.0.8
+- ✅ El juego completo, versión 1.0.9
 - ✅ Las ocho islas del archipiélago, sus mazmorras y sus jefes
 - ✅ Música original: la pantalla de título, la Isla de la Bruma, la posada, el Faro
   Apagado, el minijefe y el jefe

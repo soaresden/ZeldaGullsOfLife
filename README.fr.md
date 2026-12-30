@@ -51,7 +51,7 @@ donjons, de nouvelles musiques. Et une mouette qui a son mot à dire.
 
 ## Jouer
 
-**[▶ Jouer : version 1.0.8, le jeu complet](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+**[▶ Jouer : version 1.0.9, le jeu complet](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
 (huit îles, huit temples, deux donjons cachés). Il faut sa propre ROM *The Legend of
 Zelda: Oracle of Ages* (USA) : aucune ROM n'est fournie.
 
@@ -74,7 +74,7 @@ qui s'ouvrent un par un, et des cases à cocher pour tout compléter.
 
 ![L'appli Android, en portrait et en paysage](docs/shots/appli_android.png)
 
-**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk)** (Android 8 ou plus récent, sans la ROM)
+**[▶ Télécharger l'appli Android](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.9/GullsOfLife-v1.0.9-android.apk)** (Android 8 ou plus récent, sans la ROM)
 
 1. Installer l'appli. Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.
 2. Choisir sa propre ROM *Oracle of Ages* version **USA**, en `.gbc` ou en `.zip` : l'appli applique le patch toute seule, et s'en souvient.
@@ -89,11 +89,11 @@ jeu ; elle la propose alors dans son menu, et la télécharge si vous le voulez.
 <details>
 <summary><b>Appliquer le patch soi-même</b></summary>
 
-1. Télécharger le patch de la [version 1.0.8](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
+1. Télécharger le patch de la [version 1.0.9](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest) :
    `gulls_of_life.bps`. Il contient les cinq langues.
 2. Avoir sa propre ROM *Oracle of Ages* version **USA** (CRC32 `3800a387`).
 3. Appliquer le patch avec un outil BPS, par exemple [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) en ligne.
-4. Jouer le fichier obtenu (CRC32 `1d53fe22`) dans n'importe quel émulateur Game Boy Color.
+4. Jouer le fichier obtenu (CRC32 `b0da490e`) dans n'importe quel émulateur Game Boy Color.
 
 Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.
 
@@ -116,6 +116,7 @@ Vous aviez la démo ? Commencez une nouvelle partie : une ancienne sauvegarde pe
 - Le portugais du Brésil, l'allemand et l'espagnol, et une page qui fabrique le jeu dans sa langue (nouveau en 1.0.6)
 - Le 100 % est enfin possible, avec deux quarts de cœur de plus à trouver (nouveau en 1.0.7)
 - Les cinq langues dans un seul jeu, une page Options, un nouveau palais de glace et deux mini-jeux de plus (nouveau en 1.0.8)
+- Après la fin, on continue un donjon ou on le refait de zéro ; Marine saute et nage avec Link ; du verglas au palais (nouveau en 1.0.9)
 
 </details>
 
@@ -129,7 +130,7 @@ Le jeu complet est sorti. Un bug, une idée ? Dites-le dans les
 - ✅ Le premier donjon : un vrai temple, son objet et son boss
 - ✅ L'écran titre *Gulls of Life*
 - ✅ Anglais, français, portugais du Brésil, allemand et espagnol, menus compris
-- ✅ Le jeu complet, version 1.0.8
+- ✅ Le jeu complet, version 1.0.9
 - ✅ Les huit îles de l'archipel, leurs donjons et leurs boss
 - ✅ Des musiques originales : l'écran titre, l'île de la Brume, l'auberge, le Phare Éteint, le miniboss et le boss
 - ✅ Un premier mini-jeu : le Creuse-Rubis du forain

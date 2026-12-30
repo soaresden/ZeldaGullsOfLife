@@ -49,7 +49,7 @@ music. And a seagull who has plenty to say.
 
 ## Play
 
-**[▶ Play: version 1.0.8, the full game](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
+**[▶ Play: version 1.0.9, the full game](https://soaresden.github.io/ZeldaGullsOfLife/#atelier)**
 (eight islands, eight temples, two hidden dungeons). You need your own *The Legend of
 Zelda: Oracle of Ages* (USA) ROM: no ROM is provided.
 
@@ -72,7 +72,7 @@ that open one at a time, and boxes to tick to complete everything.
 
 ![The Android app, in portrait and landscape](docs/shots/appli_android.png)
 
-**[▶ Download the Android app](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk)** (Android 8 or later, no ROM included)
+**[▶ Download the Android app](https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.9/GullsOfLife-v1.0.9-android.apk)** (Android 8 or later, no ROM included)
 
 1. Install the app. Android asks you to allow the installation, as for any app outside the Play Store.
 2. Pick your own *Oracle of Ages* ROM, **USA** version, as `.gbc` or `.zip`: the app applies the patch by itself, and remembers it.
@@ -87,11 +87,11 @@ offers it in its menu, and downloads it if you want. The emulator is
 <details>
 <summary><b>Patch it yourself</b></summary>
 
-1. Download the patch of [version 1.0.8](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
+1. Download the patch of [version 1.0.9](https://github.com/soaresden/ZeldaGullsOfLife/releases/latest):
    `gulls_of_life.bps`. It holds the five languages.
 2. Have your own *Oracle of Ages* ROM, **USA** version (CRC32 `3800a387`).
 3. Apply the patch with a BPS patcher, for example [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) online.
-4. Play the result (CRC32 `1d53fe22`) in any Game Boy Color emulator.
+4. Play the result (CRC32 `b0da490e`) in any Game Boy Color emulator.
 
 Coming from the demo? Start a new game: an old save can get stuck.
 
@@ -114,6 +114,7 @@ Coming from the demo? Start a new game: an old save can get stuck.
 - Brazilian Portuguese, German and Spanish, and a page that builds the game in your language (new in 1.0.6)
 - 100% can now be reached, with two more heart pieces to find (new in 1.0.7)
 - The five languages in one game, an Options page, a new ice palace and two new minigames (new in 1.0.8)
+- After the ending, dungeons can be continued or started over; Marin jumps and swims with Link; black ice in the palace (new in 1.0.9)
 
 </details>
 
@@ -127,7 +128,7 @@ The full game is out. A bug, an idea? Tell us in the
 - ✅ The first dungeon: a real temple, its key item and its boss
 - ✅ The *Gulls of Life* title screen
 - ✅ English, French, Brazilian Portuguese, German and Spanish, menus included
-- ✅ The full game, version 1.0.8
+- ✅ The full game, version 1.0.9
 - ✅ All eight islands of the archipelago, their dungeons and their bosses
 - ✅ Original music: the title screen, Mist Island, the inn, the Dark Lighthouse, the miniboss and the boss
 - ✅ A first minigame: the fairground man's Rupee Dig
