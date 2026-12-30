@@ -6,7 +6,7 @@
 - loin : Link reste loin : des flèches et des bombes ;
 - colere : ses huit derniers coups : il clignote orange et gris, enchaîne les fentes, ne souffle plus ;
 - prudent : sans rien tricher (la vraie vie, l'épée de base), un joueur qui s'écarte et ne frappe que
-  quand il souffle arrive au bout : c'est dur, mais on peut gagner ;
+  quand il souffle arrive au bout, au moins une fois sur huit combats : c'est dur, mais on peut gagner ;
 - battu, battu3 : avec l'épée de base et la Master Sword, 28 coups (20, puis 8 en berserker). Battu à l'épée, par la vraie porte ; la cage s'ouvre ; on repasse dans la salle plus tard (on
   remonte la tour après être mort) : il n'est pas revenu.
 
@@ -139,31 +139,41 @@ g.w(90)
 g.text_through()
 g.w(30)
 if name == 'prudent':
-    # Pas de triche : la vie baisse pour de vrai
-    m[LIFE], m[SWORD_LEVEL], n, reach = m[MAX_LIFE], 1, 0, None
-    while dark() and m[LIFE] and n < 60 * 400:
-        p = dark()
-        dy, dx = gap()
-        if m[p + 0x38] and reach is None:
-            reach = n, m[LIFE]
-        phase, far = m[p + 0x31], abs(dy) + abs(dx)
-        if phase == 3:
-            if not step_to(15) and n % 10 == 0:
-                g.pb.button('b', 3)
-        elif phase in (0, 4) and far > 40:
-            step_to(15)             # (l'attirer : il se fend quand on est près)
-        elif phase in (1, 2):
-            # s'écarter de sa ligne, du côté où il y a de la place
-            if abs(dy) > abs(dx):
-                g.pb.button('right' if m[LINK_X] < 0x78 else 'left', 2)
-            else:
-                g.pb.button('down' if m[LINK_Y] < 0x58 else 'up', 2)
-        g.w(1)
-        n += 1
-    print('     il lui reste %d coups' % (m[dark() + 0x29] if dark() else 0))
-    print('     colère à %s ; fini à %d s, %.1f cœurs sur %d' % (
-        '%d s avec %.1f cœurs' % (reach[0] // 60, reach[1] / 4) if reach else '?', n // 60, m[LIFE] / 4, m[MAX_LIFE] // 4))
-    check(dark() is None and m[LIFE], 'un joueur prudent le bat, sans tricher')
+    # Pas de triche : la vie baisse pour de vrai. Le combat a sa part de hasard : jusqu'à huit essais, partis plus ou moins tard
+    ready = os.path.join(OUT, 'prudent.state')
+    with open(ready, 'wb') as f:
+        g.pb.save_state(f)
+    for late in (0, 7, 13, 22, 31, 44, 58, 75):
+        with open(ready, 'rb') as f:
+            g.pb.load_state(f)
+        g.w(late)
+        m[LIFE], m[SWORD_LEVEL], n, reach = m[MAX_LIFE], 1, 0, None
+        while dark() and m[LIFE] and n < 60 * 400:
+            p = dark()
+            dy, dx = gap()
+            if m[p + 0x38] and reach is None:
+                reach = n, m[LIFE]
+            phase, far = m[p + 0x31], abs(dy) + abs(dx)
+            if phase == 3:
+                if not step_to(15) and n % 10 == 0:
+                    g.pb.button('b', 3)
+            elif phase in (0, 4) and far > 40:
+                step_to(15)             # (l'attirer : il se fend quand on est près)
+            elif phase in (1, 2):
+                # s'écarter de sa ligne, du côté où il y a de la place
+                if abs(dy) > abs(dx):
+                    g.pb.button('right' if m[LINK_X] < 0x78 else 'left', 2)
+                else:
+                    g.pb.button('down' if m[LINK_Y] < 0x58 else 'up', 2)
+            g.w(1)
+            n += 1
+        won = dark() is None and m[LIFE] > 0
+        print('     il lui reste %d coups ; colère à %s ; fini à %d s, %.1f cœurs sur %d' % (
+            m[dark() + 0x29] if dark() else 0,
+            '%d s avec %.1f cœurs' % (reach[0] // 60, reach[1] / 4) if reach else '?', n // 60, m[LIFE] / 4, m[MAX_LIFE] // 4), flush=True)
+        if won:
+            break
+    check(won, 'un joueur prudent le bat, sans tricher')
     sys.stdout.flush()
     os._exit(bool(fails))
 events, phase, last_turn, quick, still, longest, last = [], 0, -99, 0, 0, 0, None

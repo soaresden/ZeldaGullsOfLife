@@ -32,14 +32,14 @@ salle 9c
 	obj_Interaction INTERAC_BALLADE_NPC $03 $48 $68
 	obj_Interaction INTERAC_MARINE $05 $08 $08 ; la fin du chapitre 1 : le tour du village
 
-# La plage du forain : le forain (ses jeux se jouent dans l'arène, 5:ea et 5:e9) ; ses trois coffres,
+# La plage du forain : le forain (ses démineurs se jouent dans l'arène, 5:ea ; son grand huit, en plein écran) ; ses trois coffres,
 # chacun avec son icône (balladeObjects.forainChest : ouverts quand le jeu est gagné en Dur)
 salle ac
 	obj_Interaction INTERAC_BALLADE_NPC $08 $38 $78
 	obj_Interaction INTERAC_BALLADE_CREUSE $00 $08 $08
 	obj_Interaction INTERAC_BALLADE_OBJECT $5f $48 $28 ; la bombe : le démineur
 	obj_Interaction INTERAC_BALLADE_OBJECT $60 $48 $48 ; le monstre : le Mamono
-	obj_Interaction INTERAC_BALLADE_OBJECT $61 $48 $68 ; le Lynel : le Labyrinthe
+	obj_Interaction INTERAC_BALLADE_OBJECT $61 $48 $68 ; le Lynel : le grand huit
 
 # Le port de pêche : le vieux pêcheur, au début du ponton
 salle ab
@@ -286,7 +286,7 @@ salle 4:2c
 salle 4:2e
 	obj_Interaction INTERAC_BALLADE_OBJECT $08 $58 $78
 # Pantin-Sans-Fil : la Head Thwomp d'Ages et ses plateformes (les objets de la salle d'Ages),
-# le script de sa mort (INTERAC_DUNGEON_SCRIPT $03 : cœur, échelles) ; il menace, Marine répond
+# le script de sa mort (INTERAC_DUNGEON_SCRIPT $03 : cœur, échelle) ; il menace, Marine répond
 salle 4:2b
 	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
 	obj_Interaction $20 $03 $58 $78
@@ -323,6 +323,11 @@ salle 3:23
 salle 3:24
 	obj_Interaction INTERAC_BALLADE_OBJECT $0f $48 $38
 	obj_Interaction INTERAC_BALLADE_OBJECT $56 $08 $08 ; le bassin : Link y saute, la plongée
+	obj_Interaction INTERAC_MARINE $0c $08 $08 ; Marine : Ganon, la Master Sword (code/ages/balladeBubulle.s)
+# Sa salle d'entraînement : le tuto du contre parfait
+salle 3:2e
+	obj_Interaction INTERAC_BALLADE_CREUSE $3a $08 $08 ; la salle, le Lynel (code/ages/balladeLecon.s)
+	obj_Interaction INTERAC_BALLADE_OBJECT $0f $18 $50 ; Bulle regarde
 # La grotte des amoureux : Marine lit les cœurs gravés
 salle 5:b1
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
@@ -447,10 +452,10 @@ salle 4:b1
 	obj_Interaction $20 $00 $58 $78
 	obj_Interaction $12 $02 $58 $78
 	obj_BeforeEvent group4Map4aBeforeEventObjectData
-# L'est de la Suie (la carte) : les dalles glacées à chauffer d'un seul trait (INTERAC_TILE_FILLER $25, là
-# où l'on part ; $21 $11 : le coffre quand il n'y a plus de bleu)
+# L'est de la Suie (la carte) : le cœur gelé, à réchauffer d'un seul trait (INTERAC_TILE_FILLER $25, là
+# où l'on part : la pointe ; $21 $11 : le coffre quand il n'y a plus de bleu)
 salle 4:b2
-	obj_Interaction $25 $00 $58 $48
+	obj_Interaction $25 $00 $78 $68
 	obj_Interaction $21 $11 $58 $b8
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
 # Le bouton (ligne 8, colonne 3 : PART_BUTTON bit 0 ; $80 : il ne reste pressé que sous un poids,
@@ -548,7 +553,6 @@ salle 0:67
 # Le pont de nuages : Marine (dans le Songe, rien ne tombe)
 salle 57
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
-	obj_Interaction $dc $07 $48 $18 ; un quart de cœur sur l'îlot (drapeau $20 de la salle)
 # Le Nid : Mère Plume (la Plume de Roc)
 salle 48
 	obj_Interaction INTERAC_BALLADE_OBJECT $25 $48 $68
@@ -575,9 +579,8 @@ salle b2
 # et ce qui dégèle la porte du Réel quand il est frappé
 salle 0:b2
 	obj_Part $05 $40 $54
-	obj_Interaction INTERAC_BALLADE_OBJECT $2e $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $08 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $18 ; un buisson : toujours des graines de feu
-	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $88 ; un buisson : toujours des graines de feu
 # La maison du veilleur : le Lance-Graines
 salle 3:27
 	obj_Interaction INTERAC_BALLADE_OBJECT $27 $48 $38
@@ -786,6 +789,7 @@ salle 5:cc
 	obj_Interaction INTERAC_BALLADE_OBJECT $65 $08 $08
 	obj_Interaction INTERAC_BALLADE_RHYTHM $00 $58 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $57 $70 $78 ; l'Insomnis à terre (Marine le frappe : INTERAC_MARINE $09)
+	obj_Interaction INTERAC_MARINE $0e $08 $08 ; de retour avec la Master Sword : Marine se demande ce que fait Ganon
 # 6F, Ganon (ENEMY_GANON d'Ages, sans sa résurrection), le boss final : il ne craint que l'Épée de
 # Légende ($36 : sinon sa vie revient, Marine casse le 4e mur : Sauvegarder et Quitter) ; battu
 # (drapeau $80 de 5:c7, $32), la fin : Zelda, en rêve (CREUSE $10, code/ages/balladeFin.s)
@@ -909,6 +913,13 @@ salle 4:54
 	obj_Interaction INTERAC_BALLADE_OBJECT $08 $38 $78
 	obj_BeforeEvent group4Map34BeforeEventObjectData
 
+# --- Mont-Braise (île 4) : la mine, Roulo et le casse-pierres des Gorons (code/ages/balladeBriques.s) ---
+salle 5:b2
+	obj_Interaction INTERAC_BALLADE_CREUSE $34 $58 $78
+# La partie (elle crée la poutre et la balle)
+salle 3:2d
+	obj_Interaction INTERAC_BALLADE_CREUSE $35 $08 $08
+
 # --- La Cathédrale des Échos (donjon 5, groupe 5 ; story/salles/cathedrale.txt). Les Veilleurs de
 # l'Insomnis = ENEMY_AMBI_GUARD, sous-types $0d-$14 (leurs rondes : ambiGuard.s) ; s'ils voient
 # Link, il se réveille à l'entrée de la salle. ---
@@ -991,36 +1002,22 @@ salle 5:d0
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
 salle 5:d1
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $68 $d8
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $68
 salle 5:d2
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $58 $28
 salle 5:d3
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $55 $48 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $68
 salle 5:d4
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
 salle 5:d5
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
 salle 5:d6
 	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
-	obj_Interaction INTERAC_BALLADE_OBJECT $35 $98 $88
-
-# Le Labyrinthe des Lynels (le 3e jeu du forain, code/ages/balladePac.s) : le contrôleur, et les
-# quatre Lynels (rouge au-dessus de la porte de l'enclos ; rose, bleu, orange dedans)
-salle 5:e9
-	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
-	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
-	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
-# Le 2e labyrinthe (plus dur, après le 1er) : les mêmes
-salle 5:ee
-	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
-	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
-	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
-	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
+salle 5:d7
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $35 $98 $c8
 
 # L'arène du Mamono (le 2e jeu du forain, code/ages/balladeMamono.s) : le contrôleur, et un ennemi
 # modèle de chaque niveau (Keese, Octorok, Moblin, Darknut, Lynel), caché et figé dès l'arrivée
@@ -1041,6 +1038,8 @@ salle 4:d0
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $48
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $a8
 salle 4:d1
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $0d $58 $78 ; le Gantelet des âmes, sur son socle
@@ -1049,11 +1048,20 @@ salle 4:d2
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $58
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $98
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $28
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $28
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $48
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $58
 # La statue sur le bouton (3,10) : le coffre de la petite clé (2,12)
 salle 4:d3
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $78 $38
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $48 $88
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $88 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $c8
 	obj_Part $09 $00 $3a
 	obj_Interaction $20 $00 $28 $c8
 salle 4:d4
@@ -1075,6 +1083,12 @@ salle 4:d7
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $48
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $a8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $78
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $c8
 
 # Le Nid de la Mouette, l'île de Marine (après la fin ; story/salles/ile_marine.txt, code/ages/balladeFin.s)
 salle 5b
@@ -1122,11 +1136,10 @@ salle 5:ed
 # DX) ; derrière, la salle secrète
 salle 3:2a
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $08 $68 ; au mur
-# Les clins d'œil (A devant le meuble) : la commode, la jarre, la caisse, la table
+# Les clins d'œil (A devant le meuble) : la commode, la caisse, la table
 	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
-	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18
-	obj_Interaction INTERAC_BALLADE_OBJECT $5b $28 $88
-	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $5b $18 $88
+	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $28
 # L'écran du volley (code/ages/balladeFin.s ; Marine, Zelda et le ballon y viennent tout seuls)
 salle 3:2c
 	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
@@ -1134,7 +1147,9 @@ salle 3:2c
 	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $94 ; le score de Marine
 # La maison de Tarkin, à côté : Tarkin, le voisin (après la fin)
 salle 3:2b
-	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $28
+	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18 ; le clin d'œil de la jarre
+	obj_Interaction INTERAC_BALLADE_CREUSE $01 $18 $68 ; sa borne d'arcade : PAC-LINK (code/ages/balladePac.s)
 salle 5:ef
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite
 	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; la foule, l'histoire, la question (code/ages/balladeFoule.s)

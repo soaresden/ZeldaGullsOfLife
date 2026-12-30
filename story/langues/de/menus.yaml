@@ -34,11 +34,19 @@ donjons:
   terrier: ['Schlangen-', 'bau']
   fosse: ['Blubbs', 'Grube']
 # Der Fortschritt nach dem Abspann (höchstens 10 Buchstaben)
-progression: ['FORTSCHRITT', ['Strophen', 'Herzen', 'Teile', 'Objekte', 'Ringe', 'Truhen'], 'Gesamt']
+progression: ['FORTSCHRITT', ['Strophen', 'Herzen', 'Teile', 'Objekte', 'Ringe', 'Truhen', 'Lied'], 'Gesamt']
 # Unter der Picross-Lektion: die Taste, was sie tut, die Taste, was sie tut
 lecon:
 - ['A', ': ausmalen   ', 'B', ': ein Kreuz']
 - ['Start', ': Ende   ', 'Select', ': Musik']
+# Zeldas Picross-Heft: unter dem nächsten Rätsel, unter einem gesperrten, der Titel, die Tasten
+carnet: ['Noch zu lösen', 'Noch gesperrt', 'Zeldas Heft', ['A', ': spielen     ', 'B', ': zurück']]
+# Unter dem Tuto des Jahrmarkts
+tuto:
+- ['A', ': graben   ', 'B', ': markieren']
+- ['Start', ': Ende']
+# Der Titel der Seite mit den Optionen
+options: 'OPTIONEN'
 # Die Wörter der letzten Bilder und Marins Unterschrift
 fin: ['ENDE?', 'ENDE!', '(Ehrlich!)', 'Danke!']
 signature: 'Marin'

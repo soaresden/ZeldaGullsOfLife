@@ -8,8 +8,8 @@ style ; le L, le E, le P (celui de « Path » est coupé en haut dans l'image d'
 le f, le d, le y, le R, le F, le c, le m et les accents de É, à et é sont dessinés ici, à leur image, et le h est fait d'un n et de
 la hampe du l.
 
-Écrit gfx_blurb_dN.png (anglais) et gfx_blurb_dN_fr.png (français : « N-1 », choisi au chargement
-selon la langue, voir balladeLangGfxHeaders dans data/ages/gfxHeaders.s). Les images d'origine sont
+Écrit gfx_blurb_dN.png (anglais) et gfx_blurb_dN_fr.png, _pt, _de, _es (français : « N-1 »), choisis au chargement
+selon la langue (tools/make_entetes.py). Les images d'origine sont
 relues dans git (upstream/hack-base) : on peut relancer le script.
 
 Usage : python tools/make_blurbs.py
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 GFX = os.path.join(DISASM, 'gfx_compressible', 'ages')
 
-# Le nom de chaque donjon : (1re ligne, 2e ligne) en anglais et en français
+# Le nom de chaque donjon : (1re ligne, 2e ligne) en anglais et en français (les autres : story/langues)
 NAMES = {
     1: {'en': ('Dark', 'Lighthouse'), 'fr': ('Phare', 'Éteint')},
     2: {'en': ('Toy', 'Chest'), 'fr': ('Coffre à', 'Jouets')},
@@ -77,12 +77,10 @@ DRAWN = {
 TERRIER = {'en': ('Snakes', 'Burrow'), 'fr': ('Terrier des', 'Serpents')}
 # La Fosse de Bulle (donjon $09) : « Black Tower Turret » d'Ages
 FOSSE = {'en': ('Diving', 'Pit'), 'fr': ('Fosse de', 'Bulle')}
-LEVEL = 'N'                  # « N-1 » (niveau) au lieu de « L-1 »
-if langue.L2 != 'fr':
-    WORDS = langue.words()
-    LEVEL = WORDS['niveau']
-    for key, pair in WORDS['donjons'].items():
-        {'terrier': TERRIER, 'fosse': FOSSE}.get(key, NAMES.get(key))['fr'] = pair
+LEVEL = langue.each('niveau', 'L', 'N')         # « N-1 » (niveau) au lieu de « L-1 »
+for code in langue.OTHERS:
+    for key, pair in langue.words(code)['donjons'].items():
+        {'terrier': TERRIER, 'fosse': FOSSE}.get(key, NAMES.get(key))[code] = pair
 GRAVE = ['.#o..', '..:#.']        # l'accent grave, au-dessus d'une minuscule (à)
 ACUTE = ['..:#.', '.#o..']        # l'accent aigu, au-dessus d'une minuscule (é)
 ACCENT = ['...:#', '..#o.']        # l'accent aigu, au-dessus d'une majuscule
@@ -201,7 +199,7 @@ def make(n, lang, glyphs):
     line1, line2 = NAMES[n][lang]
     write_line(px, glyphs, line1, 3, 61, 21)
     write_line(px, glyphs, line2, 67, 125, 8)
-    if lang == 'fr' and LEVEL == 'N':
+    if LEVEL[lang] == 'N':
         # « L-1 » -> « N-1 » (le L de la petite police est en x 21-26, lignes 2-7)
         for y in range(2, 8):
             for x in range(20, 28):
@@ -210,7 +208,7 @@ def make(n, lang, glyphs):
         for dy, row in enumerate(SMALL_N):
             for dx, c in enumerate(row):
                 px[20 + dx, 3 + dy] = code[c]
-    suffix = '_fr' if lang == 'fr' else ''
+    suffix = '' if lang == 'en' else '_' + lang
     dst = os.path.join(GFX, 'gfx_blurb_d%d%s.png' % (n, suffix))
     im.save(dst)
     shutil.copyfile(os.path.join(GFX, 'gfx_blurb_d%d.properties' % n),
@@ -234,7 +232,7 @@ def make_unnumbered(name, names, lang, glyphs):
     line1, line2 = names[lang]
     write_line(px, glyphs, line1, 3, 61, 21)
     write_line(px, glyphs, line2, 67, 125, 8)
-    suffix = '_fr' if lang == 'fr' else ''
+    suffix = '' if lang == 'en' else '_' + lang
     dst = os.path.join(GFX, 'gfx_blurb_%s%s.png' % (name, suffix))
     im.save(dst)
     shutil.copyfile(os.path.join(GFX, 'gfx_blurb_heroscave.properties'),
@@ -245,9 +243,9 @@ def make_unnumbered(name, names, lang, glyphs):
 def main():
     glyphs = font()
     for n in NAMES:
-        for lang in ('en', 'fr'):
+        for lang in langue.CODES:
             make(n, lang, glyphs)
-    for lang in ('en', 'fr'):
+    for lang in langue.CODES:
         make_unnumbered('terrier', TERRIER, lang, glyphs)
         make_unnumbered('fosse', FOSSE, lang, glyphs)
 

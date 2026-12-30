@@ -18,6 +18,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 ENEMY_HEAD_THWOMP = 0x79
 INTERAC_ESSENCE = 0x7f
+INTERAC_MINIBOSS_PORTAL = 0x7e
 errors, shots = [], []
 g = Game()
 
@@ -28,6 +29,11 @@ def check(ok, what):
         errors.append(what)
         print('     ', g.describe(), 'clés', g.small_keys(2))
         g.shot(os.path.join(OUT, 'rate_%02d.png' % len(errors)))
+
+
+def here(ident):
+    """Un objet (INTERAC_...) est-il dans la salle ?"""
+    return any(g.m[h * 256 + 0x40] and g.m[h * 256 + 0x41] == ident for h in range(0xd0, 0xe0))
 
 
 def shoot(name, label):
@@ -162,6 +168,18 @@ check(g.tile(0x5e) == 0x79, 'le volet se ferme derrière Link (%02x)' % g.tile(0
 g.clear_enemies()
 g.w(240)
 check(g.tile(0x57) == 0xf1, 'le coffre apparaît')
+check(not here(INTERAC_MINIBOSS_PORTAL), 'pas de téléporteur sur le coffre')
+# Frôler le coffre par la droite puis par le haut, comme un joueur : on reste dans la salle
+g.stand(5, 9)
+g.hold('left', 40)
+g.stand(3, 9)
+g.stand(3, 7)
+g.hold('down', 40)
+g.w(90)
+check(g.where() == (4, 0x2c) and g.m[0xd004] == 1, 'on touche le coffre de tous les côtés sans partir')
+shoot('c10b_coffre', 'Le coffre du Soldat de Plomb')
+g.stand(3, 9)
+g.stand(7, 9)
 check(g.open_chest(5, 7), 'coffre ouvert : la clé du boss')
 check(g.m[BOSS_KEYS] & 0x04, 'la clé du boss')
 check(g.tile(0x5e) != 0x79, 'le volet se rouvre')
@@ -238,8 +256,11 @@ won = won or not g.enemies(ENEMY_HEAD_THWOMP)
 print('      essais :', attempt + 1)
 check(won, 'Pantin-Sans-Fil est vaincu (des bombes avalées, portées par Marine)')
 g.w(240)
-shoot('c14_victoire', 'Vaincu : le cœur, les échelles')
+shoot('c14_victoire', "Vaincu : le cœur, l'échelle")
 check(g.room_flags(4, 0x2b) & 0x80, 'le drapeau de la salle du boss')
+
+check(g.tile(0xa4) == 0x19 and g.tile(0xaa) == 0x3d,
+      "seule l'échelle de gauche s'ouvre (%02x, %02x)" % (g.tile(0xa4), g.tile(0xaa)))
 
 # Le cœur, puis l'échelle de gauche : l'antichambre, l'essence
 g.goto(None, 0x78)
@@ -248,6 +269,16 @@ g.text_through()
 check(g.m[MAX_HEALTH] >= 20, 'le réceptacle de cœur (%d quarts)' % g.m[MAX_HEALTH])
 g.goto(None, 0x48)
 check(g.go('down', (4, 0x2e)), "l'échelle redescend à l'antichambre")
+g.w(60)
+check(g.tile(0x0a) == 0xb0, "un mur à la place de l'ancienne porte de droite")
+# Remonter puis redescendre : Link n'est pas dans le mur
+g.stand(1, 4)
+check(g.go('up', (4, 0x2b)), 'on peut remonter chez Pantin-Sans-Fil')
+g.hold('up', 30)
+g.hold('right', 60)
+check(g.link()[1] > 0x60 and g.tile(0xaa) == 0x3d, 'Link marche dans la salle (x %02x)' % g.link()[1])
+g.goto(None, 0x48)
+check(g.go('down', (4, 0x2e)), 'et redescendre')
 g.w(60)
 check(any(g.m[h * 256 + 0x40] and g.m[h * 256 + 0x41] == INTERAC_ESSENCE
           for h in range(0xd2, 0xe0)), "l'essence est apparue dans l'antichambre")

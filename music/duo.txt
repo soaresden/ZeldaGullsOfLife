@@ -10,7 +10,8 @@
 # - HUMAINE : Marine redevient humaine : même chose, avec sa vraie voix.
 # - ENSEMBLE : le pont de la berceuse et la fin, les deux voix à l'unisson (un peu désaccordées :
 #   elles n'en font plus qu'une).
-# - FIN : la harpe, tout doucement (en boucle).
+# - FIN : la harpe, tout doucement, puis tout reprend du début (dans la liste des musiques, à l'ocarina). En haut de la
+#   tour, la scène passe à cet endroit à music/harpe.txt : la harpe seule, tant qu'on lit.
 # Même notation que music/phare.txt (l'unité est la croche).
 
 tempo 20         # images par croche (noire = 40 images, 90 à la minute)
@@ -82,4 +83,4 @@ accordeon: -:6 | -:6 |
 basse:     [gate .9] g2:1 d3:1 b3:4 | g2:1 d3:1 b3:4 |
 batterie:  -:6 | -:6 |
 
-ordre: MARINE PONT ZELDA HUMAINE ENSEMBLE | FIN
+ordre: | MARINE PONT ZELDA HUMAINE ENSEMBLE FIN

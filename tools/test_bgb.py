@@ -2,7 +2,8 @@
 des copies trop tardives vers l'écran brouilleraient l'inventaire avec la barre d'état en bas.
 
 La même partie, les mêmes touches, avec la barre en haut puis en bas : l'inventaire (équiper trois
-objets), la carte et le nom d'un lieu, le menu de voyage, la liste des musiques, la leçon de picross. Les
+objets), la carte et le nom d'un lieu, le menu de voyage, la liste des musiques, la leçon de picross. Et le
+réglage de la tunique (l'Anneau Caméléon) : ensuite, la page retrouve toutes ses couleurs. Les
 deux doivent donner la même image, au décalage de 16 lignes près quand la barre est là. Les deux écrans de
 Zelda doivent vraiment s'ouvrir (le nombre de touches dépend de la longueur de ses phrases : TALK).
 
@@ -40,6 +41,9 @@ def save(out, name='partie', room=0xd9, pos=0x32, link=None):
     g.text_through()
     m[0xc6af], m[0xc68a] = 2, 1             # le bouclier de fer, dans le sac
     m[0xc69a] |= 2
+    m[0xc69a + 0x4a // 8] |= 1 << 0x4a % 8  # les Écailles de Sirène, une icône bleue de la 2e page
+    m[0xc616 + 0x38 // 8] |= 1 << 0x38 % 8  # l'Anneau Caméléon, le premier de la boîte
+    m[0xc6c6] = 0x38
     m[FLAGS + 0x5d // 8] |= 1 << 0x5d % 8   # GLOBALFLAG_BALLADE_FIN : la 9e île
     m[FLAGS + 0x66 // 8] |= 1 << 0x66 % 8   # GLOBALFLAG_BALLADE_ZELDA : en visite chez Marine
     g.warp(1, room, pos)
@@ -106,6 +110,9 @@ def main():
     steps += [('inventaire %d' % n, bag[:n]) for n in range(1, len(bag) + 1)]
     steps += [('la carte', [('select', 90)]), ('un nom sur la carte', [('select', 90), ('a', 60)])]
     steps += [('voyage %d' % (n - 1), travel[:n]) for n in range(2, len(travel) + 1)]
+    ring = [('start', 60), ('select', 80)] + [('down', 10)] * 3
+    dye = ring + [('a', 40)] + [('right', 4)] * 32 + [('down', 8)] + [('left', 4)] * 24     # (tout à fond)
+    steps += [('tunique 1', ring), ('tunique 2', dye), ('tunique 3', dye + [('a', 60)])]
     first = len(steps)          # (la suite : devant Zelda, sur l'île de Marine)
     talk = [('right', 4)] * 2 + [('a', 90)] * TALK
     music = [('a', 150), ('down', 20), ('right', 20), ('right', 20), ('up', 20), ('a', 60), ('left', 30), ('b', 150), ('a', 90)]
@@ -148,6 +155,13 @@ def main():
         print('%s %s : %d points différents (barre en haut / en bas)' % ('ok  ' if n < LIMIT else 'RATÉ', name, n))
         if n >= LIMIT:
             bad.append(name)
+    # La tunique : les icônes de la page, pareilles avant et après le réglage (la zone blanche, avec la barre en bas)
+    before, after = (Image.open(files[2 * [s[0] for s in steps].index('tunique %d' % n) + 1]).convert('RGB').resize((160, 144), 0).crop((8, 8, 152, 80)) for n in (1, 3))
+    # (la fin d'un fondu laisse les couleurs un rien plus claires : on ne compte que les vraies différences)
+    n = sum(1 for p in ImageChops.difference(before, after).convert('L').tobytes() if p > 40)
+    print('%s la tunique réglée : %d points d\'une autre couleur sur la page' % ('ok  ' if n < 20 and len(before.getcolors()) > 2 else 'RATÉ', n))
+    if n >= 20 or len(before.getcolors()) <= 2:
+        bad.append('tunique')
     sheet.save(os.path.join(out, 'planche.png'))
     print('\nTout est bon.' if not bad else '\n%d problème(s)' % len(bad))
 

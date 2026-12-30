@@ -1,15 +1,18 @@
-"""La deuxième langue du jeu, choisie à la compilation (l'anglais est toujours là, à côté).
+"""Les cinq langues du jeu, toutes dans la même ROM, et la police qui a leurs lettres.
 
-    L2=es ./build.sh        fr (sinon), es, de, pt
+L'ordre de CODES est la valeur de wActiveLanguage (code/ages/balladeLangue.s) : 0 l'anglais, 1 le français, 2 le
+portugais du Brésil, 3 l'allemand, 4 l'espagnol. L'ordre des drapeaux aussi.
 
-Le français est dans story/textes.yaml et dans les outils ; les autres langues, chacune dans son dossier :
-story/langues/<langue>/textes.txt (les dialogues), mots.yaml (les noms), menus.yaml (les menus dessinés) et
-generique*.txt. Dans le code du jeu, la deuxième langue s'appelle toujours « Fr » (wActiveLanguage = 1).
+L'anglais et le français sont dans story/textes.en.yaml, story/textes.yaml et dans les outils ; les autres langues,
+chacune dans son dossier : story/langues/<langue>/textes.txt (les dialogues), mots.yaml (les noms), menus.yaml (les
+menus dessinés) et generique*.txt.
 
-La police du jeu n'a que les accents du français et la place de 34 lettres spéciales : une lettre d'une autre
-langue prend la place d'une lettre qu'elle n'utilise pas. encode() remplace « á » par la lettre dont elle
-prend la place ; font_image() redessine cette place.
+La police du jeu (gfx_font.png) a les accents du français ; les lettres des autres langues (Á, ã, ß, ¿...) sont dans des
+cases libres (NEW), dessinées ici à partir de celles d'Ages : la même police sert aux cinq langues.
+
+Usage : python tools/langue.py   (lancé par build.sh : la police avec toutes ses lettres)
 """
+import io
 import os
 import sys
 
@@ -18,71 +21,64 @@ DISASM = os.path.join(ROOT, 'oracles-disasm')
 sys.path.insert(0, os.path.join(DISASM, 'tools', 'build'))
 import tightText as T  # noqa: E402
 
-L2 = os.environ.get('L2', 'fr')
-NAMES = {'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'pt': 'Português'}
-assert L2 in NAMES, 'langue inconnue : ' + L2
-# lettre -> celle dont elle prend la place (les minuscules restent des minuscules : tightText.py en a besoin)
-PLACES = {
-    'fr': {},
-    'es': dict(zip('ÁÍÓÚ¿¡áíóú', 'ÀÎÖÙÆŒàîöù')),
-    'de': {'ß': 'ç'},
-    'pt': dict(zip('ÁÃÍÓÔÕÚáãíóôõú', 'ÄÆÎÖŒÛÙäæîöœûù')),
-}
+CODES = ['en', 'fr', 'pt', 'de', 'es']      # wActiveLanguage = 0 à 4
+OTHERS = CODES[2:]                          # celles qui sont dans story/langues
+NAMES = {'en': 'English', 'fr': 'Français', 'pt': 'Português', 'de': 'Deutsch', 'es': 'Español'}
+SUFFIX = {c: c.capitalize() for c in CODES}         # dans les noms du code : musicNamesFr, musicNamesPt...
 BASE = set('ÀÂÄÆÇÈÉÊËÎÏÑÖŒÙÛÜàâäæçèéêëîïñöœùûü')       # la police d'Ages (version US)
+NEW = 'ÁÃÍÓÔÕÚ¿¡ßáãíóôõú'                    # nos lettres (leurs cases : tightText.py, ACCENTS)
 SHARP_S = ['........', '..xxx...', '.x...x..', '.x...x..', '.x..x...', '.x...x..', '.x...x..', '.x...x..', '.x.xx...']
 
 
-def letters(lang=None):
-    """Les lettres accentuées qu'on peut écrire dans cette langue."""
-    places = PLACES[lang or L2]
-    return BASE - set(places.values()) | set(places)
+def letters():
+    """Les lettres accentuées qu'on peut écrire."""
+    return BASE | set(NEW)
 
 
-def encode(text, lang=None):
-    places = PLACES[lang or L2]
+def check(text, where=''):
+    """Le texte, si toutes ses lettres sont dans la police."""
     for c in text:
-        assert ord(c) < 127 or c in letters(lang), 'lettre absente de la police (%s) : %r dans %r' % (lang or L2, c, text)
-    return ''.join(places.get(c, c) for c in text)
+        assert ord(c) < 127 or c in letters(), 'lettre absente de la police : %r dans %r %s' % (c, text, where)
+    return text
 
 
-def decode(text, lang=None):
-    """Le contraire, pour montrer un texte."""
-    back = {v: k for k, v in PLACES[lang or L2].items()}
-    return ''.join(back.get(c, c) for c in text)
+def chosen(lang='en'):
+    """La mémoire d'une cartouche neuve où la langue est déjà choisie, pour PyBoy (ram_file=) : l'écran des drapeaux
+    (oracles-disasm/code/ages/balladeLangue.s) ne s'affiche pas."""
+    sram = bytearray(0x2000)
+    sram[0x1ff0], sram[0x1ff3] = CODES.index(lang), CODES.index(lang) + 0x4c
+    return io.BytesIO(bytes(sram))
 
 
-def folder(lang=None):
-    return os.path.join(ROOT, 'story', 'langues', lang or L2)
+def folder(lang):
+    return os.path.join(ROOT, 'story', 'langues', lang)
 
 
-def read_yaml(name, lang=None):
+def read_yaml(name, lang):
     import yaml
     return yaml.safe_load(open(os.path.join(folder(lang), name), encoding='utf-8'))
 
 
-def words(lang=None):
-    """mots.yaml et menus.yaml de la langue ; rien en français : ces mots sont dans les outils."""
-    if (lang or L2) == 'fr':
-        return {}
+def words(lang):
+    """mots.yaml et menus.yaml d'une langue ; rien en anglais et en français : ces mots sont dans les outils."""
     out = {}
-    for name in ('mots.yaml', 'menus.yaml'):
-        if os.path.exists(os.path.join(folder(lang), name)):
-            out.update(read_yaml(name, lang))
+    if lang in OTHERS:
+        for name in ('mots.yaml', 'menus.yaml'):
+            if os.path.exists(os.path.join(folder(lang), name)):
+                out.update(read_yaml(name, lang))
     return out
 
 
-def encoded(value, lang=None):
-    """encode(), aussi dans une liste."""
-    return encode(value, lang) if isinstance(value, str) else [encoded(v, lang) for v in value]
-
-
-def word(key, french):
-    """Des mots de la deuxième langue, prêts pour la police du jeu ; french : les mots français."""
-    return encoded(words()[key]) if L2 != 'fr' else french
+def each(key, english, french):
+    """{langue: ses mots}, dans l'ordre des langues ; english, french : les mots qui sont dans l'outil."""
+    out = {'en': english, 'fr': french}
+    for lang in OTHERS:
+        out[lang] = words(lang)[key]
+    return out
 
 
 def base_font():
-    """La police d'Ages, telle qu'enregistrée (le fichier du dossier peut avoir les lettres d'une autre langue)."""
+    """La police telle qu'enregistrée (les lettres d'Ages n'y changent jamais)."""
     import io
     import subprocess
     from PIL import Image
@@ -90,8 +86,8 @@ def base_font():
                                                 capture_output=True, check=True).stdout))
 
 
-def draw_font(get, put, lang=None):
-    """Dessine les lettres de la langue. get(code) -> 16 lignes de 8 points (0 ou 1) ; put(code, lignes)."""
+def draw_font(get, put):
+    """Dessine les lettres de NEW. get(code) -> 16 lignes de 8 points (0 ou 1) ; put(code, lignes)."""
     code = lambda c: T.ACCENTS.get(c, ord(c))
     old = {c: get(code(c)) for c in 'ÀÉÊÑÖàéêñö' + 'AEINOUaeinou?!îÎ'}
 
@@ -135,31 +131,31 @@ def draw_font(get, put, lang=None):
     capital['U'] = ([r if y > gap else [0] * 8 for y, r in enumerate(get_u)], None)
     capital['I'] = (ibody, None)
     out = {}
-    for c, place in PLACES[lang or L2].items():
+    for c in NEW:
         if c in kinds:
             base, accent = kinds[c]
-            out[place] = compose(capital[base][0], caps[accent])
+            out[c] = compose(capital[base][0], caps[accent])
         elif c in low:
             base, accent = low[c]
-            out[place] = compose(dotless if base == 'i' else old[base], small[accent])
+            out[c] = compose(dotless if base == 'i' else old[base], small[accent])
         elif c in '¿¡':
             # Le signe tourné d'un demi-tour, posé un peu plus bas
             rows = old['?' if c == '¿' else '!']
             used = [y for y in range(16) if any(rows[y])]
             turned = [list(reversed(rows[y])) for y in reversed(used)]
             top = used[0] + 2
-            out[place] = [turned[y - top] if top <= y < top + len(turned) else [0] * 8 for y in range(16)]
+            out[c] = [turned[y - top] if top <= y < top + len(turned) else [0] * 8 for y in range(16)]
         elif c == 'ß':
             base = max(y for y in range(16) if any(old['n'][y]))
-            out[place] = [[0] * 8 for _ in range(16)]
+            out[c] = [[0] * 8 for _ in range(16)]
             for i, r in enumerate(SHARP_S):
-                out[place][base - len(SHARP_S) + 1 + i] = [int(k == 'x') for k in r]
-    for place, rows in out.items():
-        put(code(place), rows)
+                out[c][base - len(SHARP_S) + 1 + i] = [int(k == 'x') for k in r]
+    for c, rows in out.items():
+        put(code(c), rows)
 
 
-def font_image(im, lang=None):
-    """La police (gfx_font.png d'Ages, 16 lettres de 8 x 16 par rangée) avec les lettres de la langue."""
+def font_image(im):
+    """La police (gfx_font.png d'Ages, 16 lettres de 8 x 16 par rangée) avec les lettres de toutes les langues."""
     grey = im.convert('L')
     ink = next(im.getpixel((x, y)) for y in range(80, 96) for x in range(im.width) if grey.getpixel((x, y)) >= 128)
     paper = next(im.getpixel((x, y)) for y in range(80, 96) for x in range(im.width) if grey.getpixel((x, y)) < 128)
@@ -173,18 +169,18 @@ def font_image(im, lang=None):
         for y in range(16):
             for x in range(8):
                 im.putpixel((x0 + x, y0 + y), ink if rows[y][x] else paper)
-    draw_font(get, put, lang)
+    draw_font(get, put)
     return im
 
 
 def main():
-    """La police du jeu, avec les lettres de la langue (le fichier n'est réécrit que s'il change)."""
+    """La police du jeu, avec toutes ses lettres (le fichier n'est réécrit que s'il change)."""
     path = os.path.join(DISASM, 'gfx', 'common', 'gfx_font.png')
     from PIL import Image
     im = font_image(base_font())
     if list(Image.open(path).getdata()) != list(im.getdata()):
         im.save(path)
-    print('langue :', NAMES[L2])
+    print('langues :', ', '.join(NAMES.values()))
 
 
 if __name__ == '__main__':

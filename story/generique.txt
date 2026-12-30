@@ -1,11 +1,11 @@
 # Le générique de fin, qui défile comme celui de Link's Awakening :
 # CUTSCENE_BALLADE_GENERIQUE (code/ages/cutscenes/generique.s), sur la musique de fin
-# (music/generique.txt). tools/make_credits.py en fait les tuiles (la police du jeu) et la carte.
+# (music/generique.txt). tools/make_credits.py en fait les textes que le jeu dessine, avec les lettres des dialogues.
 #
-# Une ligne = une ligne à l'écran (20 lettres au plus), centrée. « * » devant : un titre, en or ;
-# sinon en blanc. Une ligne vide = un blanc d'une ligne. La dernière ligne s'arrête au milieu de
-# l'écran ; puis la dernière image (tools/make_image_fin.py), avec FIN / END. Les deux langues ont
-# autant de lignes l'une que l'autre (la même vitesse). Lettres : celles de la police du jeu (pas de ô).
+# Une ligne = une ligne à l'écran (160 pixels au plus, une trentaine de lettres : l'outil le vérifie), centrée. « * » devant :
+# un titre, en or ; sinon en blanc. Une ligne vide = un blanc d'une ligne. La dernière ligne s'arrête au milieu de
+# l'écran ; puis la dernière image (tools/make_image_fin.py), avec FIN / END. Toutes les langues ont
+# autant de lignes (la même vitesse) ; les autres : story/langues. Lettres : celles de la police du jeu.
 
 == fr ==
 * THE LEGEND OF
@@ -63,7 +63,6 @@ Cathédrale des Échos
 Nid des Vents
 Spirale Céleste
 Le Grand Sommeil
-Palais Givré
 Les gardiens
 
 
@@ -98,6 +97,11 @@ Les Corons
 Qui veut gagner
 des millions?
 Lift Off! (Euro-Mir)
+Let It Go
+(La Reine des Neiges)
+Kristen Anderson-Lopez
+et Robert Lopez
+Marine en est fan!
 
 
 * Outils
@@ -182,7 +186,6 @@ Echo Cathedral
 Nest of Winds
 Sky Spiral
 The Great Sleep
-Frost Palace
 The Guardians
 
 
@@ -217,6 +220,11 @@ Les Corons
 Who Wants to Be
 a Millionaire?
 Lift Off! (Euro-Mir)
+Let It Go
+(Frozen)
+Kristen Anderson-Lopez
+and Robert Lopez
+Marin is a big fan!
 
 
 * Tools

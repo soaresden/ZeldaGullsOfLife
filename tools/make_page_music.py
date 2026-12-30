@@ -15,6 +15,8 @@ import numpy as np
 import soundfile
 from pyboy import PyBoy
 
+from langue import chosen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY_SOUND = 0x0c09      # playSound (banque 0, voir oracles-disasm/ages.sym)
 MUS_TITLE = 0x01         # la musique de l'écran titre
@@ -24,7 +26,7 @@ FADE = 0.05              # fondu enchaîné à la jointure (secondes)
 
 def record():
     """Le son de l'écran titre, du lancement de sa musique jusqu'au son suivant que le jeu demande."""
-    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
     pb.set_emulation_speed(0)
     state = {'title': False, 'end': False}
 

@@ -13,13 +13,15 @@ A typo, an awkward sentence? Fix the file and send a pull request, or tell us in
 | `textes.txt` | every dialogue: `=== TX_5a01`, then the text, as long as you like: lines are cut to fit the box by themselves |
 | `mots.yaml` | names drawn on full-screen menus: islands, music, picross |
 | `menus.yaml` | words drawn on the other menus: files, saving, dungeon names, last pictures |
-| `generique.txt`, `generique2.txt` | the credits: 20 letters per line, always the same number of lines |
+| `generique.txt`, `generique2.txt` | the credits: 160 pixels per line (about 30 letters), always the same number of lines |
 
 In `textes.txt`: `\stop` waits for the A button, then the box empties; `\col(1)…\col(0)` colours words; `\Link` is the
 player's name; `\opt()` is a choice (16 letters per line); `~` centres a line. Keep the other commands as they are.
 
-Check a language: `python tools/traduire.py verifier es`. Compile it: `L2=es ./build.sh`, which gives
-`out/gulls_of_life_es.gbc` (English stays next to it).
+Check a language: `python tools/traduire.py verifier es`. Compile: `./build.sh` puts the five languages in one ROM,
+`out/gulls_of_life.gbc`; the game asks for the language once, when it is switched on (hold Select during the logos to be
+asked again).
 
-A new language: make a folder, add it to `tools/langue.py` (its name, and which unused letters of the font its own letters
-replace) and `python tools/traduire.py modele FILE` writes every text, in English and French, ready to translate.
+A new language: make a folder, add it to `tools/langue.py` (its name; its letters must be in the game's font) and draw its
+flag in `art/drapeaux.txt`; `python tools/traduire.py modele FILE` writes every text, in English and French, ready to
+translate. The game's own lists (`wActiveLanguage`, in `oracles-disasm`) have one entry per language, in the same order.

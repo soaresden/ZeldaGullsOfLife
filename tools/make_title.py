@@ -15,8 +15,12 @@ Usage : python tools/make_title.py   (depuis la racine du dépôt)
 """
 import os
 import re
+import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_voyage as V  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
@@ -104,20 +108,19 @@ def draw():
     for y in range(24):
         for x in range(W):
             put(x, y, SKY, 1 if y / 23 > dither(x, y) + 0.2 else 0)
-    font = Image.open(os.path.join(DISASM, 'gfx', 'common', 'gfx_font.png'))
-    fp = font.load()
-    background = fp[0, 0]
+    # (chaque lettre avec sa largeur, comme dans les dialogues)
+    glyphs, widths = V.font()
     text = 'THE LEGEND OF ZELDA'
-    left = (W - len(text) * 8) // 2
-    for i, ch in enumerate(text):
-        gx, gy = (ord(ch) % 16) * 8, (ord(ch) // 16) * 16
+    left = (W - sum(widths[ord(ch)] for ch in text) + 1) // 2
+    for ch in text:
         for y in range(16):
             for x in range(8):
-                if fp[gx + x, gy + y] != background:
-                    X, Y = left + i * 8 + x, 2 + y
+                if glyphs[ord(ch) * 16 + y] >> (7 - x) & 1:
+                    X, Y = left + x, 2 + y
                     put(X, Y, SKY, 2)
                     if Y + 1 < 24 and X + 1 < W and pix[Y + 1][X + 1] != 2:
                         put(X + 1, Y + 1, SKY, 3)
+        left += widths[ord(ch)]
 
     # Le logo, rose corail : clair en haut, contour prune
     for y in range(24, 88):

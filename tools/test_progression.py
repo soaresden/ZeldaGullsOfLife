@@ -1,6 +1,6 @@
-"""Test de l'écran de progression vers le 100 % (balladeTracker.s, MENU_BALLADE_PROGRESS) : menu,
-3e page, B ; un écran comme les secrets d'Ages : les couplets, les cœurs, les quarts trouvés, les
-objets, les anneaux, les coffres, le total ; A : retour au jeu.
+"""Test de l'écran de progression vers le 100 % (balladeTracker.s, MENU_BALLADE_PROGRESS) : la 4e
+page du menu (Select depuis la 3e, ou B) ; Select : les options, puis la première ; un écran comme les secrets d'Ages : les couplets, les cœurs, les quarts trouvés, les
+objets, les anneaux, les coffres, la chanson, le total ; A : retour au jeu.
 
 Depuis le menu de test caché (6. Ville) ; puis un coffre de la Spirale marqué ouvert (drapeau $20 de
 4:3f) et un anneau : les compteurs bougent ; les quarts de cœur notés un par un, jusqu'à 12. Enfin pendant un mini-boss (le Ghini géant) : le combat
@@ -17,7 +17,8 @@ from make_map_marks import HEARTS
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-MENU, MENU_STATE, COUNTER = 0xcbcb, 0xcbcd, 0xcbab   # wOpenedMenuType, wMenuActiveState, wcbaa+1
+MENU, MENU_STATE, COUNTS = 0xcbcb, 0xcbcd, 0xcbb3   # wOpenedMenuType, wMenuActiveState, wTmpcbb3
+PAGE = 0xcbcf   # wInventorySubmenu
 errors, shots = [], []
 g = Game()
 
@@ -35,8 +36,8 @@ def shoot(name, label):
 
 
 def tracker(tag):
-    """Le menu, 3e page, B : l'écran de la progression (MENU_BALLADE_PROGRESS $0b) ; rend ses
-    nombres (var30-36 de son objet : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent) ; A : on
+    """Le menu, 4e page : l'écran de la progression (MENU_BALLADE_PROGRESS $0b) ; rend ses
+    nombres (couplets, cœurs, quarts, objets, anneaux, coffres, chanson, pour cent) ; A : on
     revient où on était."""
     room = g.where()
     g.press('start', 6)
@@ -45,12 +46,24 @@ def tracker(tag):
         g.press('select', 6)
         g.w(40)
     if tag == 'a':
-        shoot('p01_menu', 'Le menu, 3e page : B')
-    g.press('b', 6)
+        shoot('p01_menu', 'Le menu, 3e page')
+    g.press('b' if tag == 'b' else 'select', 6)
     g.wait_until(lambda: g.m[MENU] == 0x0b and g.m[MENU_STATE] == 1, 400)
     check(g.m[MENU] == 0x0b, "%s : l'écran de la progression s'ouvre" % tag)
-    got = [g.m[1, (g.m[COUNTER] << 8) + 0x70 + i] for i in range(7)]
+    got = [g.m[COUNTS + i] for i in range(8)]
     g.w(60)
+    if tag == 'chanson':            # Select : les options, la première page, et le tour recommence
+        g.press('select', 6)
+        g.w(60)
+        check(g.m[MENU] == 0x0d, 'Select : la page des options')
+        g.press('select', 6)
+        g.w(60)
+        check(g.m[MENU] == 1 and g.m[PAGE] == 0, 'Select : la première page du menu')
+        shoot('p03_retour', 'Select : la première page')
+        for _ in range(3):
+            g.press('select', 6)
+            g.w(60)
+        check(g.m[MENU] == 0x0b and [g.m[COUNTS + i] for i in range(8)] == got, 'trois fois Select : la progression')
     shoot('p02_%s' % tag, "L'écran de la progression (%s)" % tag)
     g.press('a', 8)
     g.wait_until(lambda: not g.m[MENU], 400)
@@ -65,7 +78,7 @@ g.text_through()
 g.w(30)
 a = tracker('a')
 print('     ', a)
-verses, hearts, pieces, items, rings, chests, pct = a
+verses, hearts, pieces, items, rings, chests, song, pct = a
 check(verses == bin(g.m[0xc6bf]).count('1'), 'les couplets (%d)' % verses)
 check(hearts == g.m[0xc6ab] // 4, 'les cœurs (%d)' % hearts)
 check(0 < pct < 100, 'le pour cent (%d)' % pct)
@@ -77,7 +90,14 @@ b = tracker('b')
 print('     ', b)
 check(b[5] == chests + 1, 'un coffre ouvert de plus (%s)' % b)
 check(b[4] == rings + 1, 'un anneau de plus (%s)' % b)
-check(b[6] > pct, 'le pour cent monte (%d -> %d)' % (pct, b[6]))
+check(b[7] > pct, 'le pour cent monte (%d -> %d)' % (pct, b[7]))
+
+# La chanson du Palais Givré (GLOBALFLAG_BALLADE_CHANTE, $6e)
+check(song == 0, 'la chanson : pas encore entendue')
+g.m[0xc6d0 + 0x6e // 8] |= 1 << 0x6e % 8
+c = tracker('chanson')
+print('     ', c)
+check(c[6] == 1 and c[7] > b[7], 'la chanson entendue compte (%d -> %d)' % (b[7], c[7]))
 
 # Les quarts de cœur : chacun des 12 compte pour un (le bit qui dit « pris »)
 flags = []

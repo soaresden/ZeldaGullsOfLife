@@ -6,7 +6,8 @@ oracles-disasm/code/ages/balladeOptions.s) ; 0 = comme d'habitude.
 Usage :
   python tools/options.py ROM                          affiche les options
   python tools/options.py ROM hud=bas [SORTIE]         barre d'état en bas (hud=haut : en haut)
-  python tools/options.py ROM langue=autre [SORTIE]    toujours l'autre langue de la ROM (anglais ; demander)
+  python tools/options.py ROM langue=es [SORTIE]       toujours la même langue (en, fr, pt, de, es), sans l'écran des
+                                                       drapeaux (langue=demander : choisie au début du jeu)
 
 Sans SORTIE, la ROM est modifiée sur place. Le patch BPS se fait ensuite comme d'habitude
 (tools/make_patch.py), à partir de la ROM obtenue.
@@ -17,7 +18,7 @@ SIGNATURE = b'GULLSOPT'
 OPTIONS = {
     # nom : (écart depuis la signature, {valeur écrite : octet})
     'hud': (0x10, {'haut': 0, 'bas': 1}),
-    'langue': (0x11, {'demander': 0, 'anglais': 1, 'autre': 2}),
+    'langue': (0x11, {'demander': 0, 'en': 1, 'fr': 2, 'pt': 3, 'de': 4, 'es': 5}),
 }
 
 

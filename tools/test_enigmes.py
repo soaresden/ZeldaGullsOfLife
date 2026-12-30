@@ -2,9 +2,9 @@
 
   cube     4:3b  le Coffre à Jouets : le cube qui roule, le bleu dessus -> la carte
   reflet   5:3a  le Récif Murmurant : les statues de couleur, reflet de la gauche -> la boussole
-  dalles   4:b2  la Forge Endormie : les dalles glacées, d'un seul trait -> la carte
+  dalles   4:b2  la Forge Endormie : le cœur gelé, d'un seul trait -> la carte
   diamant  5:7c  la Cathédrale des Échos : le diamant échangé deux fois, sur le bouton -> des rubis
-  portes         un bloc, un cube ne se poussent pas dans l'ouverture d'une porte
+(dans cube et reflet : ni un cube ni une statue ne se pousse dans l'ouverture d'une porte)
 
 Pour chacune : d'abord une mauvaise réponse (rien ne se passe), sortir et revenir (tout est à sa
 place), puis la bonne, le coffre, et la salle quand on y revient.
@@ -165,6 +165,14 @@ def reflet():
                 print('      poussée ratée', m, w())
                 return False
         return True
+    # le modèle, à gauche de l'eau : on y nage, mais il ne bouge pas
+    back_in((5, 0x3a), (5, 0x3b, 0x51), 0x91)
+    for name, block, moves in (('rouge', (3, 3), 'hb'), ('jaune', (6, 2), 'dg'), ('bleue', (5, 4), 'dh')):
+        value = g.tile(block[0] * 16 + block[1])
+        for d in moves:
+            here = lambda: block if g.tile(block[0] * 16 + block[1]) == value else None
+            check(not push(block, d, here) and here() == block, 'reflet : la %s du modèle ne bouge pas (%s)' % (name, d))
+    back_in((5, 0x3a), (5, 0x3b, 0x51), 0x5d)
     # devant la porte : jamais dedans
     check(play('Jd Jd Jb Jb Jb'), 'reflet : la jaune vers la porte')
     check(where(0x2d)() == (5, 13), 'reflet : devant la porte %s' % (where(0x2d)(),))
@@ -192,26 +200,31 @@ def dalles():
     check(g.wait_text(240), 'dalles : Marine explique')
     g.text_through()
     g.w(20)
-    shoot('dalles1', 'Les dalles glacées')
-    check(g.tile(0x54) == 0x9e, 'dalles : on part de la jaune')
-    good = [(5, 4), (4, 4), (3, 4), (3, 5), (4, 5), (5, 5), (5, 6), (5, 7), (5, 8), (4, 8), (3, 8),
-            (3, 9), (4, 9), (5, 9), (6, 9), (7, 9), (7, 8), (6, 8), (6, 7), (6, 6), (6, 5), (7, 5),
-            (7, 4), (6, 4)]
-    for r, c in good[:1] + [(6, 4), (7, 4), (7, 5), (6, 5), (5, 5), (4, 5), (3, 5), (3, 4), (4, 4)]:
+    shoot('dalles1', 'Le cœur gelé')
+    check(g.tile(0x76) == 0x9e, 'dalles : on part de la jaune, la pointe du cœur')
+    good = [(7, 6), (7, 7), (6, 7), (5, 7), (5, 6), (6, 6), (6, 5), (5, 5), (5, 4), (4, 4), (4, 3), (3, 3),
+            (3, 4), (2, 4), (2, 5), (3, 5), (4, 5), (4, 6), (3, 6), (3, 7), (4, 7), (4, 8), (3, 8), (2, 8),
+            (2, 9), (3, 9), (3, 10), (4, 10), (4, 9), (5, 9), (5, 8), (6, 8)]
+    g.route((8, 1), (8, 6))
+    for r, c in good[:4] + [(4, 7), (3, 7), (3, 6), (4, 6)]:
         g.stand(r, c)
     shoot('dalles2', 'Un mauvais tracé')
     check(g.tile(0x5b) != 0xf1, 'dalles : mauvais tracé, pas de coffre')
     back_in((4, 0xb2), (4, 0xb1, 0x59), 0x51)
     g.clear_enemies()
-    check(len(tiles(0x9f)) == 23, 'dalles : refroidies (%d bleues)' % len(tiles(0x9f)))
+    check(len(tiles(0x9f)) == 31, 'dalles : refroidies (%d bleues)' % len(tiles(0x9f)))
+    g.route((8, 1), (8, 6))
     for r, c in good:
         g.stand(r, c)
     g.w(60)
-    shoot('dalles3', "Toutes chaudes, d'un seul trait")
-    check(not tiles(0x9f), 'dalles : plus une seule bleue')
+    shoot('dalles3', "Le cœur réchauffé d'un seul trait")
+    check(len(tiles(0x9d)) == 32, 'dalles : le cœur est tout rouge (%d)' % len(tiles(0x9d)))
     check(g.tile(0x5b) == 0xf1, 'dalles : le coffre apparaît')
-    g.route((6, 4), (8, 4), (8, 11))
+    g.route((8, 8), (8, 11))
     check(g.open_chest(5, 11), 'dalles : la carte')
+    back_in((4, 0xb2), (4, 0xb1, 0x59), 0x51)
+    shoot('dalles4', 'Au retour, il est toujours rouge')
+    check(len(tiles(0x9d)) == 32 and not tiles(0x9e) and g.tile(0x5b) == 0xf0, 'dalles : au retour, le cœur est rouge, le coffre ouvert')
     g.stop()
 
 
@@ -253,7 +266,11 @@ def diamant():
     g.stop()
 
 
-for f in (cube, reflet, dalles, diamant):
+TESTS = (cube, reflet, dalles, diamant)
+unknown = set(ONLY) - {f.__name__ for f in TESTS}
+if unknown:
+    sys.exit('Énigme inconnue : ' + ', '.join(sorted(unknown)))
+for f in TESTS:
     if not ONLY or f.__name__ in ONLY:
         f()
 sheet(shots, os.path.join(OUT, 'planche.png'))

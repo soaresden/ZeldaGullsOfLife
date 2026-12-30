@@ -64,6 +64,7 @@ for island in sorted(set(ISLAND.values())):
                 continue
             g.warp(group, r, y * 16 + x)
             g.w(120)         # (le fondu)
+            g.m[Game.symbol('wBalladeChante')[1]] = 5   # (au Palais Givré, Marine ne chante pas pendant le test)
             g.text_through()
             if group:         # (dans le Songe, pas le temps : le noctambule)
                 g.clear_enemies()

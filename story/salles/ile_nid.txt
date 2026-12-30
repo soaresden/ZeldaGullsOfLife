@@ -66,7 +66,7 @@ salle 57 decor 1a
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
-f3 f3 f3 3a 3a f3 f3 f3 3a 3a
+f3 f1 f3 3a 3a f3 f3 f3 3a 3a
 f3 3a f3 3a 3a f3 1f f3 1f 3a
 f3 3a f3 3a 3a f3 f3 f3 f3 f3
 f3 f3 f3 f3 3a 3a f3 f3 f3 f3

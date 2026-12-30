@@ -7,8 +7,7 @@
 #
 # Briques : 3b neige ; 0c pavés ; 08 09 / 2c 3c sapin ; cd buisson gelé ; fc mer ; fa eau ; ea glace
 #   (on glisse : TILETYPE_ICE, dessinée par make_songe.py) ; f3 trou dans la glace ; f4 rocher ; 0e
-#   planches ; f1 coffre ; maisons 8a 81 82 / 90 91 92 / f6 de f6 ; le palais : colonnes 99, toit 8f,
-#   murs f6, fenêtres a3.
+#   planches ; f1 coffre ; maisons 8a 81 82 / 90 91 92 / f6 de f6 ; le palais : tools/make_palais.py.
 # Passages : nord / sud colonnes 4-5, est / ouest lignes 3-4.
 #
 # Plan (une case = un écran) :
@@ -83,11 +82,11 @@ cd 3b 3b 3b 0c 0c 3b 3b 3b cd
 cd 08 09 3b 0c 0c 3b 08 09 cd
 cd 2c 3c cd 3b 3b cd 2c 3c cd
 
-# --- Le Palais Givré : sa porte (ligne 2, colonne 5) est prise dans la glace (f6 tant que le cristal du Songe n'a pas été frappé) ; l'étang gelé (un chemin de pavés le traverse, colonne 5) et le cristal pris dans un bloc de glace (f4, 5,4) ; ouest / est -> le village, sud -> la maison du veilleur ---
+# --- Le Palais Givré : sa porte (ligne 2, colonne 5) est prise dans la glace (bb, puis dd quand l'énigme du Songe est résolue ; la façade : tools/make_palais.py) ; l'étang gelé (un chemin de pavés le traverse, colonne 5) et le cristal pris dans un bloc de glace (f4, 5,4) ; ouest / est -> le village, sud -> la maison du veilleur ---
 salle b2 decor 0d
-08 09 99 99 99 99 99 99 08 09
-2c 3c 99 99 99 99 99 99 2c 3c
-cd 3b f6 f6 f6 f6 f6 f6 3b cd
+08 09 a1 a2 a3 a4 a5 a6 a7 cd
+2c 3c a8 a9 aa ab ac ad b4 cd
+cd 3b b5 b6 b7 bb b8 b9 ba cd
 3b 3b 3b 3b 3b 0c 3b 3b 3b 3b
 3b 3b ea ea ea 0c ea ea 3b 3b
 cd 3b ea ea f4 0c ea ea 3b cd

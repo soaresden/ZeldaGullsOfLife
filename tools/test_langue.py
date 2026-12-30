@@ -1,16 +1,19 @@
-"""Test du choix de la langue (nouvelle partie) dans PyBoy, puis la scène de la plage.
+"""La scène de la plage, au début d'une partie, dans une langue (PyBoy) : une image par page de texte.
 
-Usage : python tools/test_langue.py DOSSIER_CAPTURES [fr|en]
+Usage : python tools/test_langue.py DOSSIER_CAPTURES [en|fr|pt|de|es]
 """
 import os
 import sys
 
 from pyboy import PyBoy
 
+import langue
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
+LANG = sys.argv[2] if len(sys.argv) > 2 else 'fr'
 os.makedirs(OUT, exist_ok=True)
-pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=langue.chosen(LANG))
 pb.set_emulation_speed(0)
 shots = [0]
 
@@ -63,22 +66,9 @@ def warp(g, r, pos):
     w(220)
 
 
-LANG = sys.argv[2] if len(sys.argv) > 2 else 'fr'
 for c in 'w900 start w150 start w60 a w60 a w80 a w10 start w20 a w60 a w60 a'.split():
     w(int(c[1:])) if c[0] == 'w' else press(c)
-# La question de la langue
-for i in range(200):
-    w(4)
-    if pb.memory[0xcba0]:
-        break
-w(120)   # que les deux choix soient affichés
-shot()
-if LANG == 'en':
-    press('down', 20)
-    shot()
-press('a', 60)
-print('langue', pb.memory[0xc62a])
-# La scène de la plage : une image par page de texte
+print('langue', langue.CODES[pb.memory[0xc62a]])
 for i in range(40):
     w(30)
     if pb.memory[0xcba0]:

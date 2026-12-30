@@ -429,8 +429,31 @@ shoot('s10_ombre', "L'Ombre de Marine")
 check(wait_intro(), "l'Ombre se présente")
 g.w(30)
 shoot('s11_combat', "L'Ombre de Marine (le combat)")
+
+
+def holes():
+    return [r * 16 + c for r in range(11) for c in range(15) if g.tile(r * 16 + c) in (0xf3, 0x48)]
+
+
+# Elle s'écrase où est Link : un trou ordinaire (il en ressort dans la salle), jamais à l'entrée
+for row, col in ((5, 7), (5, 7), (5, 1), (5, 2)):
+    g.stand(row, col)
+    n = len(holes())
+    for _ in range(90):
+        g.w(10)
+        full_life()
+        if len(holes()) > n:
+            break
+g.w(60)
+check(g.where() == (4, 0x54), "l'Ombre creuse des trous, Link reste dans la salle (%s)" % ' '.join('%02x' % p for p in holes()))
+check(holes() and all(g.tile(p) == 0xf3 and p & 15 > 2 for p in holes()), "... des trous ordinaires, jamais à l'entrée")
+for p in (0x37, 0x47, 0x57, 0x46, 0x48):      # (le pire : tout autour de l'essence)
+    g.m[0xcf00 + p] = 0xf3
+g.m[next(h * 256 + 0xa9 for h in range(0xd0, 0xe0) if g.m[h * 256 + 0x80] and g.m[h * 256 + 0x81] == 0x71)] = 1    # (un point de vie)
 g.clear_enemies()
 g.w(300)
+check(not holes(), "vaincue : tous les trous se rebouchent, la relique est à portée")
+shoot('s11b_sol', "Vaincue : le sol est rebouché")
 full_life()
 g.route((6, 7))
 g.w(60)

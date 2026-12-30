@@ -25,6 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_room  # noqa: E402
+from make_maison_ile import COURT  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
@@ -44,6 +45,7 @@ SEA = (64, 72, 200)                # (recalculée : la couleur la plus fréquent
 WHITE = (248, 248, 248)
 TEXT = (248, 216, 136)              # (le nom des lieux, sur fond noir, comme les textes du jeu)
 SEA_TILE = ((0,) * 64, 0)          # (motif, palette)
+SAND = 0xbf                         # la brique du sable (décor $18 et ses copies)
 
 
 def island_rooms():
@@ -120,9 +122,9 @@ def build():
     global PALETTES, SEA
     pixels = {}
     for room in island_rooms():
-        # (le coquillage posé sous Zelda, 1:5b : trop petit pour la carte, mais il changeait les couleurs
-        # de toutes les îles, choisies ensemble)
-        img, _ = render_room.render(1, room, swap={0x99: 0xbf} if room == 0x5b else ())
+        # (du sable à la place du coquillage posé sous Zelda, 1:5b, et du terrain de volley, 1:5c : trop petits
+        # pour la carte, mais ils changeraient les couleurs de toutes les îles, choisies ensemble)
+        img, _ = render_room.render(1, room, swap={0x5b: {0x99: SAND}, 0x5c: dict.fromkeys(COURT, SAND)}.get(room, ()))
         pixels[room] = shrink(img)
     # La mer : la couleur bleue la plus fréquente au bord des salles (couleurs voisines regroupées ;
     # pas le bleu très clair du ciel du Nid des Vents)

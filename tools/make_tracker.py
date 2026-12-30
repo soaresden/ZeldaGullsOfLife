@@ -1,5 +1,5 @@
 """La liste des coffres et des quarts de cœur du jeu pour l'écran de progression
-(balladeObjects.progressTracker).
+(balladeTracker.count).
 
 Les coffres de la Ballade sont les entrées commentées de data/ages/chestData.s (les autres sont des
 restes d'Ages, dans des salles où l'on ne va pas), sauf les coffres d'Ages modifiés pour retirer
@@ -43,7 +43,7 @@ def chests():
 def main():
     rooms = chests()
     lines = ['; Généré par tools/make_tracker.py (ne pas modifier à la main) : les coffres de la Ballade',
-             '; (groupe, salle), pour l\'écran de progression (balladeObjects.progressTracker).',
+             '; (groupe, salle), pour l\'écran de progression (balladeTracker.count).',
              '.define BALLADE_TRACKER_CHESTS %d' % len(rooms), '', 'progressTrackerChests:']
     lines += ['\t.db $%02x, $%02x' % r for r in rooms]
     lines += ['', '; Les quarts de cœur : l\'octet, le bit (pris)', '.define BALLADE_TRACKER_HEARTS %d' % len(HEARTS), '',

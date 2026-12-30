@@ -8,7 +8,8 @@ Donjon). Chaque énigme est résolue comme un joueur :
 - 57 et 5d les gardes endormis debout : la Clochette les réveille ;
 - 60 le cristal sur l'îlot, un pilier en face : une graine en biais (petite clé 2) ;
 - 61 le Grappin-Écho jusqu'à l'îlot (la boussole) ; 5f deux torches entourées de trous (la clé
-  du boss) ; 62 l'allée de glace ; la porte du boss ; Givrolin ; l'essence ; la fin du chapitre 7.
+  du boss) ; 62 l'allée de glace ; la porte du boss ; Givrolin ; l'essence ; la fin du chapitre 7 ;
+- dehors (1:b2), la porte ouverte se voit toujours (jamais un trou noir) : en sortant du palais, en arrivant par un bord.
 
 Seule triche : le mini-boss et le boss sont retirés (leur vie mise à zéro), et Link garde sa vie
 pleine.
@@ -171,6 +172,11 @@ for _ in range(4):
     g.press('a', 20)
 check(heard or g.wait_text(120), 'Marine : ça glisse')
 g.text_through()
+# La chanson de Marine (code/ages/balladeChante.s ; en détail : test_chante.py) : on l'attend ici, au refrain
+if g.m[Game.symbol('wBalladeChante')[1]] == 0:
+    check(g.wait_until(lambda: g.m[TEXT_ACTIVE] and g.text & 0xff == 0xd4, 5200), 'au refrain, Marine chante')
+    check(g.wait_until(lambda: g.m[TEXT_ACTIVE] and g.text & 0xff == 0xd5, 1700), "elle s'excuse")
+    check(g.wait_until(lambda: not g.m[TEXT_ACTIVE], 300), 'la bulle se ferme toute seule')
 g.route((7, 7))
 check(g.go('up', (4, 0x56)), 'la glace (4:56)')
 
@@ -402,6 +408,61 @@ for _ in range(10):
     g.text_through()
     g.w(120)
 check(g.global_flag(GLOBALFLAG_BALLADE_ISLAND8), "l'Œil de l'Insomnis repéré")
+
+# --- La porte du palais, vue de dehors (sa case, et son image : jamais toute noire)
+DOOR = 0x25
+CAMERA_Y, CAMERA_X = 0xffaa, 0xffac       # hCameraY, hCameraX
+
+
+def door_seen(limit=200):
+    """Pendant qu'on arrive dans la salle : la case de la porte, et les images où elle est toute noire
+    alors que le reste de l'écran est éclairé."""
+    tiles, black, quiet = set(), 0, 0
+    for _ in range(limit):
+        g.w(1)
+        if g.where() != (1, 0xb2):
+            continue
+        quiet = quiet + 1 if not g.m[0xc4ab] and g.m[0xcd00] & 1 else 0
+        if not quiet:
+            continue
+        tiles.add(g.tile(DOOR))
+        image = g.pb.screen.image.convert('L')
+        y, x = (DOOR >> 4) * 16 - g.m[CAMERA_Y] + 16, (DOOR & 15) * 16 - g.m[CAMERA_X]
+        if 16 <= y <= 128 and 0 <= x <= 144 and image.getextrema()[1] > 100:
+            black += image.crop((x, y, x + 16, y + 16)).getextrema()[1] < 24
+        if quiet > 40:
+            break
+    return tiles, black
+
+
+g.m[0xc800 + 0xb2] |= 0x80      # (la porte ouverte, comme après les cristaux)
+g.warp(1, 0xb2, 0x45)
+g.settled()
+g.text_through()
+g.stand(3, 5)
+check(g.go('up', (4, 0x55)), 'la porte du palais (1:b2 -> 4:55)')
+g.text_through()
+g.pb.button_press('down')
+g.wait_until(lambda: g.where()[0] == 1, 300)
+g.pb.button_release('down')
+tiles, black = door_seen()
+check(tiles == {0xdd} and not black, 'en sortant du palais : la porte ouverte (%s ; %d images noires)' % (['%02x' % t for t in tiles], black))
+shoot('p15_porte', 'La porte du palais, en sortant')
+for out, back in (('right', 'left'), ('left', 'right'), ('down', 'up')):
+    g.warp(1, 0xb2, 0x45)
+    g.settled()
+    g.text_through()
+    for _ in range(20):
+        g.hold(out, 20)
+        if g.where() != (1, 0xb2):
+            break
+    g.settled()
+    g.text_through()
+    g.pb.button_press(back)
+    came = g.wait_until(lambda: g.where() == (1, 0xb2), 300)
+    g.pb.button_release(back)
+    tiles, black = door_seen()
+    check(came and tiles == {0xdd} and not black, 'en arrivant par un bord (%s) : la porte ouverte (%s ; %d images noires)' % (out, ['%02x' % t for t in tiles], black))
 
 sheet(shots, os.path.join(OUT, 'planche.png'))
 print()

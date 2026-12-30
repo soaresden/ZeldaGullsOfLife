@@ -1,12 +1,11 @@
-"""Test des lettres resserrées (code/ages/balladeTightText.s) : chaque texte de story/ (français et
-anglais) est affiché par le jeu dans une vraie boîte, et chaque ligne dessinée est comparée, pixel par
+"""Test des lettres resserrées (code/ages/balladeTightText.s) : chaque texte de story/, dans les cinq
+langues, est affiché par le jeu dans une vraie boîte, et chaque ligne dessinée est comparée, pixel par
 pixel, au dessin attendu, calculé à part (tools/build/tightText.py). Une ligne ne doit jamais dépasser
 la boîte, et chaque texte doit se fermer.
 
 Les textes sont partagés entre plusieurs processus (--part i/n : un seul morceau).
 
-Usage : python tools/test_police.py DOSSIER   (ROM=chemin pour une autre ROM ; après L2=es ./build.sh :
-ROM=out/gulls_of_life_es.gbc, les mêmes textes dans la langue compilée)
+Usage : python tools/test_police.py DOSSIER   (ROM=chemin pour une autre ROM)
 """
 import glob
 import json
@@ -22,11 +21,14 @@ DISASM = os.path.join(ROOT, 'oracles-disasm')
 BUILD = os.path.join(DISASM, 'build_ages_h')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(DISASM, 'tools', 'build'))
+import langue
 import tightText as T
 from debug_menu import TEXT_ACTIVE, Game
 
 PARTS = 8
-LANGUAGES = {1: ('textes.yaml', 'text_fr.yaml'), 0: ('textes.en.yaml', 'text.yaml')}
+# wActiveLanguage : (où sont les numéros des textes, les textes compilés)
+LANGUAGES = {n: ('textes.en.yaml' if code == 'en' else 'textes.yaml', 'text.yaml' if code == 'en' else 'text_%s.yaml' % code)
+             for n, code in enumerate(langue.CODES)}
 BACK = 0x3fd0          # une adresse libre de la banque 0 : le retour de showText
 INVENTORY = (0x0900, 0x3000)
 LOADER = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)

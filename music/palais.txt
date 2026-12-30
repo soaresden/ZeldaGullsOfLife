@@ -1,49 +1,91 @@
-# Le Palais Givré — musique originale du donjon 7 (Gulls of Life)
+# Le Palais Givré — le donjon 7 (Gulls of Life) : « Let It Go », de Kristen Anderson-Lopez et Robert Lopez
 #
-# Esprit : un clin d'œil à la Reine des Neiges, sans reprendre sa mélodie : le
-# piano en croches répétées du début (ici l'accordéon, un accord brisé qui tourne), un couplet bas
-# et retenu en fa mineur (fa m, ré b, mi b, do m), puis tout s'ouvre en la b majeur (la b, mi b,
-# fa m, ré b) avec une grande phrase tenue qui monte : le palais de glace qui se dresse. Des
-# éclats aigus par-dessus. Ça reste un donjon : de l'ambiance, pas d'urgence.
+# Arrangé pour les quatre voix de la Game Boy d'après une partition : le piano seul (INTRO), le couplet (A),
+# la montée (B), le refrain (C), puis le piano ramène au couplet (D). Fa mineur, puis la b majeur.
 # Même notation que music/phare.txt (8 croches par mesure).
 
-tempo 10         # images par croche
+tempo 13         # images par croche
 mesure 8
 
 == INTRO ==
-# Le « piano » seul : l'accord brisé qui tourne
-melodie:   [v0] [duty 2] [vib 41] [gate .9] [detune 0]
-melodie:   -:8 | -:8 |
-accordeon: [v3] [duty 1] [vib 00] [gate .45] [detune 0]
-accordeon: f4:1 c5:1 ab4:1 c5:1 f4:1 c5:1 ab4:1 c5:1 | f4:1 db5:1 ab4:1 db5:1 f4:1 db5:1 ab4:1 db5:1 |
+melodie:   [v0] [duty 2] [vib 41] [gate .92] [detune 0]
+melodie:   ( -:8 | )x7 -:7 f4:1 |
+accordeon: [v4] [duty 2] [vib 00] [gate 1] [env 5] [detune 0]
+accordeon: g5:1 ab5:1 c5:1 g5:2 ab5:3 | g5:1 ab5:1 c5:1 ab5:2 g5:2 bb4:1 |
+accordeon: f5:1 g5:1 bb4:1 f5:2 g5:2 bb4:1 | eb5:4 db5:4 |
+accordeon: g5:1 ab5:1 c5:1 g5:2 ab5:3 | ab5:1 g5:1 c5:1 ab5:2 g5:2 bb4:1 |
+accordeon: f5:1 g5:1 bb4:1 f5:2 g5:2 bb4:1 | eb5:4 d5:4 |
 basse:     [onde 0e] [vib 00] [gate 1]
-basse:     f1:8 | db2:8 |
-batterie:  -:8 | -:8 |
+basse:     f3:8 | db3:8 | eb3:8 | bb2:8 |
+basse:     f3:8 | db3:8 | eb3:8 | -:2 f2:4 f2:2 |
+batterie:  ( -:8 | )x8
 
 == A ==
-# Le couplet : bas, retenu
-melodie:   [v4] [duty 2] [vib 41] [gate .85]
-melodie:   c5:3 c5:1 ab4:2 g4:2 | f4:6 -:2 | eb4:2 f4:2 g4:2 ab4:2 | g4:8 |
-melodie:   c5:3 c5:1 db5:2 c5:2 | ab4:6 -:2 | bb4:2 ab4:2 g4:2 eb4:2 | f4:8 |
-accordeon: [v2] [gate .45]
-accordeon: f4:1 c5:1 ab4:1 c5:1 f4:1 c5:1 ab4:1 c5:1 | f4:1 db5:1 ab4:1 db5:1 f4:1 db5:1 ab4:1 db5:1 |
-accordeon: g4:1 eb5:1 bb4:1 eb5:1 g4:1 eb5:1 bb4:1 eb5:1 | g4:1 c5:1 eb4:1 c5:1 g4:1 c5:1 eb4:1 c5:1 |
-accordeon: f4:1 c5:1 ab4:1 c5:1 f4:1 c5:1 ab4:1 c5:1 | f4:1 db5:1 ab4:1 db5:1 f4:1 db5:1 ab4:1 db5:1 |
-accordeon: g4:1 eb5:1 bb4:1 eb5:1 g4:1 eb5:1 bb4:1 eb5:1 | g4:1 c5:1 e4:1 c5:1 g4:1 c5:1 e4:1 c5:1 |
-basse:     f1:8 | db2:8 | eb2:8 | c2:8 | f1:8 | db2:8 | eb2:8 | c2:8 |
-batterie:  ( [v1] h:1 -:7 | -:8 | )x4
+# Le couplet : bas, retenu, le piano derrière
+melodie:   [v5] [duty 2] [vib 41] [gate .92]
+melodie:   c5:2 c5:2 c5:2 c5:1 c5:1 | c5:1 bb4:1 ab4:1 ab4:3 ab4:1 ab4:1 |
+melodie:   bb4:1 bb4:4 ab4:1 g4:1 f4:5 -:3 f4:1 | c5:1 c5:1 c5:1 c5:3 eb5:1 eb5:2 c5:4 -:1 ab4:1 ab4:1 |
+melodie:   bb4:1 c5:4 bb4:1 ab4:1 bb4:7 -:2 | -:2 c5:1 c5:2 eb5:2 f5:2 eb5:2 c5:2 eb5:2 eb5:2 eb5:2 db5:2 c5:2 db5:1 |
+melodie:   c5:6 -:2 | -:2 c5:1 c5:1 bb4:1 ab4:2 bb4:2 -:1 c5:1 c5:1 bb4:2 ab4:3 f4:7 |
+melodie:   -:8 |
+accordeon: [v3] [duty 2] [env 5]
+accordeon: g5:1 ab5:1 c5:1 g5:2 ab5:3 | ab5:1 g5:1 c5:1 ab5:2 g5:2 bb4:1 |
+accordeon: f5:1 g5:1 bb4:1 f5:2 g5:2 bb4:1 | eb5:2 bb4:2 db5:2 bb4:2 |
+accordeon: g5:1 ab5:1 c5:1 ab5:2 g5:2 c5:1 | ab5:1 g5:1 c5:1 ab5:2 g5:2 bb4:1 |
+accordeon: f5:1 g5:1 bb4:1 f5:2 eb5:3 | eb5:4 d5:4 |
+accordeon: ab5:1 c5:1 c5:1 g5:2 ab5:3 | ab5:1 g5:1 c5:1 ab5:2 g5:2 bb4:1 |
+accordeon: f5:1 g5:1 bb4:1 f5:2 g5:2 eb5:1 | eb5:2 bb4:2 db5:2 bb4:2 |
+accordeon: ab5:7 g5:9 | f5:2 bb4:2 f5:2 bb4:2 bb5:2 bb4:2 bb5:2 bb4:1 eb5:1/2 f5:1/2 |
+basse:     f2:4 f3:4 | db2:4 ab2:2 db2:2 | eb2:4 eb3:4 | bb2:7 c3:1 |
+basse:     f2:4 f3:2 f2:2 | db2:4 db3:3 eb2:1/2 bb2:1/2 | eb2:4 eb3:3 bb2:1 | bb2:7 bb2:1/2 eb3:1/2 |
+basse:     f2:4 f3:2 f2:2 | db2:4 ab2:2 db2:2 | eb2:4 bb2:2 eb2:2 | bb2:7 c3:1 |
+basse:     f2:7 eb2:9 | bb1:16 |
+batterie:  ( -:8 | )x16
 
 == B ==
-# Le palais se dresse : la b majeur, la grande phrase tenue, des éclats aigus
-melodie:   [v6] [vib 42] [gate .95]
-melodie:   eb5:6 c5:2 | bb4:8 | c5:4 eb5:4 | f5:8 |
-melodie:   eb5:6 f5:2 | g5:4 f5:2 eb5:2 | c5:8 | -:8 |
-accordeon: [v2] [gate .4]
-accordeon: ab4:1 eb5:1 c5:1 eb5:1 ab5:1 eb5:1 c5:1 eb5:1 | g4:1 eb5:1 bb4:1 eb5:1 g5:1 eb5:1 bb4:1 eb5:1 |
-accordeon: f4:1 c5:1 ab4:1 c5:1 f5:1 c5:1 ab4:1 c5:1 | f4:1 db5:1 ab4:1 db5:1 f5:1 db5:1 ab4:1 db5:1 |
-accordeon: ab4:1 eb5:1 c5:1 eb5:1 ab5:1 eb5:1 c5:1 eb5:1 | g4:1 eb5:1 bb4:1 eb5:1 g5:1 eb5:1 bb4:1 eb5:1 |
-accordeon: f4:1 c5:1 ab4:1 c5:1 f5:1 c5:1 ab4:1 c5:1 | db5:1 -:1 ab5:1 -:1 f5:1 -:1 c6:1 -:1 |
-basse:     ab1:8 | eb2:8 | f1:8 | db2:8 | ab1:8 | eb2:8 | f1:8 | db2:8 |
-batterie:  ( [v1] h:1 -:3 h:1 -:3 | )x7 [v2] h:1 -:1 h:1 -:1 h:1 h:1 h:1 h:1 |
+# La montée
+melodie:   [v6]
+melodie:   -:2 bb4:1 bb4:2 eb5:2 eb5:3 bb4:1 bb4:2 f5:2 f5:3 f5:1 eb5:1 f5:1 f5:2 eb5:1 | f5:1 g5:2 ab5:2 g5:2 g5:2 -:1 bb4:1 bb4:2 eb5:2 eb5:2 bb4:2 bb4:2 f5:3 |
+melodie:   f5:12 -:2 eb5:1 f5:1 |
+accordeon: [v3] [env 4]
+accordeon: g4:2 bb3:1 bb3:2 eb4:2 eb4:2 bb3:2 bb3:2 f4:2 ab3:1/2 db4:1/2 | f4:1 ab3:2 ab3:2 f4:2 eb4:1 f4:1 g4:2 ab4:2 g4:2 bb3:1/2 eb4:1/2 |
+accordeon: g4:1 bb3:2 bb3:2 eb4:2 eb4:2 bb3:2 bb3:2 f4:2 ab3:1/2 db4:1/2 | f4:1 ab3:1 f4:1 ab3:1 f4:1 ab3:1 f4:1 ab3:1 |
+accordeon: f4:1 ab3:1 f4:1 ab3:1 f4:1 ab3:1 f4:1 ab3:1 |
+basse:     eb2:8 | eb2:8 | db2:8 | db2:8 |
+basse:     eb2:8 | eb2:8 | db2:8 | db2:8 |
+batterie:  ( [v1] h:1 h:1 h:1 h:1 h:1 h:1 h:1 h:1 | )x7 [v2] s:1 h:1 s:1 h:1 s:1 s:1 s:1 s:1 |
 
-ordre: INTRO | A B
+== C ==
+# Le refrain : le palais se dresse. La mouette chante par-dessus de [repere Chant] à [repere Fin], puis de [repere Decide]
+# à [repere Fin] ; à [repere Voila], une autre bulle (code/ages/balladeChante.s)
+melodie:   [v7] [vib 42] [gate .95]
+melodie:   f5:1 g5:3 ab5:8 -:1 [repere Chant] f5:1 g5:1 ab5:6 eb5:1 eb5:1 bb5:7 ab5:2 [repere Fin] | f5:1 f5:1 f5:2 f5:1 g5:2 ab5:5 -:1 f5:1 g5:1 ab5:6 eb5:1 c6:1 bb5:5 -:1 [repere Decide] ab5:1 bb5:1 c6:2 c6:2 db6:2 c6:1 bb5:1 ab5:1 |
+melodie:   bb5:1 ab5:4 -:1 [repere Voila] ab5:1/2 bb5:1/2 c6:1/2 db6:1/2 | eb6:3 c6:3 bb5:6 ab5:2 ab5:2 [repere Fin] |
+melodie:   eb6:1 eb6:2 c6:3 bb5:1 ab5:5 -:2 ab5:1 ab5:1 | g5:3 eb5:3 eb5:8 -:1 ab4:1 |
+accordeon: [v4] [duty 1] [env 4]
+accordeon: db4:1 ab3:1 f4:1 ab3:1 db4:1 ab3:1 f4:1 ab3:1 | db5:1 ab4:1 f4:1 ab4:1 db5:2 -:2 |
+accordeon: ab4:1 eb4:1 c5:1 eb4:1 ab4:1 eb4:1 c5:1 eb4:1 | g4:1 eb4:1 bb4:1 eb4:1 g4:1 eb4:1 bb4:1 eb4:1 |
+accordeon: ab4:1 f4:1 c5:1 f4:1 ab4:1 f4:1 c5:1 f4:1 | ab4:1 f4:1 db5:1 f4:1 ab4:1 f4:1 db5:1 f4:1 |
+accordeon: ab4:1 eb4:1 c5:1 eb4:1 ab4:1 eb4:1 c5:1 eb4:1 | g4:1 eb4:1 bb4:1 eb4:1 g4:1 eb4:1 bb4:1 eb4:1 |
+accordeon: ab4:1 f4:1 c5:1 f4:1 ab4:1 f4:1 c5:1 f4:1 | ab4:1 f4:1 db5:1 f4:1 ab4:1 f4:1 db5:1 f4:1 |
+accordeon: ab4:1 eb4:1 c5:1 eb4:1 ab4:1 eb4:1 c5:1 eb4:1 | g4:1 eb4:1 bb4:1 eb4:1 g4:1 eb4:1 bb4:1 eb4:1 |
+accordeon: ab4:1 f4:1 c5:1 f4:1 ab4:1 f4:1 c5:1 f4:1 | ab4:1 f4:1 db5:1 f4:1 ab4:1 f4:1 db5:1 f4:1 |
+accordeon: eb4:1 g3:1 g4:1 g3:1 eb4:1 g3:1 g4:1 g3:1 | eb4:1 gb3:1 gb4:1 gb3:1 eb4:1 gb3:1 gb4:1 gb3:1 |
+basse:     db2:4 db2:2 db2:2 | db2:4 db2:2 db2:2 | ab2:4 ab2:2 ab2:2 | eb2:4 eb2:2 eb2:2 |
+basse:     f2:4 f2:2 f2:2 | db2:4 db2:2 db2:2 | ab2:4 ab2:2 ab2:2 | eb2:4 eb2:2 eb2:2 |
+basse:     f2:4 f2:2 f2:2 | db2:4 db2:2 db2:2 | ab2:4 ab2:2 ab2:2 | eb2:4 eb2:2 eb2:2 |
+basse:     f2:4 f2:2 f2:2 | db2:4 db2:2 db2:2 | c2:4 c2:2 c2:2 | b1:4 b1:2 b1:2 |
+batterie:  -:8 | -:8 | ( [v2] h:1 [v1] h:1 [v2] s:1 [v1] h:1 [v2] h:1 [v1] h:1 [v2] s:1 [v1] h:1 | )x12 [v1] h:8 | h:8 |
+
+== D ==
+# Il retombe ; le piano ramène au couplet. [repere Excuse] : le refrain est fini, Marine s'excuse
+melodie:   [repere Excuse] [v5] [vib 41] [gate .92]
+melodie:   db5:2 db5:1 c5:1 db5:1 c5:1 db5:1 db5:1 | c5:1 ab4:3 -:4 |
+melodie:   -:8 | -:7 f4:1 |
+accordeon: [v3] [duty 2] [env 5]
+accordeon: ab4:2 -:6 | -:3 ab4:1 ab5:1 ab4:1 ab5:1 ab5:1 |
+accordeon: -:1 ab4:1 ab4:1 ab4:1 ab5:1 eb5:1 ab5:1 bb5:2 eb5:1 bb4:1 eb5:1 bb5:1 ab5:1 g5:1 ab5:1 |
+basse:     db2:16 | ab2:2 ab2:2 ab2:2 ab2:2 | g2:2 g2:2 g2:2 g2:2 |
+batterie:  ( -:8 | )x4
+
+ordre: INTRO | A B C D

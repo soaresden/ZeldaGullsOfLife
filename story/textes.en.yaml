@@ -645,7 +645,13 @@ groups:
       understood
       anyway.
 
-  # Afterwards, when you talk to her
+  # Afterwards, when you talk to her; TX_5a50: after her quiz
+  - name: TX_5a50
+    index: 0x50
+    text: |-
+      \col(1)Marin\col(0): Come on,
+      chop chop chop!
+      Back we go!
   - name: TX_5a2a
     index: 0x2a
     text: |-
@@ -743,7 +749,13 @@ groups:
       badly...\stop
       No backpack,
       that's the
-      problem!
+      problem!\stop
+      You know,
+      \col(1)vinegar\col(0) works
+      great on rust!\stop
+      Only... then you
+      smell like
+      salad.
 
   # ============================================================================
   # The Dark Lighthouse
@@ -1008,9 +1020,10 @@ groups:
     text: |-
       Easy: 10 rupees
       Hard: 30, and
-      the jackpot!\stop
-      \opt()Easy \opt()Hard
-      \opt()No
+      the jackpot!
+      Tutorial: free!\stop
+      \opt()Easy \opt()Tuto
+      \opt()Hard \opt()No
 
   - name: TX_5a4d
     index: 0x4d
@@ -1021,20 +1034,28 @@ groups:
       house always
       wins!
 
-  # The fairground man's Lynel Maze (code/ages/balladePac.s)
+  # The fairground man's Lynel coaster (code/ages/balladeChariot.s)
   - name: TX_5a4c
     index: 0x4c
     text: |-
-      10 rupees! With
-      a gem, you beat
-      the Lynels!\stop
+      My roller
+      coaster, the
+      Rupee-Mir!\stop
+      An arrow, your
+      sword: hit in
+      front, behind
+      and around!\stop
+      Four hits and a
+      Lynel derails!\stop
+      Finish first!
+      It's 10 rupees!\stop
       \opt()Let's go \opt()No
 
   - name: TX_5a4e
     index: 0x4e
     text: |-
-      All the rupees?!\stop
-      Here, 20 more...
+      First again?!\stop
+      Here, 20 rupees,
       now scram before
       the Lynels get
       mad!
@@ -1042,7 +1063,7 @@ groups:
   - name: TX_5a4f
     index: 0x4f
     text: |-
-      The Lynels got
+      A Lynel got past
       you!\stop
       Heh heh... The
       house always
@@ -1705,8 +1726,8 @@ groups:
   - name: TX_5af0
     index: 0xf0
     text: |-
-       \opt()Français
-       \opt()English
+       \opt()EN \opt()FR \opt()PT
+       \opt()DE \opt()ES
 
   - name: TX_5af1
     index: 0xf1
@@ -1725,13 +1746,6 @@ groups:
     text: |-
        \opt()Entrée \opt()M-boss
        \opt()Boss
-
-  # The language choice, at the start of a new game (the same in both files)
-  - name: TX_5a17
-    index: 0x17
-    text: |-
-         \opt()Français
-         \opt()English
 
   # Chapter 4: Ember Peak (1:08-3c)
   # Arriving at the jetty (1:38), the first time (INTERAC_BALLADE_OBJECT $01)
@@ -2338,7 +2352,7 @@ groups:
       the nerve for
       one more meter.\stop
       At the bottom,
-      at 7 m, a sword
+      at 8 m, a sword
       sleeps in the
       sand...\stop
       But you'll be a
@@ -2384,9 +2398,6 @@ groups:
       If I were you,
       I'd hit \col(1)Save
       and Quit\col(0).\stop
-      And we never
-      had this
-      conversation!\stop
       Go find the
       \col(1)Master Sword\col(0)!
       The Zora knows
@@ -2625,7 +2636,10 @@ groups:
     text: |-
       \col(1)*Smack!*\col(0)\stop
       \col(1)Marin\col(0): Hehe!
-      You're blushing!
+      You're blushing!\stop
+      Come on,
+      chop chop chop!
+      Back we go!
 
   - name: TX_5a49
     index: 0x49
@@ -2989,13 +3003,24 @@ groups:
       kingdom!\stop
       No ice here: my
       palace shines!\stop
-      See the crystal
-      on the islet?\stop
-      My guard used to
-      hit it from afar
-      with seeds.\stop
-      At an angle,
-      like this! Hop!
+      Its door? It
+      obeys three
+      gestures, in
+      this order.\stop
+      \col(1)Earth\col(0): dig at
+      the foot of the
+      bush on the
+      left.\stop
+      \col(1)Ice\col(0): hit the
+      crystal from
+      afar, at an
+      angle, with a
+      seed.\stop
+      \col(1)Fire\col(0): burn the
+      bush on the
+      right.\stop
+      Earth, ice,
+      fire! Hop!
 
   # The frozen palace door (1:c2), A in front
   - name: TX_5acb
@@ -3010,8 +3035,9 @@ groups:
   - name: TX_5acc
     index: 0xcc
     text: |-
-      \col(1)Marin\col(0): The
-      crystal sang!\stop
+      \col(1)Marin\col(0): Earth,
+      ice, fire... The
+      palace sang!\stop
       In the Real,
       something must
       have given
@@ -3205,10 +3231,8 @@ groups:
   - name: TX_5add
     index: 0xdd
     text: |-
-      \col(1)Marin\col(0): Phew!
       The moon is
-      going back
-      up...\stop
+      going back up...\stop
       It dropped
       something!
 
@@ -3286,13 +3310,13 @@ groups:
   - name: TX_5b77
     index: 0x77
     text: |-
-      \col(1)Marin\col(0): Brrr,
-      these tiles are
-      freezing!\stop
+      \col(1)Marin\col(0): Oh,
+      a frozen heart!
+      Brrr...\stop
       Start from the
-      yellow one and
-      warm them all in
-      a single line!\stop
+      yellow tile and
+      warm it up in a
+      single line!\stop
       Missed one? Go
       out, come back.
 
@@ -3450,7 +3474,9 @@ groups:
       touch each! Two
       in a row: point
       to the other!\stop
-      A to jump.
+      A to jump: up
+      high, it's a
+      smash!\stop
       First to 5!
       Zelda referees!
   - name: TX_5b12
@@ -3500,13 +3526,6 @@ groups:
 
   # Volleyball: the score
   # La tour : revenu avec l'Épée de Légende, Marine à Ganon
-  - name: TX_5b17
-    index: 0x17
-    text: |-
-      \col(1)Marin\col(0): Now
-      you don't stand
-      a chance!
-
   # Marin, on her island: what she says
   - name: TX_5b19
     index: 0x19
@@ -3747,15 +3766,21 @@ groups:
       learn calm. The
       real kind.\stop
       Keep it in a
-      fight: when an
-      enemy strikes,
-      draw your sword
-      at the last
-      moment.\stop
+      fight.\stop
+      Watch closely!
+  # (she shows it in her training room: code/ages/balladeLecon.s; then, back at the club, the first time)
+  - name: TX_5b4a
+    index: 0x4a
+    text: |-
+      \col(1)Bulle\col(0): When
+      he's about to
+      touch you, draw
+      your sword: you
+      slip right
+      through him!\stop
       Not before. Not
       after. Right on
-      time: you slip
-      through him!\stop
+      time.\stop
       You learned the
       \col(1)perfect parry\col(0)!
 
@@ -3816,13 +3841,11 @@ groups:
   - name: TX_5b3c
     index: 0x3c
     text: |-
-      \col(1)Marin\col(0): Oh!
-      Look! The sword
-      drives the dark
-      away!\stop
-      No more eyes,
-      too. Good
-      riddance.
+      The sword drives
+      the dark away!\stop
+      No more eyes in
+      the corners.
+      Good riddance.
   - name: TX_5b3d
     index: 0x3d
     text: |-
@@ -3850,14 +3873,16 @@ groups:
       jackpot is
       yours!
 
-  # Le 1er labyrinthe des Lynels gagné : le forain envoie Link dans le 2e
+  # Le 1er circuit des Lynels gagné : le forain lance le 2e
   - name: TX_5b40
     index: 0x40
     text: |-
-      Not bad, kid!\stop
-      Now for the real
-      maze: they're
-      faster!
+      First! Not bad,
+      kid!\stop
+      Now for the big
+      track: there are
+      even more of
+      them!
 
   # L'Arbre-Passage : on arrive sur l'île 1
   - name: TX_5b41
@@ -4737,7 +4762,7 @@ groups:
       the nerve for
       one more meter.\stop
       At the bottom,
-      at 7 m, a sword
+      at 8 m, a sword
       sleeps in the
       sand...\stop
       But you'll be a
@@ -5170,6 +5195,540 @@ groups:
       I don't know
       what you mean.
 
+  # Brasia's vinegar, which takes the rust off the sword (code/ages/balladeVinaigre.s)
+  - name: TX_5cc8
+    index: 0xc8
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Let me see your
+      sword, kid...\stop
+      Rusty! In front
+      of MY forge!
+      Shame on you!\stop
+      Here, my
+      \col(1)vinegar\col(0). I put
+      it on my rocks
+      every morning.\stop
+      And scrub hard!
+      Me, I've got
+      waves to finish!
+
+  - name: TX_5cc9
+    index: 0xc9
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Vinegar on one
+      button, sword on
+      the other! Then
+      you scrub!
+
+  - name: TX_5cca
+    index: 0xca
+    text: |-
+      Some vinegar...
+      And the sword?\stop
+      Put it on the
+      other button.
+
+  - name: TX_5ccb
+    index: 0xcb
+    text: |-
+      The rust comes
+      off! Your \col(1)sword\col(0)
+      shines like new!\stop
+      At full health,
+      it shoots a
+      beam!
+
+  - name: TX_5ccc
+    index: 0xcc
+    text: |-
+      \col(1)Marin\col(0): Oh! I
+      can see my face
+      in it! And now
+      it says level 2!\stop
+      Now I'm craving
+      salad, though!
+
+  - name: TX_5ccd
+    index: 0xcd
+    text: |-
+      Not a speck of
+      rust on your
+      sword.\stop
+      The vinegar? On
+      the salad!
+
+  - name: TX_5cce
+    index: 0xce
+    text: |-
+      Underwater? The
+      fish would get
+      it all.
+
+  - name: TX_5ccf
+    index: 0xcf
+    text: |-
+      \col(1)Marin\col(0): Hey,
+      your sword is
+      still rusty.\stop
+      Brasia is a
+      smith. She must
+      know a trick,
+      right?
+
+  # PAC-LINK, Tarkin's arcade machine (code/ages/balladePac.s)
+  - name: TX_5cd0
+    index: 0xd0
+    text: |-
+      The fairground
+      man's arcade:
+      \col(1)PAC-LINK\col(0)!\stop
+      Link runs on his
+      own. You pick
+      the way.\stop
+      Eat every rupee.
+      A Triforce piece
+      and the Lynels
+      get scared!\stop
+      \opt()Play \opt()No
+
+  - name: TX_5cd1
+    index: 0xd1
+    text: |-
+      Munched by a
+      Lynel!\stop
+      You keep your
+      \num1 rupees.
+
+  - name: TX_5cd2
+    index: 0xd2
+    text: |-
+      All three mazes!
+      \num1 rupees!\stop
+      And no Lynel
+      left to tell the
+      tale.
+
+  - name: TX_5cd3
+    index: 0xd3
+    text: |-
+      \col(1)Tarin\col(0): The
+      fairground man
+      sold me his old
+      machine.\stop
+      Lynels run in
+      it. They never
+      come out. Odd,
+      right?
+
+  # Marin gets carried away in the Frost Palace (code/ages/balladeChante.s)
+  - name: TX_5cd4
+    index: 0xd4
+    text: |-
+      \charsfx(0)\cmdc(0x41)Let it \cmdc(0x42)goooooo,
+      \cmdc(0x41)let it \cmdc(0x43)goooooo!\wait(60)
+
+  - name: TX_5cd5
+    index: 0xd5
+    text: |-
+      Sorry, I got
+      carried away...\wait(120)
+
+  - name: TX_5cd6
+    index: 0xd6
+    text: |-
+      Why did you come
+      back? I bet it's
+      to hear this
+      dungeon's music!\stop
+      OK, last time I
+      got carried away
+      but I love this
+      song!\stop
+      Will you let me
+      sing it?
+        \opt()Yes \opt()No
+
+  - name: TX_5cd7
+    index: 0xd7
+    text: |-
+      Oh... All right.
+      I'll sing it in
+      my head.
+
+  - name: TX_5cd8
+    index: 0xd8
+    text: |-
+      Seriously...\stop
+      In the Frost
+      Palace, there's
+      a chorus I just
+      have to sing.\stop
+      Shall we go
+      back? The hall
+      is enough!
+
+  - name: TX_5cd9
+    index: 0xd9
+    text: |-
+      \charsfx(0)\cmdc(0x41)Th\cmdc(0x43)at's it, I'm
+      \cmdc(0x42)leaviiiiiiiiing!\wait(8)
+
+  - name: TX_5cda
+    index: 0xda
+    text: |-
+      \charsfx(0)\cmdc(0x40)LOOK AT \cmdc(0x43)MEEEEEEEE!\wait(40)
+
+  - name: TX_5cdb
+    index: 0xdb
+    text: |-
+      \col(1)Marin\col(0): There's a
+      noise, up
+      there...\stop
+      Wait for me,
+      I'll go and see!
+
+  - name: TX_5cdc
+    index: 0xdc
+    text: |-
+      \col(1)Marin\col(0): Thank you
+      for coming to
+      free me!\stop
+      Come on, let's
+      go up! The
+      Insomnis is at
+      the very top!
+
+  - name: TX_5cdd
+    index: 0xdd
+    text: |-
+      \col(1)Marin\col(0): Good, you
+      do listen to me!\stop
+      We really make a
+      great team!\stop
+      We'll be back.
+      Stronger, and
+      better prepared!\stop
+      Let's go see the
+      \col(1)Zora\col(0), at the
+      Lagoon!
+
+  - name: TX_5cde
+    index: 0xde
+    text: |-
+      \col(1)Marin\col(0):
+      Bubulle... We've
+      got a problem.\stop
+      Ganon is too
+      strong, and
+      \Link's sword is
+      useless!
+
+  - name: TX_5cdf
+    index: 0xdf
+    text: |-
+      \col(1)Marin\col(0): It took
+      vinegar to get
+      the rust off,
+      that says it
+      all!
+
+  - name: TX_5ce0
+    index: 0xe0
+    text: |-
+      \col(1)Marin\col(0): Can you
+      help us? Have
+      you seen the
+      \col(1)Master Sword\col(0)?
+
+  - name: TX_5ce1
+    index: 0xe1
+    text: |-
+      \col(1)Bulle\col(0): Well...
+      yes!\stop
+      But you'll need
+      plenty of
+      breath, big guy!\stop
+      It's in the
+      Pit... but very,
+      very deep!
+
+  - name: TX_5ce2
+    index: 0xe2
+    text: |-
+      \col(1)Marin\col(0): I'm sorry
+      I can't help you
+      more...\stop
+      I'm a seagull, I
+      can't swim!\stop
+      I'll cheer you
+      on in my
+      thoughts. Go on,
+      you can do it!
+
+  - name: TX_5ce3
+    index: 0xe3
+    text: |-
+      \col(1)Marin\col(0): It's all
+      right. Catch
+      your breath, I'm
+      with you.\stop
+      In life, you
+      must never give
+      up in the face
+      of adversity!
+
+  - name: TX_5ce4
+    index: 0xe4
+    text: |-
+      \col(1)Marin\col(0): Catch
+      your breath. I'm
+      with you!
+
+  - name: TX_5ce5
+    index: 0xe5
+    text: |-
+      \col(1)Marin\col(0): WOOOOOOW!
+      It looks so
+      powerful!\stop
+      Really? Is that
+      it? Are you
+      sure? You're not
+      lying?!\stop
+      Is it the real
+      \col(1)Master Sword\col(0)?!
+
+  - name: TX_5ce6
+    index: 0xe6
+    text: |-
+      \col(1)Marin\col(0): You
+      are... a legend!
+      Bravo \heart\stop
+      You've truly
+      earned your
+      Triforce of
+      Courage!
+
+  - name: TX_5ce7
+    index: 0xe7
+    text: |-
+      \col(1)Marin\col(0): Come on!
+      Let's go and
+      smash that big
+      fat...\stop
+      ...PIG! \col(1)\pig\col(0)
+
+  - name: TX_5ce8
+    index: 0xe8
+    text: |-
+      \col(1)Marin\col(0): We're not
+      doing all those
+      floors again...\stop
+      Hold on to me!
+
+  - name: TX_5ce9
+    index: 0xe9
+    text: |-
+      \col(1)Marin\col(0): Back up
+      there? Hold on
+      to me!
+        \opt()Yes \opt()No
+
+  - name: TX_5cea
+    index: 0xea
+    text: |-
+      \col(1)Marin\col(0): Ganon
+      must be here
+      already...\stop
+      While you were
+      diving and
+      all... what do
+      you think he was
+      doing?\stop
+      \opt()Cards \opt()Doomsday
+      \opt()Nap \opt()Mud bath
+
+  - name: TX_5ceb
+    index: 0xeb
+    text: |-
+      \col(1)Marin\col(0): Haha!
+      Wrong!\stop
+      He's still a
+      pig, after all!
+      \col(1)\pig\col(0)
+
+  - name: TX_5cec
+    index: 0xec
+    text: |-
+      \col(1)Marin\col(0): How did
+      you know?! Do
+      you keep a
+      piglet back in
+      Hyrule?
+
+  - name: TX_5ced
+    index: 0xed
+    text: |-
+      \col(1)Marin\col(0): COME ON,
+      GO!
+
+  - name: TX_5cee
+    index: 0xee
+    text: |-
+      \col(1)Marin\col(0): Hmm...
+      Let's find out!
+
+  - name: TX_5cef
+    index: 0xef
+    text: |-
+      \col(1)Zelda\col(0): I'm here!
+      So this is your
+      island?\stop
+      I like it!
+
+  - name: TX_5cf0
+    index: 0xf0
+    text: |-
+      \col(1)Marin\col(0): He's
+      strong and fast,
+      that pig!\stop
+      You can't be
+      fast? At least
+      \col(1)time\col(0) is on your
+      side!\stop
+      Yes, I know, you
+      don't have an
+      ocarina...\stop
+      But you do have
+      something else!
+
+  - name: TX_5cf1
+    index: 0xf1
+    text: |-
+      \col(1)Marin\col(0): \Link!
+      One more hit
+      like that and
+      it's all over!\stop
+      We have to go!
+      Hurry!
+
+  - name: TX_5cf2
+    index: 0xf2
+    text: |-
+      \col(1)Marin\col(0): You're
+      breathing! I was
+      so scared...\stop
+      We'll be back.
+      Stronger, and
+      better prepared!\stop
+      Let's go see the
+      \col(1)Zora\col(0), at the
+      Lagoon!
+
+  # The perfect counter's Tuto (room 3:2e: code/ages/balladeLecon.s): the Lynel, too early, right on time (frozen),
+  # your turn, too late, done; then Bulle's question once the counter is known (balladeObjects.s)
+  - name: TX_5cf3
+    index: 0xf3
+    text: |-
+      \col(1)Bulle\col(0): Oh, by
+      the way! I have
+      a thing for you.\stop
+      Come and see me
+      later!
+
+  - name: TX_5cf4
+    index: 0xf4
+    text: |-
+      \col(1)Bulle\col(0): Narcosis!
+      You took the
+      wrong hole!\stop
+      There are two at
+      every meter.
+      Only one is
+      right!\stop
+      Remember your
+      way, Bubulle!
+
+  - name: TX_5cf5
+    index: 0xf5
+    text: |-
+      \col(1)Marin\col(0): Catch
+      your breath.\stop
+      Bulle taught you
+      to stay calm...\stop
+      So Bulle must
+      have shown you
+      something to
+      help you do it!
+
+  - name: TX_5cf6
+    index: 0xf6
+    text: |-
+      \col(1)Marin\col(0): Catch
+      your breath.\stop
+      And go talk to
+      Bulle! There's a
+      thing for you!
+
+  - name: TX_5cf9
+    index: 0xf9
+    text: |-
+      \col(1)Bulle\col(0): Here's
+      a Lynel! He's
+      going to charge.\stop
+      If you strike
+      too early...
+
+  - name: TX_5cfa
+    index: 0xfa
+    text: |-
+      \col(1)Bulle\col(0): Too
+      early! Just a
+      plain hit.\stop
+      Let him come
+      really close...
+
+  - name: TX_5cfb
+    index: 0xfb
+    text: |-
+      \col(1)NOW!\col(0)
+           \abtn
+
+  - name: TX_5cfc
+    index: 0xfc
+    text: |-
+      \col(1)Bulle\col(0): BOOM!
+      You slip right
+      through!\stop
+      Your turn! \abtn
+      just before he
+      touches you!\stop
+      \bbtn: stop.
+
+  - name: TX_5cfd
+    index: 0xfd
+    text: |-
+      \col(1)Bulle\col(0): Too
+      late! He touched
+      you.\stop
+      Just a tiny bit
+      earlier!
+
+  - name: TX_5cfe
+    index: 0xfe
+    text: |-
+      \col(1)Bulle\col(0): BOOM!
+      That's it! You
+      got it!
+
+  - name: TX_5cff
+    index: 0xff
+    text: |-
+      \col(1)Bulle\col(0): Shall
+      we dive?
+      \opt()Yes \opt()Tuto \opt()No
+
   - name: TX_5c28
     index: 0x28
     text: |-
@@ -5237,7 +5796,8 @@ groups:
   - name: TX_5c33
     index: 0x33
     text: |-
-      Every rupee?!\stop
+      First?! On the
+      big track?!\stop
       The Lynel chest
       on the beach:
       open it!
@@ -5252,8 +5812,8 @@ groups:
   - name: TX_5c35
     index: 0x35
     text: |-
-      \col(1)Marin\col(0):
-      \Link?! \Link!\stop
+      \col(1)Marin\col(0): Hey! A
+      cage?!\stop
       Let go of me!
       LET GO OF ME!\stop
       \Link!!!
@@ -5261,13 +5821,13 @@ groups:
   - name: TX_5c36
     index: 0x36
     text: |-
-      Ouch... your
-      head...\stop
-      No sword, no
-      shield...
-      Nothing left!\stop
-      And Marin is
-      gone.\stop
+      Ouch... What a
+      fall! Your head!\stop
+      And they took it
+      all: your sword,
+      your shield...\stop
+      Marin is in a
+      cage, up there!\stop
       Got to get out
       of here! That
       statue in the
@@ -5334,17 +5894,11 @@ groups:
   - name: TX_5c3f
     index: 0x3f
     text: |-
-      \col(1)Marin\col(0):
-      \Link! You got
-      him!\stop
+      \col(1)Marin\col(0): \Link!
+      You got him!\stop
       I thought I'd
       never see you
-      again...\stop
-      Come on, let's
-      go up! The
-      Insomnis is at
-      the very top!
-
+      again...
   # The Burrow boss as a rhythm game (balladeTerrier.rex): the machine starts dancing
   - name: TX_5c40
     index: 0x40
@@ -5356,44 +5910,9 @@ groups:
       Control Pad,\stop
       just as they
       touch the grey
-      ones!
-  # Each round (a bubble that closes by itself)
-  - name: TX_5c41
-    index: 0x41
-    text: |-
-      Round 1 of 5:
-      \col(1)Zelda's Lullaby\col(0)!\wait(120)
-  - name: TX_5c42
-    index: 0x42
-    text: |-
-      Round 2 of 5:
-      \col(1)Goddess Ballad\col(0)!\wait(120)
-  - name: TX_5c43
-    index: 0x43
-    text: |-
-      Round 3 of 5:
-      \col(1)Song of Storms\col(0)!\wait(120)
-  - name: TX_5c44
-    index: 0x44
-    text: |-
-      Round 4 of 5:
-      \col(1)Gerudo Valley\col(0)!\wait(120)
-  - name: TX_5c45
-    index: 0x45
-    text: |-
-      Final round:
-      \col(1)Lorule Castle\col(0)!\wait(120)
-  # A round won, a round lost
-  - name: TX_5c46
-    index: 0x46
-    text: |-
-      \col(1)Marin\col(0): That
-      hurt him!\wait(120)
-  - name: TX_5c47
-    index: 0x47
-    text: |-
-      \col(1)Marin\col(0): Missed!
-      One more time!\wait(120)
+      ones!\stop
+      And keep the
+      gauge full!
   # The final boss as a rhythm game (balladeRhythm): TX_5c4b after the first round lost, she sings the
   # phrase and the notes appear; TX_5c49 your turn; TX_5c4a and TX_5c48 the next times
   - name: TX_5c48
@@ -5466,13 +5985,14 @@ groups:
   - name: TX_5c50
     index: 0x50
     text: |-
-      \col(1)Marin\col(0): One
-      touch each! Two
-      in a row: point
-      to the other!\stop
-      A to jump.
-      First to 5!
-      No referee...
+      \col(1)Marin\col(0): We
+      need a referee!
+      Zelda would be
+      perfect!\stop
+      Go call her!
+      There's a phone
+      over there, by
+      my house!
   # Volleyball: Marin scores a point and teases Link (two per point, at random)
   - name: TX_5c51
     index: 0x51
@@ -6133,6 +6653,276 @@ groups:
       Ocarina to Saria!
       Respect it, pls!
 
+  # The Goron rock breaker: Rollo, in the mine (5:b2) and during the game (3:2d); balladeBriques.s
+  - name: TX_5c9a
+    index: 0x9a
+    text: |-
+      \col(1)Rollo\col(0): The
+      mine is blocked!
+      Rocks all over
+      the place!\stop
+      I curl up in a
+      ball, you bounce
+      me with the beam
+      and I smash it
+      all!\stop
+      10 Rupees a game.
+      Shall we?
+        \opt()Yes \opt()No
+
+  - name: TX_5c9b
+    index: 0x9b
+    text: |-
+      \col(1)Rollo\col(0): Shall
+      I roll again?
+      It's 10 Rupees!
+        \opt()Yes \opt()No
+
+  - name: TX_5c9c
+    index: 0x9c
+    text: |-
+      \pos(2)\col(1)Rollo\col(0): \col(1)A\col(0)
+      to launch me!
+      Don't let me
+      drop, all right?
+
+  - name: TX_5c9d
+    index: 0x9d
+    text: |-
+      \pos(2)\col(1)Rollo\col(0): Grey
+      rocks are tough:
+      hit them twice!
+
+  - name: TX_5c9e
+    index: 0x9e
+    text: |-
+      \pos(2)\col(1)Rollo\col(0): Last
+      wall! The golden
+      ones pay well!
+
+  - name: TX_5c9f
+    index: 0x9f
+    text: |-
+      \col(1)Rollo\col(0): Ouch,
+      my bump! They're
+      harder than my
+      head...\stop
+      Come back any
+      time!
+
+  - name: TX_5ca0
+    index: 0xa0
+    text: |-
+      \col(1)Rollo\col(0): The
+      mine is clear!\stop
+      And look what I
+      found under the
+      rocks!
+
+  - name: TX_5ca1
+    index: 0xa1
+    text: |-
+      \col(1)Rollo\col(0): All
+      smashed! Here,
+      your share:
+      \col(1)20 Rupees\col(0)!
+
+  - name: TX_5ca2
+    index: 0xa2
+    text: |-
+      \col(1)Rollo\col(0): Boom!
+      It caved in
+      again! Smash it
+      for 10 Rupees?
+        \opt()Yes \opt()No
+
+  - name: TX_5ca3
+    index: 0xa3
+    text: |-
+      \col(1)Rollo\col(0): You
+      need 10 Rupees!
+      Even rocks cost
+      money.
+
+  # Widow Tide (1:74 ; $1c): her heart at the bottom of the cove, before and after
+  - name: TX_5ca4
+    index: 0xa4
+    text: |-
+      \col(1)Tide\col(0): The
+      day the sea took
+      him, my heart
+      fell in there,
+      to the bottom.\stop
+      It's down there
+      still. Dive, and
+      stay under for
+      10 long seconds.\stop
+      Tell me: are you
+      good at holding
+      your breath?
+  - name: TX_5ca5
+    index: 0xa5
+    text: |-
+      \col(1)Tide\col(0): You
+      brought it up!
+      Well done! Thank
+      you.\stop
+      Keep it, dear.
+      It will beat
+      better with you.
+
+  # The tutorial for Minesweeper and Mamono (code/ages/balladeTuto.s)
+  - name: TX_5ca6
+    index: 0xa6
+    text: |-
+      Bombs sleep
+      under the sand!\stop
+      A, on the yellow
+      square: dig!
+
+  - name: TX_5ca7
+    index: 0xa7
+    text: |-
+      A 1: just one
+      bomb in the
+      eight squares
+      around it.
+
+  - name: TX_5ca8
+    index: 0xa8
+    text: |-
+      Only one is not
+      dug yet. There's
+      the bomb!\stop
+      B: a cross.
+
+  - name: TX_5ca9
+    index: 0xa9
+    text: |-
+      This 1 already
+      touches the
+      cross: the rest
+      is safe!\stop
+      A: dig.
+
+  - name: TX_5caa
+    index: 0xaa
+    text: |-
+      And so does this
+      one! Go on!
+
+  - name: TX_5cab
+    index: 0xab
+    text: |-
+      Your turn! Which
+      square is safe
+      now?\stop
+      Look at this 1.
+
+  - name: TX_5cac
+    index: 0xac
+    text: |-
+      A 2: two bombs.
+      One is missing!\stop
+      Put the cross in
+      the right place.
+
+  - name: TX_5cad
+    index: 0xad
+    text: |-
+      All found!\stop
+      And what if we
+      dig one up, just
+      to see?
+
+  - name: TX_5cae
+    index: 0xae
+    text: |-
+      ...\stop
+      There. Do NOT do
+      that. Your turn!
+
+  - name: TX_5caf
+    index: 0xaf
+    text: |-
+      Not that! The
+      yellow square,
+      with A.
+
+  - name: TX_5cb0
+    index: 0xb0
+    text: |-
+      Not that! The
+      yellow square,
+      with B.
+
+  - name: TX_5cb1
+    index: 0xb1
+    text: |-
+      No! Count the
+      bombs around it
+      again.
+
+  - name: TX_5cb2
+    index: 0xb2
+    text: |-
+      Monsters sleep
+      under the sand!\stop
+      A, on the yellow
+      square: dig!
+
+  - name: TX_5cb3
+    index: 0xb3
+    text: |-
+      A number: the
+      levels of the
+      monsters around,
+      added up.
+
+  - name: TX_5cb4
+    index: 0xb4
+    text: |-
+      A 1: a small
+      monster, L-1.
+      Just like you!\stop
+      You can beat it:
+      dig!
+
+  - name: TX_5cb5
+    index: 0xb5
+    text: |-
+      Beaten! You
+      grow: L-2!\stop
+      Nothing else
+      around this 1:
+      dig!
+
+  - name: TX_5cb6
+    index: 0xb6
+    text: |-
+      A 3: the small
+      1, plus a 2 in
+      hiding!\stop
+      B: note its
+      level, 2.
+
+  - name: TX_5cb7
+    index: 0xb7
+    text: |-
+      You are L-2: you
+      can beat this
+      one too!
+
+  - name: TX_5cb8
+    index: 0xb8
+    text: |-
+      Stronger than
+      you, it hurts
+      you!\stop
+      Small ones
+      first, big ones
+      last!
+
 - group: 0x30
   data:
   # Gulls of Life's five rings: name, effect
@@ -6175,7 +6965,7 @@ groups:
   - name: TX_3073
     index: 0x73
     text: |-
-      Easter Egg Ring
+      Marin's Ring
   - name: TX_30b3
     index: 0xb3
     text: |-
@@ -6184,6 +6974,19 @@ groups:
 
 - group: 0x00
   data:
+  # The vinegar (item $10)
+  - name: TX_006f
+    index: 0x6f
+    text: |-
+      A bottle of
+      \col(1)vinegar\col(0)!\stop
+      It stings the
+      nose, and rust
+      hates it.\stop
+      Equip it along
+      with the sword
+      and use it!
+
   # Our rings (unused Ages texts: the ring box, fairy powder...)
   - name: TX_0057
     index: 0x57
@@ -6224,8 +7027,7 @@ groups:
   - name: TX_0056
     index: 0x56
     text: |-
-      The \col(1)Easter
-      Egg Ring\col(0)!
+      \col(1)Marin's Ring\col(0)!
   # A ring (appraised right away)
   - name: TX_0054
     index: 0x54
@@ -6707,6 +7509,16 @@ groups:
 # Item descriptions (inventory)
 - group: 0x09
   data:
+  # The vinegar
+  - name: TX_0928
+    index: 0x28
+    text: |-
+      Vinegar
+      With the sword
+      on the other
+      button: goodbye,
+      rust!
+
   # The ring box (given from the start: five slots)
   - name: TX_0917
     index: 0x17
@@ -6820,10 +7632,18 @@ groups:
   - name: TX_0923
     index: 0x23
     text: |-
-      Wooden Sword
+      Rusty Sword
       Fished out of
       the sea by an
       old fisherman.
+  - name: TX_0924
+    index: 0x24
+    text: |-
+      Shining Sword
+      Derusted with
+      vinegar. Shoots
+      a beam at full
+      health.
   - name: TX_0941
     index: 0x41
     text: |-

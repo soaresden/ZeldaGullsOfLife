@@ -42,7 +42,7 @@ class Ocarina(Test):
         """Son bouton : la liste."""
         g, m = self.g, self.g.m
         m[HEALTH] = m[MAX_HEALTH]           # (la Fosse : les cœurs sont le souffle)
-        g.press('a', 4)
+        g.press('b' if m[INV_B] == OCARINA else 'a', 4)
         ok = g.wait_until(lambda: m[MENU_TYPE] == MENU_VOYAGE and m[MENU_ACTIVE_STATE] == 1 and not m[PALETTE_THREAD], 300)
         g.w(12)
         return ok and self.names_right()
@@ -148,7 +148,7 @@ def everywhere(out, lang):
     g.warp(1, 0x5b, 0x45)
     g.text_through()
     t.check(m[MUSIC] == song, "l'île de Marine : l'air choisi aussi")
-    g.stand(4, 5)
+    g.stand(4, 4)
     for _ in range(6):
         g.hold('up', 8)
         if g.where()[0] == 3:

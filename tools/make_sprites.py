@@ -71,6 +71,11 @@ def main():
             for x, c in enumerate(row):
                 icons.putpixel((left + x, y), index[c])
                 icons.putpixel((left + 16 + x, y), index[c])
+    # Le vinaigre (TREASURE_10) à la place de la grande épée d'Ages (x = 8, demi-tuiles $a1-$a2)
+    vinegar = read_frames(os.path.join(ROOT, 'art', 'vinaigre.txt'))
+    for y, row in enumerate(vinegar[0]):
+        for x, c in enumerate(row):
+            icons.putpixel((8 + x, y), {'.': 0, 'k': 1, 'r': 2, 'w': 3}[c])
     dst = os.path.join(DISASM, 'gfx', 'common', 'spr_item_icons_3.png')
     icons.save(dst)
     print('->', os.path.relpath(dst, ROOT))
@@ -310,6 +315,58 @@ def main():
             for x, c in enumerate(row):
                 sheet.putpixel((n * 16 + x, y), index[c])
     dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_volley.png')
+    sheet.save(dst)
+    print('->', os.path.relpath(dst, ROOT))
+
+    # Le vinaigre (art/vinaigre.txt) : la bouteille, versée, l'épée rouillée qu'on frotte ; puis (images 4 et 5) le
+    # bouton A du tuto du contre parfait (art/bouton.txt) : levé, enfoncé
+    assert len(vinegar) == 4
+    sheet = Image.new('P', (128, 16), 0)
+    sheet.putpalette(pal + [0] * (768 - len(pal)))
+    for n, frame in enumerate(vinegar + read_frames(os.path.join(ROOT, 'art', 'bouton.txt'))):
+        for y, row in enumerate(frame):
+            for x, c in enumerate(row):
+                sheet.putpixel((n * 16 + x, y), {'.': 0, 'k': 1, 'r': 2, 'w': 3}[c])
+    dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_vinaigre.png')
+    sheet.save(dst)
+    print('->', os.path.relpath(dst, ROOT))
+
+    # La cage de Marine (art/cage.txt) : 32 x 32, une moitié et son miroir (la disposition BalladeBig : les 8 sprites
+    # du haut, puis ceux du bas)
+    rows = [r for f in read_frames(os.path.join(ROOT, 'art', 'cage.txt')) for r in f]
+    assert len(rows) == 32
+    sheet = Image.new('P', (128, 16), 0)
+    sheet.putpalette(pal + [0] * (768 - len(pal)))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row + row[::-1]):
+            sheet.putpixel((x + y // 16 * 32, y % 16), {'.': 0, 'k': 1, 'r': 2, 'w': 3}[c])
+    dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_cage.png')
+    sheet.save(dst)
+    print('->', os.path.relpath(dst, ROOT))
+
+    # Le bateau de Zelda (art/voilier.txt) : 32 x 32, même disposition
+    with open(os.path.join(ROOT, 'art', 'voilier.txt'), encoding='utf-8') as f:
+        rows = [r.strip() for r in f if r.strip() and not r.startswith('#')]
+    assert len(rows) == 32 and all(len(r) == 32 for r in rows)
+    sheet = Image.new('P', (128, 16), 0)
+    sheet.putpalette(pal + [0] * (768 - len(pal)))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            sheet.putpixel((x + y // 16 * 32, y % 16), {'.': 0, 'k': 1, 'r': 2, 'w': 3}[c])
+    dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_voilier.png')
+    sheet.save(dst)
+    print('->', os.path.relpath(dst, ROOT))
+
+    # Le casse-pierres des Gorons (art/briques.txt) : Roulo en boule, la poutre, un rubis, Roulo sonné
+    frames = read_frames(os.path.join(ROOT, 'art', 'briques.txt'))
+    assert len(frames) == 8
+    sheet = Image.new('P', (128, 16), 0)
+    sheet.putpalette(pal + [0] * (768 - len(pal)))
+    for n, frame in enumerate(frames):
+        for y, row in enumerate(frame):
+            for x, c in enumerate(row):
+                sheet.putpixel((n * 16 + x, y), index[c])
+    dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_briques.png')
     sheet.save(dst)
     print('->', os.path.relpath(dst, ROOT))
 

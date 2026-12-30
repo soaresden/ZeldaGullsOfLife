@@ -24,7 +24,7 @@ FLAGS = {0: 'wGroup0RoomFlags', 1: 'wGroup1RoomFlags', 2: 'wGroup0RoomFlags', 3:
 HEARTS = [
     (0xac, 'wGroup1RoomFlags+$ac', '$80', 'le coffre à la bombe du forain (le démineur en Difficile)'),
     (0xac, 'wGroup5RoomFlags+$ea', '$80', 'le coffre au monstre du forain (le Mamono en Dur sans être blessé)'),
-    (0xac, 'wGroup5RoomFlags+$ee', '$80', 'le coffre au Lynel du forain (le 2e Labyrinthe des Lynels)'),
+    (0xac, 'wGroup5RoomFlags+$ee', '$80', 'le coffre au Lynel du forain (le grand huit des Lynels)'),
     (0x74, 'wGroup1RoomFlags+$74', '$40', 'la carte au trésor'),
     (0x62, 'wGroup0RoomFlags+$62', '$20', 'la grand-mère de Noé (le Songe)'),
     (0xb3, 'wGroup1RoomFlags+$b3', '$02', 'la chanteuse du Grand Sommeil'),
@@ -33,11 +33,11 @@ HEARTS = [
     (0x12, 'wBoughtShopItems2', '$40', 'la boutique de Pépin'),
     (0x89, 'wGroup1RoomFlags+$89', '$40', 'enterré au milieu du motif'),
     (0x3b, 'wGroup1RoomFlags+$3b', '$20', 'la plage noire, derrière les rochers'),
-    (0x57, 'wGroup1RoomFlags+$57', '$20', "l'îlot du pont de nuages"),
+    (0x28, 'wGroup5RoomFlags+$b2', '$40', 'le casse-pierres des Gorons'),
 ]
 # Les anneaux : la case, l'anneau, ce que c'est
 RINGS = [
-    (0xac, 'POWER_RING_L1', 'le 2e Labyrinthe des Lynels'),
+    (0xac, 'POWER_RING_L1', 'le grand huit des Lynels'),
     (0x20, 'ARMOR_RING_L1', 'Tic et Tac'),
     (0xac, 'CHARGE_RING', 'le Mamono'),
     (0xac, 'BALLADE_CAMELEON_RING', 'le Creuse-Rubis'),

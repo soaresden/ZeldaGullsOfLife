@@ -1,20 +1,24 @@
 """Le menu de test caché, piloté depuis PyBoy (à importer dans les tests).
 
 Dans le jeu : à l'écran titre, TENIR HAUT 5 secondes (petit son de secret), puis Start et un
-fichier ; la partie commence dans une salle vide (3:9f) avec trois boîtes de choix : la langue,
+fichier ; la partie commence dans une salle vide (3:9f) avec trois boîtes de choix : la langue (EN, FR, PT, DE, ES),
 l'île (1-8), le moment (Plage, Ville, Donjon, Fin ; pour le donjon : Entrée, M-boss, Boss). Code : oracles-disasm,
 code/ages/balladeDebug.s.
 
     from debug_menu import Game
     g = Game()                    # ROM=chemin pour une autre ROM
-    g.level(1, 'Boss', 'fr')      # depuis le démarrage jusqu'à l'endroit choisi
+    g.level(1, 'Boss', 'fr')      # depuis le démarrage jusqu'à l'endroit choisi (en, fr, pt, de, es)
     g.shot('DOSSIER/boss.png')
 
 Le son est toujours émulé (sinon le jeu boucle après le logo Capcom).
 """
 import os
+import sys
 
 from pyboy import PyBoy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = ('Plage', 'Ville', 'Donjon', 'M-boss', 'Boss', 'Fin')
@@ -65,9 +69,10 @@ class Memory:
 
 
 class Game:
-    def __init__(self, rom=None):
+    def __init__(self, rom=None, lang='fr'):
+        """lang : la langue déjà choisie dans la sauvegarde (le menu de test en change)."""
         rom = rom or os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
-        self.pb = PyBoy(rom, window='null', sound_emulated=True)
+        self.pb = PyBoy(rom, window='null', sound_emulated=True, ram_file=langue.chosen(lang))
         self.pb.set_emulation_speed(0)
         self.m = Memory(self.pb.memory)
         # Le dernier texte demandé (son numéro). wTextIndex ne dit rien de sûr : pendant qu'un texte
@@ -332,7 +337,7 @@ class Game:
     def menu(self, island, step, lang='fr'):
         """Les trois choix du menu (le jeu est dans la salle 3:9f)."""
         assert self.where() == (3, 0x9f), 'pas dans la salle du menu : %d:%02x' % self.where()
-        self.choose(0 if lang == 'fr' else 1, 2)
+        self.choose(langue.CODES.index(lang), len(langue.CODES))
         self.choose(island - 1, 8)
         self.island_step(step)
         self.arrive()
@@ -360,13 +365,29 @@ class Game:
         if os.environ.get('ETAT'):
             with open(os.environ['ETAT'], 'rb') as f:
                 self.pb.load_state(f)
-            self.m[LANGUAGE] = lang == 'fr'
+            n = langue.CODES.index(lang)
+            self.m[LANGUAGE] = self.m[0, 0xbff0] = n
+            self.m[0, 0xbff3] = n + 0x4c
             self.settled()
             return
         self.title()
         self.secret()
         self.new_game()
         self.menu(island, step, lang)
+
+    def leave_tuto(self):
+        """Au club : si Bulle commence le tuto du contre parfait (on remonte de 3 m ou plus, la première fois), la lire,
+        l'arrêter avec B dans la salle (3:2e) et revenir au club. False sinon."""
+        if self.wait_text(120) and self.text == 0x5b34:
+            self.text_through()
+        if not self.wait_until(lambda: self.where() == (3, 0x2e), 120):
+            return False
+        for _ in range(60):
+            if self.where() != (3, 0x2e):
+                break
+            self.press('b', 20)
+        self.settled()
+        return self.where() == (3, 0x24)
 
 
 def sheet(shots, out, cols=4):

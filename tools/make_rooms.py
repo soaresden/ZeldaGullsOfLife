@@ -27,7 +27,7 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
-SONGE = {0x10: 0x7d, 0x18: 0x7e, 0x68: 0x7e, 0x6c: 0x6d, 0x7b: 0x7c, 0x1e: 0x06, 0x13: 0x07, 0x1a: 0x08, 0x0d: 0x0e, 0x0f: 0x0c}   # décor du Réel -> décor du Songe
+SONGE = {0x10: 0x7d, 0x18: 0x7e, 0x74: 0x75, 0x65: 0x66, 0x68: 0x66, 0x6c: 0x6d, 0x7b: 0x7c, 0x1e: 0x06, 0x13: 0x07, 0x1a: 0x08, 0x0d: 0x0e, 0x0f: 0x0c}   # décor du Réel -> décor du Songe
 DREAM_FX = '\tobj_Interaction INTERAC_BALLADE_DREAM_FX $00'
 
 
@@ -91,7 +91,12 @@ def read_plans():
     for p in list(plans):
         g, r = p['key']
         if g == 1 and (0, r) not in drawn:
-            plans.append({'key': (0, r), 'tileset': SONGE[p['tileset']], 'rows': p['rows'],
+            rows = p['rows']
+            if p['tileset'] == 0x1e:     # Mont-Braise : la lave (e4) dort dans le Songe (9f)
+                rows = [[0x9f if t == 0xe4 else t for t in row] for row in rows]
+            # Un coffre du Réel est déjà ouvert dans le Songe (sinon, on l'ouvrirait deux fois)
+            rows = [[0xf0 if t == 0xf1 else t for t in row] for row in rows]
+            plans.append({'key': (0, r), 'tileset': SONGE[p['tileset']], 'rows': rows,
                           'where': p['where'] + ' (Songe)'})
     return plans, decors
 

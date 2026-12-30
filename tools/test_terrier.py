@@ -4,11 +4,11 @@ de test caché :
 - le cimetière de l'ouest (île des Échos, 1:60) : la pancarte ; la tombe-chapelle de travers,
   poussée vers le haut, découvre l'escalier -> l'entrée (4:d0) ;
 - le Gantelet des âmes, sur son socle (4:d1) : A devant ; la jarre des âmes apparaît ;
-- les serpents (4:d2) : gris (palette 6), quatre coups d'épée ; chaque ennemi battu laisse une âme
+- les serpents (4:d2) : dix à la fois, gris (palette 7), deux coups d'épée ; chaque ennemi battu laisse une âme
   qui vole jusqu'à Link ; ils reviennent ;
-- la porte des âmes s'ouvre à 4 âmes ;
-- l'arène (4:d7) : à 16 âmes, le boss (la machine possédée, en grand dans le décor) sort de l'ombre ;
-  elle danse (la dernière manche seulement : tools/test_danse.py teste tout) ; elle explose : le
+- la porte des âmes s'ouvre à 20 âmes ;
+- l'arène (4:d7) : à 64 âmes, le boss (la machine possédée, en grand dans le décor) sort de l'ombre ;
+  elle danse (la dernière chanson seulement : tools/test_danse.py teste tout) ; elle explose : le
   Bracelet des Âmes, puis retour à l'entrée du Terrier ; l'épée ne lance pas de rayon (le Bracelet
   n'agit que sur l'attaque tourbillon : il aspire les âmes).
 
@@ -19,7 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from debug_menu import INV_A, INV_B, Game
-from danse_bot import play_round, ram
+from danse_bot import play_song, ram
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -112,18 +112,18 @@ g.w(20)
 check(g.m[SOUL_STATE] & 1 == 1, 'le gantelet (bit 0)')
 check(len(objects(0x0e)) == 1, 'la jarre des âmes')
 
-# Les serpents (4:d2) : gris, quatre coups ; leurs âmes
+# Les serpents (4:d2) : gris, deux coups ; leurs âmes
 g.route((5, 7), (5, 1))
 check(g.go('left', (4, 0xd2)), 'les serpents (4:d2)')
 g.text_through()
 g.w(30)
 snakes = g.enemies(ENEMY_ROPE)
-check(len(snakes) == 3, 'trois serpents')
-check(all(g.m[b + 0x1b] & 7 == 6 and g.m[b + 0x29] == 8 for b in snakes),
-      "gris (palette 6), 8 de vie : quatre coups d'épée L-1")
+check(len(snakes) >= 8, 'huit serpents, puis dix (%d)' % len(snakes))
+check(all(g.m[b + 0x1b] & 7 == 7 and g.m[b + 0x29] == 4 for b in snakes),
+      "gris (palette 7), 4 de vie : deux coups d'épée L-1")
 g.shot(os.path.join(OUT, 'r02b_serpents.png'))
 before = g.m[SOULS]
-for b in snakes:
+for b in snakes[:3]:
     g.m[b + 0x29] = 0
 g.w(4)
 check(len(objects(0x0b)) >= 1, 'des âmes s\'échappent')
@@ -133,19 +133,22 @@ check(g.m[SOULS] == before + 3, 'le gantelet absorbe trois âmes (%d -> %d)' % (
 g.w(400)
 check(len(g.enemies(ENEMY_ROPE)) >= 1, 'les serpents reviennent')
 check(g.tile(0x07) == 0x78, 'la porte des âmes est fermée (3 âmes)')
-g.m[SOULS] = 4
+g.m[SOULS] = 19
 g.w(30)
-check(g.tile(0x07) == 0xa0, 'à 4 âmes, la porte des âmes s\'ouvre')
+check(g.tile(0x07) == 0x78, 'à 19 âmes, encore fermée')
+g.m[SOULS] = 20
+g.w(30)
+check(g.tile(0x07) == 0xa0, 'à 20 âmes, la porte des âmes s\'ouvre')
 
-# L'arène (4:d7) : à 16 âmes, le boss
-g.m[SOULS] = 15
+# L'arène (4:d7) : à 64 âmes, le boss
+g.m[SOULS] = 63
 g.warp(4, 0xd7, 0x97)
 g.settled()
 g.w(60)
 g.text_through()
 check(g.where() == (4, 0xd7), "l'arène (4:d7)")
-check(len(objects(0x0c)) == 0, 'pas encore de boss (15 âmes)')
-g.m[SOULS] = 16
+check(len(objects(0x0c)) == 0, 'pas encore de boss (63 âmes)')
+g.m[SOULS] = 64
 g.w(30)
 check(g.wait_text(200), 'le boss apparaît : Marine')
 g.text_through()
@@ -158,13 +161,13 @@ check([g.tile(0x14 + r * 16 + c) for r in range(5) for c in range(7)] == list(ra
 check(g.m[0xd00b] >= 0x70, 'Link devant elle, pas dedans (y %02x)' % g.m[0xd00b])
 g.shot(os.path.join(OUT, 'r04_boss.png'))
 if boss:
-    # Elle danse (tools/test_danse.py teste les cinq manches) : ici, directement la dernière
+    # Elle danse (tools/test_danse.py teste les cinq chansons) : ici, directement la dernière
     b = boss[0]
     check(g.wait_text(200), 'Marine explique la danse')
     g.m[1, obj(b, 0x30)] = 1
     g.text_through()
-    hits, judged = play_round(g, b)
-    check(hits == judged and judged > 0, 'la dernière manche dansée (%d/%d)' % (hits, judged))
+    hits, judged = play_song(g, b)
+    check(hits == judged and judged > 0, 'la dernière chanson dansée (%d/%d)' % (hits, judged))
     g.w(20)
     check(ram(g, obj(b, 0x04)) >= 3, 'elle explose')
     for _ in range(400):
@@ -188,8 +191,10 @@ g.w(40)
 check(g.where() == (4, 0xd0), "puis retour à l'entrée du Terrier")
 g.text_through()
 
-# Plus de rayon des âmes (le Bracelet n'agit que sur le tourbillon) : l'épée en B, un coup
+# Plus de rayon des âmes (le Bracelet n'agit que sur le tourbillon) : l'épée en B, un coup. Pas à pleine vie : dans
+# l'aventure d'une traite, l'épée est au niveau 2, et son rayon à elle part à pleine vie
 g.m[INV_B] = 0x05
+g.m[HEALTH] = 0x04
 g.w(10)
 g.press('b', 4)
 beam = False

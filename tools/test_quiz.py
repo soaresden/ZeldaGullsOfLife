@@ -81,6 +81,12 @@ for _ in range(10):
 g.warp(2, 0x9e, 0x17)
 g.w(200)
 check(not g.m[TEXT_ACTIVE], 'le quiz ne revient plus')
+marine = next((s << 8) + 0x40 for s in range(0xd2, 0xe0) if g.m[(s << 8) + 0x41] == 0xe8 and g.m[(s << 8) + 0x42] == 7)
+g.m[marine + 0x31] = 1        # (pressedAButton : Link lui parle)
+check(g.wait_text(60) and g.text & 0xff == 0x50, '« Allez, hop hop hop ! On y retourne ! » (%04x)' % (g.text or 0))
+g.w(60)
+shoot('z_hop', 'On lui reparle')
+g.text_through()
 
 sheet(shots, os.path.join(OUT, 'quiz.png'), cols=3)
 print()

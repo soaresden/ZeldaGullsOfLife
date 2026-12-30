@@ -1,0 +1,58 @@
+# Le terrain de volley de la plage de Marine (1:5c), vu d'en haut (tools/make_terrain_plage.py) : le filet et son
+# poteau de gauche ; celui de droite est son reflet. Chaque lettre est un pixel :
+#   . le sable, tel quel   0 le sable clair   1 le sable foncé   2 le blanc cassé   3 le noir
+# Les 16 premières rangées passent devant Link quand il est derrière le filet, sauf le sable clair (0) : pas de « . ».
+
+# --- 8 de large, 24 de haut ---
+= poteau
+00333300
+03222230
+03222130
+00333333
+00321222
+00321222
+00321333
+00321211
+00321211
+00321222
+00321211
+00321211
+00321222
+00321211
+00321211
+00321222
+..321333
+..3213..
+..3213..
+..3213..
+..3213..
+.332133.
+.1333311
+..111111
+
+# --- un morceau de 8 de large, répété d'un poteau à l'autre ---
+= filet
+00000000
+00000000
+00000000
+33333333
+22222222
+22222222
+33333333
+12111211
+12111211
+22222222
+12111211
+12111211
+22222222
+12111211
+12111211
+22222222
+33333333
+........
+........
+........
+........
+........
+1.1.1.1.
+11111111

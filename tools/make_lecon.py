@@ -40,8 +40,8 @@ TEXT = [(248, 184, 56), (248, 120, 64), (255, 250, 232), (0, 0, 0)]
 CELLS = [P.PAPER, (208, 200, 224), (152, 136, 192), P.INK]
 FIRST_SPRITE = 4                    # (les quatre premières : le curseur)
 HINT = 176                          # l'aide : ses 80 tuiles, à la fin de la banque 1 (une vraie grille : son nom)
-HINTS = {'Fr': V.langue.word('lecon', (('A', ': noircir     ', 'B', ': une croix'), ('Start', ': fin   ', 'Select', ': musique'))),
-         'En': (('A', ': fill in     ', 'B', ': a cross'), ('Start', ': quit   ', 'Select', ': music'))}
+HINTS = V.langue.each('lecon', (('A', ': fill in     ', 'B', ': a cross'), ('Start', ': quit   ', 'Select', ': music')),
+                      (('A', ': noircir     ', 'B', ': une croix'), ('Start', ': fin   ', 'Select', ': musique')))
 
 GRID = ['...x...',
         '..xxx..',
@@ -185,8 +185,9 @@ def main():
     L += ['lessonSpriteTiles: ; ses yeux, son joyau, ses boucles, sa bouche']
     for t in sprite_tiles:
         L += db(rows2bpp(t), 32)
+    L += ["lessonHints: ; l'aide, sous la grille : 1280 octets par langue, dans l'ordre de wActiveLanguage"]
     for lang, ts in words.items():
-        L += ["lessonHint%s: ; l'aide, sous la grille" % lang]
+        L += ['; ' + V.langue.NAMES[lang]]
         for t in ts:
             L += db(rows2bpp(t), 16)
     save('balladeLeconGfx.s', L)
@@ -266,7 +267,7 @@ def main():
             for y in range(FH, 18):
                 for x in range(20):
                     cell(x, y, [3] * 64, TEXT)
-            for k, t in enumerate(words['Fr' if i < 5 else 'En']):
+            for k, t in enumerate(words['fr' if i < 5 else 'en']):
                 cell(k % 20, 13 + k // 20, t, TEXT)
             sheet.paste(im.resize((V.W * scale, V.H * scale), 0), (i % 3 * V.W * scale, i // 3 * V.H * scale))
         sheet.save(sys.argv[1])

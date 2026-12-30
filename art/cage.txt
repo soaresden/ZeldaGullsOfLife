@@ -1,0 +1,35 @@
+# La cage de Marine (la Tour Sans-Nuit) : la moitié gauche, 16 x 32 (la droite est son miroir), dessinée pour le jeu.
+# . transparent  k noir  r orange  w crème (palette de sprite 3)
+
+.............kkk
+............kwrr
+............krk.
+............krkk
+.........kkkkrrr
+......kkkrrrwwww
+....kkrrrwwrrrrr
+...krrwwrrrrkkkk
+..krwrrkkkkk....
+..krkk.rk...rk..
+.krwk..rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwk...rk...rk..
+.kwkkkkrkkkkrkkk
+krrwwwwwwwwwwwww
+krrrrrrrrrrrrrrr
+kkrrrrrrrrrrrrrr
+.kkkkkkkkkkkkkkk
+................

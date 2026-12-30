@@ -5,8 +5,9 @@ sprites, art/voyage.txt), son numéro, son nom (la police du jeu, lettres resser
 encore repérée : « ? ». Après la fin, une 9e : la liste monte d'une ligne. La ligne choisie change de
 palette, et son dessin saute (code/ages/balladeVoyage.s).
 
-Écrit dans oracles-disasm/code/ages : balladeVoyageGfx.s (les tuiles, alignées pour la copie DMA),
-balladeVoyageData.s (les cartes, les couleurs, les sprites).
+Écrit dans oracles-disasm/code/ages : balladeVoyageFr.s, balladeVoyageEn.s... (les tuiles des noms, un fichier par
+langue) et balladeVoyageGfx.s (les sprites), alignés pour la copie DMA ; balladeVoyageData.s (les cartes, les couleurs,
+les sprites).
 
 Usage : python tools/make_voyage.py [APERCU.png]   (lancé par build.sh)
 """
@@ -31,8 +32,8 @@ NAMES = {
     'En': ('Where to?', ['Mist Island', 'Jingle Hamlet', 'Lagoon of Vows', 'Ember Peak', 'Isle of Echoes',
                          'Nest of Winds', 'The Great Sleep', 'Eye of Insomnis', "Gull's Nest"]),
 }
-if langue.L2 != 'fr':
-    NAMES['Fr'] = langue.word('titres', None)[0], langue.word('iles', None)
+for lang in langue.OTHERS:
+    NAMES[langue.SUFFIX[lang]] = langue.words(lang)['titres'][0], langue.words(lang)['iles']
 ICON_X, TEXT_X = 12, 34
 # Le décor, comme la carte (Select) : le ciel et ses
 # nuages, la mer ; l'île choisie : la boîte noire de son nom. Quatre palettes (le fond, les vagues ou les
@@ -181,17 +182,21 @@ def main():
     def rgb15(c):
         return '$%04x' % (c[0] >> 3 | c[1] >> 3 << 5 | c[2] >> 3 << 10)
     head = '; Généré par tools/make_voyage.py (ne pas modifier à la main) : le menu de voyage'
-    L = [head + ', les tuiles', '']
+    dest = os.path.join(DISASM, 'code', 'ages')
+
+    def save(name, lines):
+        with open(os.path.join(dest, name), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('\n'.join(lines) + '\n')
     for lang, (tiles, _) in out.items():
-        L += ['voyageTiles%s:' % lang]
+        L = [head + ', les noms', '', 'voyageTiles%s:' % lang]
         for t in tiles:
             L += db(rows2bpp(t), 16)
         L += ['\t.dsb %d $00' % ((256 - len(tiles)) * 16)] * (len(tiles) < 256)
-    L += ['voyageSprites:']
+        save('balladeVoyage%s.s' % lang, L)
+    L = [head + ', les dessins', '', 'voyageSprites:']
     for t in spr.tiles:
         L += db(rows2bpp(t), 32)
-    dest = os.path.join(DISASM, 'code', 'ages')
-    open(os.path.join(dest, 'balladeVoyageGfx.s'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+    save('balladeVoyageGfx.s', L)
     # (les tuiles vont en $8800-$97ff, banque 1 : la 1re a le numéro $80)
     L = [head, '.define VOYAGE_SPRITE_BLOCKS %d ; les tuiles des sprites (blocs de 16 octets)' % (len(spr.tiles) * 2), '',
          '; Le décor : le titre, une île, l\'île choisie, une île pas encore repérée', 'voyageBgPalettes:']
@@ -206,7 +211,7 @@ def main():
     for name, l in lists.items():
         L += ['voyage_%s:' % name, '\t.db %d' % len(l)]
         L += ['\t.db $%02x $%02x $%02x $%02x' % (y + 16, x + 8, t, p) for y, x, t, p in l]
-    open(os.path.join(dest, 'balladeVoyageData.s'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+    save('balladeVoyageData.s', L)
 
     if len(sys.argv) > 1:
         def screen(lang, known, cursor, here):
@@ -232,7 +237,7 @@ def main():
                             im.putpixel((X, Y), F.SPR[F.SPR_PALETTES[p][c - 1]])
             return im.resize((W * 4, H * 4), 0)
         sheet = Image.new('RGB', (W * 8 + 8, H * 8 + 8))
-        for n, a in enumerate((('Fr', 8, 3, 8), ('Fr', 9, 9, 2), ('En', 9, 5, 1), ('Fr', 3, 2, 1))):
+        for n, a in enumerate((('Fr', 8, 3, 8), ('Pt', 9, 9, 2), ('De', 9, 5, 1), ('Es', 3, 2, 1))):
             sheet.paste(screen(*a), (n % 2 * (W * 4 + 8), n // 2 * (H * 4 + 8)))
         sheet.save(sys.argv[1])
 

@@ -56,29 +56,31 @@ SONGS = [
     ('tempetes.txt', 'musBalladeTempetes'),    # $2b (au lieu du thème de Maple), le Chant des Tempêtes
     ('gerudo.txt', 'musBalladeGerudo'),        # $0b (au lieu du village de Lynna), la Vallée Gerudo du forain
     ('quiz.txt', 'musBalladeQuiz'),            # $0a (au lieu de la ville de Lynna), le quiz de Marine
-    ('lynels.txt', 'musBalladeLynels'),        # $0c (au lieu du village zora), le Labyrinthe des Lynels (Euro-Mir)
+    ('lynels.txt', 'musBalladeLynels'),        # $0c (au lieu du village zora), le grand huit des Lynels (Euro-Mir)
     ('zelda2.txt', 'musBalladeZelda2'),        # $2c (au lieu du jeu de Maple), Dark Link : le Temple de Zelda II
     ('generique.txt', 'musBalladeGenerique'),  # $1d (au lieu de la Salle des Rites), le générique de fin
     ('generique2.txt', 'musBalladeGenerique2'),  # $29 (au lieu du 1er générique d'Ages), le second générique
     ('fete.txt', 'musBalladeFete'),            # $24 (au lieu de Symétrie, présent), la fête dans la salle secrète
     ('berceuse.txt', 'musBalladeBerceuse'),    # $38 (au lieu de « Zelda sauvée »), la berceuse de Zelda
     ('duo.txt', 'musBalladeDuo'),              # $2a (au lieu du 2e générique), le duo Marine / Zelda
+    ('harpe.txt', 'musBalladeHarpe'),          # $bd (au lieu de SND_bd, vide), la harpe seule après le duo
     ('deesse.txt', 'musBalladeDeesse'),        # $3c (au lieu de la boutique de Sirop), la Ballade de la Déesse
     ('lorule.txt', 'musBalladeLorule'),        # $33 (au lieu de Twinrova), Lorule Castle
     ('picross.txt', 'musBalladePicross'),      # $08 (au lieu de Nayru), la berceuse toute douce, le picross de Zelda
     ('corons.txt', 'musBalladeCorons'),        # $27 (au lieu du rendez-vous de Rosa), Les Corons, les Gorons
 ]
-# Le boss du Terrier en rythme, façon Dance Dance Revolution (code/ages/balladeDanse.s) : cinq
-# manches, cinq morceaux de Zelda ; les flèches = les notes de la mélodie, dès le début de la
-# section donnée, sur tant de mesures. (fichier, voix, sorte, section, mesures, durée minimale d'une
-# note à frapper en unités, numéro de la musique, sa voix dans NR51 : $22 le carré 2, $44 l'onde)
-DANCE_ROUNDS = [
-    ('berceuse.txt', 'melodie', 'carre', 'A', 8, 1, 'MUS_BALLADE_BERCEUSE', 0x22),
-    ('deesse.txt', 'melodie', 'carre', 'A', 8, 1, 'MUS_BALLADE_DEESSE', 0x22),
-    ('tempetes.txt', 'melodie', 'carre', 'A', 8, 1, 'MUS_BALLADE_TEMPETES', 0x22),
-    ('gerudo.txt', 'basse', 'onde', 'A', 8, 2, 'MUS_BALLADE_GERUDO', 0x44),
-    ('lorule.txt', 'melodie', 'carre', 'A', 8, 2, 'MUS_BALLADE_LORULE', 0x22),
+# Le boss du Terrier en rythme, façon Dance Dance Revolution (code/ages/balladeTerrier.s, rex) : un seul
+# morceau, music/medley.txt, cinq chansons à la suite ; les flèches = les notes du thème. Une chanson =
+# un numéro de musique (le même morceau, pris à cet endroit : on y revient quand on perd) et son titre dans la
+# liste des musiques (tools/make_musiques.py). (le numéro, la musique dont on prend le titre)
+MEDLEY = [
+    ('MUS_BALLADE_MEDLEY_1', 'MUS_BALLADE_BERCEUSE'),
+    ('MUS_BALLADE_MEDLEY_2', 'MUS_BALLADE_DEESSE'),
+    ('MUS_BALLADE_MEDLEY_3', 'MUS_BALLADE_TEMPETES'),
+    ('MUS_BALLADE_MEDLEY_4', 'MUS_BALLADE_GERUDO'),
+    ('MUS_BALLADE_MEDLEY_5', 'MUS_BALLADE_LORULE'),
 ]
+NR51_MASK = {'melodie': 0x22, 'basse': 0x44}    # la voix du thème, à couper après une faute
 DANCE_MIN_GAP = 10      # images au moins entre deux flèches (sinon la seconde n'en est pas une)
 OUT_DANCE = os.path.join(ROOT, 'oracles-disasm', 'data', 'ages', 'balladeDanseCharts.s')
 # Niveaux du boss en rythme : mêmes notes à frapper que rythme.txt (vérifié)
@@ -128,16 +130,15 @@ ROOM_MUSIC = [
     (2, 0x3d, [0x21]),      # le rêve de Lila
     (1, 0x25, ILE_LAGUNE),  # la Lagune des Serments dans le Réel
     (0, 0x25, ILE_LAGUNE),  # et dans le Songe
-    (3, 0x25, [0x23, 0x24]),  # la maison d'Héloïse et Gaspard, le club de plongée
+    (3, 0x25, [0x23, 0x24, 0x2e]),  # la maison d'Héloïse et Gaspard, le club de plongée et sa salle d'entraînement
     # le Récif Murmurant (donjon 3 ; la Murène lance la musique du boss)
     (5, 0x18, [0x44, 0x3f, 0x3e, 0x3b, 0x3a, 0x37, 0x38, 0x40, 0x3c, 0x3d, 0x39, 0x30, 0x2e, 0x35, 0x36, 0x2d]),
     # le Coffre à Jouets (donjon 2 ; Pantin-Sans-Fil lance la musique du boss en se réveillant)
     (4, 0x3b, [0x39, 0x37, 0x3a, 0x3b, 0x33, 0x32, 0x31, 0x34, 0x2d, 0x2c, 0x2e, 0x2b]),
-    (1, 0x26, ILE_BRAISE),  # Mont-Braise dans le Réel
-    (0, 0x26, ILE_BRAISE),  # et dans le Songe
-    # le village goron et la mine, dans le Réel : Les Corons
-    (1, 0x27, [0x2a]),
-    (5, 0x27, [0xb2]),
+    (1, 0x27, ILE_BRAISE),  # Mont-Braise dans le Réel : Les Corons
+    (5, 0x27, [0xb2]),      # et dans sa mine
+    (3, 0x02, [0x2d]),      # le casse-pierres des Gorons
+    (0, 0x26, ILE_BRAISE),  # dans le Songe : sa musique à lui
     # la Forge Endormie (donjon 4 ; Grisaille lance la musique du boss)
     (4, 0x17, [0xae, 0xaf, 0xb0, 0xb1, 0xb2, 0xb6, 0xb9, 0xba, 0xbb, 0xbc, 0xbd, 0xbe, 0xbf]),
     (1, 0x13, ILE_ECHOS),   # l'île des Échos dans le Réel
@@ -155,7 +156,6 @@ ROOM_MUSIC = [
     (1, 0x0b, [0xac]),      # la plage du forain (le Creuse-Rubis) : la Vallée Gerudo au violon
     (5, 0x18, [0xd0, 0xd1, 0xd2, 0xd3, 0xd4]),  # la Fosse de Bulle (sous l'eau) : la musique du Récif
     (0, 0x0b, [0xac]),      # et dans le Songe
-    (5, 0x0c, [0xe9]),      # le Labyrinthe des Lynels (le 3e jeu du forain) : « Lift Off! » (Project Euro Mir)
     (5, 0x0b, [0xea]),      # l'arène du Mamono : la Vallée Gerudo, comme chez le forain
     (4, 0x1a, [0xd0, 0xd1, 0xd2, 0xd3, 0xd4, 0xd5, 0xd6, 0xd7]),  # le Terrier des Serpents : la musique de la Cathédrale
     (1, 0x44, [0x5b, 0x5c, 0x6b, 0x6c]),  # le Nid de la Mouette (l'île de Marine) : sa chanson
@@ -165,10 +165,10 @@ ROOM_MUSIC = [
     (0, 0x28, ILE_OEIL),    # et dans le Songe
     # La Tour Sans-Nuit (donjon 8) : la musique gagne un instrument à chaque étage (les cinq niveaux
     # du boss en rythme) ; l'Insomnis : silence en entrant, le boss lance son morceau
-    (5, 0x47, [0xc0, 0xc1]),
-    (5, 0x49, [0xc2, 0xc3]),
+    (5, 0x47, [0xa0, 0xa1, 0xc0, 0xc1]),
+    (5, 0x49, [0xc2, 0xc3, 0xa2]),
     (5, 0x2c, [0xc4]),      # le duel contre Dark Link : le thème du Temple de Zelda II
-    (5, 0x4b, [0xc5, 0xc6, 0xc7]),
+    (5, 0x4b, [0xc5, 0xc6, 0xa5, 0xc7]),
     (5, 0x37, [0xc8, 0xc9, 0xca]),
     (5, 0x3a, [0xcb]),
     (5, 0xf0, [0xcc]),
@@ -293,6 +293,8 @@ def events(name, voice, kind, tokens, bar, tempo):
                 evs.append(('cmd', 'vol', int(m.group(1))))
             elif parts[0] == 'chant':
                 evs.append(('cmd', 'chant', parts[1] == 'mouette'))
+            elif parts[0] == 'repere':     # une étiquette (musBalladeXxxRepereN) : le jeu sait où en est la musique
+                evs.append(('cmd', 'repere', parts[1]))
             elif parts[0] in ('duty', 'onde', 'vib', 'detune', 'gate', 'env'):
                 v = parts[1]
                 if parts[0] in ('onde', 'vib'):
@@ -507,6 +509,8 @@ def build_song(path, label):
 
     out = ['%sStart:' % label, '']
     report = []
+    departs = []
+    marine = None  # de [repere Chant] ou [repere Decide] à [repere Fin], la voix est aussi chantée à part (chante())
     for v, (chan, kind) in sorted(VOICES.items(), key=lambda x: x[1][0]):
         ch = Channel(kind, tempo)
         ch.lines.append('%sChannel%d:' % (label, chan))
@@ -521,18 +525,97 @@ def build_song(path, label):
                 ch.snapshot()
                 loop_start = ch.frames
             for s in (intro if part == 'intro' else loop):
+                if s == DEPARTS.get(label):  # le morceau peut aussi commencer ici (musBalladeXxxRefrain)
+                    ch.flush_rest()
+                    ch.lines.append('%sChannel%dDepart:' % (label, chan))
+                    head = Channel(kind, tempo)
+                    head.state = dict(ch.state)
+                    head.snapshot()
+                    departs += ['%sRefrainChannel%d:' % (label, chan), '\tvibrato $00', '\tcmdfd $00'] + head.lines
+                    departs += ['\tgoto %sChannel%dDepart' % (label, chan), '\tcmdff', '']
+                    if v == 'melodie':
+                        mouette = chanson(label, chan, parsed, loop, ch.state, tempo)
                 for e in parsed[s, v][0]:
-                    if e[0] == 'cmd':
+                    if e[0] == 'cmd' and e[1] == 'repere':
+                        if e[2] in ('Chant', 'Decide'):
+                            marine = Channel('carre', tempo)
+                            marine.pos = ch.pos
+                            marine.lines.append('\trest $%02x' % CHANT_REPOS)
+                            marine.state.update(gate=.95, detune=0, **CHANT_VOIX)
+                            marine.snapshot()
+                        elif e[2] == 'Fin':
+                            CHANTS.setdefault(label, []).append(marine)
+                            marine = None
+                            continue
+                        ch.flush_rest()
+                        ch.lines.append('%sRepere%s:' % (label, e[2]))
+                    elif e[0] == 'cmd':
                         ch.cmd(e[1], e[2])
                     else:
                         ch.note(e[1], e[2])
+                        if marine:
+                            marine.note(e[1], e[2])
         ch.flush_rest()
         ch.lines += ['\tgoto %sChannel%dLoop' % (label, chan), '\tcmdff', '']
         out += ch.lines
         report.append((v, loop_start, ch.frames - loop_start))
     if len({(a, b) for _, a, b in report}) != 1:
         raise ScoreError('les canaux n\'ont pas la même durée : %s' % report)
+    if departs:
+        out += ['%sRefrainStart:' % label, ''] + departs + mouette
+        # (balladeChante.mood : bc = où en est un canal, juste après une note ; rend c = cette note, b = sa durée)
+        out += ['%sLit:' % label, '\tdec bc', '\tld a,(bc)', '\tld l,a', '\tdec bc', '\tld a,(bc)', '\tld c,a', '\tld b,l', '\tret', '']
     return out, report[0][1], report[0][2]
+
+
+DEPARTS = {'musBalladePalais': 'C'}  # la section d'où le morceau peut aussi commencer
+CHANTS = {}        # par morceau : ce que la mouette chante par-dessus, ses deux moments
+CHANT_VOIX = {'chant': True, 'vol': 10, 'duty': 0, 'vib': 0}   # (humaine : balladeChante.s, CHANTE_VIB et CHANTE_VOL)
+CHANT_REPOS = 5    # le silence au début du chant : la bulle s'ouvre (balladeChante.s, CHANTE_REST)
+
+
+def chanson(label, chan, parsed, loop, state, tempo):
+    """La mélodie chantée par la mouette (musBalladeXxxMouette) : à partir de [repere Chant], une boucle entière, jusqu'à la
+    section de DEPARTS ; puis le morceau continue avec ses instruments. Le reste vient du morceau (balladeChante.s)."""
+    ch = Channel('carre', tempo)
+    ch.state = dict(state)
+    ch.lines += ['%sMouetteStart:' % label, '%sMouetteChannel%d:' % (label, chan), '\tvibrato $00', '\tcmdfd $00']
+    ch.snapshot()
+    k = loop.index(DEPARTS[label])
+    sung = False
+    for s in loop[k:] + loop[:k]:
+        for e in parsed[s, 'melodie'][0]:
+            if e[0] == 'note':
+                ch.note(e[1], e[2])
+            elif e[1] == 'repere':
+                if e[2] == 'Chant':
+                    sung = True
+                    ch.flush_rest()
+                    ch.lines.append('%sMouetteRepereChant:' % label)
+                    for name, value in dict(CHANT_VOIX, detune=0).items():
+                        ch.cmd(name, value)
+                elif e[2] != 'Fin':
+                    ch.flush_rest()
+                    ch.lines.append('%sMouetteRepere%s:' % (label, e[2]))
+            elif not sung or e[1] == 'gate':
+                ch.cmd(e[1], e[2])
+            elif e[1] == 'vol':
+                ch.cmd('vol', min(CHANT_VOIX['vol'], e[2] + 3))
+    assert sung, 'pas de [repere Chant] dans la section %s' % DEPARTS[label]
+    ch.flush_rest()
+    ch.state = dict(state)
+    ch.snapshot()
+    return ch.lines + ['\tgoto %sChannel%dDepart' % (label, chan), '\tcmdff', '']
+
+
+def chante(label):
+    """Palais Givré : la mouette chante sur les notes de la mélodie, en bruitage (canal 3 : il couvre la mélodie, canal 1) :
+    sndBalladeChante à [repere Chant], sndBalladeChante2 à [repere Decide]. Lancé quand il ne reste que CHANT_REPOS images
+    de silence après le repère, chaque note est sur la sienne (code/ages/balladeChante.s)."""
+    lines = []
+    for name, ch in zip(('sndBalladeChante', 'sndBalladeChante2'), CHANTS[label]):
+        lines += [name + 'Start:', '', name + 'Channel3:'] + ch.lines + ['\tcmdff', '']
+    return lines
 
 
 def gull_frames():
@@ -584,6 +667,18 @@ def gull_cry():
             lines.append('	.db $%02x $%02x $01' % (x >> 8, x & 0xff))
         lines += ['	vol $0', '	.db $00 $00 $%02x' % (14 if rep == 0 else 1)]
     lines += ['	cmdff', '']
+    return lines
+
+
+def waka():
+    """PAC-LINK (code/ages/balladePac.s) : un rubis avalé, en deux sons qui alternent, l'un qui monte, l'autre qui
+    descend. Canal 1, carré 25 %, une fréquence par image, tout bas."""
+    sweep = (0x590, 0x5f8, 0x640, 0x678, 0x6a4)
+    lines = []
+    for name, notes in (('sndBalladeWaka', sweep), ('sndBalladeWaka2', sweep[::-1])):
+        lines += [name + 'Start:', '', name + 'Channel2:', '\tcmdf0 $40 ; carré 25 %, fréquences brutes', '\tvol $5']
+        lines += ['\t.db $%02x $%02x $01' % (x >> 8, x & 0xff) for x in notes]
+        lines += ['\tvol $0', '\t.db $00 $00 $01', '\tcmdff', '']
     return lines
 
 
@@ -661,57 +756,155 @@ def loop_notes(path):
     return notes
 
 
-def dance_charts():
-    """Le boss du Terrier en rythme : pour chaque manche, les flèches (début en images depuis le
-    début du morceau, + 1 comme l'horloge ; la flèche, 0-3 = gauche bas haut droite, de la note la
-    plus grave à la plus aiguë ; combien de temps la mélodie s'entend après un coup juste : jusqu'à
-    la flèche suivante)."""
-    lines = ['; Généré par tools/make_music.py (DANCE_ROUNDS) : ne pas éditer à la main.', '',
-             '; .db la musique, sa voix (NR51) ; .dw ses flèches', 'balladeDanseRounds:']
-    charts = []
-    for n, (fname, voice, kind, first, nbars, mindur, music, mask) in enumerate(DANCE_ROUNDS):
-        path = os.path.join(ROOT, 'music', fname)
-        tempo, bar, sections, (intro, loop) = parse(path)
-        pos, notes, started, bars = 0.0, [], False, 0
-        for sname in intro + loop:
-            if sname == first:
-                started = True
-            sbar = SECTION_BARS.get(sname, bar)
-            evs = events(sname, voice, kind, sections[sname][voice], sbar, tempo)[0]
-            sec_pos = 0.0
-            for e in evs:
-                if e[0] != 'note':
-                    continue
-                if (started and e[1] is not None and sec_pos < (nbars - bars) * sbar - 1e-6
-                        and e[2] >= mindur - 1e-6):
-                    start = round(pos * tempo)
-                    notes.append((start + 1, round((pos + e[2]) * tempo) - start, e[1]))
-                pos += e[2]
-                sec_pos += e[2]
-            if started:
-                bars += round(sec_pos / sbar)
-                if bars >= nbars:
-                    break
-        kept = []
-        for nt in notes:
-            if not kept or nt[0] - kept[-1][0] >= DANCE_MIN_GAP:
-                kept.append(nt)
-        pitches = sorted(set(p for _, _, p in kept))
-        label = 'balladeDanseChart%d' % (n + 1)
-        lines += ['\t.db %s, $%02x' % (music, mask), '\t.dw %s' % label]
-        chart = ['; manche %d : music/%s (%s, %d mesures)' % (n + 1, fname, voice, nbars),
-                 label + ':']
-        for i, (start, dur, p) in enumerate(kept):
+# L'état d'un canal au début d'une section du medley (on peut commencer le morceau là)
+MEDLEY_STATE = {
+    'carre': {'vol': 5, 'duty': 2, 'vib': 0, 'detune': 0, 'env': 0, 'gate': 1.0},
+    'onde': {'onde': 0x08, 'vib': 0, 'detune': 0, 'gate': 1.0},
+    'bruit': {'vol': 2, 'gate': 1.0},
+}
+
+
+def medley_take(fname, wanted, first, last, tempo):
+    """Les mesures first à last d'une section d'une autre partition : (tempo, mesure, {voix: événements}),
+    les timbres en cours compris."""
+    tempo0, bar, sections, (intro, loop) = parse(os.path.join(ROOT, 'music', fname))
+    bars = dict(SECTION_BARS)
+    out = {}
+    for v, (_, kind) in VOICES.items():
+        state = dict(MEDLEY_STATE[kind])
+        for s in intro + loop:
+            sbar = bars.get(s, bar)
+            pos, kept = 0.0, []
+            for e in events(s, v, kind, sections[s][v], sbar, tempo0)[0]:
+                inside = s == wanted and pos >= (first - 1) * sbar - 1e-6
+                if e[0] == 'cmd':
+                    if inside and kept:
+                        kept.append(e)
+                    else:
+                        state[e[1]] = e[2]
+                else:
+                    if inside and pos < last * sbar - 1e-6:
+                        kept.append(e)
+                    pos += e[2]
+            if s == wanted:
+                break
+        out[v] = [('cmd', k, x) for k, x in state.items()] + kept
+        bar_ = sbar
+    return tempo or tempo0, bar_, out
+
+
+def read_medley():
+    """music/medley.txt -> [{nom, tempo, voix: événements, chanson, fleches, debut, images}, ...]"""
+    raw, cur = [], None
+    for num, line in enumerate(open(os.path.join(ROOT, 'music', 'medley.txt'), encoding='utf-8'), 1):
+        line = strip_comment(line).strip()
+        if not line:
+            continue
+        m = re.fullmatch(r'==\s*(\S+)\s*==', line)
+        if m:
+            cur = dict(nom=m.group(1), tempo=None, mesure=None, voix={}, take=None, chanson=None, fleches=None)
+            raw.append(cur)
+            continue
+        m = re.fullmatch(r'(\w+)\s*:\s*(.*)', line)
+        if m and m.group(1) in VOICES:
+            cur['voix'].setdefault(m.group(1), []).extend(TOKEN.findall(m.group(2)))
+            continue
+        w = line.split()
+        if w[0] in ('tempo', 'mesure', 'chanson') and len(w) == 2:
+            cur[w[0]] = int(w[1])
+        elif w[0] == 'fleches' and w[1] in NR51_MASK:
+            cur['fleches'] = w[1], float(w[2])
+        elif w[0] == 'prendre':
+            cur['take'] = w[1], w[2], *map(int, w[3].split('-'))
+        else:
+            raise ScoreError('medley.txt, ligne %d illisible : %s' % (num, line))
+    start = 0
+    for s in raw:
+        if s['take']:
+            s['tempo'], s['mesure'], s['voix'] = medley_take(*s['take'], s['tempo'])
+        else:
+            for v, (_, kind) in VOICES.items():
+                evs = events(s['nom'], v, kind, s['voix'][v], s['mesure'], s['tempo'])[0]
+                s['voix'][v] = [('cmd', k, x) for k, x in MEDLEY_STATE[kind].items()] + evs
+        lengths = {round(sum(e[2] for e in evs if e[0] == 'note') * s['tempo'], 3) for evs in s['voix'].values()}
+        if len(lengths) != 1 or min(lengths) % 1:
+            raise ScoreError('medley.txt, %s : les voix ne durent pas pareil (%s images)' % (s['nom'], lengths))
+        s['debut'], s['images'] = start, int(min(lengths))
+        start += s['images']
+    return raw
+
+
+def build_medley(sections):
+    """Le morceau : une étiquette par chanson et par canal ; à la fin, le silence."""
+    label = 'musBalladeMedley%d'
+    songs = [s['chanson'] for s in sections if s['chanson']]
+    out = [label % n + 'Start:' for n in songs] + ['']
+    for v, (chan, kind) in sorted(VOICES.items(), key=lambda x: x[1][0]):
+        ch = Channel(kind, 1)
+        for s in sections:
+            ch.flush_rest()
+            if s['chanson']:
+                ch.lines.append(label % s['chanson'] + 'Channel%d:' % chan)
+            ch.tempo, ch.pos = s['tempo'], 0.0
+            for e in s['voix'][v]:
+                if e[0] == 'cmd':
+                    ch.cmd(e[1], e[2])
+                else:
+                    ch.note(e[1], e[2])
+        ch.flush_rest()
+        assert ch.frames == sections[-1]['debut'] + sections[-1]['images'], (v, ch.frames)
+        out += ch.lines + ['musBalladeMedleySilence%d:' % chan, '\trest $f0', '\tgoto musBalladeMedleySilence%d' % chan,
+                           '\tcmdff', '']
+    ptr = []
+    for n in songs:
+        ptr += [label % n + ':']
+        for chan in (0, 1, 4, 6):
+            ptr += ['\t.db $%02x' % chan, '\t.dw ' + label % n + 'Channel%d' % chan]
+        ptr += ['\t.db $ff', '']
+    return out, ptr
+
+
+def dance_charts(sections):
+    """La danse de la machine : les cinq chansons du medley (le numéro de la musique, la voix du thème dans
+    NR51, le début en images, la première flèche, son titre), puis toutes les flèches (le temps en images
+    depuis le début du medley, + 1 comme l'horloge ; la flèche, 0-3 = gauche bas haut droite, de la note
+    la plus grave à la plus aiguë de la chanson)."""
+    from make_musiques import SONGS as TITLES
+    titles = [t[0] for t in TITLES]
+    lines = ['; Généré par tools/make_music.py depuis music/medley.txt : ne pas éditer à la main.', '',
+             '; .db la musique, la voix du thème (NR51) ; .dw le début ; .dw la première flèche ; .db son titre (l\'air de',
+             '; balladeMusiques, 512 octets chacun, sur 256), 0', 'balladeDanseSongs:']
+    charts, song = [], 0
+    for s in sections:
+        if s['chanson']:
+            song = s['chanson']
+            begin = s['debut']
+        if not s['fleches']:
+            continue
+        voice, mindur = s['fleches']
+        pos, kept = 0.0, []
+        for e in s['voix'][voice]:
+            if e[0] != 'note':
+                continue
+            t = s['debut'] + round(pos * s['tempo']) + 1
+            if e[1] is not None and e[2] >= mindur - 1e-6 and (not kept or t - kept[-1][0] >= DANCE_MIN_GAP):
+                kept.append((t, e[1]))
+            pos += e[2]
+        pitches = sorted(set(p for _, p in kept))
+        title = titles.index(MEDLEY[song - 1][1])
+        assert title < 32
+        lines += ['\t.db %s, $%02x' % (MEDLEY[song - 1][0], NR51_MASK[voice]), '\t.dw $%04x' % begin,
+                  '\t.dw balladeDanseChart%d' % song, '\t.db $%02x, $00' % (title * 2)]
+        charts += ['; chanson %d : %s (%s)' % (song, s['nom'].lower(), voice), 'balladeDanseChart%d:' % song]
+        for t, p in kept:
             lane = pitches.index(p) * 4 // max(4, len(pitches)) if len(pitches) >= 4 \
                 else pitches.index(p) + (4 - len(pitches)) // 2
-            nxt = kept[i + 1][0] - start if i + 1 < len(kept) else dur
-            chart.append('\t.dw $%04x\n\t.db %d, $%02x ; %s %s' % (
-                start, lane, min(255, nxt), note_name(p), 'gauche bas haut droite'.split()[lane]))
-        chart += ['\t.dw $ffff', '']
-        charts += chart
-        print('boss du Terrier, manche %d (%s) : %d flèches, %.1f s' % (
-            n + 1, fname, len(kept), (kept[-1][0] - kept[0][0]) / 60))
-    lines += [''] + charts
+            charts.append('\t.dw $%04x\n\t.db %d ; %s %s' % (t, lane, note_name(p), 'gauche bas haut droite'.split()[lane]))
+        charts.append('')
+        print('medley, chanson %d (%s) : %d flèches, %.1f s' % (song, s['nom'].lower(), len(kept), (kept[-1][0] - begin) / 60))
+    end = sections[-1]['debut']
+    lines += ['\t.db $00, $00', '\t.dw $%04x ; le bouquet : la machine explose' % end, '', *charts, '\t.dw $ffff', '']
+    print('medley : %.1f s' % ((end + sections[-1]['images']) / 60))
     with open(OUT_DANCE, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines))
 
@@ -743,16 +936,37 @@ def main():
         for chan in (0, 1, 4, 6):
             ptr += ['\t.db $%02x' % chan, '\t.dw %sChannel%d' % (label, chan)]
         ptr += ['\t.db $ff', '']
+        if label in DEPARTS:
+            ptr += ['%sRefrain:' % label]
+            for chan in (0, 1, 4, 6):
+                ptr += ['\t.db $%02x' % chan, '\t.dw %sRefrainChannel%d' % (label, chan)]
+            ptr += ['\t.db $ff', '', '%sMouette:' % label]
+            for chan in (0, 1, 4, 6):
+                ptr += ['\t.db $%02x' % chan, '\t.dw %s%sChannel%d' % (label, 'Mouette' if chan == 1 else 'Refrain', chan)]
+            ptr += ['\t.db $ff', '']
         print('music/%s : intro %.1f s, boucle %.1f s' % (fname, intro / 60, loop / 60))
+    try:
+        medley = read_medley()
+        lines, pointers = build_medley(medley)
+    except ScoreError as e:
+        sys.exit(str(e))
+    out += ['m_section_superfree Ballade_musBalladeMedley', ''] + lines + ['.ends', '']
+    ptr += pointers
     out += ['m_section_superfree Ballade_sndGull', ''] + gull_cry() + ['.ends', '']
     ptr += ['sndBalladeGull:', '\t.db $02', '\t.dw sndBalladeGullChannel2', '\t.db $ff', '']
+    out += ['m_section_superfree Ballade_sndWaka', ''] + waka() + ['.ends', '']
+    for name in ('sndBalladeWaka', 'sndBalladeWaka2'):
+        ptr += [name + ':', '\t.db $02', '\t.dw %sChannel2' % name, '\t.db $ff', '']
+    out += ['m_section_superfree Ballade_sndChante', ''] + chante('musBalladePalais') + ['.ends', '']
+    for name in ('sndBalladeChante', 'sndBalladeChante2'):
+        ptr += [name + ':', '\t.db $d3', '\t.dw %sChannel3' % name, '\t.db $ff', '']
     out += ['m_section_superfree Ballade_sndBravo', ''] + applause() + ['.ends', '']
     ptr += ['sndBalladeBravo:', '\t.db $a7', '\t.dw sndBalladeBravoChannel7', '\t.db $ff', '']
     for path, lines in ((OUT, out), (OUT_PTR, ptr)):
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(lines))
     rhythm_notes(os.path.join(ROOT, 'music', 'rythme.txt'), intros['rythme_fin.txt'])
-    dance_charts()
+    dance_charts(medley)
 
 
 if __name__ == '__main__':

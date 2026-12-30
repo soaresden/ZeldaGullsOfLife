@@ -4,7 +4,9 @@
   de l'île des Échos ;
 - au rocher de la veuve (1:74), la crique : sans les Écailles de Sirène, Link remonte du chenal au
   bout de 2 secondes et Marine dit qu'il faut rester plus de 10 secondes ;
-- avec les Écailles, 10 secondes sous l'eau : un quart de cœur (drapeau $40 de la salle).
+- avec les Écailles, 10 secondes sous l'eau : un quart de cœur (drapeau $40 de la salle), aussi en haut de la
+  crique, juste devant Marée (python tools/test_tresor.py DOSSIER haut) ;
+- Marée en parle tant que le cœur est au fond, et remercie une fois quand Link l'a remonté.
 
 Usage : python tools/test_tresor.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -12,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from debug_menu import INV_A, INV_B, ROOM_FLAGS, TREASURES, Game
+from debug_menu import INV_A, INV_B, ROOM_FLAGS, TEXT_ACTIVE, TREASURES, Game
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -68,6 +70,33 @@ check(g.wait_text(60), 'le facteur parle (la carte au trésor)', g)
 g.shot(os.path.join(OUT, 't01_facteur.png'))
 g.text_through()
 
+
+
+def maree(g):
+    """Parler à Marée ; les numéros de ses textes, dans l'ordre."""
+    g.warp(1, 0x74, 0x34)
+    g.text_through()
+    g.stand(3, 6)
+    g.hold('up', 6)
+    g.press('a', 10)
+    seen = []
+    for _ in range(80):
+        if not g.m[TEXT_ACTIVE]:
+            g.w(10)
+            if not g.m[TEXT_ACTIVE]:
+                break
+        if g.text not in seen:
+            seen.append(g.text)
+            g.w(60)
+            g.shot(os.path.join(OUT, 'maree_%04x.png' % g.text))
+        g.press('a', 10)
+    return seen
+
+
+HERS = 0x5a9a, 0x5a9b
+said = maree(g)
+check(len(said) == 2 and said[0] in HERS and said[1] == 0x5ca4, 'Marée : son mari, puis son cœur au fond (%s)' % [hex(t) for t in said], g)
+
 # Sans les Écailles : Link remonte au bout de 2 secondes, Marine prévient
 give(g, TREASURE_MERMAID_SUIT, False)
 to_channel(g)
@@ -82,6 +111,11 @@ g.text_through()
 
 # Avec les Écailles : 10 secondes sous l'eau, un quart de cœur
 give(g, TREASURE_MERMAID_SUIT)
+if 'haut' in sys.argv:
+    while g.link()[0] > 0x5d:
+        g.hold('up', 1)
+    g.w(30)
+    check(g.link()[0] & 0xf0 == 0x50, 'Link nage en haut de la crique, devant Marée', g)
 pieces = g.m[HEART_PIECES]
 g.press('b', 10)
 g.w(400)
@@ -94,4 +128,8 @@ for _ in range(6):
     g.w(30)
     g.text_through()
 check(g.m[HEART_PIECES] != pieces, 'un quart de cœur (%d -> %d)' % (pieces, g.m[HEART_PIECES]), g)
+said = maree(g)
+check(len(said) == 2 and said[0] == 0x5ca5 and said[1] in HERS, 'Marée : merci, puis son texte (%s)' % [hex(t) for t in said], g)
+said = maree(g)
+check(len(said) == 1 and said[0] in HERS, 'Marée, ensuite : son texte seulement (%s)' % [hex(t) for t in said], g)
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))

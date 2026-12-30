@@ -24,7 +24,10 @@ TABLES = [
 ]
 # Ce qui est à nous, ou voulu
 KEEP = {('code/ages/roomSpecificTileChanges.s', 5, 0xf5), ('data/ages/singleTileChanges.s', 5, 0xf5),
-        ('data/ages/singleTileChanges.s', 5, 0xc8)}   # (le 4F dans le noir : ses torches)
+        ('data/ages/singleTileChanges.s', 5, 0xc8),   # (le 4F dans le noir : ses torches)
+        ('data/ages/singleTileChanges.s', 1, 0xb2),   # (la porte du Palais Givré)
+        ('code/ages/roomSpecificTileChanges.s', 5, 0xc0),   # (l'entrée de la Tour : le trou, la herse, l'escalier)
+        ('code/ages/roomSpecificTileChanges.s', 4, 0xb2)}   # (le cœur de la Forge reste rouge)
 
 
 def our_rooms():

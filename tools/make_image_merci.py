@@ -189,28 +189,33 @@ def main():
             small[name] = []
         elif line and line[0] != '#' and name:
             small[name].append(line)
-    spr, letters = Sprites(), Sprites()
+    spr = Sprites()
     lists = {'ballon': spr.layout(small['ballon'], 0, 0, 1), 'coeur': spr.layout(small['coeur'], 0, 0, 3)}
     lists.update(bursts(spr))
 
-    def centered(rows, y, pal):
-        return letters.layout(rows, (W - max(map(len, rows))) // 2, y, pal, 8)
-    for lang, end, swear, thanks in (('Fr', *F.langue.words().get('fin', ('', 'FIN!', '(Je jure)', 'Merci!'))[1:]),
-                                     ('En', 'THE END!', '(I swear)', 'Thanks!')):
+    # Les mots : leurs tuiles à part, chaque langue les siennes ; la signature d'abord (les mêmes numéros partout)
+    words = {}
+    for lang, (_, end, swear, thanks) in F.langue.each('fin', ('', 'THE END!', '(I swear)', 'Thanks!'),
+                                                       ('', 'FIN!', '(Je jure)', 'Merci!')).items():
+        lang = lang.capitalize()
+        letters = words[lang] = Sprites()
+        rows = written('Soaresden', line=True)
+        sign = letters.layout(rows, W - 3 - len(rows[0]), 163, 3, 8)
+
+        def centered(rows, y, pal):
+            return letters.layout(rows, (W - max(map(len, rows))) // 2, y, pal, 8)
         lists['fin' + lang] = centered(F.capitals(end), -2, 5) + centered(F.handwriting(swear), 14, 3)
         rows = written(thanks, big=True)
         # (calé en bas de ses sprites : ceux de la signature, dessous, commencent juste après)
         rows = ['.'] * (32 - len(rows)) + rows
         lists['merci' + lang] = letters.layout(rows, W - 3 - len(rows[-1]), 131, 3, 8)
-    rows = written('Soaresden', line=True)
-    sign = letters.layout(rows, W - 3 - len(rows[0]), 163, 3, 8)
     for n in range(1, len(sign) + 1):
         lists['signe%d' % n] = sign[:n]
     moves = tracks()
-    print('image « Merci » : %d tuiles, %d sprites, %d pour les mots, signature en %d' % (
-        len(tiles), len(spr.tiles), len(letters.tiles), len(sign)))
-    assert len(tiles) <= TILES and len(spr.tiles) <= 64 and len(letters.tiles) <= 64
-    write(palettes, tiles, tilemap, attrs, spr, letters, lists, moves, len(sign))
+    print('image « Merci » : %d tuiles, %d sprites, %s pour les mots, signature en %d' % (
+        len(tiles), len(spr.tiles), ' / '.join(str(len(s.tiles)) for s in words.values()), len(sign)))
+    assert len(tiles) <= TILES and len(spr.tiles) <= 64 and max(len(s.tiles) for s in words.values()) <= 64
+    write(palettes, tiles, tilemap, attrs, spr, words, lists, moves, len(sign))
 
     def frame(n, lang):
         """L'image n, comme drawMerci."""
@@ -234,15 +239,15 @@ def main():
             for y, x, t, a in reversed(lists[name]):
                 for i in range(128):
                     px, py = i % 8, i // 8
-                    c = (letters if a & 8 else spr).tiles[t // 2][(15 - py if a & 0x40 else py) * 8 + (7 - px if a & 0x20 else px)]
+                    c = (words[lang] if a & 8 else spr).tiles[t // 2][(15 - py if a & 0x40 else py) * 8 + (7 - px if a & 0x20 else px)]
                     X, Y = x + px + dx, y + py + dy
                     if c and 0 <= X < W and 0 <= Y < H:
                         im.putpixel((X, Y), SPR[SPR_PALETTES[a & 7][c - 1]])
         return im.crop((0, sc, W, sc + SCREEN))
-    worst = max(((frame_lines(lists, moves, n, lang, len(sign)), n, lang) for n in range(0, 2000, 3) for lang in ('Fr', 'En')))
+    worst = max(((frame_lines(lists, moves, n, lang, len(sign)), n, lang) for n in range(0, 2000, 3) for lang in words))
     print('  %d sprites sur une ligne au plus (image %d, %s)' % worst)
     if len(sys.argv) > 1:
-        shots = [frame(40, 'Fr'), frame(460, 'Fr'), frame(860, 'Fr'), frame(970, 'En')]
+        shots = [frame(40, 'Fr'), frame(460, 'Es'), frame(860, 'Pt'), frame(970, 'De')]
         out = Image.new('RGB', (W * 8 + 8, SCREEN * 8 + 8))
         for n, im in enumerate(shots):
             out.paste(im.resize((W * 4, SCREEN * 4), 0), (n % 2 * (W * 4 + 8), n // 2 * (SCREEN * 4 + 8)))
@@ -271,7 +276,7 @@ def frame_lines(lists, moves, n, lang, signs):
     return max(per[scroll(n):scroll(n) + SCREEN])
 
 
-def write(palettes, tiles, tilemap, attrs, spr, letters, lists, moves, signs):
+def write(palettes, tiles, tilemap, attrs, spr, words, lists, moves, signs):
     def rows2bpp(t):
         for y in range(len(t) // 8):
             row = t[y * 8:y * 8 + 8]
@@ -292,16 +297,23 @@ def write(palettes, tiles, tilemap, attrs, spr, letters, lists, moves, signs):
     for t in tiles:
         L += db(rows2bpp(t))
     L += ['\t.dsb %d $00' % ((TILES - len(tiles)) * 16)] * (len(tiles) < TILES)
-    for title, s in (('imageMerciSprites:', spr), ('imageMerciLetters:', letters)):
-        L += [title]
-        for t in s.tiles:
-            L += db(rows2bpp(t), 32)
+    L += ['imageMerciSprites:']
+    for t in spr.tiles:
+        L += db(rows2bpp(t), 32)
     L += ['imageMerciMap:'] + db(grid[0], 32) + ['imageMerciAttributes:'] + db(grid[1], 32)
     open(os.path.join(dest, 'balladeImageMerci.s'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
+    count = max(len(s.tiles) for s in words.values())
+    L = ['; Généré par tools/make_image_merci.py (ne pas modifier à la main) : les mots de l\'image du second générique,',
+         '; dans chaque langue (section alignée sur 16 octets, copiée par DMA)']
+    for lang, s in words.items():
+        L += ['', 'imageMerciLetters%s:' % lang]
+        for t in s.tiles + [(0,) * 128] * (count - len(s.tiles)):
+            L += db(rows2bpp(t), 32)
+    open(os.path.join(dest, 'balladeImageMerciMots.s'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     L = ['; Généré par tools/make_image_merci.py (ne pas modifier à la main) : les couleurs, les sprites et ce qui',
          '; bouge dans l\'image du second générique (inclus par code/ages/cutscenes/generique.s : drawMerci)',
          '.define IMAGE_MERCI_SPRITE_BLOCKS %d ; les tuiles des sprites (blocs de 16 octets)' % (len(spr.tiles) * 2),
-         '.define IMAGE_MERCI_LETTER_BLOCKS %d ; celles des mots, dans l\'autre banque' % (len(letters.tiles) * 2),
+         '.define IMAGE_MERCI_LETTER_BLOCKS %d ; celles des mots, dans l\'autre banque' % (count * 2),
          '.define IMAGE_MERCI_SIGN %d ; la signature s\'écrit en tant de fois' % signs,
          '', '; Les 8 palettes du décor, puis celles des sprites (la couleur 0 : transparente)', 'imageMerciPalettes:']
     L += ['\t.dw ' + ' '.join(rgb15(c) for c in p) for p in palettes]

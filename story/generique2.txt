@@ -1,6 +1,6 @@
 # Le second générique, la vraie fin : dans la salle secrète, si on
 # répond oui à la question de Marine (code/ages/balladeFoule.s). Le même écran que le premier
-# (story/generique.txt : les mêmes règles, 20 lettres au plus, « * » : en or), sur l'ancienne musique du
+# (story/generique.txt : les mêmes règles, « * » : en or), sur l'ancienne musique du
 # générique (music/generique2.txt) ; puis la photo de famille (tools/make_image_merci.py), « Merci! » signé
 # Soaresden, « FIN! (Je jure) » / « THE END! (I swear) ».
 

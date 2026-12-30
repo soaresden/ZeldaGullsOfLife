@@ -11,6 +11,9 @@ la gauche, de profil en marchant. Les animations des habitants (interactione8Ani
 ces images pour l'autre pas et l'autre côté. Aperçu : art/pnj_dx.png. Sans le désassemblage de DX,
 les feuilles déjà dans le dépôt servent.
 
+Le peuple des plumes (le Rito, Zéphyr, Mère Plume) est dessiné à la main dans art/ritos.txt : de face,
+spr_ballade_pnj_5.png, quatre tuiles chacun ($00, $04, $08).
+
 Usage : python tools/make_pnj_dx.py
 """
 import os
@@ -43,7 +46,31 @@ PREVIEW_PALS = [[(255, 255, 255), (0, 0, 0), main, (248, 208, 136)]
                 for main in ((16, 168, 64), (24, 128, 248), (248, 8, 40), (248, 120, 8))]
 
 
+RITOS = os.path.join(ROOT, 'art', 'ritos.txt')
+
+
+def ritos():
+    people, name = {}, None
+    for line in open(RITOS, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if line.startswith('[') and line.endswith(']'):
+            name = line[1:-1]
+            people[name] = []
+        elif name and line and not line.startswith('# '):
+            people[name].append(line)
+    out = Image.new('P', (128, 16), 0)
+    out.putpalette([0, 0, 0, 85, 85, 85, 170, 170, 170, 255, 255, 255] + [0] * 756)
+    for n, (name, rows) in enumerate(people.items()):
+        assert len(rows) == 16 and all(len(r) == 16 for r in rows), name + ' : 16 x 16'
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                out.putpixel((n * 16 + x, y), '.#o-'.index(c))
+    out.save(OUT % 5)
+    print('peuple des plumes : %s -> %s' % (', '.join(people), os.path.relpath(OUT % 5, ROOT)))
+
+
 def main():
+    ritos()
     if not os.path.isdir(DX):
         print('pnj DX : pas de désassemblage de DX, les feuilles spr_ballade_pnj_* restent telles quelles')
         return

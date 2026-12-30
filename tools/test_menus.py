@@ -1,7 +1,7 @@
-"""Test des menus graphiques dans les deux langues (PyBoy) : captures de chaque écran.
+"""Test des menus graphiques, dans une langue (PyBoy) : captures de chaque écran.
 
-Usage : python tools/test_menus.py DOSSIER_CAPTURES [fr|en] [ROM]
-Nouvelle partie, choix de la langue sur la plage, menu de sauvegarde (Start+Select),
+Usage : python tools/test_menus.py DOSSIER_CAPTURES [en|fr|pt|de|es] [ROM]
+Nouvelle partie, menu de sauvegarde (Start+Select),
 « sauver et quitter », écran du choix du fichier (langue retenue), Game Over.
 """
 import os
@@ -9,12 +9,14 @@ import sys
 
 from pyboy import PyBoy
 
+import langue
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 LANG = sys.argv[2] if len(sys.argv) > 2 else 'fr'
 ROM = sys.argv[3] if len(sys.argv) > 3 else os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc')
 os.makedirs(OUT, exist_ok=True)
-pb = PyBoy(ROM, window='null', sound_emulated=True)
+pb = PyBoy(ROM, window='null', sound_emulated=True, ram_file=langue.chosen(LANG))
 pb.set_emulation_speed(0)
 n = [0]
 
@@ -52,17 +54,12 @@ press('a', 80)
 shot('nom')
 for c in 'a w10 start w20 a w60 a w60 a'.split():
     w(int(c[1:])) if c[0] == 'w' else press(c)
-# La question de la langue
+# La scène de la plage
 for i in range(300):
     w(4)
     if pb.memory[0xcba0]:
         break
-w(120)
-if LANG == 'en':
-    press('down', 20)
-press('a', 60)
-print('langue', pb.memory[0xc62a])
-# La scène de la plage
+print('langue', langue.CODES[pb.memory[0xc62a]])
 for i in range(300):
     w(30)
     if pb.memory[0xcba0]:

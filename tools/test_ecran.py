@@ -15,7 +15,7 @@ from test_sauver import control
 
 MENU = 0xcbcb
 DARK = {(5, 0xc8), (5, 0xc9), (5, 0xca)}            # l'étage noir de la Tour
-ALIVE = {(5, 0xe9), (5, 0xee), (4, 0x54)}           # les Lynels (attrapé : retour au forain), Façade
+ALIVE = {(4, 0x54)}                                 # Façade
 
 
 def free_cell(m, group):

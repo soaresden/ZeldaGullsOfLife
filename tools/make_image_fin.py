@@ -429,10 +429,11 @@ def main():
 
     def words(rows, y):
         return [(sy, sx, t, p | 8) for sy, sx, t, p in letters.layout(rows, (W - max(map(len, rows))) // 2, y)]
-    lists.update({'fin': words(capitals(langue.words()['fin'][0] if langue.L2 != 'fr' else 'FIN?'), -2), 'end': words(capitals('THE END?'), -2)})
+    lists.update({'fin' + lang.capitalize(): words(capitals(end[0]), -2)
+                  for lang, end in langue.each('fin', ['THE END?'], ['FIN?']).items()})
     # La signature, qui s'écrit : un sprite de plus à chaque fois
-    for lang, name in (('Fr', '♥' + langue.words().get('signature', 'Marine')), ('En', '♥Marin')):
-        rows = signature(name)
+    for lang, name in langue.each('signature', 'Marin', 'Marine').items():
+        lang, rows = lang.capitalize(), signature('♥' + name)
         cells = spr.layout(rows, W - 3 - len(rows[0]), 130)
         for n in range(1, len(cells) + 1):
             lists['signe%s%d' % (lang, n)] = cells[:n]
@@ -507,8 +508,8 @@ def main():
         a = preview(('couple', 0, 0), ('note', 62, 62), ('gull1', 124, 30), ('gull2', 138, 20))
         b = preview(('bisou', 0, 0), ('coeur', 88, 62), ('coeur', 82, 48), ('gull2', 112, 26), ('gull1', 130, 12))
         signs = ['signe%s%d' % (l, max(int(k[7:]) for k in lists if k.startswith('signe' + l))) for l in ('Fr', 'En')]
-        c = preview(('penche2', 0, 0), ('fin', 0, 0), (signs[0], 0, 0), ('gull2', 60, 10))
-        d = preview(('penche2', 0, 0), ('end', 0, 0), (signs[1], 0, 0), ('gull1', 30, 20))
+        c = preview(('penche2', 0, 0), ('finFr', 0, 0), (signs[0], 0, 0), ('gull2', 60, 10))
+        d = preview(('penche2', 0, 0), ('finEn', 0, 0), (signs[1], 0, 0), ('gull1', 30, 20))
         out = Image.new('RGB', (W * 4 * 2 + 8, H * 4 * 2 + 8))
         for n, im in enumerate((a, b, c, d)):
             out.paste(im.resize((W * 4, H * 4), 0), (n % 2 * (W * 4 + 8), n // 2 * (H * 4 + 8)))

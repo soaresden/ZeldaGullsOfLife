@@ -34,11 +34,19 @@ donjons:
   terrier: ['Toca das', 'Cobras']
   fosse: ['Abismo', 'da Bolha']
 # O progresso, depois dos créditos (10 letras no máximo)
-progression: ['PROGRESSO', ['Estrofes', 'Corações', 'Pedaços', 'Itens', 'Anéis', 'Baús'], 'Total']
+progression: ['PROGRESSO', ['Estrofes', 'Corações', 'Pedaços', 'Itens', 'Anéis', 'Baús', 'Canção'], 'Total']
 # Embaixo da lição de picross: o botão, o que ele faz, o botão, o que ele faz
 lecon:
 - ['A', ': pintar   ', 'B', ': um X']
 - ['Start', ': sair ', 'Select', ': música']
+# O caderno de picross de Zelda: embaixo do próximo, embaixo de um fechado, o título, os botões
+carnet: ['Para resolver', 'Ainda fechado', 'O caderno de Zelda', ['A', ': jogar     ', 'B', ': voltar']]
+# Embaixo do tuto do campo minado
+tuto:
+- ['A', ': cavar   ', 'B', ': marcar']
+- ['Start', ': fim']
+# O título da página de opções
+options: 'OPÇÕES'
 # As palavras das últimas imagens, e a assinatura de Marin
 fin: ['FIM?', 'FIM!', '(Eu juro)', 'Valeu!']
 signature: 'Marin'

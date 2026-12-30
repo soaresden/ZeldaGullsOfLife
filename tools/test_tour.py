@@ -87,7 +87,7 @@ for _ in range(6):
     g.text_through()
     g.w(20)
 
-# La tour elle-même (Link assommé, le cachot, les étages, Dark Link, l'Insomnis, Ganon) :
+# La tour elle-même (Marine enlevée, le cachot, les étages, Dark Link, l'Insomnis, Ganon) :
 # tools/test_prison.py
 
 sheet(shots, os.path.join(OUT, 'planche.png'))

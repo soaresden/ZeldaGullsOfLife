@@ -57,7 +57,7 @@ fc fc fc fc fc fc fc fc fc fc
 
 # --- Plage du réveil (Link apparaît en ligne 4, colonne 2) ---
 # Nord : colonnes 4-5 vers Port-Veille. Est : lignes 3-4 vers le port de pêche.
-salle aa decor 18
+salle aa decor 65
 fc 4e 4e 4e bf bf 4e 4e 4e 4e
 fc 26 bf bf bf bf bf bf bf c5
 fc 26 bf bf bf bf bf bf bf c5
@@ -69,7 +69,7 @@ fc fc fc fc fc fc fc fc fc fc
 
 # --- Port de pêche : le ponton du vieux pêcheur ; à l'est (lignes 1-2), la plage du forain ---
 # Ouest : lignes 3-4. Nord : colonnes 4-5 vers la place.
-salle ab decor 18
+salle ab decor 65
 4e 4e 4e 4e bf bf 4e 4e 4e 4e
 c5 bf bf bf bf bf bf bf bf bf
 c5 bf bf bf bf bf bf bf bf bf
@@ -81,7 +81,7 @@ fc fc fc fc fc fc fc fc fc fc
 
 # --- Le Ponton (le Bateau-Rondin, après le phare) ---
 # Est : lignes 4-5 vers Port-Veille.
-salle 99 decor 18
+salle 99 decor 65
 fc fc fc fc fc fc fc fc fc fc
 fc fc fc fc 26 bf c5 c5 c5 4e
 fc fc fc fc 26 bf bf bf bf 4e
@@ -119,7 +119,7 @@ cd f6 de f6 0c 0c f6 f2 f6 4e
 
 # --- Plage est : les enfants qui ne jouent plus ---
 # Ouest : lignes 4-5.
-salle 9c decor 18
+salle 9c decor 65
 fc fc fc fc fc fc fc fc fc fc
 4e 21 21 21 21 21 21 21 22 fc
 4e bf bf bf bf bf bf bf 27 fc

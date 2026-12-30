@@ -23,6 +23,8 @@ import wave
 import numpy as np
 from pyboy import PyBoy
 
+from langue import chosen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM = os.environ.get('ROM', os.path.join(ROOT, 'out', 'gulls_of_life.gbc'))
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
@@ -43,7 +45,7 @@ COUPS = ('3~71 85 101 117~67 205 222 248 261~30 301~98 449 462 477~70 565 580 59
          '715~122 957~75 1042 1060 1077~68 1164 1179 1204 1221~36 1264~92 1413 1428 1443~72 1531 '
          '1544 1560~70 1648 1661 1677~122')
 
-pb = PyBoy(ROM, window='null', sound_emulated=True)
+pb = PyBoy(ROM, window='null', sound_emulated=True, ram_file=chosen('fr'))
 pb.set_emulation_speed(0)
 rec = None
 shots = [0]
@@ -312,7 +314,7 @@ pb.stop(save=False)
 
 # 5. Le code secret de l'écran titre (Select tenu + Start) : nouvelle partie -> salle de test ;
 # le fichier garde son vrai départ ; après le boss, retour à l'écran titre
-pb = PyBoy(ROM, window='null', sound_emulated=True)
+pb = PyBoy(ROM, window='null', sound_emulated=True, ram_file=chosen('fr'))
 pb.set_emulation_speed(0)
 w(900)
 pb.button_press('select')

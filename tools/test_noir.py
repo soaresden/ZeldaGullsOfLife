@@ -2,7 +2,7 @@
 par le menu de test caché : on ne voit que deux cases autour de Link, le reste est noir et cache les
 ennemis (leurs yeux brillent et clignotent) ; les torches éclairent leur coin ; les trois du
 labyrinthe ouvrent la porte ; la graine de feu montre l'autre bord du gouffre ; le menu ne casse
-rien ; l'épée reprise, tout l'étage s'éclaire pour de bon.
+rien ; l'épée reprise, tout l'étage s'éclaire pour de bon ; un trou fait tomber au 3F (5:a5), sous la salle.
 
 Usage : python tools/test_noir.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -140,6 +140,27 @@ g.w(60)
 g.text_through()
 all_lit('le labyrinthe')
 check(g.tile(0x5e) == 0xa0 and g.tile(0x11) == 0x09, 'la porte et les torches')
+
+# Les trous : on tombe d'un étage, le sol gris n'est qu'un trou
+for room, start, direction, (row, col) in ((0xc8, 0x97, 'right', (3, 7)), (0xc9, 0x24, 'right', (7, 7)), (0xca, 0x53, 'down', (7, 7))):
+    g.warp(5, room, start)
+    g.settled()
+    g.text_through()
+    noir.remove_enemies(g)
+    # (le trou le plus proche dans la salle)
+    pits = [(r, c) for r in range(noir.ROWS) for c in range(noir.COLS) if 0xf3 <= g.tile(r * 16 + c) <= 0xf7]
+    check(pits, '5:%02x : des trous (%d cases)' % (room, len(pits)))
+    y, x = g.link()
+    r, c = min(pits, key=lambda p: abs(p[0] - y // 16) + abs(p[1] - x // 16))
+    g.m[HEALTH] = life = g.m[MAX_HEALTH]
+    g.m[0xd00b], g.m[0xd00d] = r * 16 + 8, c * 16 + 8
+    check(g.wait_until(lambda: g.where() == (5, 0xa5), 400), "y tomber : l'étage du dessous (5:a5)")
+    g.settled()
+    g.w(60)
+    y, x = g.link()
+    check((y // 16, x // 16) == (row, col) and g.m[HEALTH] >= life - 4, 'sous le trou (%d,%d ; vie %d)' % (y // 16, x // 16, g.m[HEALTH]))
+shoot('noir_chute', "Tombé d'un étage")
+
 sheet(shots, os.path.join(OUT, 'planche.png'), 4)
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))
 sys.exit(1 if errors else 0)

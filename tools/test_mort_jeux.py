@@ -1,7 +1,7 @@
-"""Mourir, ou ouvrir le menu, en plein mini-jeu : Link y a perdu ses objets (la Pelle, le drapeau ou
-l'épée seuls) ; il doit les retrouver, pouvoir changer d'écran, et l'inventaire doit se rouvrir.
+"""Mourir, ou ouvrir le menu, en plein mini-jeu : Link y a perdu ses objets (la Pelle, le
+drapeau seuls) ; il doit les retrouver, pouvoir changer d'écran, et l'inventaire doit se rouvrir.
 
-Les Lynels (5:e9, 5:ee), le démineur et le Mamono (5:ea), les masques (5:ec), la plongée (5:d0), la
+Le démineur et le Mamono (5:ea), les masques (5:ec), la plongée (5:d0), la
 partie de l'étage dans le noir (la Tour, 5:c8)... : chaque salle à part des groupes 4 et 5 où un jeu commence.
 Pour chacune : y entrer, laisser commencer, mourir (« Continuer »), contrôler ; puis pareil en
 essayant de sauvegarder et quitter.
@@ -17,8 +17,7 @@ from debug_menu import HEALTH, INV_A, INV_B, TEXT_ACTIVE, Game
 from test_sauver import boot, control, enter, moves, quit_game
 
 # salle, case d'arrivée, ce que c'est
-GAMES = [((5, 0xe9), 0x77, 'les Lynels'), ((5, 0xee), 0x77, 'les Lynels, 2e labyrinthe'),
-         ((5, 0xea), 0x17, 'le démineur / le Mamono'), ((5, 0xec), 0x77, 'les masques'),
+GAMES = [((5, 0xea), 0x17, 'le démineur / le Mamono'), ((5, 0xec), 0x77, 'les masques'),
          ((5, 0xeb), 0x77, 'le Songe de la fée'), ((5, 0xed), 0x77, 'le Songe de Zelda'),
          ((5, 0xd0), 0x17, 'la plongée'), ((5, 0xef), 0x77, 'la salle secrète'),
          ((5, 0xc8), 0x77, "l'étage noir"), ((1, 0xac), 0x44, 'le forain'), ((1, 0x74), 0x44, 'la carte au trésor')]

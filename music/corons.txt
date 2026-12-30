@@ -19,8 +19,6 @@ basse:     a2:8 g#2:8 | f#2:8 e2:8 | d2:8 a2:4 c#3:4 | b2:8 e2:8 |
 batterie:  ( [v1] h:4 h:4 h:4 h:4 | )x3 [v1] h:4 h:4 [v2] s:2 s:2 [v1] h:4 |
 
 == REFRAIN ==
-# « Au nord, c'étaient les corons ; la terre, c'était le charbon ; le ciel, c'était l'horizon ; les
-# hommes, des mineurs de fond. »
 melodie:   [v7] [duty 1] [vib 32] [gate .95]
 melodie:   c#5:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | a4:12 -:2 c#5:2 |
 melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | f#4:12 -:2 e4:2 |
@@ -37,7 +35,6 @@ basse:     d2:4 a2:4 e2:4 b2:4 | a2:4 c#3:4 d3:4 e3:4 | e2:4 b2:4 c#3:4 g#2:4 | 
 batterie:  ( [v2] h:4 [v1] h:4 [v3] s:4 [v1] h:4 | )x7 [v2] h:4 [v1] h:4 [v3] s:2 s:2 [v2] s:4 |
 
 == COUPLET ==
-# « Nos fenêtres donnaient sur des f'nêtres semblables... »
 melodie:   [v6] [duty 2] [vib 00] [gate .9]
 melodie:   f#4:1 g#4:1 a4:1 g#4:1 f#4:3 f#4:1 g#4:1 a4:1 b4:1 a4:1 g#4:3 e4:1 |
 melodie:   e4:1 f#4:1 g#4:1 a4:1 g#4:3 e4:1 f#4:6 -:1 f#4:1 |
@@ -58,7 +55,7 @@ basse:     a2:8 e2:8 | e2:4 g#2:4 f#2:8 | f#2:8 e2:8 | e2:4 b2:4 c#3:4 e2:4 |
 batterie:  ( [v2] h:4 [v1] h:2 h:2 [v2] h:4 [v1] h:2 h:2 | )x7 [v2] h:4 [v1] h:4 [v3] s:2 s:2 s:2 s:2 |
 
 == REFRAIN2 ==
-# Tout le bal chante : l'accordéon à la tierce ; et on reprend « Le ciel, c'était l'horizon... »
+# Tout le bal chante : l'accordéon à la tierce ; et on reprend la fin du refrain
 melodie:   [v8] [duty 2] [vib 32] [gate .95]
 melodie:   c#5:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | a4:12 -:2 c#5:2 |
 melodie:   b4:8 -:2 b4:1 c#5:1 d5:3 c#5:1 | f#4:12 -:2 e4:2 |

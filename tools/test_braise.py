@@ -5,12 +5,13 @@
 - dans le Songe, sans les couleurs : pas de tableau ;
 - le jaune : le cristal de soufre de la source chaude (1:1b), à la nage ;
 - l'orange : le Boomerang dans le foyer de la forge de Brasia (1:2a) ;
-- le rouge : la lave du belvédère (1:2c) est solide ; par le Songe (la lave y dort) jusqu'à l'îlot,
-  la Lanterne, la pierre de lave ; retour par le Songe ;
+- le rouge : la lave du belvédère (1:2c) brûle Link, qui revient sur ses pas ; par le Songe (la lave y dort)
+  jusqu'à l'îlot, la Lanterne, la pierre de lave ; retour par le Songe ; la Lanterne ne pose pas Link dans la lave ;
 - Pinceau a ses trois couleurs ; dans le Songe, il peint la mer et donne le tableau ;
-- le village goron : Brasia voit le tableau, a une idée, donne le Bracelet de force ;
+- le village goron : Brasia voit le tableau, a une idée, donne le Bracelet de force, puis son vinaigre : l'épée au niveau 2 ;
 - les rochers du nord du village se soulèvent : les lacets jusqu'au cratère, la porte de la Forge ;
-- la mine abandonnée (un coffre), le marché des copies, les Cuivres, le belvédère, la source.
+- la mine abandonnée (à pied depuis les lacets ; Roulo, le casse-pierres : test_briques.py), le marché des copies, les Cuivres, le belvédère, la source ;
+- la musique : Les Corons sur toute l'île et dans la mine, celle de Mont-Braise dans son Songe.
 
 Usage : python tools/test_braise.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -18,13 +19,17 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from debug_menu import INV_A, INV_B, TREASURES, Game, sheet
+from debug_menu import HEALTH, INV_A, INV_B, TREASURES, Game, sheet
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 TREASURE_HARP, TREASURE_BRACELET, TREASURE_TRADEITEM, TREASURE_BOOMERANG = 0x11, 0x16, 0x41, 0x06
+TREASURE_SWORD, TREASURE_VINEGAR = 0x05, 0x10
 TRADE_ITEM = 0xc6c0          # wTradeItem
+SWORD_LEVEL = 0xc6b2         # wSwordLevel
 YELLOW, ORANGE, RED = 0x02, 0x04, 0x80     # les couleurs de Pinceau : drapeaux de 1:19
+MUSIC, CORONS, SONGE = 0xcc35, 0x27, 0x26  # wActiveMusic
+LAVA, COLD_LAVA = 0xe4, 0x9f               # la brique de la lave, et celle du Songe
 errors, shots = [], []
 
 
@@ -67,7 +72,20 @@ def lantern(g, group):
     g.wait_until(lambda: g.where() == (group, room), 300)
     g.settled()
     g.w(160)   # l'arrivée : le rayon de lumière (Link ne bouge pas avant)
-    return g.where() == (group, room)
+    return g.where() == (group, room) and g.m[MUSIC] == (CORONS if group else SONGE)
+
+
+def burn(g, direction):
+    """Marcher dans la lave : Link y tombe, perd de la vie et reparaît sur du sol, libre de bouger."""
+    room, life = g.where(), g.m[HEALTH]
+    g.hold(direction, 40)
+    if not g.wait_until(lambda: g.m[HEALTH] < life, 200):
+        return False
+    g.w(60)
+    y, x = g.link()
+    tile = g.tile((y & 0xf0) | x >> 4)
+    g.hold('left' if x >= 0x50 else 'right', 6)
+    return g.where() == room and tile != LAVA and g.link()[1] != x
 
 
 def door(g, direction, room):
@@ -149,16 +167,25 @@ g.text_through()
 g.w(60)
 g.m[INV_A] = 0x00
 
-# Le rouge : la coulée du belvédère ; la lave est solide
+# Le rouge : la coulée du belvédère ; la lave brûle
 g.warp(1, 0x2c, 0x33)
 check(g.where() == (1, 0x2c), 'le belvédère (1:2c)', g)
 g.stand(3, 3)
-g.hold('right', 40)
-check(g.link()[1] < 0x40, 'la lave du Réel arrête Link', g)
 shoot(g, 'b05_lave', 'La coulée de lave')
+g.pb.button_press('right')
+g.w(16)
+shoot(g, 'b05_lave_brule', 'Link y tombe')
+g.pb.button_release('right')
+g.w(150)
+g.stand(3, 3)
+check(burn(g, 'right'), 'la lave du Réel brûle : Link revient sur ses pas', g)
 g.stand(3, 3)
 check(lantern(g, 0), 'le Songe du belvédère (0:2c)', g)
 g.stand(3, 4)
+check(g.tile(0x34) == COLD_LAVA, 'la lave froide du Songe', g)
+lantern(g, 1)
+g.w(200)
+check(g.where() == (0, 0x2c), 'la Lanterne ne pose pas Link dans la lave : il reste dans le Songe', g)
 g.stand(3, 5)
 check(g.link()[1] >= 0x50, "dans le Songe, la lave dort : on marche jusqu'à l'îlot", g)
 shoot(g, 'b06_songe_lave', 'La lave froide du Songe')
@@ -171,6 +198,14 @@ g.text_through()
 check(lantern(g, 0), 'retour par le Songe', g)
 g.stand(3, 3)
 check(lantern(g, 1), 'et le Réel', g)
+# Tomber depuis l'îlot : on n'y reste pas coincé
+g.stand(3, 3)
+lantern(g, 0)
+g.stand(3, 5)
+lantern(g, 1)
+check(burn(g, 'left'), "la lave, depuis l'îlot : Link reparaît sur du sol", g)
+print('      Link reparaît en y %02x x %02x' % g.link())
+g.warp(1, 0x2c, 0x33)
 
 # Pinceau a ses trois couleurs ; dans le Songe, il peint la mer
 g.warp(1, 0x19, 0x75)
@@ -197,6 +232,37 @@ g.w(60)
 g.text_through()
 check(obtained(g, TREASURE_BRACELET), 'le Bracelet de force', g)
 
+# Son vinaigre, contre la rouille de l'épée (le reste : test_vinaigre.py)
+def swap(g, button, item):
+    """L'objet sur le bouton ; ce qui y était prend sa place (seul, ce test a écrit par-dessus l'épée)."""
+    slot = next((i for i in range(INV_B, INV_B + 18) if g.m[i] == item), None)
+    old = g.m[button]
+    if slot != button:
+        g.m[button] = item
+        if slot:
+            g.m[slot] = old
+    return old
+
+
+check(talk(g, 4, 2) and g.text == 0x5cc8, "Brasia voit l'épée rouillée", g)
+g.text_through()
+g.w(60)
+g.text_through()
+check(obtained(g, TREASURE_VINEGAR), 'le vinaigre', g)
+buttons = swap(g, INV_A, TREASURE_SWORD), swap(g, INV_B, TREASURE_VINEGAR)
+g.stand(5, 4)
+g.press('b', 20)
+check(g.wait_until(lambda: g.m[SWORD_LEVEL] == 2, 400), "l'épée passe au niveau 2", g)
+g.wait_text(200)
+shoot(g, 'b10_epee', 'Le vinaigre a dérouillé l\'épée')
+g.text_through()
+g.w(60)
+g.text_through()
+check(not obtained(g, TREASURE_VINEGAR), 'la bouteille est vide', g)
+for key, item in zip((INV_A, INV_B), buttons):
+    if item not in (TREASURE_SWORD, TREASURE_VINEGAR) and item:
+        swap(g, key, item)
+
 # Les rochers du nord (ligne 0, colonnes 4-5) : on les soulève et on les jette
 g.m[INV_A] = 0x16    # le Bracelet de force sur A
 for col in (4, 5):
@@ -216,21 +282,23 @@ check(door(g, 'up', (1, 0x1a)), 'les lacets du cratère (1:1a)', g)
 g.route((5, 4), (5, 2), (3, 2), (3, 7), (1, 7), (1, 4))
 check(g.go('up', (1, 0x0a)), 'le cratère (1:0a)', g)
 shoot(g, 'b11_cratere', 'Le cratère : la porte de la Forge')
+for side in ('left', 'right'):
+    g.stand(4, 4 if side == 'left' else 5)
+    check(burn(g, side), 'la lave du cratère, ' + {'left': 'à gauche', 'right': 'à droite'}[side], g)
 g.stand(4, 4)
 check(g.go('up', (4, 0xbb)), 'la chaussée, la porte de la Forge (4:bb)', g)
 
 # La mine abandonnée (1:28, entrée ligne 1, colonne 3)
-g.warp(1, 0x28, 0x23)
+g.warp(1, 0x29, 0x41)
+check(g.go('left', (1, 0x28)), "l'écran de la mine, à pied (1:28)", g)
+g.route((4, 8), (4, 6), (2, 6), (2, 3))
+shoot(g, 'b13_mine', "L'entrée de la mine")
 check(g.go('up', (5, 0xb2)), 'la mine abandonnée (5:b2)', g)
 g.w(60)
-r0 = g.rupees()
-g.stand(2, 11)       # par la droite : des rochers au milieu de la mine
+g.stand(6, 7)
 g.hold('up', 12)
 g.press('a', 60)
-g.text_through(10)
-g.w(60)
-check(g.tile(0x1b) == 0xf0, 'le coffre de la mine', g)
-check(g.rupees() > r0, 'des rubis (%d -> %d)' % (r0, g.rupees()), g)
+check(g.text == 0x5c9a, 'Roulo, au milieu de la mine (le casse-pierres : test_briques.py)', g)
 
 # Le marché des copies, les Cuivres
 g.warp(1, 0x3a, 0x34)
@@ -241,6 +309,21 @@ g.text_through()
 g.warp(1, 0x2a, 0x57)
 check(talk(g, 4, 7), 'les Cuivres', g)
 g.text_through()
+
+# La musique, écran par écran
+for group, music, what in ((1, CORONS, "Les Corons sur toute l'île"), (0, SONGE, 'la musique de Mont-Braise dans son Songe')):
+    wrong = []
+    for room in (0x0a, 0x19, 0x1a, 0x1b, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x38, 0x39, 0x3a, 0x3b):
+        if not group:
+            g.warp(1, room, 0x44)     # (chaque rêve repart de zéro : au bout de 7 secondes, un noctambule réveille Link)
+        g.warp(group, room, 0x44)
+        if g.where() != (group, room) or g.m[MUSIC] != music:
+            wrong.append('%d:%02x -> %d:%02x, musique %02x' % ((group, room) + g.where() + (g.m[MUSIC],)))
+        g.w(40)
+        g.text_through()
+    check(not wrong, what + (' : ' + ', '.join(wrong) if wrong else ''), g)
+g.warp(5, 0xb2, 0x87)
+check(g.m[MUSIC] == CORONS, 'Les Corons dans la mine', g)
 
 sheet(shots, os.path.join(OUT, 'planche.png'))
 print()

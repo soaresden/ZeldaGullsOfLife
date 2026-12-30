@@ -11,6 +11,10 @@ violet, lavande) ; les tuiles des yeux, la palette 1 (noir, violet sombre, viole
 Terrier n'utilise ni l'une ni l'autre ; PALH_REX les charge quand la machine apparaît
 (code/ages/balladeTerrier.s).
 
+La jauge de rythme de sa danse : quatre briques de plus ($e3-$e6), une colonne de 16 x 64 pixels ; leurs 16
+tuiles sont dans la banque vidéo 0, en $9600 (à la place des lettres des textes), et le jeu les remplace
+à chaque cran : code/ages/balladeJauge.s (256 octets par cran, de 0 à 20). Palette 6 du décor (paletteDataJauge).
+
 Usage : python tools/make_rex.py [APERCU.png]   (après tools/make_songe.py, avant tools/make_rooms.py)
 """
 import os
@@ -134,6 +138,40 @@ def tiles_of(im):
     return out
 
 
+GAUGE_FIRST, GAUGE_PAL, GAUGE_TILE, GAUGE_MAX = 0xe3, 6, 0x60, 20
+
+
+def gauge(level):
+    """La jauge à ce cran : 20 diodes de bas en haut (5 rouges, 7 jaunes, 8 vertes) sur fond noir ; éteinte,
+    une diode garde ses deux bouts."""
+    px = [[0] * 16 for _ in range(64)]
+    for k in range(GAUGE_MAX):
+        color = 1 if k < 5 else 2 if k < 12 else 3
+        for y in (59 - 3 * k, 60 - 3 * k):
+            for x in range(2, 14):
+                if k < level or x in (2, 13):
+                    px[y][x] = color
+    return px
+
+
+def save_gauge():
+    out = ['; Généré par tools/make_rex.py (ne pas modifier à la main) : la jauge de rythme de la machine du Terrier,',
+           '; ses 16 tuiles (une brique après l\'autre), cran par cran', '', 'jaugeTiles:']
+    for level in range(GAUGE_MAX + 1):
+        px = gauge(level)
+        out.append('; %d' % level)
+        for brick in range(4):
+            for q in range(4):
+                x0, y0 = q % 2 * 8, brick * 16 + q // 2 * 8
+                data = []
+                for y in range(8):
+                    row = px[y0 + y][x0:x0 + 8]
+                    data += [sum((c & 1) << (7 - i) for i, c in enumerate(row)), sum((c >> 1) << (7 - i) for i, c in enumerate(row))]
+                out.append('\t.db ' + ' '.join('$%02x' % b for b in data))
+    with open(os.path.join(DISASM, 'code', 'ages', 'balladeJauge.s'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
+
+
 def path(kind):
     return {'gfx': os.path.join(DISASM, 'gfx', 'ages', 'gfx_tileset%02x.png' % DECOR),
             'map': os.path.join(DISASM, 'tileset_layouts_expanded', 'ages', 'tilesetMappings%02x.bin' % DECOR),
@@ -199,6 +237,11 @@ def main():
                 attrs.append(0x08 | flip | p)
             maps[mt * 8:mt * 8 + 8] = bytes(entry + attrs)
             cols[mt] = 0x0f
+    for k in range(4):          # la jauge : ses tuiles sont dans la banque 0
+        mt = GAUGE_FIRST + k
+        maps[mt * 8:mt * 8 + 8] = bytes([GAUGE_TILE + 4 * k + q for q in range(4)] + [GAUGE_PAL] * 4)
+        cols[mt] = 0
+    save_gauge()
     index = {palette[3 * i]: i for i in range(4)}
     out = Image.new('P', gfx.size)
     out.putpalette(palette)

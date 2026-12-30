@@ -37,7 +37,7 @@ DATA = os.path.join(DISASM, 'data', 'ages')
 # Ailes recopié à l'index de donjon 6, en bleuté)
 COPIES = {0x7d: 0x10, 0x7e: 0x18, 0x7f: 0x2b, 0x7c: 0x00, 0x7b: 0x00, 0x06: 0x1e, 0x07: 0x13, 0x08: 0x1a,
           0x3b: 0x37, 0x0d: 0x10, 0x0e: 0x10, 0x0f: 0x02, 0x0c: 0x02, 0x67: 0x51, 0x68: 0x18,
-          0x69: 0x59, 0x6a: 0x18, 0x6b: 0x34, 0x6c: 0x10, 0x6d: 0x10}
+          0x69: 0x2b, 0x6a: 0x18, 0x6b: 0x34, 0x6c: 0x10, 0x6d: 0x10}
 
 # (décor, copie de, en-tête de palette d'origine, nouvel en-tête, octets du décor)
 SONGE = [
@@ -90,21 +90,23 @@ NIGHT = (0x39,)           # de nuit (voir night()) : la Tour Sans-Nuit
 VOLCANO = (0x1e,)         # aux couleurs du volcan (voir volcano()) : Mont-Braise (un Réel, pas un
 VOLCANO_DREAM = (0x06,)   # Songe) ; le $06 : le volcan, puis le Songe
 # (décor, brique, 4 tuiles + 4 attributs) : la glace = le sol du village (9e) aux couleurs de l'eau
-# (palette 6) ; dans le Palais, le dallage f8 (80) aux couleurs du f9 (palette 2). Et le cristal du
-# Songe (PART_SWITCH dehors = la brique 9e, 9f une fois frappé) : le losange db (éteint), le carreau
-# da (allumé), aux couleurs de l'eau ; solides. Dernier nombre : la collision
+# (palette 6) ; dans le Palais, le dallage f8 (80) aux couleurs du f9 (palette 2). Dernier nombre : la collision
 PATCHES = [(0x0d, 0xea, '9e9e9e9e0e0e0e0e', 0), (0x0e, 0xea, '9e9e9e9e0e0e0e0e', 0),
            (0x38, 0x8a, '808080800a0a0a0a', 0),
-           (0x0e, 0x9e, 'e6e8e7e90e0e0e0e', 0x0f), (0x0e, 0x9f, 'bebebebe0e2e4e6e', 0x0f),
-           # Mont-Braise : la lave (brique 9f, libre : pas e0-e8, les courants et la lave d'Ages) = l'eau (fa) aux couleurs de la palette 5
-           # (LAVA), solide ; dans le Songe, la lave dort : le sol (1b) en pierre froide, on y marche
-           (0x1e, 0x9f, '888888880d0d0d0d', 0x0f), (0x06, 0x9f, '9f9f9f9f0d0d0d0d', 0),
-           # la Tour Sans-Nuit : les gouffres, violet sombre (noirs, on ne les voyait pas au 4F, dans le noir)
-           (0x39, 0xf4, '868686860b0b0b0b', 0x10)]
+           # Mont-Braise : la lave (brique e4, la lave d'Ages : Link y brûle et revient sur ses pas) = l'eau (fa) aux
+           # couleurs de la palette 5 ; dans le Songe, elle dort : 9f, le sol (1b) en pierre froide, on y marche
+           (0x1e, 0xe4, '888888880d0d0d0d', 0x10), (0x06, 0x9f, '9f9f9f9f0d0d0d0d', 0)]
 # Palettes réécrites (décor, numéro de palette) : la palette 5 de la Crête Roulante n'est utilisée
 # par aucune brique ; à Mont-Braise, c'est la lave (jaune, orange, rouge), froide dans le Songe
 PALETTE_OVERRIDES = {(0x1e, 5): [(31, 28, 8), (31, 16, 2), (22, 4, 0), (8, 0, 0)],
-                     (0x06, 5): [(15, 15, 18), (11, 11, 14), (7, 7, 10), (2, 2, 5)]}
+                     (0x06, 5): [(15, 15, 18), (11, 11, 14), (7, 7, 10), (2, 2, 5)],
+                     # Le Palais Givré (tools/make_palais.py) : la glace, les toits, la lumière ; dans le Songe, il brille
+                     (0x0d, 3): [(28, 30, 30), (17, 24, 30), (8, 14, 24), (2, 3, 9)],
+                     (0x0d, 5): [(28, 30, 30), (17, 16, 28), (9, 8, 20), (2, 3, 9)],
+                     (0x0d, 7): [(28, 30, 30), (31, 26, 9), (8, 14, 24), (2, 3, 9)],
+                     (0x0e, 3): [(22, 27, 31), (13, 23, 31), (5, 13, 28), (2, 3, 11)],
+                     (0x0e, 5): [(22, 27, 31), (21, 15, 31), (12, 6, 25), (2, 3, 11)],
+                     (0x0e, 7): [(22, 27, 31), (31, 28, 10), (5, 13, 28), (2, 3, 11)]}
 # Copies du Réel : (décor, octets du décor) ; mêmes palettes, drapeau « passé » ($80)
 REEL = [
     (0x7b, '$0f, $81, UNIQUE_GFXH_LYNNA_CITY_1, GFXH_TILESET_OVERWORLD_PRESENT, PALH_TILESET_LYNNA_CITY, $00, $02, $00'),
@@ -117,9 +119,8 @@ REEL = [
     # La plage du forain (1:ac) : la plage ($18), avec les chiffres et les monstres du Mamono
     # (tools/make_mamono.py)
     (0x68, '$0f, $81, UNIQUE_GFXH_CRESCENT_ISLAND, GFXH_TILESET_OVERWORLD_PAST, PALH_TILESET_CRESCENT_ISLAND_PAST, $04, $02, $01'),
-    # Le Labyrinthe des Lynels (5:e9, le 3e jeu du forain) : une grande salle de grotte ($59, sans
-    # donjon), redessinée par tools/make_pacman.py, aux couleurs de PALH_LABYRINTHE, sans animation
-    (0x69, '$2f, $10, UNIQUE_GFXH_NONE, GFXH_TILESET_CAVE, PALH_LABYRINTHE, $16, $05, $ff'),
+    # La salle d'entraînement de Bulle (3:2e) : les maisons ($2b), avec des flèches au mur (tools/make_fleches.py)
+    (0x69, '$1f, $04, UNIQUE_GFXH_NONE, GFXH_TILESET_INDOORS, PALH_TILESET_INDOORS_PRESENT, $15, $03, $10'),
     # L'arène du Mamono (5:ea) : une grande salle (groupe 5) avec le sable et la mer de la plage
     # ($18), les chiffres de 1 à 40 (tools/make_mamono.py) ; collisions du dehors, époque « Réel » ;
     # sans animation (celle de la mer réécrirait des tuiles des chiffres)
@@ -132,13 +133,6 @@ REEL = [
     (0x6c, '$0f, $81, UNIQUE_GFXH_LYNNA_CITY_2, GFXH_TILESET_OVERWORLD_PAST, PALH_TILESET_LYNNA_VILLAGE, $0f, $02, $00'),
     (0x6d, '$0f, $01, UNIQUE_GFXH_LYNNA_CITY_2, GFXH_TILESET_OVERWORLD_PAST, PALH_SONGE_VILLAGE, $0f, $00, $00'),
 ]
-# En-têtes de palette écrits à la main dans paletteHeaders.s (hors du bloc du Songe) : à compter
-# dans NUM_PALETTE_HEADERS. $d5 PALH_OMBRE : l'Ombre de Marine (le Swoop, palette 6 des sprites) ;
-# $d9 PALH_GIVROLIN : Givrolin (le Ramrock, palette 6 des sprites) ; $dc PALH_PHOTO : les photos ;
-# $dd PALH_FANTOME : les fantômes du 4F de la Tour ; $de PALH_LABYRINTHE : le Labyrinthe des Lynels ;
-# $df PALH_TERRIER : le boss du Terrier des Serpents ; $e0 PALH_ZELDA : Zelda, blonde ; $e7 PALH_DARK_LINK ;
-# $e8 PALH_BALLADE_VOLLEY, $e9 PALH_BALLADE_BALL : le volley de l'île de Marine ; $ea PALH_BALLADE_FOULE : la salle secrète
-OTHER_HEADERS = (0xd5, 0xd9, 0xdc, 0xdd, 0xde, 0xdf, 0xe0, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 0xe7, 0xe8, 0xe9, 0xea)
 BEGIN, END = '; BALLADE-SONGE-DEBUT (tools/make_songe.py)', '; BALLADE-SONGE-FIN'
 
 
@@ -297,9 +291,8 @@ def main():
         if start + restore not in headers:
             headers = headers.replace(start, start + restore, 1)
 
-    # (l'en-tête PALH_TITLE est le $cf, entre deux décors du Songe ; les en-têtes écrits à la main
-    # hors du bloc, comme PALH_OMBRE, sont dans OTHER_HEADERS)
-    count = max(max(s[2] for s in SONGE), 0xcf, *OTHER_HEADERS) + 1
+    # NUM_PALETTE_HEADERS : tous les en-têtes du fichier (celui d'Ages, le Songe, ceux écrits à la main)
+    count = max(int(n, 16) for n in re.findall(r'(?m)^m_PaletteHeaderStart \$([0-9a-f]+)', headers)) + 1
     headers = re.sub(r'\.define NUM_PALETTE_HEADERS \$[0-9a-f]+[^\n]*',
                      '.define NUM_PALETTE_HEADERS $%02x ; BALLADE: + film, Songe, titre' % count, headers)
     headers = replace_block(headers, '\n'.join(hdr_lines))

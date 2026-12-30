@@ -1,0 +1,15 @@
+# La harpe toute douce, après le duo de Marine et Zelda (MUS_BALLADE_HARPE $bd ; code/ages/balladeFin.s,
+# towerEnding) : elle tourne pendant leurs dernières paroles, en haut de la tour. Les mêmes notes que
+# la section FIN de music/duo.txt.
+# Même notation que music/phare.txt (l'unité est la croche).
+
+tempo 20         # images par croche (noire = 40 images, 90 à la minute)
+mesure 6
+
+== FIN ==
+melodie:   -:6 | -:6 |
+accordeon: -:6 | -:6 |
+basse:     [onde 08] [vib 00] [gate .9] g2:1 d3:1 b3:4 | g2:1 d3:1 b3:4 |
+batterie:  -:6 | -:6 |
+
+ordre: | FIN

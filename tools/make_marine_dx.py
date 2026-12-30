@@ -7,6 +7,9 @@ un 16 x 16 ; pixels 0 transparent, 85/170/255 = couleurs 1/2/3, comme nos feuill
   son balancement, de face (le sprite 2 et son reflet : MarinCreditsSpriteVariants 8-10,
   src/code/entities/05_marin.asm ; elle se balance 8, 8, 8, 9, 10, 10, 10, 9, 10 = 8 à l'envers).
 
+Deux images de plus, retouchées à partir de celles-là (EPEE) : elle tend son épée (code/ages/balladeEpee.s) ; et sa bouche
+ouverte (BOUCHE), posée sur les images 4 et 5 quand elle chante (code/ages/balladeChante.s).
+
 Écrit oracles-disasm/gfx_compressible/ages/spr_marine_human.png (8 images de 16 x 16 ; l'image n
 prend les tuiles 4n à 4n+3), dans l'ordre des villageois d'Ages (face, dos, profil, profil un pas :
 les animations des habitants retournent les images pour l'autre côté), et l'aperçu
@@ -32,6 +35,16 @@ POSES = [
     ('oam_npc_3.cgb.png', 38, 0, 1, False),  # 4. elle chante (penchée)
     ('oam_npc_3.cgb.png', 38, 2, 2, True),   # 5. elle chante (droite, au milieu du balancement)
 ]
+# Le bras tendu : (image de destination, sa colonne de gauche, image de départ, ses colonnes, {rangée: les pixels qui changent})
+# . transparent, k r w = couleurs 1 2 3, espace = comme l'image de départ
+EPEE = [
+    (6, 0, 0, (8, 16), {11: '  kwwk..', 12: '  kwwk..', 13: '  kwwk..', 14: '  kwwk..', 15: 'kkkwwk..'}),  # de face : la droite
+    (6, 8, 1, (0, 8), {0: '.kwwk...', 1: '.kwwkk..', 2: '.kwwk   ', 3: '.kwwk   ', 4: '.kkkk   '}),  # de dos : la gauche
+    (7, 0, 2, (0, 16), {10: 'kkkkkkkkkk      ', 11: 'wwwwwwwwkk      ', 12: 'wwwwwwwwkr      ', 13: 'kkkkkkkkk       '}),  # de profil
+]
+# Sa bouche ouverte (2 x 2 points noirs), à la place de la moitié droite de l'image 5, qui est le reflet de la gauche
+# (code/ages/balladeChante.s showPose)
+BOUCHE = (5 * 16 + 8, 7, 2, 2)
 # PAL1 de DX (noir, orange, peau), pour l'aperçu
 PREVIEW_PAL = [(255, 255, 255), (0, 0, 0), (248, 120, 8), (248, 184, 136)]
 
@@ -51,13 +64,23 @@ def main():
                 for y in range(16):
                     v = im.getpixel((sprite * 8 + sx, band * 16 + y))
                     out.putpixel((n * 16 + half * 8 + x, y), {0: 0, 85: 1, 170: 2, 255: 3}[v])
+    for n, left, source, (x0, x1), rows in EPEE:
+        for y in range(16):
+            for x in range(x0, x1):
+                c = rows.get(y, ' ' * (x1 - x0))[x - x0]
+                v = out.getpixel((source * 16 + x, y)) if c == ' ' else '.krw'.index(c)
+                out.putpixel((n * 16 + left + x - x0, y), v)
+    x0, y0, w, h = BOUCHE
+    for y in range(16):
+        for x in range(8):
+            out.putpixel((x0 + x, y), int(x < w and y0 <= y < y0 + h))
     out.save(OUT)
     prev = Image.new('RGB', (128, 16))
     for x in range(128):
         for y in range(16):
             prev.putpixel((x, y), PREVIEW_PAL[out.getpixel((x, y))])
     prev.resize((512, 64), Image.NEAREST).save(PREVIEW)
-    print('marine DX : %d poses -> %s' % (len(POSES), os.path.relpath(OUT, ROOT)))
+    print('marine DX : %d poses, et le bras tendu -> %s' % (len(POSES), os.path.relpath(OUT, ROOT)))
 
 
 if __name__ == '__main__':

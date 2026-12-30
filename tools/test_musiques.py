@@ -10,7 +10,7 @@
   la plage et chez Marine, jusqu'à ce qu'on choisisse la Ballade ou qu'on quitte l'île ; ses dessins, Link bouge ; Zelda parle de la salle cachée tant que Link
   n'y est pas allé, plus après.
 
-Usage : python tools/test_musiques.py DOSSIER [fr|en|airs]...   (ROM=chemin pour une autre ROM)
+Usage : python tools/test_musiques.py DOSSIER [en|fr|pt|de|es|airs]...   (ROM=chemin pour une autre ROM)
 """
 import concurrent.futures as cf
 import os
@@ -19,6 +19,7 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 from debug_menu import GLOBAL_FLAGS, MENU_ACTIVE_STATE, MENU_TYPE, MENU_VOYAGE, PALETTE_THREAD, TEXT_ACTIVE, Game, sheet  # noqa: E402
 
 CURSOR, SCROLL, PLAYING = 0xcbb3, 0xcbb4, 0xcbb5
@@ -85,7 +86,7 @@ class Test:
         m = self.g.m
         for row in range(8):
             song = m[SCROLL] + row
-            bank, base = sym('musicNames' + ('Fr' if self.lang == 'fr' else 'En') + ('2' if song >= 32 else ''))
+            bank, base = sym('musicNames' + self.lang.capitalize() + ('2' if song >= 32 else ''))
             for i in range(32):
                 cell = 0x9800 + (2 + row * 2 + i // 16) * 32 + 4 + i % 16
                 tile, attr = m[0, cell], m[1, cell]
@@ -241,7 +242,7 @@ def songs(out, first):
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    what = sys.argv[2:] or ['fr', 'en', 'airs']
+    what = sys.argv[2:] or langue.CODES + ['airs']
     jobs = [(visit, out, w) for w in what if w != 'airs'] + [(songs, out, n) for n in range(0, COUNT, 8) if 'airs' in what]
     errors, shots = 0, []
     with cf.ProcessPoolExecutor(6) as pool:

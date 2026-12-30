@@ -19,6 +19,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import chariot
 import debug_menu
 from debug_menu import HEALTH, INV_A, INV_B, MAX_HEALTH, ROOM_FLAGS, TEXT_ACTIVE, Game
 
@@ -33,7 +34,7 @@ CHESTS = [tuple(int(x, 16) for x in r) for r in re.findall(
     r'\.db \$(\w\w), \$(\w\w)\s*$', open(os.path.join(HERE, '..', 'oracles-disasm', 'code', 'ages',
                                                       'balladeTrackerChests.s'), encoding='utf-8').read(), re.M)]
 HEARTS = {(5, 0xd2): 0x20, (1, 0x20): 0x20, (0, 0x62): 0x20, (1, 0x74): 0x40, (1, 0x89): 0x40, (1, 0xac): 0x80,
-          (5, 0xea): 0x80, (5, 0xee): 0x80, (1, 0xb3): 0x02, (1, 0x3b): 0x20, (1, 0x57): 0x20}
+          (5, 0xea): 0x80, (5, 0xee): 0x80, (1, 0xb3): 0x02, (1, 0x3b): 0x20, (5, 0xb2): 0x40}
 g, m, errors = None, None, []
 
 
@@ -234,7 +235,7 @@ def barker_chest(x, where, flag, what):
 
 
 def creuse():
-    barker(0, 1)
+    barker(0, 2)
     check(g.where() == (5, 0xea) and m[0xcdf6] == 1 and m[0xc590] == 0, 'le Creuse-Rubis, en Difficile')
     answers()
     dig(3 * COLS + 6)
@@ -253,7 +254,7 @@ def creuse():
 
 
 def mamono():
-    barker(1, 1)
+    barker(1, 2)
     check(g.where() == (5, 0xea) and m[0xcdf6] == 1, 'le Mamono, en Difficile')
     answers()
     dig(3 * COLS + 6)
@@ -280,162 +281,46 @@ def mamono():
     barker_chest(0x48, (5, 0xea), 0x80, 'le coffre au monstre')
 
 
-# --- Les Labyrinthes des Lynels : le robot joue vraiment (les flèches, rien d'autre) -------------------
-MAZE_STATE, MAZE_LEFT, MAZE_POWER = 0xc5a0, 0xc5a1, 0xc5a2
-STEPS4 = {'up': (-1, 0), 'left': (0, -1), 'down': (1, 0), 'right': (0, 1)}
-
-
-def maze(name, care):
-    """Tous les rubis d'un labyrinthe, sans se faire attraper pour de bon ; care : l'avance qu'il garde sur eux
-    (en images). Rend vrai si gagné."""
-    room = g.where()
-    solid = {(r, c) for r in range(11) for c in range(15) if m[0xce00 + r * 16 + c]}
-    speed = 7 / 8 if room == (5, 0xee) else 3 / 4
-    around = {}
-    for r in range(1, 10):
-        for c in range(1, 14):
-            if (r, c) not in solid and g.tile(r * 16 + c) != 0xa6:
-                around[r, c] = [(k, (r + dy, c + dx)) for k, (dy, dx) in STEPS4.items()]
-    around = {n: [(k, t) for k, t in v if t in around] for n, v in around.items()}
-
-    def spread(start):
-        d, q = {start: 0}, collections.deque([start])
-        while q:
-            n = q.popleft()
-            for _, t in around[n]:
-                if t not in d:
-                    d[t] = d[n] + 1
-                    q.append(t)
-        return d
-
-    def danger():
-        """L'image où un Lynel peut être sur chaque case, au plus tôt."""
-        soon = {}
-        for s in range(0xd0, 0xe0):
-            b = (s << 8) + 0x80
-            if not m[b] or m[b + 1] != 0x0d:
-                continue
-            y, x, state, scared = m[b + 0x0b], m[b + 0x0d], m[b + 0x30], m[b + 0x32]
-            v = 1.0 if m[b + 2] == 3 and m[MAZE_LEFT] < 20 else speed
-            late = 0
-            if state == 0:
-                late, y, x = m[b + 6] * 4 + 32, 0x38, 0x78
-            elif state == 1:
-                late, y, x = max(0, y - 0x38), 0x38, 0x78
-            elif scared:
-                late = m[MAZE_POWER] * 2
-            cell = (y >> 4, x >> 4)
-            if cell not in around:
-                cell = min(around, key=lambda n: abs(n[0] * 16 + 8 - y) + abs(n[1] * 16 + 8 - x))
-            for n, d in spread(cell).items():
-                t = late + max(0, (d * 16 - 8)) / v
-                soon[n] = min(soon.get(n, 9e9), t)
-        return soon
-
-    caught, frames, last, left = 0, 0, 0, m[MAZE_LEFT]
-    life = m[HEALTH]
-    while m[MAZE_STATE] == 1 and frames < 18000:
-        if m[MAZE_LEFT] != left:
-            left, last = m[MAZE_LEFT], frames
-        bold = min(1, (frames - last) / 900)          # (rien ramassé depuis longtemps : il ose plus)
-        me = (g.link()[0] >> 4, g.link()[1] >> 4)
-        soon = danger()
-        # tous les chemins sûrs depuis ici : on arrive partout avant eux
-        prev, when, q = {me: None}, {me: 0}, collections.deque([me])
-        margin = care * (1 - 0.6 * bold)
-        while q:
-            n = q.popleft()
-            for k, t in around.get(n, ()):
-                at = when[n] + 17
-                if t not in when and at + margin < soon.get(t, 9e9):
-                    prev[t], when[t] = (n, k), at
-                    q.append(t)
-        # le but : un rubis d'où l'on peut encore s'enfuir, le plus proche ; sinon, le large
-        room_after = lambda t: soon.get(t, 9e9) - when[t]
-        exits = lambda t: sum(1 for _, n in around[t] if soon.get(n, 9e9) > when[t] + 17 + margin)
-        gold = [t for t in when if t != me and g.tile(t[0] * 16 + t[1]) in (0xa3, 0xa4, 0xa5) and exits(t) >= (2 if bold < 0.5 else 1)]
-        # les gemmes en dernier recours : quand un Lynel est près
-        near = soon.get(me, 9e9) < 80 or bold > 0.3
-        gems = [t for t in gold if g.tile(t[0] * 16 + t[1]) != 0xa3]
-        rubies = [t for t in gold if t not in gems]
-        if near and gems:
-            goal = min(gems, key=lambda t: when[t])
-        elif rubies:
-            goal = min(rubies, key=lambda t: when[t] - 0.15 * min(200, room_after(t)))
-        else:
-            others = [t for t in when if t != me]
-            goal = max(others, key=room_after) if others else None
-        if goal is None:
-            # encerclé : le côté le plus loin d'eux
-            goal = max((t for _, t in around[me]), key=lambda t: soon.get(t, 9e9), default=None)
-            key = next(k for k, t in around[me] if t == goal)
-        else:
-            t = goal
-            while prev[t][0] != me:
-                t = prev[t][0]
-            key, goal = prev[t][1], t
-        ty, tx = goal[0] * 16 + 8, goal[1] * 16 + 8
-        # droit devant, au milieu du couloir
-        g.pb.button_press(key)
-        for _ in range(40):
-            g.w(1)
-            frames += 1
-            y, x = g.link()
-            if m[MAZE_STATE] != 1 or (y == ty if key in ('up', 'down') else x == tx):
-                break
-        g.pb.button_release(key)
-        y, x = g.link()
-        if key in ('up', 'down') and abs(x - tx) > 1:
-            g.goto(None, tx, 12)
-        elif key in ('left', 'right') and abs(y - ty) > 1:
-            g.goto(ty, None, 12)
-        if m[HEALTH] < life:
-            caught += 1
-            life = m[HEALTH]
-            print('      %s : attrapé, il restait %d rubis' % (name, m[MAZE_LEFT]))
-            g.w(30)
-    print('      %s : état %d, %d rubis restants, %d images (%d s de jeu), attrapé %d fois' % (
-        name, m[MAZE_STATE], m[MAZE_LEFT], frames, frames // 60, caught))
-    return m[MAZE_STATE] == 2
-
-
+# --- Le grand huit des Lynels : le robot joue vraiment (les flèches et l'épée) --------------------------
 def lynels():
-    """Perdu : on reprend juste avant le labyrinthe (un joueur reviendrait avec ses cœurs), avec une autre
-    prudence (la même donnerait la même partie)."""
-    def play(name, where, start=lambda: None):
+    """Perdu : on reprend juste avant la course, avec un autre départ (le même donnerait la même course)."""
+    course = chariot.Ride(g)
+
+    def race(name):
+        for _ in range(400):
+            if m[MENU]:
+                break
+            g.w(1)
+        g.w(30)
+        check(m[MENU] and course.mode < 2, "%s : l'écran s'ouvre" % name)
         before = io.BytesIO()
         g.pb.save_state(before)
-        for attempt in range(1, 41):
+        for attempt in range(1, 40):
             before.seek(0)
             g.pb.load_state(before)
-            start()
-            if g.where() != where:
+            g.w(attempt * 7)
+            place, kills, hurt = chariot.play(g, 14, 6, .06, attempt)
+            if place == 1:
+                print("      %s : premier, %d Lynels déraillés, %d coups reçus, à l'essai %d" % (name, kills, hurt, attempt))
                 break
-            if maze(name, 8 + attempt * 13 % 41):
-                return attempt
-        check(False, '%s : perdu (%d essais)' % (name, attempt))
-        return 0
+        check(place == 1, '%s : premier' % name)
+        for _ in range(500):
+            if m[0xcba0]:
+                break
+            g.w(1)
+        return place == 1
 
-    def enter():
-        barker(2)
-        answers()
-
-    attempt = play('1er labyrinthe', (5, 0xe9), enter)
-    if not attempt:
+    barker(2)
+    answers()
+    if not race('le 1er circuit'):
         return
     texts(4)
-    g.w(150)
-    check(g.where() == (5, 0xee), "gagné à l'essai %d : le 2e labyrinthe" % attempt)
-    answers()
-    shoot('lynels2')
-    attempt = play('2e labyrinthe', (5, 0xee))
-    if not attempt:
+    if not race('le grand circuit'):
         return
     texts(12)
-    check(ring(FORCE), "l'Anneau de Force, à l'essai %d" % attempt)
-    g.w(200)
+    check(ring(FORCE), "l'Anneau de Force")
     texts(2)
-    check(g.where() == (1, 0xac), 'retour chez le forain')
+    check(g.where() == (1, 0xac), 'chez le forain')
     barker_chest(0x68, (5, 0xee), 0x80, 'le coffre au Lynel')
 
 
@@ -503,24 +388,63 @@ def cachettes():
     texts()
     shoot('plage_noire_prise')
     check(quarters() == n + 1 and g.room_flags(1, 0x3b) & 0x20, 'la plage noire : le quart de cœur (%d -> %d)' % (n, quarters()))
-    # L'îlot du pont de nuages (1:57) : la Plume, à gauche
-    n = quarters()
+    # L'îlot du pont de nuages (1:57) : la Plume, à gauche ; un coffre, 20 rubis
     visit(1, 0x57, 0x44)
     shoot('ilot')
     equip(INV_A, FEATHER)
     g.goto(0x4c, None)
     g.goto(None, 0x3a)
     jump('left')
+    y, x = g.link()
+    check(x < 0x20 and g.where() == (1, 0x57), "un saut : sur l'îlot (%d, %d)" % (y, x))
+    n = g.rupees()
+    g.hold('up', 40)
+    g.press('a', 60)
     texts()
     shoot('ilot_pris')
-    check(quarters() == n + 1 and g.room_flags(1, 0x57) & 0x20, "l'îlot des nuages : le quart de cœur (%d -> %d)" % (n, quarters()))
+    check(g.rupees() == n + 20 and g.room_flags(1, 0x57) & 0x20, "l'îlot des nuages : le coffre, 20 rubis (%d -> %d)" % (n, g.rupees()))
+    g.hold('down', 20)
     g.goto(None, 0x16)
     jump('right')
     y, x = g.link()
     check(x >= 0x30 and g.where() == (1, 0x57), "un saut dans l'autre sens : le retour sur le pont")
 
 
+# --- Le casse-pierres des Gorons (5:b2, l'écran 3:2d) : le joueur automatique de test_briques.py ----------
+def briques():
+    import test_briques as b
+    b.g, b.m = g, m
+    n = quarters()
+    visit(5, 0xb2, 0x87)
+    for tries in range(8):
+        if g.rupees() < 10:
+            b.rupees(50)
+        b.talk(0)
+        if not check(b.arrived((3, 0x2d)), 'la partie commence, 10 rubis'):
+            return
+        shoot('briques')
+        b.play()
+        if b.result() == 0x5ca0:
+            break
+        g.text_through()
+    texts()
+    shoot('briques_gagne')
+    check(quarters() == n + 1 and g.room_flags(5, 0xb2) & 0x40, 'le casse-pierres : le quart de cœur (%d -> %d, %d essai(s))' % (
+        n, quarters(), tries + 1))
+
+
 # --- La Fosse de Bulle : à la nage, jusqu'à 4 m (les deux trésors de rubis, le quart de cœur) ----------
+# Le bon trou de chaque salle : gauche, droite, droite, gauche, gauche, gauche, droite ; l'épée, au fond, à droite
+FOSSE = {0xd0: ((1, 2), (5, 2), (5, 5), (8, 5), (8, 2), (9, 2)),
+         0xd1: ((1, 2), (1, 5), (4, 5), (4, 8), (1, 8), (1, 12), (9, 12)),
+         0xd2: ((1, 12), (1, 8), (4, 8), (4, 12), (9, 12)),
+         0xd3: ((4, 12), (4, 8), (1, 8), (1, 2), (9, 2)),
+         0xd4: ((4, 2), (4, 5), (1, 5), (1, 8), (8, 8), (8, 2), (9, 2)),
+         0xd5: ((1, 2), (1, 12), (4, 12), (4, 2), (9, 2)),
+         0xd6: ((4, 2), (4, 5), (1, 5), (1, 8), (8, 8), (8, 12), (9, 12)),
+         0xd7: ((1, 12), (1, 5), (4, 5), (4, 8), (8, 8), (8, 11), (9, 12))}
+
+
 def fosse():
     def swim(direction, n):
         g.pb.button_press(direction)
@@ -530,10 +454,16 @@ def fosse():
 
     def swim_to(row, col, limit=80):
         for axis, target, minus, plus in ((1, col * 16 + 8, 'left', 'right'), (0, row * 16 + 8, 'up', 'down')):
+            best, stuck, side = 999, 0, 0
             for _ in range(limit):
                 cur = g.link()[axis]
                 if abs(cur - target) <= 3:
                     break
+                stuck = 0 if abs(cur - target) < best - 1 else stuck + 1
+                best = min(best, abs(cur - target))
+                if stuck == 4:          # il n'avance plus, contre un coin de mur : se décaler, d'un côté puis de l'autre
+                    swim((('up', 'down') if axis else ('left', 'right'))[side % 2], 3 + side)
+                    stuck, side = 0, side + 1
                 swim(minus if cur > target else plus, 4 if abs(cur - target) > 10 else 1)
 
     def down(room):
@@ -545,7 +475,8 @@ def fosse():
         return check(g.where() == (5, room), 'la Fosse, %d m (il reste %d quarts de souffle)' % (room - 0xcf, m[HEALTH]))
 
     def jump():
-        """Du club, sauter dans le bassin."""
+        """Du club, le souffle repris (un cœur par seconde), sauter dans le bassin."""
+        g.wait_until(lambda: m[HEALTH] == m[MAX_HEALTH], 1500)
         g.stand(6, 4)
         g.stand(4, 4)
         g.face('right')
@@ -556,6 +487,15 @@ def fosse():
         g.settled()
         g.w(40)
         return check(g.where() == (5, 0xd0), 'Link saute dans le bassin du club (%d quarts de souffle)' % m[HEALTH])
+
+    def marine():
+        """Au club, Marine sort de la tunique (elle l'encourage, ou découvre l'épée) : attendre que Link ait la main."""
+        menu, free = g.symbol('wMenuDisabled')[1], 0
+        for _ in range(600):
+            texts(1)
+            free = 0 if m[TEXT_ACTIVE] or m[0xcc8a] or m[menu] else free + 1
+            if free > 3:
+                break
 
     def club():
         """Attendre que Bulle remonte Link."""
@@ -568,8 +508,9 @@ def fosse():
             g.w(30)
             if g.where() == (3, 0x24):
                 break
+        g.leave_tuto()                          # (de 3 m et plus, la première fois : le tuto du contre parfait)
         g.settled()
-        texts(4)
+        marine()
         return check(g.where() == (3, 0x24) and m[HEALTH] > 0, 'Bulle remonte Link au club')
 
     # Bulle donne d'abord sa planche
@@ -583,25 +524,31 @@ def fosse():
     n = quarters()
     if not jump():
         return
-    swim_to(1, 12)
-    swim_to(9, 12)
+    for c in FOSSE[0xd0]:
+        swim_to(*c)
     down(0xd1)
-    for c in ((1, 12), (1, 3), (6, 3), (6, 13)):
+    for c in ((1, 2), (1, 5), (4, 5), (4, 8), (8, 8), (8, 6)):
         swim_to(*c)
     g.w(30)
     texts(2)
-    swim_to(8, 12)
-    swim_to(9, 2)
-    down(0xd2)
-    for c in ((1, 2), (1, 11), (6, 11), (6, 2), (8, 2)):
+    for c in ((8, 8), (1, 8), (1, 12), (9, 12)):
         swim_to(*c)
+    down(0xd2)
+    for c in ((1, 12), (1, 2), (5, 2)):
+        swim_to(*c)
+    for _ in range(6):                       # (l'eau le décale d'une case : revenir au-dessus du quart de cœur)
+        if m[TEXT_ACTIVE]:
+            break
+        swim_to(5, 2)
+        g.w(10)
     g.wait_text(300)
     texts(3)
     check(quarters() == n + 1, '3 m : le quart de cœur (%d -> %d)' % (n, quarters()))
-    for c in ((6, 2), (6, 12), (9, 12)):
+    swim_to(1, 2)
+    for c in FOSSE[0xd2]:
         swim_to(*c)
     down(0xd3)
-    for c in ((1, 12), (1, 3), (4, 3), (4, 2)):
+    for c in ((4, 12), (4, 8), (1, 8), (1, 2), (4, 2), (4, 5), (8, 6)):
         swim_to(*c)
     g.w(30)
     texts(3)
@@ -612,19 +559,17 @@ def fosse():
     # La 2e : tout droit jusqu'au fond, avec le souffle qu'on a vraiment
     if not jump():
         return
-    for room, way in ((0xd0, ((1, 12), (9, 12))), (0xd1, ((1, 12), (1, 3), (6, 3), (6, 12), (8, 12), (9, 2))),
-                      (0xd2, ((1, 2), (1, 11), (6, 11), (6, 12), (9, 12))), (0xd3, ((1, 12), (7, 12), (7, 7))),
-                      (0xd4, ((1, 7), (3, 7), (3, 12), (8, 12), (8, 2))), (0xd5, ((1, 2), (7, 2), (7, 12)))):
-        for c in way:
+    for room in range(0xd0, 0xd7):
+        for c in FOSSE[room]:
             swim_to(*c)
         if not down(room + 1):
             shoot('fosse_perdu')
             return
-    for c in ((1, 12), (8, 12), (9, 9)):
+    for c in FOSSE[0xd7]:
         swim_to(*c)
     g.wait_text(300)
     shoot('fosse_epee')
-    check(m[0xc6b2] == 3, 'à 7 m, la Master Sword (il restait %d quarts de souffle sur %d)' % (m[HEALTH], m[MAX_HEALTH]))
+    check(m[0xc6b2] == 3, 'à 8 m, la Master Sword (il restait %d quarts de souffle sur %d)' % (m[HEALTH], m[MAX_HEALTH]))
     texts(3)
     for _ in range(40):
         g.text_through()
@@ -632,7 +577,7 @@ def fosse():
         if g.where() == (3, 0x24):
             break
     check(g.where() == (3, 0x24), 'Bulle remonte Link au club')
-    texts(3)
+    marine()
 
 
 # --- Les coffres : les énigmes des donjons, résolues --------------------------------------------------
@@ -697,11 +642,13 @@ def forge():
     texts(2)
     fight(5)
     if any(g.tile(p) == 0x9f for p in range(0x11, 0xa0)):
-        for c in ((5, 4), (4, 4), (3, 4), (3, 5), (4, 5), (5, 5), (5, 6), (5, 7), (5, 8), (4, 8), (3, 8), (3, 9), (4, 9),
-                  (5, 9), (6, 9), (7, 9), (7, 8), (6, 8), (6, 7), (6, 6), (6, 5), (7, 5), (7, 4), (6, 4)):
+        g.route((8, 1), (8, 6))              # (le cœur : on part de la pointe)
+        for c in ((7, 6), (7, 7), (6, 7), (5, 7), (5, 6), (6, 6), (6, 5), (5, 5), (5, 4), (4, 4), (4, 3),
+                  (3, 3), (3, 4), (2, 4), (2, 5), (3, 5), (4, 5), (4, 6), (3, 6), (3, 7), (4, 7), (4, 8),
+                  (3, 8), (2, 8), (2, 9), (3, 9), (3, 10), (4, 10), (4, 9), (5, 9), (5, 8), (6, 8)):
             g.stand(*c)
     g.w(60)
-    g.route((6, 4), (8, 4), (8, 11))
+    g.route((8, 8), (8, 11))
     chest(4, 0xb2, 5, 11)
 
 
@@ -745,7 +692,7 @@ def terrier():
 
 
 def songe():
-    """Le lac de glace du Songe (0:c1) : depuis le Réel, la Lanterne (le Songe dure sept secondes)."""
+    """Le lac de glace du Songe (0:c1) : son coffre, vidé dans le Réel, est déjà ouvert (le Songe dure sept secondes)."""
     visit(1, 0xc1, 0x21)
     equip(INV_A, SWORD)
     equip(INV_B, LANTERN)
@@ -753,18 +700,15 @@ def songe():
     check(g.wait_until(lambda: g.where()[0] == 0, 900), 'la Lanterne emmène Link dans le Songe, même après la fin')
     g.wait_until(lambda: m[0xd004] == 0x01, 600)
     n = g.rupees()
-    for _ in range(6):
+    check(g.tile(0x11) == 0xf0, 'le coffre du lac est déjà ouvert dans le Songe (0:c1)')
+    for _ in range(3):
         g.pb.button_press('up')
         g.w(8)
         g.pb.button('a', 3)
         g.w(4)
         g.pb.button_release('up')
         g.w(25)
-        if m[TEXT_ACTIVE] or g.room_flags(0, 0xc1) & 0x20:
-            break
-    g.w(30)
-    g.text_through()
-    check(bool(g.room_flags(0, 0xc1) & 0x20) and g.rupees() == n + 10, 'le coffre du lac de glace, dans le Songe (0:c1)')
+    check(not g.room_flags(0, 0xc1) & 0x20 and g.rupees() == n, '... et ne donne rien')
     for _ in range(30):                   # (Marine prévient ; puis il se réveille)
         g.w(30)
         g.text_through()
@@ -793,12 +737,12 @@ def pepin():
 
 
 # --- La bague de Marine, l'écran de progression --------------------------------------------------------
-MENU, MENU_STATE, COUNTER = 0xcbcb, 0xcbcd, 0xcbab
+MENU, MENU_STATE, COUNTS = 0xcbcb, 0xcbcd, 0xcbb3   # wOpenedMenuType, wMenuActiveState, wTmpcbb3
 TEXTS = 0x5c00                              # (le groupe des textes de la salle secrète)
 
 
 def progress(name):
-    """Le menu, 3e page, B : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent."""
+    """Le menu, 3e page, B : couplets, cœurs, quarts, objets, anneaux, coffres, chanson, pour cent."""
     g.press('start', 6)
     g.w(60)
     for _ in range(3):
@@ -808,20 +752,20 @@ def progress(name):
         g.w(40)
     g.press('b', 6)
     g.wait_until(lambda: m[MENU] == 0x0b and m[MENU_STATE] == 1, 400)
-    got = [m[1, (m[COUNTER] << 8) + 0x70 + i] for i in range(7)] if m[MENU] == 0x0b else None
+    got = [m[COUNTS + i] for i in range(8)] if m[MENU] == 0x0b else None
     g.w(60)
     shoot(name)
     g.press('a', 8)
     g.wait_until(lambda: not m[MENU], 400)
     g.settled()
     g.w(40)
-    print('      progression : couplets %s/8, cœurs %s/12, quarts %s/12, objets %s/18, anneaux %s/5, coffres %s/58, %s %%' % tuple(got or '-' * 7))
+    print('      progression : couplets %s/8, cœurs %s/12, quarts %s/12, objets %s/18, anneaux %s/5, coffres %s/57, chanson %s/1, %s %%' % tuple(got or '-' * 8))
     return got
 
 
 def bague():
     got = progress('progression_avant')
-    check(got and got[4] == 4 and got[6] < 100, 'avant la bague : pas encore 100 %')
+    check(got and got[4] == 4 and got[7] < 100, 'avant la bague : pas encore 100 %')
     # L'Arbre-Passage de la Lagune (1:07), jusqu'au Nid de la Mouette
     visit(1, 0x07, 0x52)
     g.face('up')
@@ -844,7 +788,7 @@ def bague():
     texts(5)
     check(ring(BAGUE), 'la bague de Marine')
     got = progress('progression_cent')
-    check(got == [8, 12, 12, 18, 5, 58, 100], "l'écran de progression : 100 %")
+    check(got == [8, 12, 12, 18, 5, 57, 1, 100], "l'écran de progression : 100 %")
 
 
 # --- La salle secrète, le second générique -------------------------------------------------------------
@@ -953,7 +897,7 @@ def relire():
             m[free[0]], m[slot] = m[slot], 0
     ts.quit_game(g, 2)
     check(ts.boot(g), 'sauvegardé, quitté, rechargé : %s' % g.describe())
-    check(progress('progression_rechargee') == [8, 12, 12, 18, 5, 58, 100], 'la partie rechargée : 100 %')
+    check(progress('progression_rechargee') == [8, 12, 12, 18, 5, 57, 1, 100], 'la partie rechargée : 100 %')
 
 
 def depart():
@@ -962,7 +906,7 @@ def depart():
     print('      %d quarts de cœur, épée %d, %d rubis' % (quarters(), m[0xc6b2], g.rupees()))
 
 
-STAGES = [('depart', depart), ('creuse', creuse), ('mamono', mamono), ('lynels', lynels), ('coeurs', coeurs), ('cachettes', cachettes), ('fosse', fosse),
+STAGES = [('depart', depart), ('creuse', creuse), ('mamono', mamono), ('lynels', lynels), ('coeurs', coeurs), ('briques', briques), ('cachettes', cachettes), ('fosse', fosse),
           ('coffre_de_lila', coffre_de_lila), ('recif', recif), ('forge', forge), ('cathedrale', cathedrale),
           ('terrier', terrier), ('songe', songe), ('pepin', pepin), ('bague', bague),
           ('salle', salle), ('generique', generique), ('relire', relire)]

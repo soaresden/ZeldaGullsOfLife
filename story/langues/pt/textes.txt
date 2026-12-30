@@ -228,6 +228,9 @@ Eu vou chorar, e até em sonho isso molha.
 Tagarela como sempre.\stop
 Tudo bem. Eu entendi mesmo assim.
 
+=== TX_5a50
+\col(1)Marin\col(0): Vamos, hop, hop, hop! Bora voltar!
+
 === TX_5a2a
 Este é o \col(1)Mundo dos Sonhos\col(0): o mundo do jeito que a gente sonha.\stop
 Só posso ser eu mesma quando você dorme. Então não vai deitar tarde, tá?\stop
@@ -260,7 +263,9 @@ Toma. O farol, lá no norte, não é mais seguro desde que se apagou.
 \col(1)Marin\col(0): Espera... A sua espada não era de nível 3?\stop
 Aqui está escrito nível 1!\stop
 Foi o sal do mar que enferrujou? Ou você guardou mal...\stop
-Quem não tem mochila, dá nisso!
+Quem não tem mochila, dá nisso!\stop
+Contra ferrugem, \col(1)vinagre\col(0) funciona muito bem!\stop
+Só que depois você fica com cheiro de salada.
 
 === TX_5a0e
 Brr... Que frio aqui dentro.\stop
@@ -364,24 +369,27 @@ Cada número: os níveis dos monstros em volta.
 
 === TX_5a4b
 Fácil: 10 rupias.
-Difícil: 30, e tem a bolada!\stop
-\opt()Fácil \opt()Difícil
-\opt()Não
+Difícil: 30, e tem a bolada! O tuto: grátis.\stop
+\opt()Fácil \opt()Tuto
+\opt()Difícil \opt()Não
 
 === TX_5a4d
 Ai! Você está nas últimas!\stop
 He he... A banca sempre ganha!
 
 === TX_5a4c
-10 rupias! Com uma gema, você vence os Lynels!\stop
+Minha montanha-russa, a Rupi-Mir!\stop
+Uma seta e sua espada: acerte na frente, atrás e em volta!\stop
+Quatro golpes e um Lynel descarrila!\stop
+Chegue em primeiro! São 10 rupias!\stop
 \opt()Vou nessa \opt()Não
 
 === TX_5a4e
-Todas as rupias?!\stop
-Toma, mais 20... e se manda antes que os Lynels fiquem bravos!
+Primeiro de novo?!\stop
+Toma, 20 rupias... e se manda antes que os Lynels fiquem bravos!
 
 === TX_5a4f
-Os Lynels te pegaram!\stop
+Um Lynel te passou!\stop
 He he... A banca sempre ganha!
 
 === TX_5a53
@@ -613,8 +621,8 @@ Cheira a fumaça e a ferro quente.\stop
 Uma montanha soltando fumaça, ao norte... Dá pra ouvir marteladas.
 
 === TX_5af0
-\opt()Português
-\opt()English
+\opt()EN \opt()FR \opt()PT
+\opt()DE \opt()ES
 
 === TX_5af1
 \opt()1 \opt()2 \opt()3 \opt()4
@@ -627,10 +635,6 @@ Uma montanha soltando fumaça, ao norte... Dá pra ouvir marteladas.
 === TX_5af3
 \opt()Entrada \opt()Mini
 \opt()Chefe
-
-=== TX_5a17
-\opt()Português
-\opt()English
 
 === TX_5a80
 \col(1)Marin\col(0): Eca, que cheiro de ovo podre!\stop
@@ -828,7 +832,7 @@ Então mergulha no meu tanque: ele leva até o Abismo.\stop
 Vai precisar de muita força pra chegar lá no fundo!\stop
 Debaixo d'água, seus corações são o seu fôlego: eles vão se esvaziando!\stop
 Cada estrofe da Marin te dá coragem pra mais um metro.\stop
-No fundo, a 7 m, uma espada dorme na areia...\stop
+No fundo, a 8 m, uma espada dorme na areia...\stop
 Mas aí você vai ser um Bolhinha de verdade!\stop
 Vamos mergulhar?
 \opt()Sim \opt()Não
@@ -848,7 +852,6 @@ A espada brilha na água escura...\stop
 \col(1)Marin\col(0): Nossos golpes não fazem nem cócegas nele!\stop
 A sua espada... é uma droga, \Link.\stop
 Bom. Escuta. Se eu fosse você, eu ia em \col(1)Salvar e Sair\col(0).\stop
-E a gente nunca teve esta conversa!\stop
 Vai achar a \col(1)Master Sword\col(0)! Aposto que a Zora sabe de alguma coisa!
 
 === TX_5ae6
@@ -958,7 +961,8 @@ Então... fecha os olhos.
 
 === TX_5aff
 \col(1)*Smack!*\col(0)\stop
-\col(1)Marin\col(0): Hi hi! Você ficou vermelho!
+\col(1)Marin\col(0): Hi hi! Você ficou vermelho!\stop
+Vamos, hop, hop, hop! Bora voltar!
 
 === TX_5a49
 \col(1)Marin\col(0): Hmm... Você esqueceu umas coisas.\stop
@@ -1092,16 +1096,18 @@ Obrigada. Toma: eu guardava isto pra quem viesse.
 === TX_5aca
 \col(1)O rei\col(0): Bem-vindo ao meu reino!\stop
 Aqui não tem gelo: o meu palácio brilha!\stop
-Está vendo o cristal na ilhota?\stop
-O meu guarda acertava nele de longe, com sementes.\stop
-Na diagonal, assim! Zás!
+A porta dele? Ela obedece a três gestos, nesta ordem.\stop
+A \col(1)terra\col(0): cave ao pé do arbusto da esquerda.\stop
+O \col(1)gelo\col(0): acerte o cristal de longe, na diagonal, com uma semente.\stop
+O \col(1)fogo\col(0): queime o arbusto da direita.\stop
+Terra, gelo, fogo! Zás!
 
 === TX_5acb
 A porta está presa num gelo grosso.\stop
 Não adianta.
 
 === TX_5acc
-\col(1)Marin\col(0): O cristal cantou!\stop
+\col(1)Marin\col(0): Terra, gelo, fogo... O palácio cantou!\stop
 No Mundo Real, alguma coisa deve ter cedido...
 
 === TX_5acd
@@ -1176,7 +1182,7 @@ Então por que ele volta nos seus sonhos?
 E se a gente atirasse uma chama no escuro?
 
 === TX_5add
-\col(1)Marin\col(0): Ufa! A lua está subindo de volta...\stop
+A lua está subindo de volta...\stop
 Ela deixou cair alguma coisa!
 
 === TX_5b73
@@ -1203,8 +1209,8 @@ O lugar dele, entre os 4 braseiros, quer o azul virado pra cima!\stop
 Lado errado? Dá uma volta com ele.
 
 === TX_5b77
-\col(1)Marin\col(0): Brrr, esses pisos estão gelados!\stop
-Começa pelo amarelo e esquenta todos, num traço só!\stop
+\col(1)Marin\col(0): Ah, um coração gelado! Brrr...\stop
+Começa pelo piso amarelo e esquenta ele num traço só!\stop
 Errou? Sai e volta.
 
 === TX_5b7d
@@ -1269,7 +1275,8 @@ Mas não antes de uma partida de vôlei!
 
 === TX_5b11
 \col(1)Marin\col(0): Um toque cada um! Dois seguidos: ponto pro outro!\stop
-A pra pular. Quem fizer 5 ganha! A Zelda apita!
+A pra pular: lá no alto, é cortada!\stop
+Quem fizer 5 ganha! A Zelda apita!
 
 === TX_5b12
 \col(1)Marin\col(0): Você ganhou?!\stop
@@ -1291,9 +1298,6 @@ Volte quando quiser. Eu te espero... de dia!
 === TX_5b16
 \col(1)Zelda\col(0): Link! Ainda na casa da Marin?\stop
 Agradeça a ela por mim. Pela canção.
-
-=== TX_5b17
-\col(1)Marin\col(0): Agora você não tem a menor chance!
 
 === TX_5b19
 \col(1)Marin\col(0): Mãos, \Link! Enfim posso te beliscar!
@@ -1399,8 +1403,12 @@ O Assobio da Marin: se você cair, ela te pega!
 === TX_5b34
 \col(1)Bolha\col(0): Você foi bem fundo!\stop
 Lá embaixo, a gente aprende a ter calma. Calma de verdade.\stop
-Leva ela pro combate: quando um inimigo atacar, puxa a espada no último instante.\stop
-Nem antes. Nem depois. Na hora certa: você passa através dele!\stop
+Leva ela pro combate.\stop
+Olha só!
+
+=== TX_5b4a
+\col(1)Bolha\col(0): Quando ele estiver quase te tocando, puxa a espada: você passa através dele!\stop
+Nem antes. Nem depois. Na hora certa.\stop
 Você aprendeu o \col(1)contragolpe perfeito\col(0)!
 
 === TX_5b35
@@ -1431,8 +1439,8 @@ Ninguém é como você, Link.
 Você é uma lenda, Link!
 
 === TX_5b3c
-\col(1)Marin\col(0): Oh! Olha! A espada espanta a escuridão!\stop
-E os olhos também sumiram. Já vão tarde.
+A espada espanta a escuridão!\stop
+Nenhum olho nos cantos. Já vão tarde.
 
 === TX_5b3d
 \col(1)Marin\col(0): Uma máquina assombrada, derrotada!\stop
@@ -1447,8 +1455,8 @@ Sem um arranhão!\stop
 Incrível! A bolada é sua!
 
 === TX_5b40
-Nada mal, garoto!\stop
-Mas agora é o labirinto de verdade: eles são mais rápidos!
+Primeiro! Nada mal, garoto!\stop
+E agora, o circuito grande: eles são ainda mais!
 
 === TX_5b41
 ~Ilha 1
@@ -1960,7 +1968,7 @@ Então mergulha no meu tanque: ele leva até o Abismo.\stop
 Vai precisar de muita força pra chegar lá no fundo!\stop
 Debaixo d'água, seus corações são o seu fôlego: eles vão se esvaziando!\stop
 Cada estrofe da Marin te dá coragem pra mais um metro.\stop
-No fundo, a 7 m, uma espada dorme na areia...\stop
+No fundo, a 8 m, uma espada dorme na areia...\stop
 Mas aí você vai ser um Bolhinha de verdade!\stop
 \col(1)Marin\col(0): E a 3 m, à esquerda, tem uma coisa brilhando num buraco!\stop
 Um Pedaço de Coração, aposto!\stop
@@ -2145,6 +2153,230 @@ Obrigado por trazer a minha Marin de volta.
 \col(1)Tarin\col(0): O guaxinim? Que guaxinim?\stop
 Não sei do que você está falando.
 
+=== TX_5cc8
+\col(1)Brásia\col(0): Bong! Deixa eu ver essa espada, menino...\stop
+Enferrujada! Na frente da MINHA forja! Que vergonha!\stop
+Toma, meu \col(1)vinagre\col(0). Eu ponho nas minhas pedras toda manhã.\stop
+E esfrega com força! Eu tenho ondas para terminar!
+
+=== TX_5cc9
+\col(1)Brásia\col(0): Bong! O vinagre num botão, a espada no outro! E esfrega!
+
+=== TX_5cca
+Vinagre... E a espada?\stop
+Equipe a espada no outro botão.
+
+=== TX_5ccb
+A ferrugem sumiu! Sua \col(1)espada\col(0) brilha como no primeiro dia!\stop
+Com a vida cheia, ela lança um raio!
+
+=== TX_5ccc
+\col(1)Marin\col(0): Oh! Dá para se ver nela! E agora está escrito nível 2!\stop
+Só que me deu vontade de salada!
+
+=== TX_5ccd
+Nem uma mancha de ferrugem na sua espada.\stop
+O vinagre? Vai para a salada!
+
+=== TX_5cce
+Debaixo d'água? Ia ficar tudo para os peixes.
+
+=== TX_5ccf
+\col(1)Marin\col(0): Ei, sua espada continua enferrujada.\stop
+A Brásia é ferreira. Ela deve ter um truque, né?
+
+=== TX_5cd0
+A máquina do Feirante: \col(1)PAC-LINK\col(0)!\stop
+Link corre sozinho. Você escolhe o caminho.\stop
+Coma todas as rupias. Com um pedaço da Triforce, os Lynels ficam com medo!\stop
+\opt()Jogar \opt()Não
+
+=== TX_5cd1
+Um Lynel te devorou!\stop
+Você fica com suas \num1 rupias.
+
+=== TX_5cd2
+Os três labirintos! \num1 rupias!\stop
+E nenhum Lynel sobrou para contar.
+
+=== TX_5cd3
+\col(1)Tarin\col(0): O Feirante me vendeu a máquina velha dele.\stop
+Tem Lynels correndo lá dentro. Eles nunca saem. Estranho, né?
+
+=== TX_5cd4
+\charsfx(0)\cmdc(0x41)Livre \cmdc(0x42)estoooou,
+\cmdc(0x42)l\cmdc(0x43)ivre estoooou!\wait(60)
+
+=== TX_5cd5
+Desculpa, eu me empolguei...\wait(120)
+
+=== TX_5cd6
+Por que você voltou? Aposto que é pra ouvir a música desta masmorra!\stop
+Tá, da última vez eu me empolguei, mas adoro essa música!\stop
+Você me deixa cantar?
+\opt()Sim \opt()Não
+
+=== TX_5cd7
+Ah... Tudo bem. Vou cantar só na minha cabeça.
+
+=== TX_5cd8
+Agora, sério...\stop
+No Palácio Gelado tem um refrão que me dá vontade de cantar.\stop
+Vamos voltar pra ouvir? Só a entrada já serve!
+
+=== TX_5cd9
+\charsfx(0)\cmdc(0x41)Está \cmdc(0x43)decidido,
+\cmdc(0x40)vou emboo\cmdc(0x42)oooora!\wait(8)
+
+=== TX_5cda
+\charsfx(0)\cmdc(0x40)OLHA \cmdc(0x43)EUUUUUUUU!\wait(40)
+
+=== TX_5cdb
+\col(1)Marin\col(0): Tem um barulho lá em cima...\stop
+Me espera, eu vou ver!
+
+=== TX_5cdc
+\col(1)Marin\col(0): Obrigada por vir me libertar!\stop
+Anda, vamos subir! O Insomnis está lá no topo!
+
+=== TX_5cdd
+\col(1)Marin\col(0): Muito bem, você me escuta!\stop
+A gente faz uma ótima equipe, de verdade!\stop
+A gente volta. Mais fortes, e mais preparados!\stop
+Vamos ver a \col(1)Zora\col(0), na Lagoa!
+
+=== TX_5cde
+\col(1)Marin\col(0): Bolha... Temos um problema.\stop
+O Ganon é forte demais, e a espada de \Link é uma droga!
+
+=== TX_5cdf
+\col(1)Marin\col(0): Precisou de vinagre para tirar a ferrugem, só para você ver!
+
+=== TX_5ce0
+\col(1)Marin\col(0): Você pode ajudar a gente? Você viu a \col(1)Master Sword\col(0)?
+
+=== TX_5ce1
+\col(1)Bolha\col(0): Bom... vi!\stop
+Mas você vai precisar de muito fôlego, garotão!\stop
+Ela está na Fossa... mas bem, bem fundo!
+
+=== TX_5ce2
+\col(1)Marin\col(0): Desculpa não poder ajudar mais...\stop
+Eu sou uma gaivota, não sei nadar!\stop
+Estou torcendo em pensamento. Vai, você consegue!
+
+=== TX_5ce3
+\col(1)Marin\col(0): Não faz mal. Recupera o fôlego, estou com você.\stop
+Na vida, nunca se deve desistir diante da adversidade!
+
+=== TX_5ce4
+\col(1)Marin\col(0): Recupera o fôlego. Estou com você!
+
+=== TX_5ce5
+\col(1)Marin\col(0): UAAAAAAAU! Ela parece poderosa!\stop
+É verdade? É ela? Tem certeza? Não está mentindo?!\stop
+É a \col(1)Master Sword\col(0) de verdade?!
+
+=== TX_5ce6
+\col(1)Marin\col(0): Você é... uma lenda! Bravo \heart\stop
+Você merece mesmo a sua Triforça da Coragem!
+
+=== TX_5ce7
+\col(1)Marin\col(0): Vem! Vamos acabar com aquele baita...\stop
+...PORCO! \col(1)\pig\col(0)
+
+=== TX_5ce8
+\col(1)Marin\col(0): A gente não vai subir todos os andares de novo...\stop
+Se segura em mim!
+
+=== TX_5ce9
+\col(1)Marin\col(0): Vamos voltar lá para cima? Se segura em mim!
+  \opt()Sim \opt()Não
+
+=== TX_5cea
+\col(1)Marin\col(0): O Ganon já deve estar aí...\stop
+Enquanto você mergulhava e tal... o que você acha que ele fazia?\stop
+\opt()Cartas \opt()Apocalipse
+\opt()Soneca \opt()Lama
+
+=== TX_5ceb
+\col(1)Marin\col(0): Haha! Errou!\stop
+No fim das contas, ele continua sendo um porco! \col(1)\pig\col(0)
+
+=== TX_5cec
+\col(1)Marin\col(0): Como você sabia?! Você tem um porquinho em Hyrule?
+
+=== TX_5ced
+\col(1)Marin\col(0): VAI, VAI!
+
+=== TX_5cee
+\col(1)Marin\col(0): Hum... Vamos ver!
+
+=== TX_5cef
+\col(1)Zelda\col(0): Cheguei! Então é esta a ilha de vocês?\stop
+Gostei!
+
+=== TX_5cf0
+\col(1)Marin\col(0): Ele é forte e rápido, esse porco!\stop
+Se você não consegue ser rápido, pelo menos tem o \col(1)tempo\col(0) do seu lado!\stop
+Sim, eu sei, você não tem ocarina...\stop
+Mas você tem outra coisa!
+
+=== TX_5cf1
+\col(1)Marin\col(0): \Link! Mais um golpe desses e acabou!\stop
+Temos que ir embora! Rápido!
+
+=== TX_5cf2
+\col(1)Marin\col(0): Você está respirando! Que medo eu tive...\stop
+A gente volta. Mais fortes, e mais preparados!\stop
+Vamos ver a \col(1)Zora\col(0), na Lagoa!
+
+=== TX_5cf3
+\col(1)Bolha\col(0): Ah, a propósito! Tenho uma coisa para você.\stop
+Passa aqui depois!
+
+=== TX_5cf4
+\col(1)Bolha\col(0): Narcose! Você errou de buraco!\stop
+Em cada metro tem dois. Só um é o certo!\stop
+Lembra do caminho, Bolhinha!
+
+=== TX_5cf5
+\col(1)Marin\col(0): Recupera o fôlego.\stop
+A Bolha te ensinou a ficar calmo...\stop
+Então ela com certeza te mostrou alguma coisa pra ajudar!
+
+=== TX_5cf6
+\col(1)Marin\col(0): Recupera o fôlego.\stop
+E fala com a Bolha! Tem uma coisa pra você!
+
+=== TX_5cf9
+\col(1)Bolha\col(0): Olha um Lynel! Ele vai atacar.\stop
+Se você bater cedo demais...
+
+=== TX_5cfa
+\col(1)Bolha\col(0): Cedo demais! Um golpe comum, e só.\stop
+Deixa ele chegar bem perto...
+
+=== TX_5cfb
+\col(1)AGORA!\col(0)
+     \abtn
+
+=== TX_5cfc
+\col(1)Bolha\col(0): BUM! Você passa através dele!\stop
+Sua vez! \abtn logo antes de ele te tocar!\stop
+\bbtn: parar.
+
+=== TX_5cfd
+\col(1)Bolha\col(0): Tarde demais! Ele te pegou.\stop
+Só um tiquinho antes!
+
+=== TX_5cfe
+\col(1)Bolha\col(0): BUM! Isso aí! Você pegou o jeito!
+
+=== TX_5cff
+\col(1)Bolha\col(0): Mergulhamos?
+\opt()Sim \opt()Tuto \opt()Não
+
 === TX_5c28
 O que se sonha com força...\wait(200)
 
@@ -2182,21 +2414,21 @@ Sem um arranhão!\stop
 O baú do monstro, lá na praia: pode abrir!
 
 === TX_5c33
-Todas as rupias?!\stop
+Primeiro?! No circuito grande?!\stop
 O baú do Lynel, lá na praia: pode abrir!
 
 === TX_5c34
 Trancado... Primeiro, vença o jogo do Feirante no Difícil!
 
 === TX_5c35
-\col(1)Marin\col(0): \Link?! \Link!\stop
+\col(1)Marin\col(0): Ei! Uma gaiola?!\stop
 Me solta! ME SOLTA!\stop
 \Link!!! \Link!!!
 
 === TX_5c36
-Ai... Que dor de cabeça!\stop
-Sem espada, sem escudo... Não sobrou nada!\stop
-E a Marin sumiu.\stop
+Ai... Que queda! Que dor de cabeça!\stop
+E levaram tudo: a espada, o escudo...\stop
+A Marin está numa gaiola, lá em cima!\stop
 É preciso sair daqui! Aquela estátua, na parede...
 
 === TX_5c37
@@ -2228,34 +2460,13 @@ Você consegue vencer ele! VAI!
 
 === TX_5c3f
 \col(1)Marin\col(0): \Link! Você conseguiu!\stop
-Achei que nunca mais ia te ver...\stop
-Anda, vamos subir! O Insomnis está lá no topo!
+Achei que nunca mais ia te ver...
 
 === TX_5c40
 \col(1)Marin\col(0): Ela está dançando?!\stop
 Segue as setas com o direcional,\stop
-bem quando elas encostarem nas setas cinzas!
-
-=== TX_5c41
-Rodada 1 de 5: \col(1)Acalanto da Zelda\col(0)!\wait(120)
-
-=== TX_5c42
-Rodada 2 de 5: \col(1)Balada da Deusa\col(0)!\wait(120)
-
-=== TX_5c43
-Rodada 3 de 5: \col(1)Canção da Tormenta\col(0)!\wait(120)
-
-=== TX_5c44
-Rodada 4 de 5: \col(1)Vale Gerudo\col(0)!\wait(120)
-
-=== TX_5c45
-Última rodada: \col(1)Lorule Castle\col(0)!\wait(120)
-
-=== TX_5c46
-\col(1)Marin\col(0): Essa doeu nele!\wait(120)
-
-=== TX_5c47
-\col(1)Marin\col(0): Errou! Mais uma vez!\wait(120)
+bem quando elas encostarem nas setas cinzas!\stop
+E deixa a barra cheia!
 
 === TX_5c48
 Errou! Escuta, eu canto pra você...\wait(120)
@@ -2289,8 +2500,8 @@ O desenvolvedor é só um reflexo de si mesmo, até você encontrar ele.\stop
 Eu já sei de tudo... Mas você não é eu! Hi hi!
 
 === TX_5c50
-\col(1)Marin\col(0): Um toque cada um! Dois seguidos: ponto pro outro!\stop
-A pra pular. Quem fizer 5 ganha! Sem juiz...
+\col(1)Marin\col(0): Falta um juiz! A Zelda seria perfeita!\stop
+Liga pra ela! Tem um telefone ali, na frente da minha casa!
 
 === TX_5c51
 \col(1)Marin\col(0): Hi hi! Que lerdeza!
@@ -2586,6 +2797,121 @@ Você é a coragem, não a sabedoria...
 Toque o que quiser, onde quiser!\stop
 Não dê esta Ocarina pra Saria! Mais respeito, pfv!
 
+=== TX_5c9a
+\col(1)Rollo\col(0): A mina está bloqueada! Pedras por todo lado!\stop
+Eu viro uma bola, você me rebate com a viga... e eu quebro tudo!\stop
+São 10 rupias. Vamos?
+\opt()Sim \opt()Não
+
+=== TX_5c9b
+\col(1)Rollo\col(0): Rolo de novo? São 10 rupias!
+\opt()Sim \opt()Não
+
+=== TX_5c9c
+\pos(2)\col(1)Rollo\col(0): \col(1)A\col(0) para me lançar! Não me deixe cair, hein?
+
+=== TX_5c9d
+\pos(2)\col(1)Rollo\col(0): As pedras cinzas são duras: dois golpes!
+
+=== TX_5c9e
+\pos(2)\col(1)Rollo\col(0): A última parede! As douradas valem muito!
+
+=== TX_5c9f
+\col(1)Rollo\col(0): Ai, meu galo! São mais duras que a minha cabeça...\stop
+Volte quando quiser!
+
+=== TX_5ca0
+\col(1)Rollo\col(0): A mina está limpa!\stop
+E olha o que eu achei debaixo das pedras!
+
+=== TX_5ca1
+\col(1)Rollo\col(0): Tudo quebrado! Toma, sua parte: \col(1)20 rupias\col(0)!
+
+=== TX_5ca2
+\col(1)Rollo\col(0): Bum! Desabou de novo! Quebramos por 10 rupias?
+\opt()Sim \opt()Não
+
+=== TX_5ca3
+\col(1)Rollo\col(0): Precisa de 10 rupias! Até as pedras custam.
+
+=== TX_5ca4
+\col(1)Maré\col(0): No dia em que o mar levou ele, meu coração caiu ali, no fundo.\stop
+Ainda está lá. Tem que mergulhar e ficar mais de 10 segundos.\stop
+Me diz: você é bom de fôlego?
+
+=== TX_5ca5
+\col(1)Maré\col(0): Você trouxe ele de volta! Mandou bem! Obrigada.\stop
+Fica com ele. Com você, ele bate melhor.
+
+=== TX_5ca6
+Tem bombas dormindo debaixo da areia!\stop
+A, na casa amarela: cave!
+
+=== TX_5ca7
+Um 1: uma bomba só nas oito casas em volta.
+
+=== TX_5ca8
+Só uma não foi cavada. A bomba está ali!\stop
+B: uma cruz.
+
+=== TX_5ca9
+Este 1 já toca a cruz: o resto é seguro!\stop
+A: cave.
+
+=== TX_5caa
+E esse também! Continue!
+
+=== TX_5cab
+Sua vez! Que casa é segura agora?\stop
+Olhe este 1.
+
+=== TX_5cac
+Um 2: duas bombas. Falta uma!\stop
+Ponha a cruz no lugar certo.
+
+=== TX_5cad
+Todas encontradas!\stop
+E se a gente cavar uma, só para ver?
+
+=== TX_5cae
+...\stop
+Pois é. O que NÃO se deve fazer. Sua vez!
+
+=== TX_5caf
+Isso não! A casa amarela, com A.
+
+=== TX_5cb0
+Isso não! A casa amarela, com B.
+
+=== TX_5cb1
+Não! Conte de novo as bombas em volta.
+
+=== TX_5cb2
+Tem monstros dormindo debaixo da areia!\stop
+A, na casa amarela: cave!
+
+=== TX_5cb3
+Um número: os níveis dos monstros em volta, somados.
+
+=== TX_5cb4
+Um 1: um monstro pequeno, L-1. Como você!\stop
+Dá para vencer: cave!
+
+=== TX_5cb5
+Vencido! Você cresce: L-2!\stop
+Não tem mais nada em volta deste 1: cave!
+
+=== TX_5cb6
+Um 3: o pequeno 1, mais um 2 escondido!\stop
+B: anote o nível dele, 2.
+
+=== TX_5cb7
+Você é L-2: esse também dá para vencer!
+
+=== TX_5cb8
+Se for mais forte que você, machuca!\stop
+Primeiro os pequenos, os grandes no fim!
+
 === TX_3041
 Anel de Força
 
@@ -2615,7 +2941,7 @@ Sua túnica,
 sua cor
 
 === TX_3073
-Anel Easter Egg
+Anel da Marin
 
 === TX_30b3
 Presente
@@ -2644,7 +2970,7 @@ O \col(1)Anel Camaleão\col(0)!\stop
 Use pelo menu: você escolhe a cor da sua túnica!
 
 === TX_0056
-O \col(1)Anel Easter Egg\col(0)!
+O \col(1)Anel da Marin\col(0)!
 
 === TX_0054
 Você ganhou um \col(1)anel\col(0)! Ele está na sua caixa (menu).
@@ -2684,6 +3010,11 @@ O cavaleiro de madeira da Lila... Ele parece entediado.
 A \col(1)Ampulheta\col(0)!\stop
 É só virar: o tempo para por um instante.\stop
 Os golpes dados enquanto isso estouram todos no fim, cada vez mais fortes!
+
+=== TX_006f
+Uma garrafa de \col(1)vinagre\col(0)!\stop
+Arde no nariz, e a ferrugem não gosta nada.\stop
+Equipe junto com a espada e use!
 
 === TX_0072
 A \col(1)Ocarina da Zelda\col(0)!\stop
@@ -3064,7 +3395,7 @@ Primeira Estrofe
 A canção da Marin, que começa a voltar.
 
 === TX_0923
-Espada de Madeira
+Espada Oxidada
 Tirada do mar por um velho pescador.
 
 === TX_0920
@@ -3079,9 +3410,13 @@ Um escudo grande.
 Escudo Espelho
 Reflete os tiros.
 
+=== TX_0928
+Vinagre
+Com a espada no outro botão: adeus, ferrugem!
+
 === TX_0924
-Espada Nobre
-Uma lâmina sagrada.
+Espada Brilhante
+Desenferrujada com vinagre. Lança um raio com a vida cheia.
 
 === TX_0925
 Master Sword

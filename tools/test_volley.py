@@ -1,7 +1,9 @@
-"""Test du volley contre Marine (code/ages/balladeFin.s, l'écran 3:2c), en français et en anglais :
+"""Test du volley contre Marine (code/ages/balladeFin.s, l'écran 3:2c), dans deux langues :
 
+- la plage (1:5c) : le terrain vu d'en haut, son filet ; on ne le traverse pas, on en fait le tour des deux côtés ;
+- sans Zelda, pas d'arbitre : « Va l'appeler ! » (TX_5c50), pas de partie ; Zelda invitée : les règles (TX_5b11) ;
 - gratuit ; l'écran du match ; rien que la plume ; les deux joueurs se font toujours face ; Zelda sur sa
-  chaise d'arbitre suit le ballon des yeux (et la chaise est vide si on ne l'a pas invitée) ;
+  chaise d'arbitre suit le ballon des yeux ;
 - Link renvoie le ballon ; deux touches de suite : le point est pour Marine, qui se moque ;
 - le ballon dans le camp de Marine : le point est pour Link ; il gagne : le double bisou, sa vie remonte ;
 - retour sur la plage, ses objets rendus ; Marine gagne : pas de bisou.
@@ -40,34 +42,70 @@ def run(lang):
     def ball():
         return objects(0x17)[0]
 
-    def start():
+    def ask():
+        """Marine : « On fait quoi ? » -> « Volley » (le premier choix) ; rend les textes lus."""
         p = objects(0x14)[0]
         m[0xd00b], m[0xd00d] = m[p + 0xb] + 14, m[p + 0xd]
         g.w(4)
         g.face('up')
         g.press('a', 40)
-        for _ in range(40):
-            if m[STATE] == 4:
-                return
-            g.text_through(20)
-            g.w(12)
+        seen, quiet = [], 0
+        while quiet < 60 and m[STATE] != 4 and len(seen) < 200:
+            if m[TEXT]:
+                quiet = 0
+                seen.append(g.text)
+                g.press('a', 20)
+            else:
+                quiet += 1
+                g.w(1)
+        return set(seen)
+
+    def start():
+        seen = ask()
+        state(4)
+        return seen
+
+    def walk(y, x, key, frames=60):
+        """Link posé là, une touche tenue : où il arrive."""
+        m[0xd00b], m[0xd00d] = y, x
+        g.w(4)
+        g.hold(key, frames)
+        return m[0xd00b], m[0xd00d]
 
     def state(value, limit=400):
         return g.wait_until(lambda: m[STATE] == value, limit)
 
     g.level(1, 'Ville', lang)
     g.text_through()
-    for flag in (0x5d, 0x66):       # la fin vue, Zelda invitée
-        m[GLOBAL_FLAGS + flag // 8] |= 1 << (flag % 8)
+    m[GLOBAL_FLAGS + 0x5d // 8] |= 1 << (0x5d % 8)      # la fin vue
+    m[GLOBAL_FLAGS + 0x66 // 8] &= 255 - (1 << (0x66 % 8))
     m[FEATHER_LEVEL] = 1
-    g.warp(1, 0x5c, 0x55)
+    g.warp(1, 0x5c, 0x67)
     g.settled()
     g.w(40)
     g.text_through()
+    shot('plage')
+
+    # Le terrain : le filet arrête Link des deux côtés, on passe à gauche et à droite, on marche sur les lignes
+    check(walk(0x38, 0x48, 'down')[0] < 0x50, 'derrière le filet : on ne passe pas')
+    shot('plage_derriere')
+    check(walk(0x78, 0x48, 'up')[0] > 0x5a, 'devant le filet : on ne passe pas')
+    shot('plage_devant')
+    check(walk(0x48, 0x10, 'right', 110)[1] > 0x74, "de la maison à Marine, tout droit derrière le filet")
+    check(walk(0x7a, 0x78, 'up', 70)[0] < 0x48, 'à droite du filet : on passe')
+    check(walk(0x68, 0x14, 'right', 110)[1] > 0x74, 'devant le filet : on marche sur les lignes')
+
+    # Sans Zelda : pas d'arbitre, pas de partie
+    seen = ask()
+    check(0x5c50 in seen and 0x5b11 not in seen, "sans Zelda : « Va l'appeler ! » (%s)" % sorted(map(hex, seen)))
+    check(g.where() == (1, 0x5c) and m[STATE] == 0, 'sans Zelda : pas de partie')
+    m[GLOBAL_FLAGS + 0x66 // 8] |= 1 << (0x66 % 8)
+
     items = m[INV_A], m[INV_B]
     m[HEALTH] = 4
     rupees = g.rupees()
-    start()
+    seen = start()
+    check(0x5b11 in seen and 0x5c50 not in seen, 'Zelda invitée : les règles (%s)' % sorted(map(hex, seen)))
     check(g.where() == (3, 0x2c) and m[STATE] == 4, "l'écran du volley, la partie commence")
     check(g.rupees() == rupees, 'le volley est gratuit')
     check((m[INV_A], m[INV_B]) == (0x17, 0), 'rien que la plume')
@@ -141,7 +179,7 @@ def run(lang):
         if i == 150:
             shot('bisou')
     check(hearts == 2, 'le double bisou')
-    check(m[HEALTH] == 12, 'sa vie remonte')
+    check(m[HEALTH] == m[HEALTH + 1], 'sa vie remonte')
     g.wait_until(lambda: g.where() == (1, 0x5c), 300)
     g.settled()
     g.w(30)
@@ -149,10 +187,9 @@ def run(lang):
           'retour sur la plage, ses objets rendus')
     check(m[0xcc60] & 0x80 == 0, 'Link peut de nouveau se tourner')
 
-    # Marine gagne, sans arbitre
-    m[GLOBAL_FLAGS + 0x66 // 8] &= 255 - (1 << (0x66 % 8))
+    # Marine gagne
     start()
-    check(m[STATE] == 4 and not objects(0x2d), "sans Zelda : la chaise est vide")
+    check(m[STATE] == 4 and len(objects(0x2d)) == 1, 'une autre partie, Zelda toujours arbitre')
     m[MARINE] = 4
     for _ in range(900):
         m[0xd00d] = 0x40

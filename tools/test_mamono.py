@@ -14,10 +14,12 @@ import sys
 
 from pyboy import PyBoy
 
+from langue import chosen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
 pb.set_emulation_speed(0)
 m = pb.memory
 HEALTH, MAX_HEALTH = 0xc6aa, 0xc6ab
@@ -153,7 +155,7 @@ def arena(lvl, name):
     goto(0x28, None)
     walk('down', 3)
     press('a', 30)
-    text_through(choose=[1, lvl])
+    text_through(choose=[1, 2 * lvl])   # Facile, Tuto, Difficile, Non
     w(250)
     check(m[0xcc30] == 0xea and m[CREUSE_LEVEL] == lvl, '%s : le forain envoie Link dans l\'arène (5:%02x)' % (name, m[0xcc30]))
     w(30)

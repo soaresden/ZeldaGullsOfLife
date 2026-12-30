@@ -2,53 +2,56 @@
 # écrans 1:5b-6c (libres, entre les îles). On y vient en Bateau-Rondin une fois le jeu fini
 # (GLOBALFLAG_BALLADE_FIN). Code : code/ages/balladeFin.s.
 #
-#   5b la maison de Marine (sa porte dd -> 3:2a ; à droite dedans, la maison de Tarkin 3:2b), le téléphone qui appelle Zelda (et Zelda, si on l'a invitée)
-#   5c la plage du volley ; Marine (la partie : 3:2c, tools/make_terrain_volley.py)
+#   5b la maison : à gauche la porte de Marine (-> 3:2a), à droite celle de Tarkin (-> 3:2b) ; le téléphone qui appelle Zelda (et Zelda, si on l'a invitée)
+#   5c la plage et son terrain de volley ; Marine (la partie : 3:2c, tools/make_terrain_volley.py)
 #   6b le ponton (le Bateau-Rondin)
 #   6c la plage aux palmiers
 #
-# Briques (décor 18, la plage de l'île Croissant) : bf sable, c5 plante, fc mer ; rivages 21 (l'eau
-# au-dessus), 26 (à gauche), 27 (à droite), coins 20 22 ; c0 c1 c2 / d3 dd d3 la hutte (dd : la
-# porte) ; 80 81 / a0 a1 un palmier ; 0e planches.
+# Le décor 74 (tools/make_terrain_plage.py) : la plage de l'île Croissant (18) et le terrain de volley ; le même
+# pour les quatre écrans, rien ne bouge quand ça défile. Son Songe : 75. Briques : bf sable, c5 plante, fc mer ;
+# rivages 21 (l'eau au-dessus), 26 (à gauche), 27 (à droite), coins 20 22 ; 80 81 / a0 a1 un palmier ; 0e planches.
 
-# --- La maison de Marine (nord-ouest) : une vraie maison, le toit a6 a7 a8, les murs a9 aa,
-# la porte de (tools/make_maison_ile.py, art/maison_marine.txt) ; le téléphone devant. Un gros
+# --- La maison de Marine et de Tarkin (nord-ouest) : deux pièces, deux portes ; le toit a6 a7 a8, les murs
+# 67 (le cœur de Marine) 66 (le champignon de Tarkin) aa, les portes de (tools/make_maison_ile.py,
+# art/maison_marine.txt) ; le téléphone devant. Un gros
 # coquillage (99 : rien ne le casse, la plante c5 se coupe) juste sous Zelda : on lui parle par le
-# côté, l'ocarina que Link brandit ne lui cache pas la tête ---
-salle 5b decor 18
+# côté, l'ocarina que Link brandit ne lui cache pas la tête. La mer, large de deux cases à gauche : le
+# bateau de Zelda y accoste (balladeFin.zeldaBoat), en bas ---
+salle 5b decor 74
 fc fc fc fc fc fc fc fc fc fc
-fc 20 21 21 21 21 21 21 21 21
-fc 26 bf bf a6 a7 a8 bf 80 81
-fc 26 bf bf a9 de aa bf a0 a1
-fc 26 bf bf bf bf bf bf bf bf
-fc 26 bf bf bf bf bf bf bf bf
-fc 26 bf c5 bf bf bf 99 c5 bf
-fc 26 bf bf bf bf bf bf bf bf
+fc fc 20 21 21 21 21 21 21 21
+fc fc 26 a6 a7 a7 a7 a7 a8 bf
+fc fc 26 67 de aa 66 de aa bf
+fc fc 26 bf bf bf bf bf bf bf
+fc fc 26 bf bf bf bf bf bf bf
+fc fc 26 c5 bf bf bf 99 c5 bf
+fc fc 26 bf bf bf bf bf bf bf
 
-# --- La plage du volley (nord-est) : du sable nu ; Marine y propose une partie (son écran : 3:2c) ---
-salle 5c decor 18
+# --- La plage du volley (nord-est) : le terrain (b0 à bd), ses lignes, son filet entre deux poteaux ; dessiné par
+# tools/make_terrain_plage.py (il donne ces rangées et les vérifie). Marine y propose une partie (son écran : 3:2c) ---
+salle 5c decor 74
 fc fc fc fc fc fc fc fc fc fc
 21 21 21 21 21 21 21 21 22 fc
-81 bf bf bf bf bf bf bf 27 fc
-a1 bf bf bf bf bf bf bf 27 fc
-bf bf bf bf bf bf bf bf 27 fc
-bf bf bf bf bf bf bf bf 27 fc
-bf bf bf bf bf bf bf bf 27 fc
-bf bf bf bf bf bf bf bf 27 fc
+80 81 bf bf bf bf bf bf 27 fc
+a0 a1 b0 b1 b1 b1 b2 bf 27 fc
+bf bf b3 b4 b4 b4 b5 bf 27 fc
+bf bf b6 b7 b7 b7 b8 bf 27 fc
+bf bf b9 bf bf bf ba bf 27 fc
+bf bf bb bc bc bc bd bf 27 fc
 
 # --- Le ponton (sud-ouest) : les planches vers la mer, le Bateau-Rondin à leur droite ---
-salle 6b decor 18
-fc 26 bf bf bf bf bf bf bf bf
-fc 26 bf bf bf bf bf bf bf bf
-fc 26 bf bf c5 bf bf bf bf bf
-fc 26 bf bf bf bf bf bf bf bf
-fc 26 bf bf bf bf bf bf bf bf
+salle 6b decor 74
+fc fc 26 bf bf bf bf bf bf bf
+fc fc 26 bf bf bf bf bf bf bf
+fc fc 26 bf c5 bf bf bf bf bf
+fc fc 26 bf bf bf bf bf bf bf
+fc fc 26 bf bf bf bf bf bf bf
 fc fc fc fc 0e fc fc fc fc fc
 fc fc fc fc 0e fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 
 # --- La plage aux palmiers (sud-est) ---
-salle 6c decor 18
+salle 6c decor 74
 bf bf bf bf bf bf bf bf 27 fc
 bf bf bf bf bf bf bf bf 27 fc
 bf bf c5 bf bf bf 80 81 27 fc
@@ -58,31 +61,33 @@ fc fc fc fc fc fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 
-# --- La maison de Marine (dedans) : la même disposition que sa maison de Mabe (le souvenir, 3:26),
-# plus une ouverture à droite (ligne 3) : la maison de Tarkin, à côté (3:2b)
-# ---
-salle 3:2a decor 2b
-b8 b0 b0 b0 b0 b0 b0 c4 b0 b9
-b3 cb cb cb cb cb a0 c7 c8 b1
+# --- La maison, dedans : deux pièces (décor 79, tools/make_chambre.py), chacune sa porte en bas, et une
+# ouverture entre les deux (ligne 5).
+# La chambre de Marine : tout en rose (art/chambre_marine.txt) : les murs, son lit au cœur (ce cf), le tapis à
+# cœurs (d2), la peluche (d3), la fenêtre (d6), les fanions (d7), sa table (e2 e3) et la boîte à musique ; le miroir au
+# mur (case 06, easterMirror), la commode (e4 e5), la caisse de coquillages (c8) ---
+salle 3:2a decor 79
+99 d7 d6 d7 91 91 91 e4 d7 9a
+97 ce d2 d2 d2 d2 a0 e5 c8 9b
+97 cf d2 d2 d2 d3 a0 a0 a0 9b
+97 d2 d2 d2 d2 d2 a0 a0 a0 9b
+97 a0 a0 a0 a0 a0 a0 a0 a0 9b
+97 e2 e3 a0 a0 a0 a0 a0 a0 a0
+97 e6 a0 a0 a0 a0 a0 a0 d3 9b
+9d 8c 8c 8c 9f a1 8c 8c 8c 9e
+
+# --- Chez Tarkin : la maison de Link's Awakening DX, meuble pour meuble (la même que le souvenir, 3:26),
+# plus l'ouverture à gauche, et sa borne d'arcade à la place vide du mur (cc cd, art/borne.txt ;
+# code/ages/balladePac.s) ; Tarkin, le voisin (INTERAC_BALLADE_CREUSE $25) ---
+salle 3:2b decor 79
+b8 b0 b0 b0 b0 b0 cc c4 b0 b9
+b3 cb cb cb cb cb cd c7 c8 b1
 b3 c0 cb c0 cb cb a0 a0 c8 b1
-b3 c1 cb c1 cb cb a0 a0 a0 a0
+b3 c1 cb c1 cb cb a0 a0 a0 b1
 b3 cb cb cb cb cb a0 a0 c9 b1
-b3 a0 a0 a0 a0 a0 a0 c2 c3 b1
+a0 a0 a0 a0 a0 a0 a0 c2 c3 b1
 b3 ca ca a0 a0 a0 a0 a0 c9 b1
 ba b2 b2 b2 e0 e1 b2 b2 b2 bb
-
-# --- La maison de Tarkin, à côté de celle de Marine (on y entre par l'ouverture de gauche, ligne
-# 3) : son lit, sa table et son tabouret, ses jarres ; Tarkin, le voisin (INTERAC_BALLADE_CREUSE $25)
-# ---
-salle 3:2b decor 2b
-b8 b0 c4 b0 b0 b0 b0 b0 b0 b9
-b3 a0 c7 a0 cb cb cb cb a0 b1
-b3 a0 a0 a0 cb c0 cb cb a0 b1
-a0 a0 a0 a0 cb c1 cb cb a0 b1
-b3 a0 a0 a0 cb cb cb cb a0 b1
-b3 c2 c3 a0 a0 a0 a0 a0 a0 b1
-b3 c9 a0 a0 a0 a0 a0 ca ca b1
-ba b2 b2 b2 b2 b2 b2 b2 b2 bb
 
 # --- L'écran du volley : vu de côté, comme Blobby Volley ; dessiné par tools/make_terrain_volley.py (il
 # donne ces rangées et les vérifie). On n'y vient que pour la partie (code/ages/balladeFin.s) ---

@@ -22,7 +22,7 @@ SWORD_CUTTABLE = {0xc5, 0xc6, 0xc7, 0xc8, 0xc9, 0xca}   # buissons (breakableTil
 # (cb cc cd : en creusant le bord de 1:9b, on se retrouvait dans le buisson épais de 1:9c),
 # rochers qu'on fait sauter (ce cf d1 da db)
 SWORD_CUTTABLE |= {0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xcb, 0xcc, 0xcd, 0xce, 0xcf, 0xd1, 0xda, 0xdb}
-SOLID = {0x18: '4e', 0x7b: 'f7', 0x10: '4e', 0x0d: '4e'}   # par décor : brique pleine, qu'on ne coupe pas (ni ne creuse)
+SOLID = {0x18: '4e', 0x74: '4e', 0x65: '4e', 0x7b: 'f7', 0x10: '4e', 0x0d: '4e'}   # par décor : brique pleine, qu'on ne coupe pas (ni ne creuse)
 
 
 def load():
@@ -90,4 +90,5 @@ def main():
     sys.exit(1 if left else 0)
 
 
-main()
+if __name__ == '__main__':
+    main()

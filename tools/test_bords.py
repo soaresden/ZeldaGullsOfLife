@@ -2,11 +2,14 @@
 qui n'est pas à nous (une salle d'Ages oubliée, d'où l'on ne revient pas).
 
 Par exemple la mer autour de l'arène du forain (5:ea) : avec les Écailles, Link y nage, et le bord
-mènerait dans le Labyrinthe des Lynels sans payer, ou dans une salle d'Ages.
+mènerait dans une salle d'Ages.
 
 Link a tous les objets (le menu de test, 7. Plage). Dans chaque salle, à chaque morceau de bord qui
 n'est pas un mur, il pousse vers dehors ; on note où il arrive. Les salles des groupes 2 à 7 sont des
 intérieurs : une sortie À LA NAGE (la mer, sans porte) y est un trou aussi, même vers une de nos salles.
+
+En biais : dehors, les sorties du haut et du bas sont reprises en tenant aussi la gauche puis la droite ; on doit
+arriver dans la salle du haut ou du bas, pas dans celle d'à côté, et l'écran doit défiler d'un seul côté.
 
 Usage : python tools/test_bords.py DOSSIER [G:SS...]   (ROM=chemin ; PROCS=n ; ETAT=partie de aventure.py)
 """
@@ -21,6 +24,7 @@ import check_ages
 import singe
 from debug_menu import HEALTH, MAX_HEALTH, Game
 
+SCROLL = 0xcd00
 LARGE, TILESET, COLLISIONS, LAYOUT = 0xcc2e, 0xcc34, 0xce00, 0xcf00
 SEA = (0xfa, 0xfc, 0xfe, 0xff)
 
@@ -78,6 +82,27 @@ def try_rooms(rooms):
                     break
             if g.where() != (group, room):
                 out.append((group, room, direction, y, x, tile, g.where()))
+            if group > 1 or direction not in ('up', 'down'):
+                continue
+            beyond = (group, room + (0x10 if direction == 'down' else -0x10) & 0xff)
+            for side in ('left', 'right'):
+                here.seek(0)
+                g.pb.load_state(here)
+                m[HEALTH] = m[MAX_HEALTH]
+                m[0xd00b], m[0xd00d] = y, x
+                g.w(4)
+                g.pb.button_press(direction)
+                g.pb.button_press(side)
+                for _ in range(40):
+                    g.w(1)
+                    if m[SCROLL] == 4 or g.where() != (group, room):
+                        break
+                g.pb.button_release(direction)
+                g.pb.button_release(side)
+                at_side = m[0xd00d] < 0x0a or m[0xd00d] > 0x96     # (sorti par le côté pour de bon)
+                g.w(80)
+                if g.where() not in ((group, room), beyond) and not at_side:
+                    out.append((group, room, 'biais ' + direction + ' ' + side, y, x, tile, g.where()))
     g.stop()
     return out
 
@@ -93,7 +118,9 @@ def main():
             for group, room, direction, y, x, tile, to in part:
                 exits += 1
                 line = '%d:%02x %-8s y %02x x %02x brique %02x -> %d:%02x' % (group, room, direction, y, x, tile, *to)
-                if to not in ours:
+                if direction.startswith('biais'):
+                    found.append('RATÉ en biais : ' + line)
+                elif to not in ours:
                     found.append('RATÉ pas à nous : ' + line)
                 elif (group, room, to) == (5, 0xea, (1, 0xac)):
                     pass                # le haut de l'arène : la vraie sortie, chez le forain

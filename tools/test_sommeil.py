@@ -14,11 +14,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import make_palais
 from debug_menu import INV_A, INV_B, TEXT_ACTIVE, TREASURES, Game, sheet
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-TREASURE_SHOOTER, TREASURE_HARP, TREASURE_SEED_SATCHEL = 0x0f, 0x11, 0x19
+TREASURE_SHOOTER, TREASURE_HARP, TREASURE_SEED_SATCHEL, TREASURE_SHOVEL = 0x0f, 0x11, 0x19, 0x15
 EMBER_SEEDS = 0xc6b9          # wNumEmberSeeds (BCD)
 SWITCH_STATE = 0xcdd3         # wSwitchState
 GROUP1_FLAGS = 0xc800         # wGroup1RoomFlags
@@ -46,7 +47,7 @@ def obtained(g, t):
 
 def talk(g, row, col, facing='up'):
     g.stand(row, col)
-    g.face(facing)
+    g.hold(facing, 4)      # se tourner et avancer jusqu'au contact
     g.press('a', 20)
     ok = g.wait_text(60)
     g.w(30)
@@ -63,6 +64,18 @@ def enter(g, row, col, room):
     """Entrer par la porte (row, col) : depuis la case du dessous, vers le haut."""
     g.stand(row + 1, col)
     return g.go('up', room)
+
+
+ICE_GATE, OPEN_GATE, CRYSTAL, LIT, FIRE_BUSH = make_palais.ICE_GATE, make_palais.OPEN_GATE, 0x9e, 0x9f, 0xce
+GROUP0_FLAGS = GROUP1_FLAGS - 0x100
+
+
+def lit():
+    return bool(g.m[GROUP0_FLAGS + 0xb2] & 0x40)
+
+
+def solved():
+    return bool(g.m[GROUP1_FLAGS + 0xb2] & 0x80)
 
 
 def lantern(g, group):
@@ -91,12 +104,18 @@ g.text_through()
 check(door(g, 'up', (1, 0xc2)), 'la maison du veilleur, dehors (1:c2)', g)
 check(enter(g, 2, 7, (3, 0x27)), 'la maison du veilleur (3:27)', g)
 g.settled()
+jingles, sound = [], g.symbol('playSound')
+g.pb.hook_register(sound[0], sound[1], lambda _: jingles.append((g.pb.register_file.A, g.pb.frame_count)), None)
 check(talk(g, 5, 3), 'le veilleur', g)
 shoot(g, 's03_veilleur', 'Le veilleur')
 for _ in range(12):
     g.text_through()
     g.w(40)
+g.pb.hook_deregister(*sound)
 check(obtained(g, TREASURE_SHOOTER), 'le Lance-Graines', g)
+# (celui de la sacoche est coupé avant qu'on l'entende : SNDCTRL_STOPSFX dans la même image)
+heard = {f for n, (s, f) in enumerate(jingles) if s == 0x4c and not any(t == 0xf1 and k == f for t, k in jingles[n + 1:])}
+check(len(heard) == 1, 'un seul air de trouvaille (%d)' % len(heard), g)
 check(obtained(g, TREASURE_SEED_SATCHEL) and g.m[EMBER_SEEDS] == 0x20, 'la sacoche, 20 graines de feu', g)
 check(talk(g, 5, 3), 'le veilleur, ensuite : « dans les rêves, pas de glace »', g)
 g.text_through()
@@ -107,7 +126,7 @@ check(g.go('down', (1, 0xc2)), 'ressorti (1:c2)', g)
 check(door(g, 'up', (1, 0xb2)), 'le Palais Givré (1:b2)', g)
 check(g.wait_text(200), 'Marine : la porte est gelée', g)
 g.text_through()
-check(g.tile(0x25) == 0xf6, 'la porte prise dans la glace (un mur)', g)
+check(g.tile(0x25) == ICE_GATE, 'la porte prise dans la glace (un mur)', g)
 check(talk(g, 3, 5), 'A devant : « prise dans une glace épaisse »', g)
 shoot(g, 's04_porte', 'La porte gelée du Palais Givré')
 g.text_through()
@@ -119,23 +138,75 @@ lantern(g, 0)
 check(g.where() == (0, 0xb2), 'la Lanterne : le palais dans le Songe (0:b2)', g)
 check(g.tile(0x54) == 0x9e, "le cristal sur l'îlot", g)
 shoot(g, 's05_songe', 'Dans le Songe, l\'étang n\'est pas gelé')
-g.m[INV_B] = TREASURE_SHOOTER
-g.face('down')
-g.pb.button_press('b')
-g.w(10)
-g.pb.button_press('right')       # le Lance-Graines tourne : en bas à droite
-g.w(16)
-g.pb.button_release('right')
-g.pb.button_release('b')         # on tire
+
+
+def crystal():
+    """Le cristal, d'une graine en biais, depuis (3,2)"""
+    g.stand(3, 2)
+    g.m[INV_B] = TREASURE_SHOOTER
+    g.face('down')
+    g.pb.button_press('b')
+    g.w(10)
+    g.pb.button_press('right')       # le Lance-Graines tourne : en bas à droite
+    g.w(16)
+    g.pb.button_release('right')
+    g.pb.button_release('b')         # on tire
+    g.w(50)
+
+
+def burn():
+    """Le buisson de droite, d'une graine de feu, depuis (3,9)"""
+    g.stand(3, 9)
+    g.m[INV_B] = TREASURE_SEED_SATCHEL
+    g.face('up')
+    g.press('b', 30)
+    g.wait_until(lambda: g.tile(0x29) != FIRE_BUSH or g.m[TEXT_ACTIVE], 150)
+
+
+def dream(row, col):
+    """Le Songe ne dure que sept secondes : y retourner depuis cette case"""
+    if g.where()[0] == 0:
+        lantern(g, 1)
+    g.stand(row, col)
+    lantern(g, 0)
+    g.w(20)
+
+
+# Dans le désordre : rien ne tient
+crystal()
+check(lit(), 'le cristal frappé le premier : il s\'allume', g)
+shoot(g, 's05b_desordre', 'Trop tôt : il va s\'éteindre')
+g.w(60)
+check(g.tile(0x54) == CRYSTAL and not solved(), '... et s\'éteint : il fallait creuser avant', g)
+dream(3, 9)
+burn()
+g.w(60)
+check(g.tile(0x29) == FIRE_BUSH and not solved(), 'le buisson brûlé trop tôt repousse', g)
+# Dans l'ordre : la terre, la glace, le feu
+dream(3, 2)
+g.m[INV_B] = TREASURE_SHOVEL
+g.stand(3, 2)
+g.face('left')
+g.press('b', 50)
+check(g.tile(0x31) == 0x1c and g.m[GROUP0_FLAGS + 0xb2] & 1, 'la terre : creusé au pied du buisson de gauche', g)
+dream(3, 2)
+check(g.tile(0x31) == 0x1c, 'le trou est encore là au rêve suivant', g)
+crystal()
+g.w(60)
+check(lit() and not solved(), 'la glace : le cristal reste allumé', g)
+dream(3, 9)
+check(g.tile(0x54) == LIT, 'le cristal est encore allumé au rêve suivant', g)
+shoot(g, 's05c_feu', 'Il ne manque que le feu')
+burn()
 g.wait_until(lambda: g.m[TEXT_ACTIVE], 120)
 g.w(20)
-check(bool(g.m[GROUP1_FLAGS + 0xb2] & 0x80), 'le cristal frappé en biais : la porte du Réel dégèle', g)
+check(solved(), 'le feu : la porte du Réel dégèle', g)
 shoot(g, 's06_cristal', 'Le cristal a chanté')
 g.text_through()
 lantern(g, 1)
 check(g.where() == (1, 0xb2), 'retour au Réel (1:b2)', g)
 g.w(30)
-check(g.tile(0x25) == 0xde, 'la porte du palais est dégelée', g)
+check(g.tile(0x25) == OPEN_GATE, 'la porte du palais est dégelée', g)
 shoot(g, 's07_porte_ouverte', 'La porte dégelée')
 
 # Le roi dans le Songe (on descend par le chemin de pavés qui traverse l'étang gelé)

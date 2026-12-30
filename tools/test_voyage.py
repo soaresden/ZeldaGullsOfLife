@@ -4,7 +4,7 @@ Arbres-Passages ouvrent un plein écran, une ligne par île.
 - 3 îles repérées : la flèche fait le tour des trois, les autres restent « ? » ;
 - B : on reste, Link bouge, la musique et la salle sont les mêmes ; « on y est déjà » ;
 - A : on arrive ; après la fin, la 9e île : la liste monte, et redescend pour la 1re ;
-- la ligne choisie, les îles repérées et les autres ont chacune leur palette ; en anglais aussi.
+- la ligne choisie, les îles repérées et les autres ont chacune leur palette ; dans chaque langue.
 
 Usage : python tools/test_voyage.py DOSSIER   (ROM=chemin pour une autre ROM)
 """
@@ -12,6 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langue  # noqa: E402
 from debug_menu import (GLOBAL_FLAGS, MENU_ACTIVE_STATE, MENU_TYPE, MENU_VOYAGE, PALETTE_THREAD, TEXT_ACTIVE,
                         VOYAGE_CURSOR, Game, sheet)
 
@@ -57,7 +58,7 @@ def look(g, cursor, known, scroll, what):
           '%s : l\'île %d choisie sur %d' % (what, cursor, known))
 
 
-for lang in ('fr', 'en'):
+for lang in langue.CODES:
     g = Game()
     g.level(3, 'Ville', lang)
     g.text_through()

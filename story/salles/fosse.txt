@@ -1,189 +1,217 @@
 # La Fosse de Bulle (la plongée) : au large de la Lagune des Serments.
 # Bulle, au club de plongée (3:24), y emmène Link (il faut les Écailles de Sirène : après le Récif).
 # Vue de côté, comme les salles sous l'eau de Link's Awakening DX : groupe 5, salles
-# 5:d0-d6 l'une sous l'autre (dungeon09Layout), une par mètre de profondeur (1 m à 7 m) ; décor 67
+# 5:d0-d7 l'une sous l'autre (dungeon09Layout), une par mètre de profondeur (1 m à 8 m) ; décor 67
 # = la Grotte des Sirènes du passé en défilement latéral (51), à l'index de donjon 9 (make_songe.py).
 # Link descend aussi bas qu'il a de couplets de Marine (essences) ; la barre d'état montre la
 # profondeur. Sous l'eau, les cœurs sont le souffle (INTERAC_BALLADE_OBJECT $34) ; à bout de
-# souffle, Bulle remonte Link ; il peut aussi remonter par la surface de 1 m. Au fond, l'Épée de
-# Légende ($35). Trésors flottants ($55) : rubis (2 m, 4 m), quart de cœur (3 m).
+# souffle, Bulle remonte Link ; il peut aussi remonter par la surface de 1 m.
 #
-# Plans tracés par un script jetable (bords de roche choisis selon l'eau autour) :
-#   1b eau ; 1c surface ; 1d 1e 1f algues ; 3d roche flottante ; 41 roche ; 59 58 5a sol ;
+# Un labyrinthe : chaque salle a deux trous dans son fond, à gauche et à droite. Un seul descend vraiment ; par l'autre,
+# tout devient noir et Bulle remonte Link (balladeObjects.fosseAir, FOSSE_WAY). Le bon chemin : gauche, droite, droite,
+# gauche, gauche, gauche, droite, droite. Au fond, l'Épée de Légende ($35) est donc à droite. Les flèches gravées sur le mur
+# de la salle d'entraînement (3:2e, tools/make_fleches.py) le donnent.
+# Trésors flottants ($55) : rubis (2 m, 4 m), quart de cœur (3 m).
+#
+#   1b eau ; 1c surface ; 1e 1f algues ; 3d pierres ; 41 roche ; 59 58 5a sol ;
 #   56 55 57 plafond ; 40 42 parois ; 49 48 44 45 coins rentrants.
-# Les passages d'une salle à l'autre font trois cases.
 
 
-# --- Profondeur 1 (1 m) : Bulle dépose Link sous la surface (1,7) ; on remonte par la surface ; on descend à droite (colonnes 11-13) ---
-#   ######~~~######
+# --- 1 m : on part sous la surface (1,7) ; le bon trou est à gauche ---
+#   ######...######
 #   #.............#
 #   #.............#
-#   #..#######....#
-#   #..#######..v.#
-#   #...........w.#
-#   #.v...o.......#
-#   #.w...........#
-#   #######.......#
-#   ##########....#
-#   ###########...#
+#   #...#######...#
+#   #......#......#
+#   #......#......#
+#   #####..#..#####
+#   #......#......#
+#   #......#......#
+#   #......#......#
+#   #...#######...#
 salle 5:d0 decor 67
 44 56 56 56 56 57 1c 1c 1c 55 56 56 56 56 45
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 1b 40
-42 1b 1b 55 56 56 56 56 56 57 1b 1b 1e 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1f 1b 40
-42 1b 1e 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1f 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-49 59 59 59 59 59 5a 1b 1b 1b 1b 1b 1b 1b 40
-41 41 41 41 41 41 49 59 59 5a 1b 1b 1b 1b 40
-41 41 41 41 41 41 41 41 41 49 5a 1b 1b 1b 40
-
-# --- Profondeur 2 (2 m) : un serpentin ; des rubis (6,13) ; on descend à gauche (colonnes 1-3) ---
-#   ###########...#
-#   #.............#
-#   #.............#
-#   #.....#########
-#   #.....#########
-#   #....o........#
-#   #............r#
-#   #########.....#
-#   #.......v.....#
-#   #.....v.w.....#
-#   #...###########
-salle 5:d1 decor 67
-44 56 56 56 56 56 56 56 56 56 57 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 58 59 59 59 59 59 59 59 48
-42 1b 1b 1b 1b 1b 55 56 56 56 56 56 56 56 45
-42 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-49 3d 3d 3d 3d 3d 3d 3d 3d 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1e 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1e 1b 1f 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 58 59 59 59 59 59 59 59 59 59 48
-
-# --- Profondeur 3 (3 m) : le quart de cœur dans l'alcôve de gauche (8,2), qui scintille ; on descend à droite (colonnes 11-13) ---
-#   #...###########
-#   #.............#
-#   #......o......#
-#   #########.....#
-#   #########.....#
-#   #.............#
-#   #.............#
-#   #...#######...#
-#   #.h.#######...#
-#   #vdv#######...#
-#   ###########...#
-salle 5:d2 decor 67
-42 1b 1b 1b 55 56 56 56 56 56 56 56 56 56 45
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 3d 3d 3d 3d 3d 3d 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
-49 59 59 59 59 59 59 49 5a 1b 1b 1b 1b 1b 40
-44 56 56 56 56 56 56 56 57 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 3d 3d 3d 3d 1b 1b 3d 1b 1b 3d 3d 3d 3d 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1e 3d 1e 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1f 3d 1f 1b 1b 1b 1b 1b 40
 42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
-42 1b 1b 1b 40 41 41 41 41 41 42 1b 1b 1b 40
-42 1e 1d 1e 40 41 41 41 41 41 42 1b 1b 1b 40
-49 59 59 59 48 41 41 41 41 41 42 1b 1b 1b 40
 
-# --- Profondeur 4 (4 m) : deux couloirs ; des rubis dans celui de gauche (4,2) ; on descend au milieu (colonnes 6-8) ---
-#   ###########...#
-#   #.............#
-#   #.v...........#
-#   #.w.#######...#
-#   #.r.#######...#
+# --- 2 m : le bon trou est à droite ; des rubis au milieu, en bas (8,6) ---
+#   #...#######...#
+#   #......#......#
+#   #......#......#
+#   #####..#..#...#
+#   #.........#...#
+#   #.........#...#
+#   #...####..#...#
+#   #...#.....#...#
+#   #...#.....#...#
+#   #...#.....#...#
+#   #...#######...#
+salle 5:d1 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 3d 3d 3d 3d 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 3d 3d 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1e 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1f 3d 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
+
+# --- 3 m : le bon trou est à droite ; le quart de cœur dans l'alcôve de gauche (5,2), qui scintille ---
 #   #...#######...#
 #   #.............#
 #   #.............#
-#   #####.....#####
-#   ######...######
-#   ######...######
-salle 5:d3 decor 67
-44 56 56 56 56 56 56 56 56 56 57 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1e 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1f 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
-42 1b 1b 1b 40 41 41 41 41 41 42 1b 1b 1b 40
+#   #...#..#..#####
+#   #...#..#......#
+#   #...#..#......#
+#   #####..####...#
+#   #......####...#
+#   #......####...#
+#   #......####...#
+#   #...#######...#
+salle 5:d2 decor 67
 42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-49 59 59 59 5a 1b 1b 1b 1b 1b 58 59 59 59 48
-41 41 41 41 49 5a 1b 1b 1b 58 48 41 41 41 41
-41 41 41 41 41 42 1b 1b 1b 40 41 41 41 41 41
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 3d 3d 3d 3d 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 3d 3d 3d 3d 1b 1b 58 59 59 5a 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 40 41 41 42 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 40 41 41 42 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 40 41 41 42 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 48 41 41 42 1b 1b 1b 40
 
-# --- Profondeur 5 (5 m) : des roches flottantes ; on descend à gauche (colonnes 1-3) ---
-#   ######...######
-#   #.............#
-#   #..o.......o..#
-#   #.............#
-#   ###########...#
-#   ###########...#
-#   ###########...#
-#   #.............#
-#   #....v...v....#
-#   #....w...w....#
-#   #...###########
-salle 5:d4 decor 67
-44 56 56 56 56 57 1b 1b 1b 55 56 56 56 56 45
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-49 59 59 59 59 59 59 59 59 59 5a 1b 1b 1b 40
-41 41 41 41 41 41 41 41 41 41 42 1b 1b 1b 40
-44 56 56 56 56 56 56 56 56 56 57 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1e 1b 1b 1b 1e 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1f 1b 1b 1b 1f 1b 1b 1b 1b 40
-42 1b 1b 1b 58 59 59 59 59 59 59 59 59 59 48
-
-# --- Profondeur 6 (6 m) : une île de roche au milieu ; on descend à droite (colonnes 11-13) ---
-#   #...###########
-#   #.............#
-#   #.............#
-#   #...#####.....#
-#   #...#####..o..#
-#   #...#####.....#
-#   #.............#
-#   #.............#
-#   #######v......#
-#   #######w......#
-#   ###########...#
-salle 5:d5 decor 67
-42 1b 1b 1b 55 56 56 56 56 56 56 56 56 56 45
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 58 59 59 59 5a 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 40 41 41 41 42 1b 1b 3d 1b 1b 40
-42 1b 1b 1b 55 56 56 56 57 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-49 59 59 59 59 59 5a 1e 1b 1b 1b 1b 1b 1b 40
-41 41 41 41 41 41 42 1f 1b 1b 1b 1b 1b 1b 40
-41 41 41 41 41 41 49 59 59 59 5a 1b 1b 1b 40
-
-# --- Le fond (7 m) : l'Épée de Légende plantée dans le sable (9,8), entre les algues ---
-#   ###########...#
-#   #.............#
-#   #.............#
-#   #...o.........#
-#   #.............#
-#   #.........o...#
-#   #.............#
-#   #.............#
-#   #v....v......v#
-#   #w....w.S....w#
-#   ###############
-salle 5:d6 decor 67
-44 56 56 56 56 56 56 56 56 56 57 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
-42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+# --- 4 m : le bon trou est à gauche ; des rubis (8,6) ---
+#   #...#######...#
+#   #.........#...#
+#   #.........#...#
+#   #...####..#...#
+#   #......#......#
+#   #......#......#
+#   #...#..#..#####
+#   #...#..#......#
+#   #...#..#......#
+#   #...#..#......#
+#   #...#######...#
+salle 5:d3 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 3d 3d 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 3d 3d 3d 3d 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1e 1b 3d 1e 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1f 1b 3d 1f 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
+
+# --- 5 m : le bon trou est à gauche ---
+#   #...#######...#
+#   #...#.........#
+#   #...#.........#
+#   #...#..#..#...#
+#   #......#..#...#
+#   #......#..#...#
+#   ########..#...#
+#   #.........#...#
+#   #.........#...#
+#   #.........#...#
+#   #...#######...#
+salle 5:d4 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 3d 3d 3d 3d 3d 3d 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1e 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1f 3d 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
+
+# --- 6 m : le bon trou est à gauche ---
+#   #...#######...#
+#   #.............#
+#   #.............#
+#   ###########...#
+#   #.............#
+#   #.............#
+#   #...#..####...#
+#   #...#.....#...#
+#   #...#.....#...#
+#   #...#.....#...#
+#   #...#######...#
+salle 5:d5 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 3d 3d 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1e 1b 1b 1e 3d 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1f 1b 1b 1f 3d 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
+
+# --- 7 m : le bon trou est à droite ---
+#   #...#######...#
+#   #...#.........#
+#   #...#.........#
+#   #...#..#..#...#
+#   #......#..#...#
+#   #......#..#...#
+#   #####..#..#####
+#   #......#......#
+#   #......#......#
+#   #......#......#
+#   #...#######...#
+salle 5:d6 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 3d 1b 1b 1b 40
+42 3d 3d 3d 3d 1b 1b 3d 1b 1b 3d 3d 3d 3d 40
+42 1b 1b 1b 1b 1b 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1e 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1f 1b 3d 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 58 59 59 59 59 59 5a 1b 1b 1b 40
+
+# --- Le fond (8 m) : à droite, l'Épée de Légende plantée dans le sable (9,12) ; à gauche, rien ---
+#   #...#######...#
+#   #.............#
+#   #.............#
+#   #...#..########
+#   #...#.....#####
+#   #...#.....#####
+#   ########..#####
+#   #.............#
+#   #.............#
+#   #.............#
+#   ###############
+salle 5:d7 decor 67
+42 1b 1b 1b 55 56 56 56 56 56 57 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
+42 1b 1b 1b 3d 1b 1b 3d 3d 3d 58 59 59 59 48
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 40 41 41 41 41
+42 1b 1b 1b 3d 1b 1b 1b 1b 1b 40 41 41 41 41
+42 3d 3d 3d 3d 3d 3d 3d 1b 1b 55 56 56 56 45
 42 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 1b 40
 42 1e 1b 1b 1b 1b 1e 1b 1b 1b 1b 1b 1b 1e 40
 42 1f 1b 1b 1b 1b 1f 1b 1b 1b 1b 1b 1b 1f 40

@@ -3,20 +3,24 @@ propose la musique, un picross, le tuto, ou rien.
 
 - la 1re fois, sa leçon (tools/make_lecon.py) : chaque étape, ses phrases, les cases en jaune ; elle refuse
   une autre case ou l'autre bouton, et râle ; un bouton tenu ne déborde pas ; la Triforce devient d'or ;
-  Start : on arrête ; ensuite Picross mène droit aux grilles, et Tuto la refait sans toucher à la grille en
-  cours ; au retour, la mémoire vidéo est comme avant ;
+  Start : on arrête ; à la fin, le carnet ; ensuite Picross mène droit au carnet, et Tuto la refait sans
+  toucher à la grille en cours ; au retour, la mémoire vidéo est comme avant ;
+- le carnet, tuile par tuile : les sprites des grilles finies, le numéro de la prochaine, « ? » pour les
+  autres ; la croix fait le tour ; une carte fermée ne s'ouvre pas ; B ou Start : l'île ;
+- plusieurs grilles commencées sont gardées, chacune avec ses cœurs, un crayon sur sa carte ; une grille
+  finie se refait : rien ne change (le compte, l'ocarina, les compliments de Zelda) ;
 - la grille à l'écran : les bons chiffres, les bonnes cases ;
 - A noircit et efface, B met une croix et l'efface, bouton tenu : on continue ; les chiffres d'une ligne
-  juste pâlissent ; Start : l'île revient, la grille est gardée ;
-- les 20 grilles, jouées au bouton : le sprite apparaît, avec son nom ; A : la suivante ; la 20e : retour,
-  Zelda félicite Link, et lui offre son ocarina (la suite : tools/test_ocarina.py) ; ensuite elles
-  recommencent ;
+  juste pâlissent, et chaque chiffre dont le bloc est fini, entre deux croix ou le bord ; Start : le carnet, la
+  grille est gardée ;
+- les 20 grilles, jouées au bouton : le sprite apparaît, avec son nom ; A : le carnet, sur la suivante ; la
+  20e : l'île, Zelda félicite Link, et lui offre son ocarina (la suite : tools/test_ocarina.py) ;
 - trois cœurs : noircir une case blanche en coûte un (l'écran tremble, une croix à la place, Zelda surgit,
   puis la grille revient telle quelle) ; au troisième, sa phrase, et on recommence ; pareil dans le tuto ;
 - la musique : sa berceuse ; Select : la liste, on choisit, B : retour à la même case ; l'île garde la
   sienne ; la fois suivante, la chanson choisie ; « Comme d'habitude » : la berceuse.
 
-Usage : python tools/test_picross.py DOSSIER [fr|en]...   (ROM=chemin pour une autre ROM)
+Usage : python tools/test_picross.py DOSSIER [en|fr|pt|de|es] [grilles|coeurs|carnet]...   (ROM=chemin pour une autre ROM)
 """
 import concurrent.futures as cf
 import os
@@ -25,10 +29,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_lecon as M  # noqa: E402
 import make_picross as P  # noqa: E402
+import langue  # noqa: E402
 from debug_menu import GLOBAL_FLAGS, Game, MENU_ACTIVE_STATE, MENU_TYPE, MENU_VOYAGE, PALETTE_THREAD, TEXT_ACTIVE, sheet  # noqa: E402
 from test_musiques import DISABLED, ILE, MUSIC, VOLUME, Test, sym  # noqa: E402
 
 LEVEL, CURSOR, MODE, DONE = 0xcbb3, 0xcbb4, 0xcbbf, 0xc5bf
+ALBUM = 15              # (le mode du carnet)
 LESSON, FACE = 0xcbc1, 0xcbc2
 BANK, GRID = Game.symbol('w5BalladePicross')
 LESSON_GRID = Game.symbol('w5BalladeLecon')[1]
@@ -38,7 +44,89 @@ LIVES, SONG = 0xf2, 0xf5
 BERCEUSE = 0x08
 
 
+def finished(solution, now):
+    """Les blocs d'une ligne qui sont finis et fermés : un vrai ou faux par chiffre."""
+    n, out, x = len(solution), [], 0
+    while x < n:
+        if not solution[x]:
+            x += 1
+            continue
+        end = x
+        while end < n and solution[end]:
+            end += 1
+        out.append(all(v == 1 for v in now[x:end]) and (x == 0 or now[x - 1] == 2) and (end == n or now[end] == 2))
+        x = end
+    return out
+
+
 class Picross(Test):
+    def ready(self, mode):
+        """Attendre un écran (son numéro de mode), et la fin du fondu."""
+        g, m = self.g, self.g.m
+        ok = g.wait_until(lambda: m[MODE] == mode, 300)
+        g.w(30)             # (l'écran s'éteint pendant qu'on charge : le fondu ne repart qu'après)
+        ok &= g.wait_until(lambda: not m[PALETTE_THREAD], 300)
+        g.w(4)
+        return ok and m[MODE] == mode
+
+    def pick(self, n):
+        """Dans le carnet : aller sur une carte."""
+        g, m = self.g, self.g.m
+        for _ in range(20):
+            if m[LEVEL] == n:
+                break
+            there, here = divmod(n, 5), divmod(m[LEVEL], 5)
+            g.press('down' if there[0] > here[0] else 'up' if there[0] < here[0] else 'right' if there[1] > here[1] else 'left', 2)
+            g.w(4)
+        return m[LEVEL] == n
+
+    def play(self, n):
+        """Dans le carnet : jouer une grille."""
+        ok = self.pick(n)
+        self.g.press('a', 3)
+        return ok and self.ready(0)
+
+    def open_grid(self, n=None):
+        """Zelda, Picross, le carnet, la grille n (ou celle qui est choisie : la prochaine)."""
+        return self.open() and self.g.m[MODE] == ALBUM and self.play(self.g.m[LEVEL] if n is None else n)
+
+    def to_album(self):
+        """Start : de la grille au carnet."""
+        self.g.press('start', 3)
+        return self.ready(ALBUM)
+
+    def pixels(self, at, bank):
+        data = [self.g.m[bank, at + i] for i in range(16)]
+        return [(data[i // 8 * 2] >> (7 - i % 8) & 1) + 2 * (data[i // 8 * 2 + 1] >> (7 - i % 8) & 1) for i in range(64)]
+
+    def album_drawn(self, count, started=()):
+        """Le carnet, tuile par tuile : les cartes et leurs palettes, les lignes, le cadre, les crayons."""
+        m = self.g.m
+        pictures, numbers, mark, sides = self.cards
+        for n in range(P.COUNT):
+            state = 0 if n < count else 1 if n == count else 2
+            pal = (P.CARDS[n], P.NEXT, P.LOCKED)[state]
+            middle, side = (pictures[n], numbers[n], mark)[state], sides[state]
+            for y in range(3):
+                for x in range(4):
+                    t, attr = self.tile(n % 5 * 4 + x, 2 + n // 5 * 3 + y)
+                    if attr != (8 | pal | (0x20 if x == 3 else 0)):
+                        return False
+                    if self.pixels(0x8000 + t * 16 if t >= 0x80 else 0x9000 + t * 16, 1) != list(side[y] if x in (0, 3) else middle[y * 2 + x - 1]):
+                        return False
+        here = m[LEVEL]
+        for row, line, (_, bank, pal) in zip((0, 14, 16), (22, here if here < count else 20 if here == count else 21, 23), P.LINES.values()):
+            for i in range(40):
+                t, attr = self.tile(i % 20, row + i // 20)
+                if attr != bank << 3 | pal or self.pixels(0x8000 + t * 16 if t >= 0x80 else 0x9000 + t * 16, bank) != list(self.words[line][i]):
+                    return False
+        sprites = [tuple(m[0xfe00 + i:0xfe04 + i]) for i in range(0, 160, 4) if 0 < m[0xfe00 + i] < 160]
+        place = lambda n: (16 + 16 + n // 5 * 24, 8 + n % 5 * 32)
+        pencils = {(y - P.PENCIL[1], x - P.PENCIL[0]) for y, x, t, _ in sprites if t == P.HEART_TILE + 8}
+        corner = [(y, x) for y, x, t, a in sprites if t == P.HEART_TILE + 6 and a == 0]
+        return pencils == {place(n) for n in started} and len(corner) == 1 and max(
+            abs(a - b) for a, b in zip(corner[0], place(here))) <= 1
+
     def open(self, choice=1):
         g, m = self.g, self.g.m
         self.talk()
@@ -50,8 +138,11 @@ class Picross(Test):
         return ok
 
     def close(self):
+        """Retour sur l'île ; d'une grille, en passant par le carnet."""
         g, m = self.g, self.g.m
-        g.press('start', 10)
+        if m[MODE] != ALBUM and not m[LESSON]:
+            self.to_album()
+        g.press('b' if m[MODE] == ALBUM else 'start', 10)
         g.wait_until(lambda: not m[MENU_TYPE], 300)
         g.w(40)
         g.text_through()
@@ -89,9 +180,11 @@ class Picross(Test):
                 want = P.BASE + P.CELLS + 4 * v + (x % 5 == 4) + 2 * (y % 5 == 4), 4 if (x, y) in cells and shown and v != put else 5
                 if self.tile(gx + x, gy + y) != want:
                     return False
-            clue = P.runs(grid[y])
-            if [self.tile(gx - 2 + i, gy + y)[0] for i in range(2)] != [P.BASE + P.BLANK] * (2 - len(clue)) + [P.BASE + P.DIGITS + k for k in clue]:
-                return False
+        now = [[self.lesson_cell(x, y) for x in range(w)] for y in range(h)]
+        lines = [(grid[y], now[y], y == m[CURSOR] >> 4, [(gx - 2 + i, gy + y) for i in range(2)]) for y in range(h)]
+        lines += [([r[x] for r in grid], [r[x] for r in now], x == m[CURSOR] & 15, [(gx + x, gy - 2 + i) for i in range(2)]) for x in range(w)]
+        if not all(self.clues_drawn(*line) for line in lines):
+            return False
         return self.zelda_drawn()
 
     def hear(self, text):
@@ -166,12 +259,19 @@ class Picross(Test):
             if shots:
                 self.shoot('l%d_bien' % n, 'bien')
             good &= self.check(ok, 'la leçon, étape %d : posé' % n)
-        # le fondu, puis la vraie grille
-        ok = g.wait_until(lambda: m[MODE] == 0 and not m[LESSON], 300)
-        g.w(30)
-        g.wait_until(lambda: not m[PALETTE_THREAD], 200)
-        g.w(4)
-        return self.check(ok, 'la leçon mène à la vraie grille') and good
+        # le fondu, puis le carnet
+        ok = self.ready(ALBUM) and not m[LESSON]
+        return self.check(ok, 'la leçon mène au carnet') and good
+
+    def clues_drawn(self, solution, now, here, places):
+        """Les chiffres d'une ligne, et leurs palettes : pâles si la ligne est juste, ou leur bloc fini."""
+        clue = P.runs(solution)
+        blank = len(places) - len(clue)
+        right = [int(v == 1) for v in now] == list(solution)
+        pale = [right] * len(clue) if right else finished(solution, now)
+        self.pale += sum(pale) if not right else 0
+        return all(self.tile(*p) == (P.BASE + P.DIGITS + k, 1 + ok + 2 * here) for p, k, ok in zip(places[blank:], clue, pale, strict=True)) and all(
+            self.tile(*p)[0] == P.BASE + P.BLANK and self.tile(*p)[1] in (1 + 2 * here, 2 + 2 * here) for p in places[:blank])
 
     def cell(self, x, y):
         return self.g.m[BANK, GRID + y * 16 + x]
@@ -190,14 +290,12 @@ class Picross(Test):
                 want = P.BASE + P.CELLS + 4 * now[y][x] + (x % 5 == 4) + 2 * (y % 5 == 4)
                 if self.tile(d['gx'] + x, d['gy'] + y) != (want, 5):
                     return False
-        lines = [(d['rows'][y], d['left'], y == cy, [int(v == 1) for v in now[y]] == d['grid'][y],
-                  [(d['gx'] - d['left'] + i, d['gy'] + y) for i in range(d['left'])]) for y in range(d['h'])]
-        lines += [(d['cols'][x], d['top'], x == cx, all(int(now[y][x] == 1) == d['grid'][y][x] for y in range(d['h'])),
-                   [(d['gx'] + x, d['gy'] - d['top'] + i) for i in range(d['top'])]) for x in range(d['w'])]
-        for clue, size, here, right, places in lines:
-            want = [P.BASE + P.BLANK] * (size - len(clue)) + [P.BASE + P.DIGITS + k for k in clue]
-            if [self.tile(*p) for p in places] != [(t, 1 + right + 2 * here) for t in want]:
-                return False
+        lines = [(d['grid'][y], now[y], y == cy, [(d['gx'] - d['left'] + i, d['gy'] + y) for i in range(d['left'])]) for y in range(d['h'])]
+        lines += [([r[x] for r in d['grid']], [r[x] for r in now], x == cx, [(d['gx'] + x, d['gy'] - d['top'] + i) for i in range(d['top'])])
+                  for x in range(d['w'])]
+        self.pale = 0
+        if not all(self.clues_drawn(*line) for line in lines):
+            return False
         return [self.tile(i, 0)[0] for i in range(3)] == [P.BASE + P.DIGITS + n + 1, P.BASE + P.SLASH, P.BASE + P.DIGITS + 20]
 
     def go(self, x, y):
@@ -236,14 +334,21 @@ class Picross(Test):
                     want = (P.BASE + P.SOLID + (d['picture'][y][x - 2] if 2 <= x < 18 else 0), 7)
                 if self.tile(x, y) != want:
                     return False
-        bank, base = sym('picrossNamesFr' if self.lang == 'fr' else 'picrossNamesEn')
+        bank, base = sym('picrossNames' + self.lang.capitalize())
         base += n * 640
         return all(self.g.m[1, 0x9300 + i:0x9300 + i + 15] == self.g.m[bank, base + i:base + i + 15] for i in range(0, 640, 16))
 
 
-def play(out, lang):
+def new(out, lang):
     t = Picross(out, lang)
-    t.zelda_art = M.portrait()
+    t.zelda_art, t.pale = M.portrait(), 0
+    t.cards = P.cards([P.level(n) for n in range(P.COUNT)])
+    t.words = P.names(lang.capitalize())
+    return t
+
+
+def play(out, lang):
+    t = new(out, lang)
     g, m = t.g, t.g.m
     seen = lambda: m[GLOBAL_FLAGS + (LESSON_FLAG >> 3)] >> (LESSON_FLAG & 7) & 1
     t.check(not any(m[BANK, GRID:GRID + 256]), 'la place de la grille est vide')
@@ -263,15 +368,22 @@ def play(out, lang):
     video = [bytes(m[b, 0x8000:0x9800]) for b in (0, 1)]
     t.check(t.open() and m[LESSON] == 1 and seen(), 'Picross, la 1re fois : la leçon')
     t.lesson(shots=True)
-    t.check(m[LEVEL] == 0 and t.drawn(0), "la 1re grille est à l'écran")
+    t.check(m[LEVEL] == 0 and t.album_drawn(0), 'le carnet : une grille à faire, les autres fermées')
+    t.shoot('l9_carnet', 'le carnet, tout neuf')
+    t.check(t.play(0) and m[LEVEL] == 0 and t.drawn(0), "la 1re grille est à l'écran")
     t.close()
     # (sauf les lettres des textes, et l'eau, animée)
     now = [bytes(m[b, 0x8000:0x9800]) for b in (0, 1)]
     changed = [(b, 0x8000 + i) for b in (0, 1) for i in range(0, 0x1800, 16) if video[b][i:i + 16] != now[b][i:i + 16]
                and not (0x1200 <= i if b == 0 else 0x840 <= i < 0x940)]
+    # (et ceux que rien ne montre à l'écran)
+    shown = {(m[0xfe00 + i + 3] >> 3 & 1, 0x8000 + (m[0xfe00 + i + 2] & 0xfe) * 16 + k) for i in range(0, 160, 4) for k in (0, 16)}
+    shown |= {(m[1, 0x9800 + i] >> 3 & 1, 0x8000 + m[0, 0x9800 + i] * 16 + 0x1000 * (m[0, 0x9800 + i] < 0x80)) for i in range(0x800)}
+    changed = [c for c in changed if c in shown]
     t.check(not changed, "l'île : tous ses dessins sont revenus (%d)" % len(changed))
     t.shoot('l8_retour', "l'île, après la leçon")
-    t.check(t.open() and not m[LESSON] and m[LEVEL] == 0 and t.drawn(0), 'Picross, ensuite : droit à la grille')
+    t.check(t.open() and not m[LESSON] and m[MODE] == ALBUM and m[LEVEL] == 0 and t.album_drawn(0), 'Picross, ensuite : droit au carnet')
+    t.check(t.play(0) and t.drawn(0), 'A : la grille')
     t.shoot('2_grille', 'la 1re grille')
     x, y = next((x, y) for y, r in enumerate(P.level(0)['grid']) for x, v in enumerate(r) if v)
     t.go(x, y)
@@ -296,7 +408,7 @@ def play(out, lang):
     t.solve(0, leave=1)
     t.check(m[MODE] == 0 and t.drawn(0), 'une case manque : rien encore ; les lignes justes pâlissent')
     t.shoot('3_presque', 'presque')
-    before = bytes(m[BANK, GRID:GRID + 256])
+    before = bytes(m[BANK, GRID:GRID + 0xf3])
     t.close()
     t.check(t.open(2) and m[LESSON] == 1, 'Tuto : elle la refait')
     t.hear(M.STEPS[0][0])
@@ -309,12 +421,10 @@ def play(out, lang):
     t.open(2)
     t.check(not any(m[BANK, LESSON_GRID:LESSON_GRID + 64]), 'elle recommence du début')
     t.lesson()
-    t.check(m[LEVEL] == 0 and bytes(m[BANK, GRID:GRID + 256]) == before and t.drawn(0), 'la grille en cours, comme on l\'avait laissée')
-    g.press('start', 10)
-    g.wait_until(lambda: not m[MENU_TYPE], 300)
-    g.w(40)
-    g.text_through()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start : retour sur l'île")
+    t.check(t.album_drawn(0, [0]), 'le carnet : un crayon sur la grille commencée')
+    t.check(t.play(0) and bytes(m[BANK, GRID:GRID + 0xf3]) == before and t.drawn(0), 'la grille en cours, comme on l\'avait laissée')
+    t.close()
+    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start, puis B : retour sur l'île")
     x = m[LINK + 0x0d]
     g.hold('left', 20)
     t.check(m[LINK + 0x0d] != x, 'Link marche')
@@ -330,7 +440,7 @@ def play(out, lang):
     g.w(60)
     g.text_through()
     t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
-    t.check(t.open() and bytes(m[BANK, GRID:GRID + 256]) == before and t.drawn(0), 'la grille est gardée, même après un donjon')
+    t.check(t.open_grid() and bytes(m[BANK, GRID:GRID + 0xf3]) == before and t.drawn(0), 'la grille est gardée, même après un donjon')
     for n in range(P.COUNT):
         ok = m[LEVEL] == n and t.drawn(n)
         if n in (5, 14, 19):
@@ -345,11 +455,10 @@ def play(out, lang):
             t.shoot('6_%02d' % (n + 1), P.LEVELS[n][5])
         g.press('a', 4)
         if n < P.COUNT - 1:
-            # (l'écran s'éteint pendant qu'on charge : le fondu ne repart qu'après)
-            g.wait_until(lambda: m[MODE] == 0, 200)
-            g.w(30)
-            g.wait_until(lambda: not m[PALETTE_THREAD], 200)
-            g.w(4)
+            t.check(t.ready(ALBUM) and m[LEVEL] == n + 1 and t.album_drawn(n + 1), 'le carnet : %d finies, sur la suivante' % (n + 1))
+            if n in (6, 18):
+                t.shoot('6_carnet%02d' % (n + 1), '%d finies' % (n + 1))
+            t.play(n + 1)
     g.wait_until(lambda: not m[MENU_TYPE], 300)
     g.wait_text()
     t.check(g.text == 0x5c5a, 'les 20 : Zelda félicite Link (%04x)' % g.text)
@@ -364,32 +473,33 @@ def play(out, lang):
     t.check(g.has(0x12) and g.global_flag(0x6d), "et lui offre son ocarina")
     g.text_through()
     g.w(30)
-    t.check(t.open() and not m[LESSON] and m[LEVEL] == 0 and t.drawn(0), 'elles recommencent, sans la leçon')
-    g.press('start', 10)
+    t.check(t.open() and not m[LESSON] and t.album_drawn(20), 'le carnet est plein')
+    t.shoot('7_plein', 'le carnet plein')
+    ok = t.play(19) and t.drawn(19)
+    t.solve(19)
+    ok &= g.wait_until(lambda: m[MODE] == 3, 120)
+    g.w(4)
+    t.check(ok and t.picture(19) and m[DONE] == 20, 'la 20e, refaite : le compte ne bouge pas (%d)' % m[DONE])
+    g.press('a', 3)
+    t.check(t.ready(ALBUM) and m[LEVEL] == 19 and t.album_drawn(20), 'retour au carnet, sur la même')
+    g.press('b', 10)
     g.wait_until(lambda: not m[MENU_TYPE], 300)
     g.w(30)
     t.check(g.text != 0x5c5a or not m[0xcba0], 'rien à fêter cette fois')
     g.text_through()
-    m[DONE] = 39
-    t.open()
-    t.check(m[LEVEL] == 19, 'la 20e, refaite')
-    t.solve(19)
-    g.wait_until(lambda: m[MODE] == 3, 120)
-    t.check(m[DONE] == 20, 'le compte revient à 20 (%d)' % m[DONE])
     g.stop()
     return t.lines, t.shots
 
 
 def hearts(out, lang):
     """Les trois cœurs, dans une grille puis dans le tuto ; la musique, et Select."""
-    t = Picross(out, lang)
-    t.zelda_art = M.portrait()
+    t = new(out, lang)
     g, m = t.g, t.g.m
     m[GLOBAL_FLAGS + (LESSON_FLAG >> 3)] |= 1 << (LESSON_FLAG & 7)
     island = m[MUSIC]
     for level in (0, 19):
         m[DONE] = level
-        t.check(t.open() and t.lives() == 3 and t.drawn(level), 'la grille %d : trois cœurs' % (level + 1))
+        t.check(t.open_grid() and t.lives() == 3 and t.drawn(level), 'la grille %d : trois cœurs' % (level + 1))
         t.check(m[MUSIC] == BERCEUSE and m[VOLUME] == 3, 'la berceuse, à plein volume')
         d = P.level(level)
         white = [(x, y) for y in range(d['h']) for x in range(d['w']) if not d['grid'][y][x]]
@@ -446,11 +556,12 @@ def hearts(out, lang):
         g.w(80)
         t.close()
         t.check(m[MUSIC] == island, "Start : l'île a sa musique")
-        t.check(t.open() and t.lives() == 2 and t.drawn(level), 'les cœurs perdus restent perdus (%d)' % t.lives())
+        t.check(t.open_grid() and t.lives() == 2 and t.drawn(level), 'les cœurs perdus restent perdus (%d)' % t.lives())
         t.close()
     m[DONE] = 0
     # le bouton tenu passe sur une case blanche
-    t.open()
+    t.open_grid()
+    lives = t.lives()
     d = P.level(0)
     x, y = next((x, y) for y in range(d['h']) for x in range(d['w'] - 1) if d['grid'][y][x] and not d['grid'][y][x + 1])
     t.go(x, y)
@@ -459,7 +570,7 @@ def hearts(out, lang):
     g.press('right', 3)
     g.w(3)
     g.pb.button_release('a')
-    t.check(t.cell(x, y) == 1 and t.cell(x + 1, y) == 2 and t.lives() == 2, 'bouton tenu : pareil')
+    t.check(t.cell(x, y) == 1 and t.cell(x + 1, y) == 2 and t.lives() == lives - 1, 'bouton tenu : pareil')
     g.w(80)
     # Select : la liste, et retour
     def select(song):
@@ -487,7 +598,7 @@ def hearts(out, lang):
     t.shoot('9_retour', 'retour au picross')
     t.close()
     t.check(m[MUSIC] == island and not m[0xc5be], "sur l'île : la sienne")
-    t.open()
+    t.open_grid()
     t.check(m[MUSIC] == songs[2], 'la fois suivante : la chanson choisie')
     select(0)
     t.check(m[MUSIC] == BERCEUSE and t.drawn(0), "« Comme d'habitude » : la berceuse")
@@ -531,13 +642,148 @@ def hearts(out, lang):
     return t.lines, t.shots
 
 
+def album(out, lang):
+    """Le carnet : la croix, les cartes fermées, les grilles commencées, les grilles refaites, les chiffres."""
+    t = new(out, lang)
+    g, m = t.g, t.g.m
+    m[GLOBAL_FLAGS + (LESSON_FLAG >> 3)] |= 1 << (LESSON_FLAG & 7)
+    m[DONE] = 7
+    t.check(t.open() and m[MODE] == ALBUM and m[LEVEL] == 7 and t.album_drawn(7), 'sept finies : le carnet, sur la 8e')
+    t.shoot('a_carnet', 'le carnet')
+    for button, want in (('left', 6), ('right', 7), ('right', 8), ('right', 9), ('right', 10), ('up', 5), ('left', 4), ('up', 19), ('right', 0),
+                         ('left', 19), ('down', 4), ('down', 9), ('down', 14), ('down', 19), ('up', 14)):
+        g.press(button, 3)
+        g.w(4)
+        t.check(m[LEVEL] == want and t.album_drawn(7), '%s : la carte %d' % (button, m[LEVEL] + 1))
+    t.shoot('a_fermee', 'une grille fermée')
+    g.press('a', 3)
+    g.w(60)
+    t.check(m[MODE] == ALBUM and not m[PALETTE_THREAD] and t.album_drawn(7), 'A sur une carte fermée : rien')
+    g.press('start', 10)
+    g.wait_until(lambda: not m[MENU_TYPE], 300)
+    g.w(40)
+    g.text_through()
+    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start : l'île")
+
+    # les chiffres, un par un : une rangée de la 8e à plusieurs chiffres
+    n = 7
+    t.check(t.open_grid(n) and t.drawn(n), 'la grille %d' % (n + 1))
+    d = P.level(n)
+    y = next(y for y in range(d['h']) if len(d['rows'][y]) > 1 and not d['grid'][y][0])
+    row = d['grid'][y]
+    start = row.index(1)
+    end = start + row[start:].index(0)
+    for x in range(start, end):
+        t.go(x, y)
+        g.press('a', 3)
+        g.w(4)
+    ok = t.drawn(n) and t.pale == 0
+    t.shoot('a_bloc0', 'le bloc, sans croix')
+    t.go(start - 1, y)
+    g.press('b', 3)
+    g.w(4)
+    ok &= t.drawn(n) and t.pale == 0
+    t.go(end, y)
+    g.press('b', 3)
+    g.w(4)
+    t.check(ok and t.drawn(n) and t.pale == 1, 'rangée %d, %s : le premier bloc entre deux croix, son chiffre pâlit seul' % (y + 1, d['rows'][y]))
+    t.shoot('a_bloc1', 'entre deux croix')
+    t.go(0, d['h'] - 1)
+    g.w(4)
+    t.check(t.drawn(n) and t.pale == 1, 'pareil sans le curseur')
+    t.shoot('a_bloc2', 'le chiffre pâle')
+    t.go(end, y)
+    g.press('b', 3)
+    g.w(4)
+    t.check(t.drawn(n) and t.pale == 0, 'la croix enlevée : il revient')
+    # la même chose partout : des croix autour de tout, puis chaque suite
+    seen = 0
+    todo = [(x, y) for y in range(d['h']) for x in range(d['w']) if not d['grid'][y][x] and t.cell(x, y) != 2]
+    for x, y in todo:
+        t.go(x, y)
+        g.press('b', 3)
+        g.w(3)
+    ok = t.drawn(n)
+    black = [(x, y) for y in range(d['h']) for x in range(d['w']) if d['grid'][y][x] and t.cell(x, y) != 1]
+    for x, y in black[:-1]:
+        t.go(x, y)
+        g.press('a', 3)
+        g.w(3)
+        ok &= t.drawn(n)
+        seen = max(seen, t.pale)
+    t.check(ok and seen > 5, "toute la grille : chaque chiffre pâlit quand son bloc est fini (jusqu'à %d à la fois)" % seen)
+    t.shoot('a_bloc3', 'presque finie')
+    eighth = bytes(m[BANK, GRID:GRID + 0xf3])
+
+    # une grille finie, refaite à moitié ; une faute ; une autre encore ; chacune est gardée
+    t.check(t.to_album() and m[LEVEL] == n and t.album_drawn(7, [7]), 'Start : le carnet, la 8e a son crayon')
+    kept = {7: eighth}
+    for k, lose in ((2, True), (4, False), (0, True)):
+        ok = t.play(k) and t.drawn(k) and t.lives() == 3 and not any(m[BANK, GRID:GRID + 240])
+        t.solve(k, leave=9)
+        if lose:
+            e = P.level(k)
+            t.go(*next((x, y) for y in range(e['h']) for x in range(e['w']) if not e['grid'][y][x]))
+            g.press('a', 3)
+            g.wait_until(lambda: m[MODE] == 0, 120)
+            g.w(4)
+        kept[k] = bytes(m[BANK, GRID:GRID + 0xf3])
+        t.check(ok and kept[k][0xf2] == 3 - lose and t.to_album() and t.album_drawn(7, kept), 'la grille %d, commencée aussi' % (k + 1))
+    t.shoot('a_crayons', 'quatre commencées')
+    t.play(6)
+    t.check(t.to_album() and t.album_drawn(7, kept), 'ouverte sans rien y faire : pas de crayon')
+    g.press('b', 10)
+    g.wait_until(lambda: not m[MENU_TYPE], 300)
+    g.w(40)
+    g.text_through()
+    g.warp(5, 0xc7, 0x55)
+    g.settled()
+    g.text_through()
+    g.warp(1, 0x5b, 0x45)
+    g.settled()
+    g.w(60)
+    g.text_through()
+    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
+    t.check(t.open() and t.album_drawn(7, kept), "un tour en Prison, et sur l'île : les crayons sont là")
+    for k in sorted(kept):
+        ok = t.play(k) and bytes(m[BANK, GRID:GRID + 0xf3]) == kept[k] and t.drawn(k)
+        t.check(ok and t.to_album() and t.album_drawn(7, kept), 'la grille %d, comme on l\'avait laissée' % (k + 1))
+    # finir une grille refaite, puis la 8e
+    for k, done, after in ((2, 7, 2), (7, 8, 8)):
+        ok = t.play(k)
+        t.solve(k)
+        ok &= g.wait_until(lambda: m[MODE] == 3, 120)
+        g.w(4)
+        ok &= t.picture(k) and m[DONE] == done
+        g.press('b', 3)
+        kept.pop(k)
+        t.check(ok and t.ready(ALBUM) and m[LEVEL] == after and t.album_drawn(done, kept), 'la grille %d finie : %d au compte' % (k + 1, m[DONE]))
+    ok = t.play(7)
+    t.check(ok and t.lives() == 3 and not any(m[BANK, GRID:GRID + 240]) and t.drawn(7), 'refaite : vide, trois cœurs')
+    t.close()
+    # une vieille partie, qui comptait aussi les grilles refaites
+    m[DONE] = 33
+    t.check(t.open() and m[LEVEL] == 0 and t.album_drawn(20, kept), 'une vieille partie (33) : le carnet plein')
+    t.play(13)
+    t.solve(13)
+    g.wait_until(lambda: m[MODE] == 3, 120)
+    g.press('a', 3)
+    t.check(t.ready(ALBUM) and m[DONE] == 33 and m[LEVEL] == 13, 'son compte ne bouge plus')
+    t.close()
+    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "l'île")
+    g.stop()
+    return t.lines, t.shots
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     errors, shots = 0, []
-    langs = sys.argv[2:] or ['fr', 'en']
-    with cf.ProcessPoolExecutor(4) as pool:
-        for f in [pool.submit(job, out, lang) for job in (play, hearts) for lang in langs]:
+    jobs = {'grilles': play, 'coeurs': hearts, 'carnet': album}
+    langs = [a for a in sys.argv[2:] if a not in jobs] or langue.CODES
+    what = [a for a in sys.argv[2:] if a in jobs] or list(jobs)
+    with cf.ProcessPoolExecutor(6) as pool:
+        for f in [pool.submit(jobs[job], out, lang) for job in what for lang in langs]:
             lines, got = f.result()
             print('\n'.join(lines))
             errors += sum(line.startswith('RAT') for line in lines)

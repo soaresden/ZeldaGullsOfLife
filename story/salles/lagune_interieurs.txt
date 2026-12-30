@@ -16,6 +16,19 @@ b3 a0 a0 a0 a0 a0 a0 6b 6c b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 e0 e1 b2 b2 b2 bb
 
+# --- La salle d'entraînement de Bulle : le tuto du contre parfait (code/ages/balladeLecon.s). Fermée : on n'y vient
+# que pour ça ; le duel est sur la rangée 3 (Link à gauche, le Lynel à droite), Bulle au-dessus. Sur le mur, des flèches et
+# une épée : le chemin de la Fosse (décor 69, tools/make_fleches.py) ---
+salle 3:2e decor 69
+b8 00 01 02 03 04 05 06 07 b9
+b3 88 a0 a0 a0 a0 a0 a0 88 b1
+b3 a0 a1 a1 a1 a1 a1 a1 a0 b1
+b3 a0 a1 a1 a1 a1 a1 a1 a0 b1
+b3 a0 a1 a1 a1 a1 a1 a1 a0 b1
+b3 a0 a1 a1 a1 a1 a1 a1 a0 b1
+b3 88 a0 a0 a0 a0 a0 a0 88 b1
+ba b2 b2 b2 b2 b2 b2 b2 b2 bb
+
 # --- La grotte des amoureux (groupe 5, décor 58 : les grottes d'Ages). On arrive par l'escalier
 # (ligne 9, colonne 7, qui ramène dehors). Au fond, le coffre (ligne 1, colonne 7) ; des cœurs
 # gravés sur les murs (Marine les lit en entrant).

@@ -18,6 +18,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 from pyboy import PyBoy
 
+from langue import chosen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 OUT = os.path.join(ROOT, 'out', 'catalog')
@@ -76,7 +78,7 @@ def label(d, f, x0, y0, sc, ids):
 
 
 def shoot_rooms(rooms):
-    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
     pb.set_emulation_speed(0)
     run(pb, NEW_GAME)
     pb.tick(300, True)
@@ -107,7 +109,7 @@ def shoot_rooms(rooms):
 
 
 def shoot(tileset):
-    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True)
+    pb = PyBoy(os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
     pb.set_emulation_speed(0)
     run(pb, NEW_GAME)
     pb.tick(300, True)

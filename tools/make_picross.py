@@ -9,8 +9,13 @@ L'écran (20 x 18 tuiles) : une case = une tuile, un chiffre = une tuile ; la gr
 milieu, « 7/20 » en haut à gauche, et dessous les trois cœurs (toujours libre : la grille commence au
 plus tôt à la 4e colonne et à la 4e rangée).
 
-Écrit dans oracles-disasm/code/ages : balladePicrossGfx.s (les tuiles, le curseur), balladePicrossFr.s et
-balladePicrossEn.s (les noms, 40 tuiles chacun), balladePicrossData.s (les grilles, les couleurs).
+Le carnet, où l'on choisit sa grille : ses 20 cartes, 5 par rangée, de 4 x 3 tuiles ; une grille finie
+montre son sprite, la prochaine son numéro sur fond jaune, les autres « ? ». Dessous, le nom de la carte
+choisie. Six tuiles par carte (son milieu), trois pour ses côtés ; cinq palettes pour les 20 sprites (CARDS).
+
+Écrit dans oracles-disasm/code/ages : balladePicrossGfx.s (les tuiles, le curseur, les cartes),
+balladePicrossFr.s, balladePicrossEn.s... (les noms, les lignes du carnet, 40 tuiles chacun ; un fichier par langue),
+balladePicrossData.s (les grilles, les couleurs).
 
 Usage : python tools/make_picross.py [APERCU.png]   (lancé par build.sh)
 """
@@ -51,9 +56,15 @@ LEVELS = [
     ('marine_human', 0, 10, '23', (BLACK, ORANGE, CREAM), 'Marine', 'Marin'),
     ('zelda_1', 0, 0, '23', (BLACK, (248, 200, 32), (248, 208, 160)), 'Zelda', 'Zelda'),
 ]
-if V.langue.L2 != 'fr':
-    LEVELS = [(*lv[:5], name, lv[6]) for lv, name in zip(LEVELS, V.langue.word('picross', None), strict=True)]
+NAMES = {'Fr': [lv[5] for lv in LEVELS], 'En': [lv[6] for lv in LEVELS]}
 COUNT = 20
+# Le carnet : après les noms, ce qu'on lit sous la prochaine grille, sous une grille fermée, le titre, l'aide
+NOTEBOOK = {'Fr': ['À résoudre', 'Encore fermée', 'Le carnet de Zelda', ['A', ': jouer     ', 'B', ': retour']],
+            'En': ['To be solved', 'Still locked', "Zelda's notebook", ['A', ': play     ', 'B', ': back']]}
+for lang in V.langue.OTHERS:
+    NAMES[V.langue.SUFFIX[lang]] = V.langue.words(lang)['picross']
+    NOTEBOOK[V.langue.SUFFIX[lang]] = V.langue.words(lang)['carnet']
+assert all(len(n) == COUNT for n in NAMES.values()), 'un nom de grille manque dans une langue'
 # La grille, les chiffres, les chiffres d'une ligne juste, les mêmes sur la ligne du curseur, le tour. (À
 # l'écran : la grille est la palette 5, le tour la 6 ; la 7 : Zelda quand elle gronde, ou le sprite trouvé ;
 # la 0 : la boîte de texte ; tools/make_lecon.py)
@@ -69,6 +80,25 @@ PALETTES = [
 CURSOR = [(248, 40, 40), (255, 255, 255), INK]       # les couleurs 1 à 3 du sprite
 HEARTS = {'w': (255, 255, 255), 'r': (224, 32, 48), 'k': (24, 16, 56)}    # celles des cœurs (palette 3)
 HEART_TILE = 0x40                                    # leur 1re tuile de sprite ($8400), après celles de Zelda
+PENCIL = (21, 12)                                    # le crayon, dans la carte d'une grille commencée
+# Le carnet : le titre et l'aide ; le nom, les cartes fermées ; rouge, orange, vert, bleu ; la prochaine ; le ballon.
+# Un sprite prend la palette la plus proche (CARDS ; ses couleurs 1 à 3 y deviennent PICKS)
+YELLOW = (248, 200, 32)
+ALBUM = [
+    [ROSE, (255, 208, 64), (200, 160, 208), PAPER],
+    [PAPER, (232, 226, 240), (152, 136, 192), INK],
+    [PAPER, BLACK, RED, CREAM], [PAPER, BLACK, ORANGE, CREAM], [PAPER, BLACK, GREEN, CREAM], [PAPER, BLACK, BLUE, CREAM],
+    [PAPER, BLACK, YELLOW, (248, 208, 160)],
+    [PAPER, (40, 72, 200), (232, 48, 56), (255, 255, 255)],
+]
+LOCKED, NEXT = 1, 6
+CARDS = [2, 2, 5, 3, 3, 4, 3, 4, 2, 3, 3, 3, 5, 5, 3, 7, 4, 2, 3, 6]
+PICKS = {5: '321', 8: '321'}                         # (le rubis, le wagonnet : du clair au noir)
+CARD = 0x80                                          # les milieux des cartes ($8800, banque 1)
+SIDE = 0x00                                          # leurs côtés ($9000, banque 1) : finie, prochaine, fermée
+# Les lignes de texte : leur 1re tuile, sa banque, leur palette. (Pas les tuiles $e0 à $f5 de la banque 0 : le jeu ne les
+# recharge pas quand un menu se ferme)
+LINES = {'TITLE': (0x80, 0, 0), 'NAME': (0xa8, 0, LOCKED), 'HELP': (0x30, 1, 0)}
 BASE = 0x80                                          # la 1re tuile ($8800)
 BLANK, CELLS, SOLID, DIGITS, SLASH = 0, 1, 13, 17, 38
 DIGIT = ('.xxx.x...xx...xx...xx...xx...x.xxx.', '..x...xx....x....x....x....x...xxx.', '.xxx.x...x....x...x...x...x...xxxxx',
@@ -123,7 +153,9 @@ def solve(rows, cols):
 def sprite(name, row, col):
     path, = [p for p in glob.glob(os.path.join(V.DISASM, 'gfx*', '*', 'spr_%s.png' % name)) if 'seasons' not in p]
     im = Image.open(path).convert('L')
-    return [[im.getpixel((col * 8 + x, row * 16 + y)) // 85 for x in range(16)] for y in range(16)]
+    picture = [[im.getpixel((col * 8 + x, row * 16 + y)) // 85 for x in range(16)] for y in range(16)]
+    # (Marine de face, en train de chanter : la feuille n'a que sa moitié gauche, tools/make_marine_dx.py)
+    return [r[:8] + r[7::-1] for r in picture] if name == 'marine_human' else picture
 
 
 def level(n):
@@ -199,50 +231,100 @@ def cursor_tiles():
 
 
 def heart_tiles():
-    """Un cœur, un cœur perdu, la colère (art/picross_coeurs.txt) : des sprites de 8 x 16."""
+    """Un cœur, un cœur perdu, la colère, un coin du cadre et le crayon du carnet (art/picross_coeurs.txt) :
+    des sprites de 8 x 16."""
     out = []
     for line in open(os.path.join(V.ROOT, 'art', 'picross_coeurs.txt'), encoding='utf-8').read().split('\n'):
         if line.startswith('@'):
             out.append([])
         elif out and line and line[0] != '#':
             out[-1] += [' wrk'.index(c) if c != '.' else 0 for c in line]
-    assert len(out) == 3 and all(len(t) % 8 == 0 for t in out)
+    assert len(out) == 5 and all(len(t) % 8 == 0 for t in out)
     return [t + [0] * (128 - len(t)) for t in out]
 
 
 def names(lang):
+    """Les 20 noms, puis les lignes du carnet : 20 x 2 tuiles chacun, au milieu."""
     glyphs, widths = V.font()
     out = []
-    for lv in LEVELS:
-        text = lv[5 if lang == 'Fr' else 6]
+    for text in NAMES[lang] + NOTEBOOK[lang]:
+        parts = [text] if isinstance(text, str) else text
         row = [[0] * W for _ in range(16)]
         size = lambda c: widths[V.T.chars(c)[0]]
-        # en français, la police n'a pas de « ô » (un o, le chapeau du ê), et son « œ » est large (un o et un e collés)
-        steps = {'ô': size('o'), 'œ': size('o') + size('e') - 2} if V.langue.L2 == 'fr' else {}
-        x = (W - sum(steps.get(c) or size(c) for c in text)) // 2
-        for c in text:
+        # en français : un « ô » fait d'un o et du chapeau du ê, un « œ » moins large (un o et un e collés)
+        steps = {'ô': size('o'), 'œ': size('o') + size('e') - 2} if lang == 'Fr' else {}
+        x = (W - sum(steps.get(c) or size(c) for part in parts for c in part)) // 2
+        assert x >= 0, 'trop long : %s' % text
+        # (l'aide : ses boutons en couleur 1)
+        for c, color in [(c, 1 if len(parts) > 1 and i % 2 == 0 else 3) for i, part in enumerate(parts) for c in part]:
             if c in steps and c == 'ô':
-                V.write(row, x, 'o', 3, glyphs, widths)
+                V.write(row, x, 'o', color, glyphs, widths)
                 hat, e = (glyphs[V.T.chars(k)[0] * 16:][:16] for k in 'êe')
                 for y in range(16):
                     for i in range(8):
                         if (hat[y] & ~e[y]) >> (7 - i) & 1:
-                            row[y - V.UP][x + i] = 3
+                            row[y - V.UP][x + i] = color
             elif c in steps:
-                V.write(row, x, 'o', 3, glyphs, widths)
-                V.write(row, x + size('o') - 2, 'e', 3, glyphs, widths)
+                V.write(row, x, 'o', color, glyphs, widths)
+                V.write(row, x + size('o') - 2, 'e', color, glyphs, widths)
             else:
-                V.write(row, x, c, 3, glyphs, widths)
+                V.write(row, x, c, color, glyphs, widths)
             x += steps.get(c) or size(c)
         out.append([[row[ty + y][tx + x] for y in range(8) for x in range(8)] for ty in (0, 8) for tx in range(0, W, 8)])
     return out
+
+
+def cards(levels):
+    """Les cartes du carnet, 32 x 24 : les milieux (16 x 24 : les sprites, les numéros, « ? »), les côtés
+    (celui de droite est celui de gauche, retourné) d'une grille finie, de la prochaine, d'une fermée."""
+    def side(edge, fill):
+        im = [[0] * 8 for _ in range(24)]
+        for y in range(1, 23):
+            for x in range(1, 8):
+                corner = min(y - 1, 22 - y) + x - 1
+                im[y][x] = 0 if corner < 1 else edge if y in (1, 22) or x == 1 or corner < 2 else fill
+        return im
+
+    def middle(edge, fill, picture):
+        """picture : 16 x 16, None là où l'on voit la carte."""
+        im = [[fill] * 16 for _ in range(24)]
+        im[0], im[1], im[22], im[23] = [0] * 16, [edge] * 16, [edge] * 16, [0] * 16
+        for y in range(16):
+            for x in range(16):
+                if picture[y][x] is not None:
+                    im[4 + y][x] = picture[y][x]
+        return im
+
+    def big(rows, color):
+        """Un dessin, deux fois plus grand, au milieu."""
+        h, w = len(rows) * 2, len(rows[0]) * 2
+        out = [[None] * 16 for _ in range(16)]
+        for y in range(h):
+            for x in range(w):
+                if rows[y // 2][x // 2] == 'x':
+                    out[(16 - h) // 2 + y][(16 - w) // 2 + x] = color
+        return out
+
+    def cut(im):
+        return [[im[ty + y][tx + x] for y in range(8) for x in range(8)] for ty in range(0, 24, 8) for tx in range(0, len(im[0]), 8)]
+    pictures = []
+    for n, d in enumerate(levels):
+        pick = [0] + [int(c) for c in PICKS.get(n, '123')]
+        pictures.append(cut(middle(1, 0, [[pick[v] for v in r] for r in d['picture']])))
+    numbers = []
+    for n in range(1, COUNT + 1):
+        digits = [[SMALL[int(c)][i:i + 3] for i in range(0, 18, 3)] for c in str(n)]
+        numbers.append(cut(middle(1, 2, big(['.'.join(r) for r in zip(*digits)], 1))))
+    mark = cut(middle(2, 1, big(['.xxx.', 'x...x', '...x.', '..x..', '.....', '..x..'], 2)))
+    return pictures, numbers, mark, [cut(side(*c)) for c in ((1, 0), (1, 2), (2, 1))]
 
 
 def main():
     levels = [level(n) for n in range(len(LEVELS))]
     assert len(levels) == COUNT
     tiles, cursor = make_tiles(), cursor_tiles()
-    words = {lang: names(lang) for lang in ('Fr', 'En')}
+    words = {lang: names(lang) for lang in NAMES}
+    pictures, numbers, mark, sides = cards(levels)
 
     def rows2bpp(t):
         for y in range(len(t) // 8):
@@ -267,14 +349,22 @@ def main():
     L += ['picrossCursorTiles:']
     for t in cursor:
         L += db(rows2bpp(t), 32)
-    L += ['picrossHeartTiles: ; un cœur, un cœur perdu, la colère (art/picross_coeurs.txt)']
+    L += ['picrossHeartTiles: ; un cœur, un cœur perdu, la colère, le cadre et le crayon du carnet (art/picross_coeurs.txt)']
     for t in heart_tiles():
         L += db(rows2bpp(t), 32)
+    for label, rows in (('albumPictures: ; le carnet : le milieu des cartes, 96 octets chacune ; les sprites', pictures),
+                        ('albumNumbers: ; ... les numéros', numbers), ('albumMark: ; ... « ? »', [mark]),
+                        ("albumSides: ; les côtés : d'une grille finie, de la prochaine, d'une fermée", sides)):
+        L += [label]
+        for card in rows:
+            for t in card:
+                L += db(rows2bpp(t), 16)
     save('balladePicrossGfx.s', L)
     for lang, rows in words.items():
-        L = [head + ', les noms (640 octets chacun)', '', 'picrossNames%s:' % lang]
-        for lv, t in zip(LEVELS, rows):
-            L += ['; ' + lv[5 if lang == 'Fr' else 6]]
+        L = [head + ', les noms, les lignes du carnet (640 octets chacun)', '', 'picrossNames%s:' % lang]
+        texts = NAMES[lang] + [t if isinstance(t, str) else ''.join(t) for t in NOTEBOOK[lang]]
+        for text, t in zip(texts, rows, strict=True):
+            L += ['; ' + text]
             for i in range(0, 40, 2):
                 L += db([b for u in t[i:i + 2] for b in rows2bpp(u)], 32)
         save('balladePicross%s.s' % lang, L)
@@ -287,7 +377,19 @@ def main():
          '.define PICROSS_SOLID $%02x ; les quatre couleurs du sprite' % (BASE + SOLID),
          '.define PICROSS_NUMBER $%02x' % (BASE + DIGITS),
          '.define PICROSS_SLASH $%02x' % (BASE + SLASH),
-         '.define PICROSS_HEARTS_ADDRESS $%04x' % (0x8000 + HEART_TILE * 16), '',
+         '.define PICROSS_HEARTS_ADDRESS $%04x' % (0x8000 + HEART_TILE * 16),
+         '.define PICROSS_HEART_BLOCKS %d' % (2 * len(heart_tiles())),
+         '.define ALBUM_NEXT %d ; le carnet : après les noms, ce qui est écrit sous la prochaine grille' % COUNT,
+         '.define ALBUM_LOCKED %d ; ... sous une grille fermée' % (COUNT + 1),
+         '.define ALBUM_TITLE %d ; ... le titre' % (COUNT + 2), '.define ALBUM_HELP %d ; ... les boutons' % (COUNT + 3)]
+    for name, (tile, bank, pal) in LINES.items():
+        L += ['.define ALBUM_%s_TILE $%02x ; sa 1re tuile ; sa banque et sa palette ; où la copier (+ la banque)' % (name, tile),
+              '.define ALBUM_%s_FLAGS $%02x' % (name, bank << 3 | pal),
+              '.define ALBUM_%s_ADDRESS $%04x' % (name, (0x8000 if tile >= 0x80 else 0x9000) + tile * 16 + bank)]
+    L += ['.define ALBUM_CARD $%02x ; (banque 1) le milieu des cartes, six tuiles chacune' % CARD,
+          '.define ALBUM_SIDE $%02x ; ... leurs côtés, trois tuiles chacun' % SIDE,
+          '.define ALBUM_LOCKED_FLAGS $%02x ; la banque et la palette des cartes fermées, de la prochaine' % (8 | LOCKED),
+          '.define ALBUM_NEXT_FLAGS $%02x' % (8 | NEXT), '',
          "; (de la 1 à la 4) les chiffres, ceux d'une ligne juste, les mêmes sur la ligne du curseur ; les autres : tools/make_lecon.py", 'picrossBgPalettes:']
     L += ['\t.dw ' + ' '.join(rgb15(c) for c in p) for p in PALETTES[1:5]]
     L += ['picrossSpritePalette:', '\t.dw $0000 ' + ' '.join(rgb15(c) for c in CURSOR)]
@@ -295,6 +397,18 @@ def main():
     L += ['picrossCursorSprites:', '\t.db 2', '\t.db $0f $07 $00 $00', '\t.db $0f $0f $02 $00']
     for i, name in enumerate(('Heart', 'HeartLost', 'Anger')):
         L += ['picross%sSprite:' % name, '\t.db 1', '\t.db $10 $08 $%02x $03' % (HEART_TILE + 2 * i)]
+    # le cadre de la carte choisie (il respire) : un coin, retourné ; le crayon d'une grille commencée
+    for far in (0, 1):
+        L += ['albumCursorSprites%d:' % far, '\t.db 4']
+        L += ['\t.db $%02x $%02x $%02x $%02x' % (0x10 + (8 + far if down else -far), 0x08 + (24 + far if right else -far),
+                                             HEART_TILE + 6, 0x20 * right + 0x40 * down) for down in (0, 1) for right in (0, 1)]
+    L += ['albumPencilSprite:', '\t.db 1', '\t.db $%02x $%02x $%02x $03' % (0x10 + PENCIL[1], 0x08 + PENCIL[0], HEART_TILE + 8)]
+    L += ['', 'albumPalettes:'] + ['\t.dw ' + ' '.join(rgb15(c) for c in p) for p in ALBUM]
+    L += ['albumColors: ; la banque et la palette du sprite de chaque grille', '\t.db ' + ' '.join('$%02x' % (8 | c) for c in CARDS)]
+    # une grille commencée : son numéro, le contraire, ses cœurs, puis quatre cases par octet
+    sizes = [3 + (d['w'] * d['h'] + 3) // 4 for d in levels]
+    assert sum(sizes) <= 0x400, 'w5BalladePicrossKept : plus de place (%d)' % sum(sizes)
+    L += ['picrossKept: ; où chaque grille commencée est gardée', '\t.dw ' + ' '.join('w5BalladePicrossKept+%d' % sum(sizes[:n]) for n in range(COUNT))]
     L += ['']
     L += ['picrossLevels:'] + ['\t.dw picross%d' % (n + 1) for n in range(COUNT)]
     L += ['\t.dw picrossLesson_level ; la leçon (tools/make_lecon.py)']

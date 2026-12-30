@@ -9,8 +9,8 @@ Un nom = 16 x 2 tuiles (512 octets) : une langue, une banque de la ROM (32 noms)
 dessins. Huit places en
 mémoire vidéo : l'air n va dans la place n modulo 8 (code/ages/balladeMusiques.s les remplit une par une).
 
-Écrit dans oracles-disasm/code/ages : balladeMusiquesGfx.s (les dessins, le titre), balladeMusiquesFr.s
-et balladeMusiquesEn.s (les noms), balladeMusiquesData.s (les numéros des musiques, les cartes, les
+Écrit dans oracles-disasm/code/ages : balladeMusiquesGfx.s (les dessins, le titre), balladeMusiquesFr.s,
+balladeMusiquesEn.s... (les noms, un fichier par langue), balladeMusiquesData.s (les numéros des musiques, les cartes, les
 couleurs, les listes de sprites).
 
 Usage : python tools/make_musiques.py [APERCU.png]   (lancé par build.sh)
@@ -65,9 +65,11 @@ SONGS = [
     ('MUS_BALLADE_GENERIQUE', 'etoile', 'Le générique', 'The credits'),
 ]
 COUNT = 34
-if V.langue.L2 != 'fr':
-    TITLE['Fr'] = V.langue.word('titres', None)[1]
-    SONGS = [(*s[:2], name, s[3]) for s, name in zip(SONGS, V.langue.word('musiques', None), strict=True)]
+NAMES = {'Fr': [s[2] for s in SONGS], 'En': [s[3] for s in SONGS]}
+for lang in V.langue.OTHERS:
+    NAMES[V.langue.SUFFIX[lang]] = V.langue.words(lang)['musiques']
+    TITLE[V.langue.SUFFIX[lang]] = V.langue.words(lang)['titres'][1]
+assert all(len(n) == COUNT == len(SONGS) for n in NAMES.values()), 'un nom de musique manque dans une langue'
 IN_BANK = 32                                 # les noms d'une langue dans sa banque ; les autres : avec les dessins
 TEXT_X, NAME_X = 32, 2                       # la place d'un nom ; le nom, dedans
 ROW_W = W - TEXT_X
@@ -92,9 +94,11 @@ def check_songs():
     for n in used[1:]:
         assert n in ours, '$%02x : pas un de nos airs' % n
     heard = {ours[n] for n in used[1:]}
-    # (la fête de la salle secrète et le second générique : on ne les entend que là-bas)
-    missing = {v for v in ours.values() if v not in heard and not v.startswith('musBalladeRythme')
-               and v not in ('musBalladeGenerique2', 'musBalladeFete')}
+    # (la fête de la salle secrète et le second générique : on ne les entend que là-bas ; le Palais Givré à partir du
+    # refrain : le même morceau ; la harpe : la fin du duo)
+    missing = {v for v in ours.values() if v not in heard and not v.startswith(('musBalladeRythme', 'musBalladeMedley'))
+               and v not in ('musBalladeGenerique2', 'musBalladeFete', 'musBalladePalaisRefrain', 'musBalladePalaisMouette',
+                             'musBalladeHarpe')}
     assert not missing, 'pas dans la liste : %s' % ', '.join(sorted(missing))
     return used
 
@@ -123,7 +127,7 @@ def main():
     glyphs, widths = V.font()
     width = lambda text: sum(widths[V.T.chars(c)[0]] for c in text)
     names, titles = {}, {}
-    for lang in ('Fr', 'En'):
+    for lang in NAMES:
         row = V.sky()
         x = (W - width(TITLE[lang])) // 2
         V.write(row, x, TITLE[lang], 2, glyphs, widths)
@@ -134,8 +138,7 @@ def main():
             cells.append(tiles.index(t))
         titles[lang] = tiles, cells
         names[lang] = []
-        for n, song in enumerate(SONGS, 1):
-            text = song[2 if lang == 'Fr' else 3]
+        for n, text in enumerate(NAMES[lang], 1):
             end = TEXT_X + NAME_X + width(text)
             assert end <= 151, '%s : %d pixels de trop' % (text, end - 151)      # (150 : les flèches)
             row = decor(n, end)
@@ -163,8 +166,8 @@ def main():
     lists = {name: [(y, x, same[t // 2][0] * 2, p ^ same[t // 2][1]) for y, x, t, p in l] for name, l in lists.items()}
     most = max(sum(len(lists[i]) for i in icons[k:k + 8]) for k in range(COUNT - 7))
     extra = sum(len(lists[n]) for n in ('cadre', 'note', 'bas', 'haut'))
-    print('liste des musiques : %d airs, %d / %d tuiles pour le titre, %d dessins de sprites, %d sprites au plus' % (
-        COUNT, len(titles['Fr'][0]), len(titles['En'][0]), len(spr.tiles), most + extra))
+    print('liste des musiques : %d airs, %s tuiles pour le titre, %d dessins de sprites, %d sprites au plus' % (
+        COUNT, ' / '.join(str(len(t[0])) for t in titles.values()), len(spr.tiles), most + extra))
     assert len(spr.tiles) <= 64 and most + extra <= 40
 
     def rows2bpp(t):
@@ -195,8 +198,8 @@ def main():
         L += db(rows2bpp(t), 32)
 
     def name_lines(lang, first, last):
-        for song, tiles in list(zip(SONGS, names[lang]))[first:last]:
-            yield '; ' + song[2 if lang == 'Fr' else 3]
+        for name, tiles in list(zip(NAMES[lang], names[lang]))[first:last]:
+            yield '; ' + name
             for t in range(0, 32, 2):
                 yield from db([b for u in tiles[t:t + 2] for b in rows2bpp(u)], 32)
     for lang in names:
@@ -254,7 +257,7 @@ def main():
                         if c and 0 <= X < W and 0 <= Y < H:
                             im.putpixel((X, Y), F.SPR[F.SPR_PALETTES[a & 7][c - 1]])
             return im.resize((W * 3, H * 3), 0)
-        shots = [('Fr', 0, 3, 1), ('Fr', 8, 10, 14), ('Fr', 16, 23, 18), ('Fr', 24, 30, 30),
+        shots = [('Fr', 0, 3, 1), ('Pt', 8, 10, 14), ('De', 16, 23, 18), ('Es', 24, 30, 30),
                  ('En', 0, 1, 2), ('En', 8, 13, 8), ('En', 16, 20, 23), ('En', 24, 27, 31)]
         sheet = Image.new('RGB', (4 * (W * 3 + 8), 2 * (H * 3 + 8)))
         for n, a in enumerate(shots):

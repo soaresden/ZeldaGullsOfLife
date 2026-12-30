@@ -71,7 +71,7 @@ def flow(text, words):
 def size(line):
     """Le nombre de cases d'une ligne (les lettres font 8 pixels dans l'inventaire)."""
     line = re.sub(r'\\call\([^)]*\)', 'NN', line)
-    line = re.sub(r'\\(jump|cmd8)\([^)]*\)|\\(heartpiece|n)(\(\))?', '', line)
+    line = re.sub(r'\\(jump|cmd\w|charsfx)\([^)]*\)|\\(heartpiece|n)(\(\))?', '', line)
     return T.columns(line)
 
 
@@ -129,7 +129,7 @@ def document(lang):
     for g in doc['groups']:
         for e in g['data']:
             empty = re.match('\n*', e['text']).group()       # (les lignes vides du début)
-            e['text'] = empty + fold(L.encode(texts[e['name']], lang))
+            e['text'] = empty + fold(L.check(texts[e['name']], '(%s, %s)' % (lang, e['name'])))
     return doc
 
 
@@ -141,13 +141,13 @@ def check(lang):
     group = {e['name']: g['group'] for g in fr['groups'] for e in g['data']}
     french = {e['name']: e['text'] for g in fr['groups'] for e in g['data']}
     bad += ['%s : manque' % n for n in french if n not in texts] + ['%s : inconnu' % n for n in texts if n not in french]
-    font = L.font_image(L.base_font(), lang).convert('L')
+    font = L.font_image(L.base_font()).convert('L')
     data = bytes(sum((font.getpixel((c % 16 * 8 + x, c // 16 * 16 + y)) < 128) << (7 - x) for x in range(8))
                  for c in range(256) for y in range(16))
     _, widths = T.font(data)
     pixels = lambda s: sum(widths[c] for t in T.tokens(s) for c in T.chars(t) or [])
-    writable = lambda t: all(ord(c) < 127 or c in L.letters(lang) for c in t)
-    words = T.corpus(fold(L.encode(t, lang)) for t in texts.values() if writable(t))
+    writable = lambda t: all(ord(c) < 127 or c in L.letters() for c in t)
+    words = T.corpus(fold(t) for t in texts.values() if writable(t))
     for name in french:
         if name not in texts:
             continue
@@ -156,7 +156,7 @@ def check(lang):
         if not text and french[name]:
             say('vide')
             continue
-        odd = {c for c in text if ord(c) > 126 and c not in L.letters(lang)}
+        odd = {c for c in text if ord(c) > 126 and c not in L.letters()}
         if odd:
             say('lettres absentes de la police : %s' % ' '.join(sorted(odd)))
             continue
@@ -170,23 +170,23 @@ def check(lang):
         if re.search(r'\\(?!%s|col|stop|Link|up|down|left|right|abtn|bbtn|heart|triangle|circle)' % '|'.join(KEEP), text):
             say('commande inconnue : %s' % re.findall(r'\\\w*', text))
         try:
-            folded = fold(L.encode(text, lang))
+            folded = fold(L.check(text))
         except (TypeError, AssertionError) as error:
             say('illisible : %s' % error)
             continue
         for line in folded.split('\n'):
             n = size(line)
             if group[name] in INVENTORY and n > LINE:
-                say('inventaire, %d lettres (16 au plus) : %s' % (n, L.decode(line, lang)))
+                say('inventaire, %d lettres (16 au plus) : %s' % (n, line))
             elif '\\opt' in line and n > LINE:
-                say('choix trop long, %d lettres (16 au plus) : %s' % (n, L.decode(line, lang)))
+                say('choix trop long, %d lettres (16 au plus) : %s' % (n, line))
             elif group[name] not in INVENTORY and '\\opt' not in line and pixels(line) > 128:
-                say('ligne ou mot trop long, %d pixels (128 au plus) : %s' % (pixels(line), L.decode(line, lang)))
+                say('ligne ou mot trop long, %d pixels (128 au plus) : %s' % (pixels(line), line))
         if group[name] not in INVENTORY:
             try:
                 T.wrap(folded, widths, words)
             except Exception as error:
-                say(L.decode(str(error), lang))
+                say(str(error))
     bad += check_words(lang, pixels)
     return bad
 
@@ -202,7 +202,7 @@ def check_words(lang, pixels):
     def compare(key, value, limit):
         for n, (mine, theirs) in enumerate(zip(value, model[key])):
             try:
-                px = pixels(L.encode(mine, lang))
+                px = pixels(L.check(mine))
             except AssertionError as error:
                 bad.append('mots.yaml, %s : %s' % (key, error))
                 continue
@@ -230,10 +230,10 @@ def check_words(lang, pixels):
             bad.append('%s : %d lignes au lieu de %d' % (name, len(mine), len(ref)))
         for n, (a, b) in enumerate(zip(mine, ref), 1):
             text = a[2:] if a.startswith('* ') else a
-            if len(text) > 20:
-                bad.append('%s, ligne %d : %d lettres (20 au plus) : %s' % (name, n, len(text), text))
-            if any(ord(c) > 126 and c not in L.letters(lang) for c in text):
+            if any(ord(c) > 126 and c not in L.letters() for c in text):
                 bad.append('%s, ligne %d : lettre absente de la police : %s' % (name, n, text))
+            elif pixels(text) > 160:
+                bad.append('%s, ligne %d : %d pixels (160 au plus) : %s' % (name, n, pixels(text), text))
             if a.startswith('* ') != b.startswith('* '):
                 bad.append('%s, ligne %d : le « * » (en or) doit être au même endroit que dans le modèle : %s' % (name, n, a))
     return bad

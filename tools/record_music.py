@@ -15,7 +15,7 @@ Usage : python tools/record_music.py [NOM ...]   (sans nom : tout)
   coffre    out/apercus/N-coffre_apercu.wav    le Coffre à Jouets (4:37 ; $3b)
   lagune    out/apercus/N-lagune_apercu.wav    la Lagune des Serments (le ponton, 1:24 ; $25)
   recif     out/apercus/N-recif_apercu.wav     le Récif Murmurant (le hall, 5:3f ; $18)
-  braise    out/apercus/N-braise_apercu.wav    Mont-Braise (le village goron, 1:2a ; $26)
+  braise    out/apercus/N-braise_apercu.wav    le Songe de Mont-Braise ($26)
   forge     out/apercus/N-forge_apercu.wav     la Forge Endormie (l'entrée, 4:bb ; $17)
   echos     out/apercus/N-echos_apercu.wav     l'île des Échos (1:62 ; $13)
   cathedrale out/apercus/N-cathedrale_apercu.wav la Cathédrale Engloutie (5:8b ; $1a)
@@ -23,18 +23,19 @@ Usage : python tools/record_music.py [NOM ...]   (sans nom : tout)
   nid       out/apercus/N-nid_apercu.wav       le Nid des Vents (le village des plumes, 1:67 ; $15)
   spirale   out/apercus/N-spirale_apercu.wav   la Spirale Céleste (4:3d ; $14)
   sommeil   out/apercus/N-sommeil_apercu.wav   l'île du Grand Sommeil (le village gelé, 1:b1 ; $1c)
-  palais    out/apercus/N-palais_apercu.wav    le Palais Givré (le cœur, 4:57 ; $16)
+  palais    out/apercus/N-palais_apercu.wav    le Palais Givré (l'entrée, 4:55 ; $16)
   tempetes  out/apercus/N-tempetes_apercu.wav  le Chant des Tempêtes ($2b, la fin du chapitre 6)
   gerudo    out/apercus/N-gerudo_apercu.wav    la Vallée Gerudo au violon (la plage du forain, 1:ac ; $0b)
   quiz      out/apercus/N-quiz_apercu.wav      le quiz de Marine (« Qui veut gagner des millions », $0a)
-  lynels    out/apercus/N-lynels_apercu.wav    le Labyrinthe des Lynels (Euro-Mir, 5:e9 ; $0c)
+  lynels    out/apercus/N-lynels_apercu.wav    le grand huit des Lynels (Euro-Mir ; $0c)
   generique out/apercus/N-generique_apercu.wav le générique de fin ($1d : la Ballade, la berceuse de Zelda)
   zelda2    out/apercus/N-zelda2_apercu.wav    le duel contre Dark Link : le Temple de Zelda II ($2c)
   berceuse  out/apercus/N-berceuse_apercu.wav  la berceuse de Zelda ($38)
   duo       out/apercus/N-duo_apercu.wav       le duo Marine / Zelda en haut de la tour ($2a)
   deesse    out/apercus/N-deesse_apercu.wav    la Ballade de la Déesse (la berceuse à l'envers, $3c)
   lorule    out/apercus/N-lorule_apercu.wav    Lorule Castle ($33)
-  corons    out/apercus/N-corons_apercu.wav    Les Corons, les Gorons de Mont-Braise ($27)
+  corons    out/apercus/N-corons_apercu.wav    Les Corons, Mont-Braise et sa mine ($27)
+  medley    out/apercus/N-medley_apercu.wav    le mégamedley de la machine du Terrier (music/medley.txt ; $05)
 Pour le boss et le miniboss (pas de salle où ils jouent d'office), l'appel à playSound qui lance
 la musique du Phare est détourné vers la leur (crochet PyBoy sur playSound, ROM intacte).
 """
@@ -45,6 +46,8 @@ import wave
 import numpy as np
 from pyboy import PyBoy
 
+from langue import chosen
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # playSound (banque 0) : lu dans oracles-disasm/ages.sym (il bouge quand la banque 0 change)
 PLAY_SOUND = next(int(l.split()[0][3:], 16) for l in open(os.path.join(ROOT, 'oracles-disasm', 'ages.sym'))
@@ -52,6 +55,7 @@ PLAY_SOUND = next(int(l.split()[0][3:], 16) for l in open(os.path.join(ROOT, 'or
 MUS_PHARE = 0x41
 # nom : (groupe, salle, position, musique à la place de celle du Phare, secondes)
 TRACKS = {
+    'medley': (4, 0x24, 0x51, 0x05, 102),
     'phare': (4, 0x24, 0x51, None, 45),
     'ile': (1, 0x9a, 0x55, None, 50),
     'auberge': (3, 0x9e, 0x57, None, 46),
@@ -63,7 +67,7 @@ TRACKS = {
     'coffre': (4, 0x37, 0x57, None, 50),
     'lagune': (1, 0x24, 0x33, None, 52),
     'recif': (5, 0x3f, 0x57, None, 56),
-    'braise': (1, 0x2a, 0x55, None, 50),
+    'braise': (4, 0x24, 0x51, 0x26, 50),
     'forge': (4, 0xbb, 0x57, None, 56),
     'echos': (1, 0x62, 0x55, None, 52),
     'cathedrale': (5, 0x8b, 0x57, None, 50),
@@ -71,11 +75,11 @@ TRACKS = {
     'nid': (1, 0x67, 0x44, None, 48),
     'spirale': (4, 0x3d, 0x57, None, 48),
     'sommeil': (1, 0xb1, 0x44, None, 50),
-    'palais': (4, 0x57, 0x97, None, 50),
+    'palais': (4, 0x55, 0x97, None, 100),
     'tempetes': (4, 0x24, 0x51, 0x2b, 40),
     'gerudo': (1, 0xac, 0x55, None, 75),
     'quiz': (4, 0x24, 0x51, 0x0a, 40),
-    'lynels': (5, 0xe9, 0x77, None, 60),
+    'lynels': (4, 0x24, 0x51, 0x0c, 60),
     'generique': (4, 0x24, 0x51, 0x1d, 100),
     'zelda2': (4, 0x24, 0x51, 0x2c, 90),
     'berceuse': (4, 0x24, 0x51, 0x38, 60),
@@ -87,7 +91,7 @@ TRACKS = {
 wanted = sys.argv[1:] or ['film', 'titre'] + list(TRACKS)
 
 ROM = os.environ.get('ROM', os.path.join(ROOT, 'out', 'gulls_of_life.gbc'))   # ROM=... pour une autre ROM
-pb = PyBoy(ROM, window='null', sound_emulated=True)
+pb = PyBoy(ROM, window='null', sound_emulated=True, ram_file=chosen('fr'))
 pb.set_emulation_speed(0)
 rec = None
 swap = [None]

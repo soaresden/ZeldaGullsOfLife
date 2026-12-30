@@ -5,8 +5,8 @@
   huitième couplet ; Zelda s'endort ; fondu : la plage du réveil (1:aa) ;
 - l'épilogue : Marine humaine ; le générique qui défile, comme dans Link's Awakening ; la dernière
   image (Zelda, Link et Marine, le bisou, FIN, la signature) ; un bouton : retour sur la plage, le jeu continue (GLOBALFLAG_BALLADE_FIN) ;
-- l'île de Marine : le coquillage appelle Zelda ; la maison ; Marine et le volley (la partie :
-  tools/test_volley.py).
+- l'île de Marine : le téléphone appelle Zelda ; elle arrive en bateau, débarque et va à sa place ; la maison et
+  ses deux portes ; Marine et le volley (la partie : tools/test_volley.py).
 
 Usage : python tools/test_epilogue.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -26,6 +26,7 @@ VOLLEY_STATE, VOLLEY_SCORE = 0xc5ac, 0xc5ad
 FLAG_FIN = 0x5d
 INTERAC = 0xeb
 MUSIC = 0xcc35   # wActiveMusic
+DISABLED = Game.symbol('wDisabledObjects')[1]
 CUTSCENE, CUTSCENE_STATE, SCY = 0xc2ef, 0xcc03, 0xc486   # wCutsceneIndex, wCutsceneState, wGfxRegs1.SCY
 errors = []
 
@@ -107,6 +108,9 @@ for _ in range(700):
         break
 epi = [e for e in epi if e != 7]     # (7 : la mouette redevient Marine, un instant)
 check(epi[:3] == [5, 6, 4], 'le duo : la mouette, puis Zelda, puis Marine humaine (%s)' % epi)
+bank, harp = Game.symbol('musBalladeHarpeChannel4')
+reads = g.m[0xffe2 + 8] | g.m[0xffe2 + 9] << 8
+check(g.m[0xffda + 4] == bank and harp <= reads < harp + 0x40, 'le duo fini, la harpe seule (music/harpe.txt)')
 check(len(objects(0x13)) == 1 and not [s for s in range(0xd0, 0xe0) if g.m[obj(s, 0)] and g.m[obj(s, 1)] == 0xe7],
       'Marine est humaine (la mouette a disparu)')
 check(g.m[0xc6bf] & 0x80, "la Ballade est complète : le huitième couplet est dans l'inventaire (wEssencesObtained bit 7 ; déjà là depuis Dark Link)")
@@ -127,6 +131,7 @@ g.shot(os.path.join(OUT, 'f03_epilogue.png'))
 # texte) ; d'abord on lit l'épilogue
 seen = follow({0x07: 'f04_marine', 0x08: 'f04b_ile'}, lambda: g.m[CUTSCENE] == 0x23, 60)
 check(0x07 in seen and 0x08 in seen, "l'épilogue : Marine (%s)" % [hex(i) for i in seen])
+check(0x7a not in seen, "pendant l'épilogue, Marine ne parle pas de l'auberge (TX_5b7a)")
 check(g.m[CUTSCENE] == 0x23, 'le générique commence (CUTSCENE_BALLADE_GENERIQUE)')
 check(flag(FLAG_FIN), 'le jeu est fini : GLOBALFLAG_BALLADE_FIN')
 g.w(200)
@@ -187,32 +192,55 @@ g.face('down')
 g.press('a', 30)
 check(g.wait_text(60), '« Appeler Zelda ? »')
 g.shot(os.path.join(OUT, 'f07_telephone.png'))
-# « Oui » (la première option) ; ça sonne ; Zelda parle ; « je peux venir ? » : « Oui »
-for _ in range(6):
-    g.text_through()
-    g.w(70)
-check(flag(0x66), "Zelda invitée sur l'île (GLOBALFLAG_BALLADE_ZELDA)")
+# « Oui » (la première option) ; ça sonne ; Zelda parle ; « je peux venir ? » : « Oui » ; son bateau arrive par la
+# gauche, elle saute sur la plage, va à sa place ($58, $78), dit bonjour ; le bateau reste amarré ($70, $10)
+place = lambda s: (g.m[obj(s, 0x0b)], g.m[obj(s, 0x0d)])
+texts, boat, sailing = set(), [], False
+for _ in range(1500):
+    if g.m[0xcba0]:
+        texts.add(g.text)
+        g.press('a', 8)
+    else:
+        g.w(4)
+    boat, zelda = objects(0x39), objects(0x24)
+    if boat and zelda and not sailing and 0x04 < place(boat[0])[1] < 0x0e:
+        sailing = True
+        g.shot(os.path.join(OUT, 'f07b_bateau.png'))
+    if zelda and 0x5cef in texts and not g.m[0xcba0] and not g.m[obj(zelda[0], 0x03)]:
+        break
 g.w(30)
+check(flag(0x66), "Zelda invitée sur l'île (GLOBALFLAG_BALLADE_ZELDA)")
+check(sailing and len(objects(0x39)) == 1 and place(objects(0x39)[0]) == (0x70, 0x10), 'son bateau arrive et reste amarré')
+check(len(objects(0x24)) == 1 and place(objects(0x24)[0]) == (0x58, 0x78), 'Zelda débarque et va à sa place')
+check(0x5cef in texts, 'elle dit bonjour (TX_5cef)')
 check(g.m[MUSIC] == 0x44, "l'appel fini : la musique de l'île (la Ballade ; %02x)" % g.m[MUSIC])
+x = g.m[0xd00d]
+g.hold('right', 12)
+check(g.m[0xd00d] > x and not g.m[DISABLED], 'Link a de nouveau la main')
+g.shot(os.path.join(OUT, 'f07c_zelda_ile.png'))
 g.warp(1, 0x5b, 0x45)
 g.settled()
 g.w(60)
-check(len(objects(0x24)) == 1, "Zelda est venue sur l'île")
-g.shot(os.path.join(OUT, 'f07b_zelda_ile.png'))
+check(len(objects(0x24)) == 1 and place(objects(0x24)[0]) == (0x58, 0x78) and len(objects(0x39)) == 1,
+      'en revenant : Zelda à sa place, le bateau amarré')
 
-# La maison de Marine
-g.stand(4, 5)
-for _ in range(6):
-    g.hold('up', 8)
-    if g.where()[0] == 3:
-        break
-g.settled()
-g.w(40)
-check(g.where() == (3, 0x2a), 'la maison de Marine (3:2a)')
-g.shot(os.path.join(OUT, 'f08_maison.png'))
+# La maison : à gauche la porte de Marine, à droite celle de Tarkin
+for col, room, who in ((4, 0x2a, 'Marine'), (7, 0x2b, 'Tarkin')):
+    g.warp(1, 0x5b, 0x45)
+    g.settled()
+    g.stand(4, col)
+    for _ in range(6):
+        g.hold('up', 8)
+        if g.where()[0] == 3:
+            break
+    g.settled()
+    g.w(40)
+    g.text_through()
+    check(g.where() == (3, room), 'la porte de %s (3:%02x)' % (who, room))
+    g.shot(os.path.join(OUT, 'f08_%s.png' % who.lower()))
 
 # Le volley : Marine (1:5c)
-g.warp(1, 0x5c, 0x55)
+g.warp(1, 0x5c, 0x67)
 g.settled()
 g.w(60)
 check(len(objects(0x14)) == 1, 'Marine, sur la plage du volley')

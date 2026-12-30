@@ -96,17 +96,17 @@ salle 0:0a decor 06
 60 c5 9f 9f 1a 1a 9f 9f c5 60
 60 1a 1b 9f 1a 1a 9f 1a 1a 60
 60 1a 1a 9f 1a 1a 9f 1a 1a 60
-60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 60 60 60 1a 1a 1a 1a 60 60
 
 salle 0:28 decor 06
 60 60 60 60 60 60 60 60 60 60
 60 60 60 60 60 60 60 60 60 60
 60 1a 1a 1a 1a 1b 1a 1a 1a 60
-60 1b 1a 1a 1a 1b 1a 08 09 1b
-60 1a 1b 1a 1a 1a 1a 2c 3c 1a
-60 1a b0 b1 1a 1a 1a 1a 1a 60
-60 1a 1a b2 1a 1a 1a 1a 1a 60
-60 1a 1a 1a 1a 1a 1a 1a 1a 60
+60 1b 1a 1a 1a 1b 1a 1a 1a 1b
+60 1a 1b 1a 1a 1a 1a 1b 1a 1a
+60 1a b0 b1 1a 1a 1a 08 09 60
+60 1a 1a b2 1a 1a 1a 2c 3c 60
+60 60 60 60 60 60 60 60 60 60
 
 
 # --- L'île des Échos (île 5) dans le Songe : la cabane et la cathédrale fermées ; sur la
@@ -119,7 +119,7 @@ salle 0:42 decor 07
 60 60 60 87 ec 87 60 60 60 60
 60 02 3a 3a 3a 3a 11 3a 02 60
 60 3a 3a 3a 3a 3a 3a 3a 3a 60
-60 3a 3a 3a 3a 3a 1b 1b 11 60
+60 60 60 60 3a 3a 60 60 60 60
 
 # Le cimetière de l'ouest dans le Songe : ni la pancarte ni la tombe de travers (l'entrée du
 # Terrier des Serpents n'est que dans le Réel, 1:60)
@@ -156,19 +156,20 @@ f3 f3 f3 f3 3a 3a f3 f3 f3 f3
 f3 f3 f3 f3 3a 3a f3 f3 f3 f3
 
 # L'île du Grand Sommeil : le Palais Givré dans le Songe. L'étang n'est pas gelé (eau) ; le cristal
-# sur l'îlot (5,4) (la brique 9e de PART_SWITCH, dessinée par make_songe.py) ; des buissons sur les
+# sur l'îlot (5,4) (la brique 9e de PART_SWITCH, dessinée par make_palais.py) ; des buissons sur les
 # rives en face de lui : on ne le touche qu'en biais, d'une graine du Lance-Graines tirée depuis la
-# rive (3,2), (3,6) ou (7,6) ; la porte reste un mur (on n'entre pas par le rêve) ; deux buissons à
-# couper, de chaque côté du toit : toujours des graines de feu
+# rive (3,2), (3,6) ou (7,6) ; la porte reste un mur (on n'entre pas par le rêve). Trois gestes,
+# dans l'ordre (balladeCristal.s) : creuser en (3,1), le cristal, brûler le buisson de droite (2,9) ; le buisson de
+# gauche (2,1) rend toujours des graines de feu
 salle 0:b2 decor 0e
-08 09 99 99 99 99 99 99 08 09
-2c 3c 99 99 99 99 99 99 2c 3c
-cd c5 f6 f6 f6 f6 f6 f6 c5 cd
+08 09 a1 a2 a3 a4 a5 a6 a7 cd
+2c 3c a8 a9 aa ab ac ad b4 cd
+cd c5 b5 b6 b7 bc b8 b9 ba ce
 3b 3b 3b 3b cd 3b 3b 3b 3b 3b
 3b 3b fa fa fa fa fa fa 3b 3b
 cd cd fa fa 9e fa fa fa cd cd
 cd 3b fa fa fa fa fa fa 3b cd
-cd cd cd 3b cd 3b 3b cd cd cd
+cd cd cd cd cd 3b 3b cd cd cd
 
 # --- Hameau-Grelot (île 2), décor 7c ---
 # La place du Grelot : un jeu de l'oie géant (des cases 0c / 3b, les cases de l'oie 2a (fleuries), au centre
@@ -198,7 +199,7 @@ f7 3b 3b 3b 31 31 31 32 fa fa
 
 # La plage du forain (1:ac), dans le Songe : pas de coffres (ses briques $41-$42 n'existent que dans
 # le décor $68 du Réel ; ici c'étaient des morceaux de four)
-salle 0:ac decor 7e
+salle 0:ac decor 66
 fc fc fc fc fc fc fc fc fc fc
 bf 21 21 21 21 21 21 21 22 fc
 bf bf bf bf bf bf bf bf 27 fc

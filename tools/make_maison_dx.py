@@ -40,7 +40,8 @@ FURNITURE = {
     'jarre':           (0xca, (0xf0, 0xf2, 0xf1, 0xf3), (8, 8, 8, 8), True),
     'dallage':         (0xcb, (0x18, 0x19, 0x1a, 0x1b), (5, 5, 5, 5), False),
 }
-OURS = {b for b, *_ in FURNITURE.values()}
+CABINET = (0xcc, 0xcd)      # la borne d'arcade de Tarkin, dessinée à la main (art/borne.txt) : haut, bas
+OURS = {b for b, *_ in FURNITURE.values()} | set(CABINET)
 
 # InteriorPalette06 de DX (la maison de Marin et Tarin), en RGB 8 bits
 DX_PALETTES = [
@@ -172,6 +173,22 @@ def main():
             attrs.append(0x08 | dp)
         maps[mt * 8:mt * 8 + 8] = bytes(entry + attrs)
         cols[mt] = 0x0f if solid else 0x00
+    # La borne : 2 x 4 carrés de 8 points, chacun sa palette ; '.' : noir
+    rows = [l.strip() for l in open(os.path.join(ROOT, 'art', 'borne.txt'), encoding='utf-8') if l.strip() and l[0] != '#']
+    own = [int(v) for v in rows.pop(0).split()[1:]]
+    assert len(rows) == 32 and all(len(r) == 16 for r in rows), 'art/borne.txt : 16 x 32'
+    for k, mt in enumerate(CABINET):
+        entry, attrs = [], []
+        for q in range(4):
+            x0, y0 = (q % 2) * 8, k * 16 + (q // 2) * 8
+            n = free.pop(0)
+            for y in range(8):
+                for x in range(8):
+                    gfx.putpixel(((n % 16) * 8 + x, (n // 16) * 8 + y), 255 - 85 * int(rows[y0 + y][x0 + x].replace('.', '3')))
+            entry.append(n ^ 0x80)
+            attrs.append(0x08 | own[y0 // 8 * 2 + q % 2])
+        maps[mt * 8:mt * 8 + 8] = bytes(entry + attrs)
+        cols[mt] = 0x0f
     out = gfx.convert('P')
     out.putpalette(palette)
     out.putdata([{255: 0, 170: 1, 85: 2, 0: 3}[v] for v in gfx.getdata()])

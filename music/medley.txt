@@ -1,0 +1,66 @@
+# Le mégamedley du boss du Terrier (code/ages/balladeTerrier.s, rex : la danse) : cinq chansons d'une
+# traite, sans un silence, de plus en plus vite. La machine le joue ; Link danse.
+#
+# Une section est écrite comme dans music/phare.txt, ou prise dans une autre partition :
+#   prendre FICHIER SECTION DE-A   ces mesures-là, avec les timbres de la partition
+#   tempo N                        images par unité (sinon celui de la partition)
+#   mesure N                       unités par mesure
+#   chanson N                      la chanson N commence ici (son titre s'affiche ; on y revient si on perd)
+#   fleches VOIX N                 les notes de cette voix, à partir de N unités, sont des flèches
+# La dernière section est le bouquet final : la machine explose dessus.
+
+# --- 1. La Berceuse de Zelda : la harpe seule, puis le thème ---
+== OUVERTURE ==
+chanson 1
+prendre berceuse.txt INTRO 1-2
+== BERCEUSE ==
+prendre berceuse.txt A 1-8
+fleches melodie 1
+
+# --- 2. La Ballade de la Déesse (la berceuse à l'envers) : la harpe la retourne, un peu plus vite ---
+== PONT2 ==
+chanson 2
+tempo 18
+prendre deesse.txt INTRO 1-1
+== DEESSE ==
+tempo 18
+prendre deesse.txt A 1-8
+fleches melodie 1
+
+# --- 3. Le Chant des Tempêtes : l'orage monte (la dominante de ré, un roulement) ---
+== PONT3 ==
+chanson 3
+tempo 12
+mesure 6
+melodie:   [v5] [duty 2] [vib 42] [gate .9] -:6 | -:6 |
+accordeon: [v4] [duty 2] [vib 00] [gate .8] a3:1 c#4:1 e4:1 g4:1 a4:1 c#5:1 | e5:1 c#5:1 e5:1 g5:1 a5:1 c#6:1 |
+basse:     [onde 0e] [vib 00] [gate .6] a1:3 a1:3 | a1:2 a1:2 a1:2 |
+batterie:  [v1] s:2 s:2 s:2 | [v2] s:1 s:1 s:1 [v3] s:1 s:1 s:1 |
+== TEMPETES ==
+prendre tempetes.txt A 1-16
+fleches melodie 1
+
+# --- 4. La Vallée Gerudo : la guitare, les palmas ---
+== PONT4 ==
+chanson 4
+prendre gerudo.txt INTRO 1-2
+== GERUDO ==
+prendre gerudo.txt A 1-8
+fleches basse 2
+
+# --- 5. Lorule Castle ---
+== PONT5 ==
+chanson 5
+prendre lorule.txt INTRO 1-2
+== LORULE ==
+prendre lorule.txt A 1-8
+fleches melodie 2
+
+# --- Le bouquet : trois coups, et l'accord ---
+== BOUQUET ==
+tempo 10
+mesure 12
+melodie:   [v7] [duty 2] [vib 32] [gate .9] a5:1 -:1 a5:1 -:1 a5:1 -:1 a5:6 |
+accordeon: [v5] [duty 2] [vib 00] [gate .9] e5:1 -:1 e5:1 -:1 e5:1 -:1 c5:6 |
+basse:     [onde 0e] [vib 00] [gate .9] a1:1 -:1 a1:1 -:1 a1:1 -:1 a1:6 |
+batterie:  [v4] s:2 s:2 s:2 s:1 [v2] h:1 h:1 [v1] h:1 h:1 h:1 |

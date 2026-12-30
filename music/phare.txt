@@ -21,6 +21,7 @@
 #   [detune 1] décale un peu la hauteur (2 anches désaccordées = son « musette »)
 #   mouette:3 (voix carrée) : le cri de mouette de LADX (31 images), puis silence jusqu'au bout
 #   [chant mouette] / [chant 0] (voix carrée) : chaque note est « chantée » comme un cri de mouette
+#   [repere Nom] : une étiquette dans les données (musBalladeXxxRepereNom), pour qu'un code sache où en est la musique
 #   batterie : h = charleston léger (bruit $2a), s = caisse claire ($2e), nXX = bruit $XX
 #             (types dans audio/common/noise.s ; un silence ne coupe PAS le bruit : prendre un
 #             bruit qui s'éteint seul, pas $22/$28/$30 qui tiennent indéfiniment)
