@@ -1,4 +1,4 @@
-/* Le livre se lit sans Internet, une fois ouvert.
+/* Le livre se lit sans Internet, une fois gardé (depart.js le garde en entier).
    La page elle-même : le réseau d'abord, donc une nouvelle version arrive toute seule ; sans réseau, la dernière vue.
    Les fichiers du livre portent leur empreinte (?v=…) : gardés tels quels, l'ancienne version s'en va quand la nouvelle est là.
    Rien d'autre du site n'est touché. */
@@ -23,17 +23,6 @@ function ranger(cle, reponse) {
 }
 function estPage(u) { return u.pathname === new URL(ICI).pathname || u.pathname === new URL('index.html', ICI).pathname; }
 
-self.addEventListener('message', function (e) {
-  /* Ce que la page avait déjà chargé avant que ce gardien n'existe. */
-  var l = (e.data && e.data.garder) || [];
-  e.waitUntil(caches.open(BOITE).then(function (b) {
-    return Promise.all(l.map(function (a) {
-      if (a.indexOf(ICI) !== 0) return null;
-      return b.match(a).then(function (r) { return r || fetch(a).then(function (n) { return ranger(a, n); }); }).catch(function () {});
-    }));
-  }));
-});
-
 self.addEventListener('fetch', function (e) {
   var r = e.request, u;
   if (r.method !== 'GET' || r.url.indexOf(ICI) !== 0 || r.headers.has('range')) return;
@@ -44,14 +33,15 @@ self.addEventListener('fetch', function (e) {
       var fait = false, reseau = fetch(ICI, { cache: 'no-cache' });      /* redemande au site si elle a changé */
       function vieille(err) { caches.match(ICI).then(function (v) { if (fait) return; if (v) { fait = true; oui(v); } else if (err) non(err); }); }
       reseau.then(function (n) {
-        if (n.status === 200) e.waitUntil(ranger(ICI, n.clone()));
+        if (n.status !== 200) return caches.match(ICI).then(function (v) { if (!fait) { fait = true; oui(v || n); } });      /* le site en panne */
+        e.waitUntil(ranger(ICI, n.clone()));
         if (!fait) { fait = true; oui(n); }
       }, function (err) { vieille(err); });
       setTimeout(function () { if (!fait) vieille(null); }, 5000);       /* un réseau qui ne répond pas */
     }));
     return;
   }
-  if (!u.searchParams.has('v')) return;
+  if (!u.searchParams.has('v') || r.credentials === 'omit') return;      /* omit : depart.js, qui range lui-même */
   e.respondWith(caches.match(r.url).then(function (v) {
     return v || fetch(r).then(function (n) {
       if (n.status === 200) e.waitUntil(ranger(r.url, n.clone()));

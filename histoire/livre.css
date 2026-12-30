@@ -353,6 +353,7 @@ html.nuit #carte{background:rgba(0,0,0,.66)}
 /* Sur le site : l'avertissement, les langues, le lien vers le jeu ; et le bouton « jouer » après la dernière phrase. */
 .cv-avertit{margin:0 auto 10px;max-width:440px;font-size:17px;line-height:1.3;font-style:italic;text-wrap:balance}
 .entame .cv-avertit{display:none}
+.cv-garde{margin:8px auto 0;font-size:16px;line-height:1.25;text-wrap:balance}
 .cv-langues{display:flex;justify-content:center;gap:6px;margin:10px auto 0}
 .cv-langues[hidden]{display:none}
 .cv-langues button{flex:0 1 52px;height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:10px;-webkit-appearance:none;appearance:none}
@@ -376,6 +377,7 @@ html.nuit #carte{background:rgba(0,0,0,.66)}
   .cv-boutons .gros{max-width:380px}
   .cv-avertit{font-size:16px;margin-bottom:8px}
   .cv-langues{margin-top:6px}
+  .cv-garde{margin-top:4px;font-size:15px}
   #livre,#sommaire,#musiques{grid-template:"z z" minmax(0,1fr) "h b" auto/auto minmax(0,1fr)}
   #zone,.corps{grid-area:z}
   .barre.haut{grid-area:h;padding-right:0}
@@ -392,6 +394,12 @@ html.nuit #carte{background:rgba(0,0,0,.66)}
   body.musique #bas-livre{grid-template:"t e a s" auto/minmax(0,1fr) minmax(104px,.8fr) auto auto}
   body.musique #reste{display:none}
   #mot{top:calc(10px + var(--haut))}
+}
+@media (max-height:340px) and (min-width:560px){
+  .cv-boutons{padding:4px 14px}
+  .cv-boutons .gros+.gros{margin-top:7px}
+  .cv-garde{margin-top:2px;line-height:1.15}
+  .cv-jeu{margin-top:0}
 }
 @media (max-height:470px) and (min-width:560px) and (max-width:760px){
   .barre .long{display:none}.barre .court{display:inline}

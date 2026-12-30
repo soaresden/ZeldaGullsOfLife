@@ -1486,10 +1486,10 @@ $('carte').addEventListener('click', function (e) { e.stopPropagation(); referme
 
 /* ================= Réglages ================= */
 var tMot = 0;
-function mot(t) {
+function mot(t, duree) {
   var m = $('mot');
   m.textContent = t; m.classList.add('vu');
-  clearTimeout(tMot); tMot = setTimeout(function () { m.classList.remove('vu'); }, 1800);
+  clearTimeout(tMot); tMot = setTimeout(function () { m.classList.remove('vu'); }, duree || 1800);
 }
 function lettres(s) {
   var t = borne(etat.t + s, 0, TAILLES.length - 1);
@@ -1635,7 +1635,7 @@ preparerCouverture();
 
 /* Pour les contrôles automatiques. */
 window.__livre = {
-  D: D, dis: dis,
+  D: D, dis: dis, mot: mot,
   chapitres: chapitres, tourner: tourner, lettres: lettres, allerChapitre: allerChapitre, montrer: montrer,
   traces: function () { return [pas, history.state && history.state.e]; }, sommaire: sommaire, listeMus: listeMus, son: function () { return { id: son.id, etat: son.etat, pos: position(), duree: son.duree, web: !!(son.m && son.m.web), contexte: contexte }; },
   carte: function () { return carte; }, ouvrirCarte: ouvrirCarte, fermerCarte: fermerCarte, basculerVolet: basculerVolet, volet: volet, tiroir: function () { return !!tiroir; }, numeros: numeros, CLE: CLE,
