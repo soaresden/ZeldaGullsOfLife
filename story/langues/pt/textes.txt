@@ -2258,7 +2258,7 @@ O Ganon é forte demais, e a espada de \Link é uma droga!
 === TX_5ce1
 \col(1)Bolha\col(0): Bom... vi!\stop
 Mas você vai precisar de muito fôlego, garotão!\stop
-Ela está na Fossa... mas bem, bem fundo!
+Ela está no Abismo... mas bem, bem fundo!
 
 === TX_5ce2
 \col(1)Marin\col(0): Desculpa não poder ajudar mais...\stop

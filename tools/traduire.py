@@ -167,7 +167,7 @@ def check(lang):
         colors = re.findall(r'\\col\((\w+)\)', text)
         if colors and colors[-1] != '0' and not re.findall(r'\\col\((\w+)\)', french[name])[-1:] == colors[-1:]:
             say('une couleur ouverte n\'est pas refermée par \\col(0)')
-        if re.search(r'\\(?!%s|col|stop|Link|up|down|left|right|abtn|bbtn|heart|triangle|circle)' % '|'.join(KEEP), text):
+        if re.search(r'\\(?!%s|col|stop|Link|up|down|left|right|abtn|bbtn|heart|triangle|circle|pig|charsfx|cmdc)' % '|'.join(KEEP), text):
             say('commande inconnue : %s' % re.findall(r'\\\w*', text))
         try:
             folded = fold(L.check(text))
@@ -178,8 +178,8 @@ def check(lang):
             n = size(line)
             if group[name] in INVENTORY and n > LINE:
                 say('inventaire, %d lettres (16 au plus) : %s' % (n, line))
-            elif '\\opt' in line and n > LINE:
-                say('choix trop long, %d lettres (16 au plus) : %s' % (n, line))
+            elif '\\opt' in line and pixels(line) > 128:
+                say('choix trop long, %d pixels (128 au plus) : %s' % (pixels(line), line))
             elif group[name] not in INVENTORY and '\\opt' not in line and pixels(line) > 128:
                 say('ligne ou mot trop long, %d pixels (128 au plus) : %s' % (pixels(line), line))
         if group[name] not in INVENTORY:
