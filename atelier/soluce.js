@@ -1,38 +1,55 @@
 /* La soluce : une fenêtre qui tient entière dans l'écran, sans défiler (les listes et les textes longs se feuillettent).
    Le parcours : les étapes du jeu dans l'ordre, une case chacune, les indices ouverts un par un. Tout compléter : les
    catégories de l'écran de progression du jeu. Les deux vues cochent les mêmes éléments. Rien n'est nommé avant un clic.
-   Les textes : soluce-textes.js. La progression reste dans le navigateur. */
+   Le plan : soluce-textes.js ; les phrases : soluce/LANGUE.js, celle de la page seulement. La progression reste dans le
+   navigateur, la même dans toutes les langues. */
 (() => {
-  const D = window.SOLUCE, boite = document.getElementById('soluce');
+  const D = window.SOLUCE, boite = document.getElementById('soluce'), ICI = document.currentScript.src.replace(/[^/]*$/, '');
   if (!D || !boite || !boite.showModal) return;
-  const EN = window.SB_LANG === 'en', t = (fr, en) => (EN ? en : fr);
 
-  /* La typographie : apostrophes, guillemets, et les signes doubles ne passent pas seuls à la ligne */
-  const typo = (s) => (EN ? s.replace(/"([^"]*)"/g, '“$1”') : s.replace(/ ([!?:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0')).replace(/'/g, '’');
-  const dans = (o) => (EN ? o.en : o.fr).map(typo);
-  const paire = (p) => typo(p[EN ? 1 : 0]);
+  /* La typographie de chaque langue : les guillemets, et ce qui sépare un nombre de son % */
+  const FINE = '\u202f', TYPO = {
+    en: ['“', '”', ''], fr: ['«' + FINE, FINE + '»', FINE], pt: ['“', '”', ''], de: ['„', '“', FINE], es: ['«', '»', FINE]
+  };
+  const LANGUE = TYPO[window.SB_LANG] ? window.SB_LANG : 'en', [OUVRANT, FERMANT, CENT] = TYPO[LANGUE];
+  function typo(s) {
+    s = s.replace(/"([^"]*)"/g, (_, x) => OUVRANT + x + FERMANT).replace(/'/g, '’').replace(/(\d)[ \u00a0]?%/g, '$1' + CENT + '%');
+    return LANGUE === 'fr' ? s.replace(/ ([!?;])/g, FINE + '$1').replace(/ :/g, '\u00a0:') : s;
+  }
 
-  /* ── Les données, rangées ── */
+  /* ── Les phrases de la langue, rangées avec le plan ── */
+  let X = null;
   const etapes = [], elements = new Map(), listes = [...D.listes, ...D.bonus];
-  D.iles.forEach((ile, n) => ile.etapes.forEach((e) => {
-    const [titre, probleme, ...indices] = dans(e);
-    etapes.push({ id: e.id, ile: n + 1, plus: !!e.plus, titre, probleme, indices, gain: e.gain ? e.gain.split(' ') : [e.id] });
-  }));
-  const etape = (id) => etapes.find((e) => e.id === id);
-  const de = (ile) => etapes.filter((e) => e.ile === ile);
-  for (const l of listes) {
-    let coffre = 0, avant = 0;
-    for (const e of l.els) {
-      if (e.ou) {
-        coffre = e.ile === avant ? coffre + 1 : 1;
-        avant = e.ile;
-        elements.set(e.id, { ...e, nom: t('Coffre ', 'Chest ') + coffre, vrai: t('Coffre ', 'Chest ') + coffre, ou: paire(e.ou) });
-      } else if (e.fr) {
-        const [nom, vrai, ou] = dans(e);
-        elements.set(e.id, { ...e, nom, vrai, ou });
-      } else elements.set(e.id, { id: e.id });
+  const pluriel = window.Intl && Intl.PluralRules ? new Intl.PluralRules(LANGUE) : { select: (n) => (n === 1 ? 'one' : 'other') };
+  /* une phrase de l'interface ; n : le nombre (il choisit entre le singulier et le pluriel) ou le nom qu'elle contient */
+  function T(cle, n) {
+    const p = X.ui[cle];
+    return typo(Array.isArray(p) ? p[pluriel.select(n) === 'one' ? 0 : 1] : p).replace('{n}', () => n);
+  }
+  const nomDe = (l) => typo([].concat(X.listes[l.id])[0]), noteDe = (l) => (Array.isArray(X.listes[l.id]) ? typo(X.listes[l.id][1]) : null);
+  function ranger() {
+    X = window.SOLUCE_TEXTES;
+    D.iles.forEach((ile, n) => ile.etapes.forEach((e) => {
+      const [titre, probleme, ...indices] = X.etapes[e.id].map(typo);
+      etapes.push({ id: e.id, ile: n + 1, plus: !!e.plus, titre, probleme, indices, gain: e.gain ? e.gain.split(' ') : [e.id] });
+    }));
+    for (const l of listes) {
+      let coffre = 0, avant = 0;
+      for (const e of l.els) {
+        const mots = X.elements[e.id];
+        if (typeof mots === 'string') {
+          coffre = e.ile === avant ? coffre + 1 : 1;
+          avant = e.ile;
+          elements.set(e.id, { ...e, nom: T('coffre', coffre), vrai: T('coffre', coffre), ou: typo(mots) });
+        } else if (mots) {
+          const [nom, vrai, ou] = mots.map(typo);
+          elements.set(e.id, { ...e, nom, vrai, ou });
+        } else elements.set(e.id, { id: e.id });
+      }
     }
   }
+  const etape = (id) => etapes.find((e) => e.id === id);
+  const de = (ile) => etapes.filter((e) => e.ile === ile);
 
   /* ── La progression : c les cases cochées, i les îles ouvertes, h les indices ouverts de chaque étape. Les identifiants
      inconnus (une autre version de la page) sont gardés. Sans stockage permis, tout marche, le temps de la visite. ── */
@@ -57,6 +74,7 @@
     for (const id of ids) { if (oui) etat.c.add(id); else etat.c.delete(id); }
     garder();
     suivis.forEach((f) => f());
+    ajuster();
     if (vue && vue.nom === 'parcours' && fini !== !suivante()) montrer(cleActive());
   }
 
@@ -129,9 +147,20 @@
     const tab = { parcours: 'parcours', etape: 'parcours', trucs: 'trucs', truc: 'trucs' }[vue.nom] || 'tout';
     onglets.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vue === (vue.onglet || tab))));
     vues[vue.nom]();
+    ajuster();
     if (cle) {
       const e = [...corps.querySelectorAll('[data-k]')].find((x) => x.dataset.k === cle && !x.disabled) || corps.querySelector('[data-k=titre]');
       if (e) e.focus({ preventScroll: true });
+    }
+  }
+
+  /* Les langues n'ont pas toutes la même longueur : un nom trop long pour sa place s'écrit un peu plus petit */
+  function ajuster() {
+    for (const e of boite.querySelectorAll('button, h2, h3, .rang label')) {
+      e.style.fontSize = '';
+      if (e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1) continue;
+      const taille = parseFloat(getComputedStyle(e).fontSize);
+      for (let k = .94; k > .6 && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1); k -= .04) e.style.fontSize = taille * k + 'px';
     }
   }
 
@@ -151,9 +180,9 @@
       pages = Math.ceil(rangs.length / (lignes * cols));
       page = Math.floor(Math.max(0, sur) / (lignes * cols));
       const vers = (p, cle) => () => rester({ rang: p * lignes * cols }, cle);
-      bas.append(bouton('◀', 'avant', vers(page - 1, 'avant'), { 'aria-label': t('Page précédente', 'Previous page'), disabled: page === 0 }),
+      bas.append(bouton('◀', 'avant', vers(page - 1, 'avant'), { 'aria-label': T('pageAvant'), disabled: page === 0 }),
         h('span', { role: 'status' }, (page + 1) + ' / ' + pages),
-        bouton('▶', 'apres', vers(page + 1, 'apres'), { 'aria-label': t('Page suivante', 'Next page'), disabled: page === pages - 1 }));
+        bouton('▶', 'apres', vers(page + 1, 'apres'), { 'aria-label': T('pageApres'), disabled: page === pages - 1 }));
     }
     const debut = page * lignes * cols, vus = rangs.slice(debut, debut + lignes * cols);
     zone.style.gridTemplateRows = 'repeat(' + lignes + ', ' + r + 'px)';
@@ -179,7 +208,7 @@
       let n = 1;
       while (n < mots.length && tient(mots.slice(0, n + 1).join(' '))) n++;
       let k = n;
-      while (k > 1 && !/[.!?…”»)]$/.test(mots[k - 1])) k--;
+      while (k > 1 && !/[.!?…”“»)]$/.test(mots[k - 1])) k--;
       if (k < n / 3) k = n;
       bouts.push(mots.slice(0, k).join(' '));
       reste = mots.slice(k).join(' ');
@@ -188,24 +217,22 @@
     const lireBout = () => {
       p.textContent = bouts[i];
       suite.textContent = (i < bouts.length - 1 ? '▼ ' : '▲ ') + (i + 1) + ' / ' + bouts.length;
-      suite.setAttribute('aria-label', i < bouts.length - 1 ? t('Lire la suite', 'Read on') : t('Relire depuis le début', 'Read again from the start'));
+      suite.setAttribute('aria-label', i < bouts.length - 1 ? T('lireSuite') : T('relire'));
     };
     suite.addEventListener('click', () => { i = (i + 1) % bouts.length; lireBout(); });
     lireBout();
   }
 
   const titre = (texte, ...plus) => h('div', { class: 'titre' }, h('h3', { tabindex: -1, 'data-k': 'titre' }, texte), ...plus);
-  const nomIle = (n) => t('Île ', 'Island ') + n + ' · ' + (ouverte(n) ? paire(D.iles[n - 1].nom) : '???');
+  const nomIle = (n) => T('ile', n) + ' · ' + (ouverte(n) ? typo(X.iles[n - 1][0]) : '???');
 
   /* Avant d'ouvrir une île : un mot, deux boutons */
   function demander(texte, oui, ouiFait, non, nonFait) {
-    corps.append(h('div', { class: 'demande' }, h('p', { tabindex: -1, 'data-k': 'titre' }, typo(texte)),
+    corps.append(h('div', { class: 'demande' }, h('p', { tabindex: -1, 'data-k': 'titre' }, texte),
       h('div', { class: 'deux' }, bouton(oui, 'oui', ouiFait, { class: 'fort' }), bouton(non, 'non', nonFait))));
   }
   const prevenir = (n, fait, non) => demander(
-    t(`Tu y es déjà ? Ouvrir l'île ${n}, c'est voir son nom, son donjon et le nom de ses étapes.`,
-      `Are you there yet? Opening island ${n} shows its name, its dungeon and the names of its steps.`),
-    t('Oui, ouvrir', 'Yes, open it'), () => { etat.i.add('ile.' + n); garder(); fait(); }, t('Pas encore', 'Not yet'), non);
+    T('ouvrir', n), T('ouvrirOui'), () => { etat.i.add('ile.' + n); garder(); fait(); }, T('ouvrirNon'), non);
 
   /* ── Les vues ── */
   const vues = {
@@ -230,14 +257,14 @@
         return;
       }
       suivre(() => { nombre.textContent = s.filter(finie).length + ' / ' + s.length; });
-      corps.append(titre(nomIle(n), h('small', {}, paire(D.iles[n - 1].donjon)), nombre));
+      corps.append(titre(nomIle(n), h('small', {}, typo(X.iles[n - 1][1])), nombre));
       const la = suivante();
-      if (!la) corps.append(h('p', { class: 'mot', role: 'status' }, t('Bravo, tu es allé au bout ! Après la fin, le jeu a encore des surprises.', 'Well done, you made it all the way! After the ending, the game still has surprises.')));
+      if (!la) corps.append(h('p', { class: 'mot', role: 'status' }, T('bravo')));
       const rang = vue.rang != null ? vue.rang : s.findIndex((e) => e.id === (vue.sur || (la && la.id)));
       const ligne = (e) => () => {
-        const [c, l] = caseDe(e.gain, 'c' + e.id, () => [e.titre, e.plus ? h('small', {}, t(' · en plus', ' · extra')) : null]);
+        const [c, l] = caseDe(e.gain, 'c' + e.id, () => [e.titre, e.plus ? h('small', {}, ' · ' + T('enPlus')) : null]);
         const d = h('div', { class: 'rang', role: 'listitem' }, c, l,
-          bouton(t('Aide', 'Help'), 'a' + e.id, () => aller({ nom: 'etape', id: e.id }), { 'aria-label': t('Aide : ', 'Help: ') + e.titre }));
+          bouton(T('aide'), 'a' + e.id, () => aller({ nom: 'etape', id: e.id }), { 'aria-label': T('aideDe', e.titre) }));
         suivre(() => {
           const x = suivante();
           if (x && x.id === e.id) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
@@ -258,7 +285,7 @@
       }
       const [c, l] = caseDe(e.gain, 'case', () => e.titre);
       const zone = h('div', { class: 'dit', 'aria-live': 'polite' }), choix = h('div', { class: 'indices' });
-      const noms = [t('Indice 1', 'Hint 1'), t('Indice 2', 'Hint 2'), t('La solution', 'The solution')];
+      const noms = [T('indice1'), T('indice2'), T('solution')];
       const vus = () => etat.h[e.id] || 0;
       const boutons = noms.map((nom, i) => bouton(nom, 'i' + i, () => {
         if (i >= vus()) { etat.h[e.id] = i + 1; garder(); }
@@ -271,45 +298,45 @@
           b.classList.toggle('vu', i < vus());
           b.setAttribute('aria-pressed', String(vue.lu === i));
         });
-        dire(zone, vue.lu == null ? t('Les indices sont cachés. Ouvre-les un par un, quand tu veux.', 'The hints are hidden. Open them one by one, whenever you like.') : e.indices[vue.lu], e.indices);
+        dire(zone, vue.lu == null ? T('caches') : e.indices[vue.lu], e.indices);
       };
       choix.append(...boutons);
-      corps.append(h('div', { class: 'haut' }, bouton(t('◀ Retour', '◀ Back'), 'retour', retour),
-        h('small', {}, t('Île ', 'Island ') + e.ile + ' · ' + (de(e.ile).indexOf(e) + 1) + ' / ' + de(e.ile).length),
-        apres ? bouton(t('Suivante ▶', 'Next ▶'), 'suivante', () => { vue = { ...vue, id: apres.id, lu: null }; parcoursSous(apres); montrer('titre'); }, { 'aria-label': t('Étape suivante', 'Next step') }) : h('span', {})),
+      corps.append(h('div', { class: 'haut' }, bouton(T('retour'), 'retour', retour),
+        h('small', {}, T('ile', e.ile) + ' · ' + (de(e.ile).indexOf(e) + 1) + ' / ' + de(e.ile).length),
+        apres ? bouton(T('etapeApres'), 'suivante', () => { vue = { ...vue, id: apres.id, lu: null }; parcoursSous(apres); montrer('titre'); }, { 'aria-label': T('etapeSuivante') }) : h('span', {})),
       h('div', { class: 'nom' }, c, l),
       h('p', { class: 'probleme', tabindex: -1, 'data-k': 'titre' }, e.probleme), choix, zone);
       lireIndice();
     },
 
     tout() {
-      const barre = h('div', { class: 'barre', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': t('Progression totale', 'Overall progress') }, h('i', {})), p = h('b', {});
-      suivre(() => { const x = pourcent(); barre.style.setProperty('--p', x / 100); barre.setAttribute('aria-valuenow', x); p.textContent = typo(x + (EN ? '%' : ' %')); });
-      corps.append(h('div', { class: 'total' }, h('h3', { tabindex: -1, 'data-k': 'titre' }, 'Total'), barre, p));
+      const barre = h('div', { class: 'barre', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': T('progression') }, h('i', {})), p = h('b', {});
+      suivre(() => { const x = pourcent(); barre.style.setProperty('--p', x / 100); barre.setAttribute('aria-valuenow', x); p.textContent = typo(x + '%'); });
+      corps.append(h('div', { class: 'total' }, h('h3', { tabindex: -1, 'data-k': 'titre' }, T('total')), barre, p));
       const carte = (l) => {
         const n = h('span', { class: 'nombre' }), b = bouton('', 'l' + l.id, () => aller({ nom: 'categorie', id: l.id }));
-        b.append(h('span', {}, paire(l.nom)), n);
+        b.append(h('span', {}, nomDe(l)), n);
         suivre(() => { n.textContent = compte(l) + ' / ' + total(l); b.style.setProperty('--p', compte(l) / total(l)); b.classList.toggle('plein', compte(l) === total(l)); });
         return b;
       };
       corps.append(h('div', { class: 'cartes' }, ...D.listes.map(carte)),
-        h('p', { class: 'mot' }, t('En plus, hors du pourcentage du jeu', 'Extras, outside the game’s percentage')),
+        h('p', { class: 'mot' }, T('bonus')),
         h('div', { class: 'cartes extra' }, ...D.bonus.map(carte)),
-        h('div', { class: 'deux' }, bouton(t('Tout décocher', 'Untick everything'), 'vider', () => aller({ nom: 'vider' })),
-          bouton(t('Changer d’appareil', 'Switch device'), 'code', () => aller({ nom: 'code' }))),
-        h('p', { class: 'mot', role: 'status' }, vue.mot || (stockage ? '' : t('Ton navigateur refuse d’enregistrer : garde ton code (« Changer d’appareil »).', 'Your browser will not save this: keep your code (“Switch device”).'))));
+        h('div', { class: 'deux' }, bouton(T('vider'), 'vider', () => aller({ nom: 'vider' })),
+          bouton(T('appareil'), 'code', () => aller({ nom: 'code' }))),
+        h('p', { class: 'mot', role: 'status' }, vue.mot || (stockage ? '' : T('refus'))));
     },
 
     categorie() {
       const l = liste(vue.id), n = h('span', { class: 'nombre' });
       suivre(() => { n.textContent = compte(l) + ' / ' + total(l); });
-      corps.append(h('div', { class: 'haut' }, bouton(t('◀ Retour', '◀ Back'), 'retour', retour), titre(paire(l.nom), n)));
-      if (l.note) corps.append(h('p', { class: 'mot' }, paire(l.note)));
+      corps.append(h('div', { class: 'haut' }, bouton(T('retour'), 'retour', retour), titre(nomDe(l), n)));
+      if (noteDe(l)) corps.append(h('p', { class: 'mot' }, noteDe(l)));
       feuilleter(l.els.map((x) => () => {
         const e = elements.get(x.id);
-        const nom = () => (!e.ile ? '???' : [h('small', {}, t('Île ', 'Island ') + e.ile + ' · '), !ouverte(e.ile) ? '???' : etat.c.has(e.id) ? e.vrai : e.nom]);
+        const nom = () => (!e.ile ? '???' : [h('small', {}, T('ile', e.ile) + ' · '), !ouverte(e.ile) ? '???' : etat.c.has(e.id) ? e.vrai : e.nom]);
         const [c, lab] = caseDe([e.id], 'c' + e.id, nom), d = h('div', { class: 'rang', role: 'listitem' }, c, lab);
-        if (e.ile) d.append(bouton(t('Où ?', 'Where?'), 'o' + e.id, () => aller({ nom: 'ou', id: e.id }), { 'aria-label': t('Où ? Île ', 'Where? Island ') + e.ile + ', ' + (ouverte(e.ile) ? e.nom : '???') }));
+        if (e.ile) d.append(bouton(T('ou'), 'o' + e.id, () => aller({ nom: 'ou', id: e.id }), { 'aria-label': T('ouDe', e.ile) + ', ' + (ouverte(e.ile) ? e.nom : '???') }));
         suivre(() => d.classList.toggle('fait', etat.c.has(e.id)));
         return d;
       }), vue.rang || 0);
@@ -324,18 +351,16 @@
         return;
       }
       const [c, l] = caseDe([e.id], 'case', () => e.vrai), zone = h('div', { class: 'dit' });
-      corps.append(h('div', { class: 'haut' }, bouton(t('◀ Retour', '◀ Back'), 'retour', retour), h('h3', { tabindex: -1, 'data-k': 'titre' }, nomIle(e.ile))),
+      corps.append(h('div', { class: 'haut' }, bouton(T('retour'), 'retour', retour), h('h3', { tabindex: -1, 'data-k': 'titre' }, nomIle(e.ile))),
         h('div', { class: 'nom' }, c, l), zone,
-        h('div', { class: 'deux' }, bouton(t('Besoin d’indices ?', 'Need hints?'), 'indices', () => aller({ nom: 'etape', id: e.e, onglet: 'tout' }))));
+        h('div', { class: 'deux' }, bouton(T('indices'), 'indices', () => aller({ nom: 'etape', id: e.e, onglet: 'tout' }))));
       dire(zone, e.ou);
     },
 
     vider() {
       const n = etat.c.size;
-      corps.append(titre(t('Tout décocher ?', 'Untick everything?')));
-      demander(n === 1 ? t('Ta case cochée sera vidée. Ta partie, elle, ne change pas.', 'Your one tick will be cleared. Your saved game does not change.')
-        : t(`Tes ${n} cases cochées seront vidées, dans les deux listes. Ta partie, elle, ne change pas.`, `Your ${n} ticks will be cleared, in both lists. Your saved game does not change.`),
-        t('Oui, tout décocher', 'Yes, untick everything'), () => { cocher([...etat.c], false); chemin = []; vue = { nom: 'tout', mot: t('C’est fait : tout est décoché.', 'Done: everything is unticked.') }; montrer('titre'); }, t('Non', 'No'), retour);
+      corps.append(titre(T('viderTitre')));
+      demander(T('viderTexte', n), T('viderOui'), () => { cocher([...etat.c], false); chemin = []; vue = { nom: 'tout', mot: T('viderFait') }; montrer('titre'); }, T('non'), retour);
     },
 
     /* La progression en un code : les cases et les îles ouvertes. Coller un code ajoute, sans rien enlever. */
@@ -347,7 +372,7 @@
         mien.select();
         let ok = false;
         try { await navigator.clipboard.writeText(mien.value); ok = true; } catch (_) { try { ok = document.execCommand('copy'); } catch (_) { /* il reste la sélection */ } }
-        mot.textContent = ok ? t('Copié ! Colle-le sur l’autre appareil.', 'Copied! Paste it on the other device.') : t('Le code est sélectionné : copie-le à la main.', 'The code is selected: copy it by hand.');
+        mot.textContent = ok ? T('copie') : T('copieMain');
       };
       const ajouter = () => {
         let ids = null;
@@ -355,29 +380,28 @@
           const s = autre.value.replace(/\s+/g, '');
           if (s.startsWith(PREFIXE)) ids = atob(s.slice(PREFIXE.length)).split(' ').filter((x) => BON.test(x));
         } catch (_) { /* pas un code */ }
-        if (!ids || !ids.length) { mot.textContent = t('Ce n’est pas un code de la soluce.', 'This is not a walkthrough code.'); return; }
+        if (!ids || !ids.length) { mot.textContent = T('mauvais'); return; }
         const avant = etat.c.size;
         ids.forEach((x) => (x.startsWith('ile.') ? etat.i : etat.c).add(x));
         garder();
         mien.value = PREFIXE + btoa([...etat.c, ...etat.i].join(' '));
-        const n = etat.c.size - avant;
-        mot.textContent = typo(t(`C'est ajouté : ${n} ${n > 1 ? 'cases' : 'case'} de plus.`, `Added: ${n} more ${n === 1 ? 'tick' : 'ticks'}.`));
+        mot.textContent = T('ajoute', etat.c.size - avant);
         autre.value = '';
       };
-      corps.append(h('div', { class: 'haut' }, bouton(t('◀ Retour', '◀ Back'), 'retour', retour), titre(t('Changer d’appareil', 'Switch device'))),
-        h('div', { class: 'champ' }, h('label', { for: 'soluce-code' }, t('Ta progression, en un code :', 'Your progress, as a code:')), mien, bouton(t('Copier', 'Copy'), 'copier', copier, { class: 'fort' })),
-        h('div', { class: 'champ' }, h('label', { for: 'soluce-colle' }, t('Un code d’un autre appareil :', 'A code from another device:')), autre, bouton(t('Ajouter', 'Add'), 'ajouter', ajouter)),
+      corps.append(h('div', { class: 'haut' }, bouton(T('retour'), 'retour', retour), titre(T('appareil'))),
+        h('div', { class: 'champ' }, h('label', { for: 'soluce-code' }, T('monCode')), mien, bouton(T('copier'), 'copier', copier, { class: 'fort' })),
+        h('div', { class: 'champ' }, h('label', { for: 'soluce-colle' }, T('autreCode')), autre, bouton(T('ajouter'), 'ajouter', ajouter)),
         mot);
     },
 
     trucs() {
-      corps.append(titre(t('Trucs utiles', 'Handy tips')));
-      feuilleter(D.trucs.map((x) => () => h('div', { role: 'listitem', class: 'rang' }, bouton(dans(x)[0], 't' + x.id, () => aller({ nom: 'truc', id: x.id })))), vue.rang || 0);
+      corps.append(titre(T('trucs')));
+      feuilleter(D.trucs.map((x) => () => h('div', { role: 'listitem', class: 'rang' }, bouton(typo(X.trucs[x.id][0]), 't' + x.id, () => aller({ nom: 'truc', id: x.id })))), vue.rang || 0);
     },
     truc() {
-      const k = D.trucs.findIndex((x) => x.id === vue.id), [nom, texte] = dans(D.trucs[k]), zone = h('div', { class: 'dit' }), n = D.trucs.length;
-      corps.append(h('div', { class: 'haut' }, bouton(t('◀ Retour', '◀ Back'), 'retour', retour), h('small', {}, (k + 1) + ' / ' + n),
-        bouton(t('Suivant ▶', 'Next ▶'), 'suivante', () => rester({ id: D.trucs[(k + 1) % n].id }, 'suivante'))),
+      const k = D.trucs.findIndex((x) => x.id === vue.id), [nom, texte] = X.trucs[vue.id].map(typo), zone = h('div', { class: 'dit' }), n = D.trucs.length;
+      corps.append(h('div', { class: 'haut' }, bouton(T('retour'), 'retour', retour), h('small', {}, (k + 1) + ' / ' + n),
+        bouton(T('trucApres'), 'suivante', () => rester({ id: D.trucs[(k + 1) % n].id }, 'suivante'))),
       titre(nom), zone);
       dire(zone, texte);
     }
@@ -388,10 +412,30 @@
     if (p && p.vue.nom === 'parcours') chemin[chemin.length - 1] = { vue: { nom: 'parcours', ile: e.ile, sur: e.id }, cle: 'a' + e.id };
   }
 
-  /* ── Ouvrir, fermer. Venu par le lien #soluce, on passe l'écran « PRESS START », sans musique ── */
-  function ouvrir() {
+  /* ── Ouvrir, fermer. Les phrases arrivent en même temps que la page ; à défaut de la langue, l'anglais ── */
+  const charger = (langue) => new Promise((ok, non) => {
+    const s = document.createElement('script');
+    s.src = ICI + 'soluce/' + langue + '.js';
+    s.onload = ok;
+    s.onerror = non;
+    document.head.append(s);
+  });
+  let phrases = null;
+  function preparer() {
+    if (!phrases) {
+      phrases = charger(LANGUE).catch(() => charger('en')).then(ranger);
+      phrases.catch(() => { phrases = null; });
+    }
+    return phrases;
+  }
+  const ouvrir = () => preparer().then(montrerBoite, () => {});
+  /* Venu par le lien #soluce, on passe l'écran « PRESS START », sans musique */
+  function montrerBoite() {
     const silence = document.getElementById('silent');
     if (silence && document.body.classList.contains('gated')) silence.click();
+    for (const b of onglets) b.textContent = T(b.dataset.vue);
+    boite.querySelector('h2').textContent = T('soluce');
+    boite.querySelector('.fermer').setAttribute('aria-label', T('fermer'));
     if (!boite.open) { etat = lire(); boite.showModal(); }
     onglet('parcours');
   }
@@ -417,5 +461,6 @@
   };
   new ResizeObserver(refaire).observe(corps);
   if (document.fonts) document.fonts.ready.then(() => { taille = ''; refaire(); });
+  preparer().catch(() => {});
   parLien();
 })();
