@@ -185,15 +185,20 @@ for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
 });
 let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
-  const veut = new Set(); let menu = false;
+  const tenus = new Set(), pousse = new Set();              // (les numéros des boutons tenus ; le stick)
+  let uneManette = false;
   for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
     if (!p) continue;
-    const b = i => p.buttons[i] && p.buttons[i].pressed, [x = 0, y = 0] = p.axes;
-    // la disposition des touches de la console : A à droite, B en bas (ou à gauche)
-    for (const [i, t] of [[1, 'A'], [0, 'B'], [2, 'B'], [3, 'A'], [8, 'select'], [9, 'start'], [12, 'up'], [13, 'down'], [14, 'left'], [15, 'right']]) if (b(i)) veut.add(t);
-    if (x < -0.5) veut.add('left'); if (x > 0.5) veut.add('right'); if (y < -0.5) veut.add('up'); if (y > 0.5) veut.add('down');
-    menu = menu || b(4) || b(5) || b(16);
+    uneManette = true;
+    const [x = 0, y = 0] = p.axes;
+    p.buttons.forEach((b, i) => { if (b.pressed) tenus.add(i); });
+    if (x < -0.5) pousse.add('left'); if (x > 0.5) pousse.add('right'); if (y < -0.5) pousse.add('up'); if (y > 0.5) pousse.add('down');
   }
+  // la page « Boutons » attend un appui : il est pour elle, et ne compte qu'une fois relâché
+  if (ecouter(tenus)) { avantManette = new Set(TOUCHES); menuTenu = true; return; }
+  const veut = new Set([...demande(tenus), ...pousse]), menu = veut.delete('menu');
+  lireRaccourcis(veut, !enMenu());
+  if (uneManette) lireVitesse(veut, !enMenu());
   if (menu && !menuTenu) { if (enMenu()) fermer(); else { document.body.classList.add('auclavier'); ouvrir(); } }
   menuTenu = menu;
   if (enMenu()) {
@@ -253,8 +258,10 @@ function sauver(n) {
   dire(ok ? dit('C’est sauvé !', 'Saved!') : dit('Pas assez de place sur le téléphone', 'Not enough room on the phone'));
   lesPlaces();
 }
-function charger(n) {
-  const etat = relire(nomEtat('place' + n)), avant = jeu.etat();
+const charger = n => remettreInstant('place' + n);
+function remettreInstant(nom) {
+  const etat = relire(nomEtat(nom)), avant = jeu.etat();
+  if (!etat && nom === 'vite') { dire(dit('Rien de sauvé avec ce raccourci', 'Nothing saved with this shortcut yet')); return; }
   if (!etat || !jeu.remettre(etat)) { dire(dit('Cette sauvegarde ne se charge pas', 'This save cannot be loaded')); return; }
   jeu.image(); jeu.montrer(); garderAuto(); fermer();
   dire(dit('Chargé.', 'Loaded.'), dit('Annuler', 'Undo'), () => { jeu.remettre(avant); garderAuto(); dire(dit('Comme avant.', 'As it was.')); });
@@ -313,12 +320,14 @@ function page(nom) {
   $('#pause').hidden = false;
   for (const b of document.querySelectorAll('#pause .boite')) b.hidden = b.id !== 'p-' + nom;
   if (nom === 'image') lesRendus();
+  attente = null;
+  if (nom === 'boutons') montrerBoutons();
   // à la manette : le rendu en cours, le bouton d'où l'on revient, ou le premier
   viser($(`#p-${nom} .choisi`) || $(`#p-${nom} button[data-page="${avant}"]:not(.retour)`) || lesBoutons().find(b => !b.classList.contains('retour')));
 }
 function reculer() { if ($('#p-pause').hidden) page('pause'); else fermer(); }
 function ouvrir() { if (!jeu || enMenu()) return; toutLacher(); jeu.arreter(); garderAuto(); lesPlaces(); montrerMaj(); page('pause'); }
-function fermer() { $('#pause').hidden = true; if (document.visibilityState === 'visible') jeu.jouer(); }
+function fermer() { attente = null; $('#pause').hidden = true; if (document.visibilityState === 'visible') jeu.jouer(); }
 let minuterie;
 function dire(texte, bouton, faire) {
   const m = $('#mot'); m.textContent = texte; clearTimeout(minuterie);
