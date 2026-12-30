@@ -1,0 +1,23 @@
+{
+ "name": "Die Ballade der Möwe",
+ "short_name": "Die Möwe",
+ "description": "eine Geschichte von Soaresden",
+ "lang": "de",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#3a2670",
+ "theme_color": "#3a2670",
+ "icons": [
+  {
+   "src": "../images/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../images/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

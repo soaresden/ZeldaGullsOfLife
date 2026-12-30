@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Ballad of the Seagull</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Ballad of the Seagull, a story by Soaresden">
+<meta name="theme-color" content="#3a2670">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Seagull">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+<link rel="apple-touch-icon" href="images/icone-192.png">
+<link rel="manifest" id="manifeste">
+<link rel="stylesheet" href="livre.css?v=5803e7c0">
+<script>
+/* La langue : le choix gardé par la page du jeu, sinon la première du navigateur que le livre connaît, sinon l'anglais. */
+(function () {
+  var ordre = ["en", "fr", "pt", "de", "es"], l = null, m = /[?&]lang=(\w\w)/.exec(location.search), n, i;
+  try { l = localStorage.getItem('sb.lang'); } catch (_) {}
+  if (m && ordre.indexOf(m[1]) >= 0) l = m[1];
+  n = navigator.languages || [navigator.language || ''];
+  for (i = 0; ordre.indexOf(l) < 0 && i < n.length; i++) l = String(n[i]).slice(0, 2).toLowerCase();
+  if (ordre.indexOf(l) < 0) l = 'en';
+  window.SB_LANG = l;
+  window.LIVRE_SITE = {"ordre": ["en", "fr", "pt", "de", "es"], "textes": {"en": "4f200a5f", "fr": "0a962147", "pt": "c0702583", "de": "a1d95de3", "es": "920e2b03"}, "couvertures": {"en": "640fa727", "fr": "b0724d70", "pt": "46bd63de", "de": "9a5300d6", "es": "44b322f1"}, "manifestes": {"en": "1d06ab52", "fr": "22e9fa6d", "pt": "c0d40ced", "de": "dbe88fce", "es": "128c26ac"}};
+  document.documentElement.className = 'js';
+  document.documentElement.lang = l;
+})();
+</script>
+<script src="livre.js?v=91c114bd" defer></script>
+<script src="depart.js?v=63cab9fb" defer></script>
+</head>
+<body data-ecran="couverture">
+
+<div id="couverture" class="ecran" style="--c-haut:#3a2670;--c-bas:#8c466e">
+  <h1 class="cache" id="cv-titre">The Ballad of the Seagull, a story by Soaresden</h1>
+  <div class="cv-image"><img width="200" height="283" alt="Cover: a white seagull with a red flower on its head flies in front of the setting sun; on the beach, everyone in the story is smiling."></div>
+  <div class="cv-boutons">
+    <p class="cv-avertit" data-t="avertit"></p>
+        <button type="button" class="gros plein" id="b-commencer" hidden data-t="commencer">Start reading</button>
+    <button type="button" class="gros plein" id="b-reprendre" hidden><span data-t="reprendre">Pick up where you left off</span><small id="ou-tu-en-es"></small></button>
+    <button type="button" class="gros clair" id="b-debut" hidden data-t="debut">From the beginning</button>
+    <p class="cv-attente" id="cv-attente" data-t="attente">The book is opening…</p>
+    <button type="button" class="gros plein" id="b-reessayer" data-t="reessayer" hidden></button>
+    <div class="cv-langues" id="cv-langues" role="group" data-ta="choisirLangue" hidden></div>
+    <a class="cv-jeu" href="../" data-t="versJeu"></a>
+  </div>
+</div>
+
+<noscript><p class="sansjs"><span lang="en">Turn on JavaScript to read this book.</span><br><span lang="fr">Active JavaScript pour lire ce livre.</span><br><span lang="pt-BR">Ative o JavaScript para ler este livro.</span><br><span lang="de">Schalte JavaScript ein, um dieses Buch zu lesen.</span><br><span lang="es">Activa JavaScript para leer este libro.</span></p></noscript>
+
+<main id="livre" class="ecran" data-ta="titre" aria-label="The Ballad of the Seagull">
+  <div class="barre haut" role="toolbar" data-ta="reglages" aria-label="Reading settings">
+    <button type="button" class="b" id="b-sommaire" data-t="sommaire">Contents</button>
+    <span class="vide"></span>
+    <button type="button" class="b" id="b-moins" data-ta="moins" aria-label="Smaller letters">A−</button>
+    <button type="button" class="b" id="b-plus" data-ta="plus" aria-label="Bigger letters">A+</button>
+    <button type="button" class="b" id="b-nuit" data-t="nuit">Night</button>
+  </div>
+  <div id="zone"><div id="fenetre" role="region" data-ta="pageLivre" aria-label="Page of the book"></div><div id="pli" aria-hidden="true"></div>
+    <div id="rail" aria-hidden="true"><i></i></div>
+    <button type="button" id="languette" data-ta="ouJenSuis" aria-label="Where I am in the book"><i class="fl"></i></button></div>
+  <div class="barre bas" id="bas-livre">
+    <div class="titre-courant" id="titre-courant"></div>
+    <button type="button" class="b" id="b-avant" data-ta="pagePrec" aria-label="Previous page" data-t="reculer"><i class="fl g"></i>Back</button>
+    <div class="etat" data-son><div class="dit"><span id="reste" role="status"></span></div></div>
+    <button type="button" class="b" id="b-suite" data-ta="pageSuiv" aria-label="Next page" data-t="suite">Next<i class="fl d"></i></button>
+  </div>
+  <div id="aide" aria-hidden="true"><i class="fl"></i></div>
+  <div id="mot" role="status"></div>
+</main>
+
+<div id="voile" aria-hidden="true"></div>
+<aside id="volet" data-ta="volet" aria-label="Where you are in the book">
+  <div class="v-tete">
+    <button type="button" id="v-couv" data-ta="laCouverture" aria-label="The cover"><img alt=""></button>
+    <span class="v-nom" data-t="titre">The Ballad of the Seagull</span>
+    <button type="button" class="b v-f" data-av data-ta="plusHaut" aria-label="Further up the list"><i class="fl h"></i></button>
+    <button type="button" class="b v-f" data-ap data-ta="plusBas" aria-label="Further down the list"><i class="fl b2"></i></button>
+    <button type="button" class="b v-f" id="v-fermer" data-ta="replier" aria-label="Fold the panel away"><i class="fl g"></i></button>
+  </div>
+  <div class="corps" id="v-corps"></div>
+  <div class="v-pied"><span class="jauge"><i id="v-jauge"></i></span><span id="v-page"></span><span id="v-part"></span><span data-num hidden></span></div>
+</aside>
+
+<nav id="sommaire" class="ecran liste" data-ta="sommaire" aria-label="Contents">
+  <div class="barre haut">
+    <button type="button" class="b" data-retour data-t="retourPage"><i class="fl g"></i>Back to my page</button>
+    <span class="vide"></span>
+    <button type="button" class="b" id="b-musiques" hidden><span class="long" data-t="lesMusiques">The music</span><span class="court" data-t="musiques">Music</span></button>
+  </div>
+  <div class="corps" id="som-corps"></div>
+  <div class="barre bas">
+    <button type="button" class="b" data-av data-ta="pagePrec" aria-label="Previous page" data-t="reculer"><i class="fl g"></i>Back</button>
+    <div class="etat" data-son><div class="dit"><span data-num role="status"></span></div></div>
+    <button type="button" class="b" data-ap data-ta="pageSuiv" aria-label="Next page" data-t="suite">Next<i class="fl d"></i></button>
+  </div>
+</nav>
+
+<section id="musiques" class="ecran liste" data-ta="lesMusiques" aria-label="The music">
+  <div class="barre haut">
+    <button type="button" class="b" data-retour data-t="retourPage"><i class="fl g"></i>Back to my page</button>
+    <span class="vide"></span>
+    <button type="button" class="b" id="b-sommaire2" data-t="sommaire">Contents</button>
+  </div>
+  <div class="corps" id="mus-corps"></div>
+  <div class="barre bas">
+    <button type="button" class="b" data-av data-ta="pagePrec" aria-label="Previous page" data-t="reculer"><i class="fl g"></i>Back</button>
+    <div class="etat" data-son><div class="dit"><span data-num role="status"></span></div></div>
+    <button type="button" class="b" data-ap data-ta="pageSuiv" aria-label="Next page" data-t="suite">Next<i class="fl d"></i></button>
+  </div>
+</section>
+
+<section id="grand" class="ecran" data-ta="imageGrand" aria-label="Picture, full size">
+  <div id="grand-zone"><img id="grand-image" alt=""></div>
+  <div class="barre bas"><button type="button" class="b" data-retour data-t="retourPage"><i class="fl g"></i>Back to my page</button><div class="etat"><span id="grand-mot"></span></div></div>
+</section>
+
+<section id="pause" class="ecran" data-ta="pause" aria-label="Pause">
+  <div class="pause-corps">
+    <p class="orn" aria-hidden="true"></p>
+    <h2 id="pause-titre" data-t="placeGardee">Your place is saved</h2>
+    <p id="pause-ou"></p>
+    <p id="pause-conseil"></p>
+    <button type="button" class="gros plein" id="b-revenir" data-t="revenir">Keep reading</button>
+  </div>
+</section>
+
+<div id="carte" role="dialog" aria-modal="true" aria-labelledby="carte-nom" aria-describedby="carte-mot" hidden>
+  <div class="fiche">
+    <div class="fiche-image"><img id="carte-image" alt=""></div>
+    <div class="fiche-mots">
+      <h2 id="carte-nom"></h2>
+      <p id="carte-mot"></p>
+      <button type="button" class="b" id="carte-fermer" data-t="fermer">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="source"></div>
+
+</body>
+</html>
