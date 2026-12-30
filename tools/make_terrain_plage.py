@@ -22,7 +22,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_maison_ile import COURT, DECOR, DISASM, ILE, ROOT, SONGE, SONGE_ILE  # noqa: E402
+from make_maison_ile import COURT, DECOR, DISASM, ILE, PISCINE, ROOT, SONGE, SONGE_ILE  # noqa: E402
 
 ROOMS, BEACH = ('5b', '5c', '6b', '6c'), '5c'
 SAND, PALETTE = 0xbf, 5
@@ -93,7 +93,7 @@ def main():
     assert {c for row in sand for c in row} == {0, 1}, 'le sable a d\'autres couleurs que les deux siennes'
     px = paint(sand)
     rooms = read_rooms()
-    used = {int(b, 16) for rows in rooms.values() for row in rows for b in row.split()} - set(COURT)
+    used = {int(b, 16) for rows in rooms.values() for row in rows for b in row.split()} - set(COURT) - set(PISCINE)
     # (ce qui reste quand la plante est coupée, quand on creuse, le sable mouillé... : comme tools/make_village.py)
     from make_village import changed_bricks
     keep = {maps[b * 8 + q] ^ 0x80 for b in used | changed_bricks() for q in range(4) if maps[b * 8 + 4 + q] & 0x08}

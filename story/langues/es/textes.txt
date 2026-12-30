@@ -818,6 +818,25 @@ Huele a plumas... ¿Una isla allá arriba, en el cielo?
 \col(1)Brasa\col(0): Pincel pinta el mar. ¡Ya no hay dos espadas iguales!\stop
 \col(1)Ecos\col(0): Noé oye cantar a su abuela. Marea vuelve a soñar.
 
+=== TX_5aa8
+\col(1)Marin\col(0): ¡Ha sido suerte!
+
+=== TX_5aa9
+\col(1)Marin\col(0): Te regalo un punto.\stop
+Porque soy maja.
+
+=== TX_5aaa
+\col(1)Marin\col(0): ¡Me daba el sol en los ojos!
+
+=== TX_5aab
+\col(1)Marin\col(0): ¡Ese balón hace trampa! ¡Lo he visto!
+
+=== TX_5aac
+\col(1)Marin\col(0): ¡Zelda! ¡Estás de su parte, confiésalo!
+
+=== TX_5ade
+\col(1)Marin\col(0): ¡Otro así y vuelves a casa nadando!
+
 === TX_5adf
 \col(1)Burbuja\col(0): ¡Has hecho callar a la Anguila!\stop
 Toma: mi aleta de carbono. ¡Con ella volarás sobre el agua!
@@ -1272,7 +1291,7 @@ Tú, ve a ver a tu princesa...\stop
 === TX_5b10
 \col(1)Marin\col(0): ¿Qué hacemos?\stop
 \opt()Vóley \opt()Hablar
-\opt()¡Ven! \opt()Nada
+\opt()¡Ven! \opt()Piscina \opt()Nada
 
 === TX_5b11
 \col(1)Marin\col(0): ¡Un toque cada uno! Dos seguidos: ¡punto para el otro!\stop
@@ -2157,6 +2176,73 @@ Gracias por traerme de vuelta a mi Marin.
 \col(1)Tarin\col(0): ¿Un mapache? ¿Qué mapache?\stop
 No sé de qué me hablas.
 
+=== TX_5c14
+\col(1)Zelda\col(0): Estoy en la hamaca, Link...\stop
+Al lado del vóley. Chis, ¡estoy tomando el sol!
+
+=== TX_5c15
+¡Dos flotadores!\stop
+¿Un baño con \col(1)Marin\col(0)?
+  \opt()Sí \opt()No
+
+=== TX_5c16
+\col(1)Marin\col(0): Aaah... ¡Esto es vida!\stop
+\abtn o \bbtn: salimos cuando quieras.
+
+=== TX_5c17
+\col(1)Marin\col(0): ¿No te quitas el gorro ni en el agua?
+
+=== TX_5c18
+\col(1)Marin\col(0): No te alejes, ¿eh? El Héroe eres tú. Tu flotador, no.
+
+=== TX_5c19
+\col(1)Marin\col(0): ¿Has visto mi flotador?\stop
+Soy yo de gaviota. ¡Pero más hinchada!
+
+=== TX_5c1a
+\col(1)Marin\col(0): ¿Un mundo que salvar? Mañana.\stop
+Ahora, a flotar.
+
+=== TX_5c1b
+\col(1)Marin\col(0): ¿Ves ese cielo?\stop
+Ni un solo huevo gigante. Qué descanso.
+
+=== TX_5c1c
+\col(1)Marin\col(0): ¡Deja de patalear!\stop
+¡Me empujas contra la escalera!
+
+=== TX_5c1d
+\col(1)Marin\col(0): ¡Una sombra! ¡Ahí, debajo de ti!\stop
+...Ah, no. Es la tuya.
+
+=== TX_5c1e
+\col(1)Marin\col(0): ¿Link?\stop
+...No, nada. Estoy a gusto, eso es todo.
+
+=== TX_5c1f
+\col(1)Marin\col(0): ¿Ya? ¡Tienes los dedos arrugados!\stop
+Vuelvo al vóley. ¡Sécate bien!
+
+=== TX_5c20
+\col(1)Marin\col(0): ¿Ya? Bueno, ¡en marcha!\stop
+No corras, que voy goteando.
+
+=== TX_5c21
+\col(1)Zelda\col(0): Chis... Estoy reunida.\stop
+Con el sol.
+
+=== TX_5c22
+\col(1)Zelda\col(0): Una princesa no ronca.\stop
+Medita. Muy fuerte.
+
+=== TX_5c23
+\col(1)Zelda\col(0): Me tapas el sol, Link.\stop
+...No, quédate.
+
+=== TX_5c24
+\col(1)Zelda\col(0): ¿Mis gafas? Para que nadie me reconozca.\stop
+¿No funciona?
+
 === TX_5cc8
 \col(1)Brasia\col(0): ¡Bong! A ver esa espada, chico...\stop
 ¡Oxidada! ¡Delante de MI forja! ¡Qué vergüenza!\stop
@@ -2530,6 +2616,25 @@ Yo ya lo sé todo... ¡Pero tú no eres yo! ¡Ji, ji!
 
 === TX_5c58
 \col(1)Marin\col(0): ¿Y este es el héroe?
+
+=== TX_5c25
+\col(1)Marin\col(0): ¡Yo era una gaviota!\stop
+¡No estoy acostumbrada a los brazos!
+
+=== TX_5c26
+\col(1)Marin\col(0): ¡Un cangrejo me ha pellizcado el pie! ¡Que sí!
+
+=== TX_5c27
+\col(1)Marin\col(0): ¡Estaba calentando! ¡No cuenta!
+
+=== TX_5cbf
+\col(1)Marin\col(0): ¡La red se ha movido! ¡Ella sola!
+
+=== TX_5cf7
+\col(1)Marin\col(0): ¡He estornudado! ¡Se repite!
+
+=== TX_5cf8
+\col(1)Marin\col(0): ¡Deja de sonreír! ¡Me desconcentras!
 
 === TX_5c59
 Un picross es un dibujo escondido.\stop
@@ -3584,7 +3689,8 @@ Esta pared está agrietada.\n
 ¡Parece que se puede romper!
 
 === TX_5108
-Hay que encender esta antorcha.
+Hay que encender esta antorcha.\stop
+La \col(1)Linterna\col(0) lo hace de cerca, sin semillas.
 
 === TX_5109
 ¿Eh? Hay una cerradura.
@@ -3698,8 +3804,8 @@ Mi espada de plomo... ¡rota! ¡Rompan filas!
 ¡Los sueños de por aquí ya nos los comimos! ¡Ven a jugar!
 
 === TX_2f13
-\pos(2)¡Ji, ji, ji! ¿Un caballerito, solo? ¿Sin su gaviota?\stop
-¡Los sueños de por aquí ya nos los comimos! ¡Ven a jugar!
+\pos(2)¡Ji, ji, ji! ¿Un caballerito, y su gaviota tiene piernas?\stop
+¡Los sueños de por aquí ya nos los comimos! ¡Venid a jugar!
 
 === TX_2f14
 \slow()¡AY! ¡Mocoso! ¡Toma!
@@ -3809,3 +3915,119 @@ Ay...\stop
 Ay...\stop
 ¡Mira por dónde andas! Pasé por un túnel muy raro, iba volando tan contenta... Y tú, ¿qué haces aquí? ¡Bueno, también me llevo tus cosas!
 
+=== TX_5a17
+¿Seguir esta mazmorra, o repetirla?\stop
+\opt()Seguir
+\opt()Desde cero
+
+=== TX_5a51
+Monstruos, llaves, cofres: ¡todo vuelve!\stop
+Pero tu 100 % no cambia.
+
+=== TX_5a52
+¿Antorchas apagadas? ¡Saca tu \col(1)Linterna\col(0)!\stop
+Ponte justo delante: ¡las enciende sin semillas!
+
+=== TX_0e09
+\col(1)10 semillas de fuego\col(0)\stop
+ \num1 rupias
+\jump(TX_0e2b)
+
+=== TX_0032
+¡Tienes diez \col(1)semillas de fuego\col(0)!
+
+=== TX_5b0a
+¡Tengo pies, Link! ¡De verdad!\stop
+...Y ya me duelen.
+
+=== TX_5b0b
+¿Te acuerdas de la ley?\stop
+¡Tú llevas mis caracolas! Son cincuenta.
+
+=== TX_5b0c
+Antes volaba. Ahora camino y protesto.\stop
+Has salido ganando, ¿no?
+
+=== TX_5b0d
+Una chica que habla sin parar, un chico que no dice nada.\stop
+¡Seguimos siendo el dúo perfecto!
+
+=== TX_5b0e
+Si te caes en un agujero, ya no puedo recogerte...\stop
+¡Así que mira por dónde pisas!
+
+=== TX_5b0f
+¿Has visto mi espadazo? Entreno mientras duermes.\stop
+Con tus jarrones. Perdón.
+
+=== TX_5b17
+Ahora en serio...\stop
+Lo que parpadea en el mapa es lo que te falta.\stop
+¿No parpadea nada? Entonces, ¡a la piscina!
+
+=== TX_5b18
+\col(1)Marin\col(0): ¡Link! ¡Tus corazones! ¡Rompe jarrones, rápido!\wait(80)
+
+=== TX_5b4b
+\col(1)Marin\col(0): Se está bien aquí, ¿no?\wait(80)
+
+=== TX_5b4c
+\col(1)Marin\col(0): ¿Link? ...No, nada. Solo miraba si estabas ahí.\wait(80)
+
+=== TX_5b4d
+\col(1)Marin\col(0): Desde arriba todo era pequeño. ¡Me gusta más desde aquí!\wait(80)
+
+=== TX_5b7e
+\col(1)Marin\col(0): ¡Espérame! ¡Yo camino desde ayer!\wait(80)
+
+=== TX_5b7f
+\col(1)Marin\col(0): ¡Anda, una gaviota! ...A esa la conozco.\wait(80)
+
+=== TX_5c71
+\col(1)Marin\col(0): Tengo hambre. ¿Sabes cocinar, al menos?\wait(80)
+
+=== TX_5cc0
+\col(1)Marin\col(0): No dices nada. Así que estás de acuerdo. ¡Perfecto!\wait(80)
+
+=== TX_5cc1
+\col(1)Marin\col(0): ¿Luego nos bañamos? ¡Di que sí!\wait(80)
+
+=== TX_5cc2
+\col(1)Marin\col(0): Desde tu túnica daba menos miedo...\wait(80)
+
+=== TX_5cc3
+\col(1)Marin\col(0): ¡Quédate detrás de mí! ...Bueno, delante.\wait(80)
+
+=== TX_5cc4
+\col(1)Marin\col(0): ¿Nadie limpia estas mazmorras?\wait(80)
+
+=== TX_5cc5
+\col(1)Marin\col(0): ¿Has oído eso? ...Era mi barriga.\wait(80)
+
+=== TX_5cc6
+Su cama, con un corazón. Huele a mar.
+
+=== TX_5cc7
+Una gaviota de peluche. Le han dado muchos abrazos.
+
+=== TX_5cb9
+\col(1)Marin\col(0): ¡Link! ¡Te veo desde la pista de vóley!\stop
+¡No toques mis cosas!
+
+=== TX_5cba
+\col(1)Marin\col(0): Link, te conozco: ¡he quitado todos los jarrones de mi casa!
+
+=== TX_5cbb
+\col(1)Marin\col(0): ¡Y no vayas a romper el de Tarin tampoco!
+
+=== TX_5cbc
+\col(1)Marin\col(0): ¡Deja eso en su sitio!\stop
+...¡Del derecho!
+
+=== TX_5cbd
+\col(1)Marin\col(0): ¿Quieres que vaya, Link?\stop
+¡Mira que voy con la espada!
+
+=== TX_5cbe
+\col(1)Marin\col(0): ¡Eh! ¡Estoy justo aquí, Link!\stop
+¡No toques mis cosas!

@@ -820,6 +820,25 @@ Er riecht nach Federn... Eine Insel da oben, im Himmel?
 \col(1)Glut\col(0): Pinsel malt das Meer. Kein Schwert wie das andere!\stop
 \col(1)Echos\col(0): Noah hört seine Oma singen. Ebba träumt wieder.
 
+=== TX_5aa8
+\col(1)Marin\col(0): Das war nur Glück!
+
+=== TX_5aa9
+\col(1)Marin\col(0): Den Punkt schenke ich dir.\stop
+Weil ich so nett bin.
+
+=== TX_5aaa
+\col(1)Marin\col(0): Ich hatte die Sonne in den Augen!
+
+=== TX_5aab
+\col(1)Marin\col(0): Der Ball schummelt! Ich hab's gesehen!
+
+=== TX_5aac
+\col(1)Marin\col(0): Zelda! Du bist auf seiner Seite, gib's zu!
+
+=== TX_5ade
+\col(1)Marin\col(0): Noch so einer, und du schwimmst nach Hause!
+
 === TX_5adf
 \col(1)Blubb\col(0): Du hast die Muräne zum Schweigen gebracht!\stop
 Hier: meine Carbon-Flosse. Damit flitzt du nur so übers Wasser!
@@ -1273,7 +1292,7 @@ Aber erst spielen wir Volleyball!
 === TX_5b10
 \col(1)Marin\col(0): Was machen wir?\stop
 \opt()Volley \opt()Reden
-\opt()Komm! \opt()Nichts
+\opt()Komm! \opt()Pool \opt()Nichts
 
 === TX_5b11
 \col(1)Marin\col(0): Jeder nur eine Berührung! Zwei am Stück: Punkt für den anderen!\stop
@@ -2157,6 +2176,73 @@ Danke, dass du mir meine Marin zurückgebracht hast.
 \col(1)Tarin\col(0): Ein Waschbär? Welcher Waschbär?\stop
 Ich weiß nicht, wovon du redest.
 
+=== TX_5c14
+\col(1)Zelda\col(0): Ich liege in der Hängematte, Link...\stop
+Neben dem Volleyballfeld. Pst, ich sonne mich!
+
+=== TX_5c15
+Zwei Schwimmringe!\stop
+Ein Bad mit \col(1)Marin\col(0)?
+  \opt()Ja \opt()Nein
+
+=== TX_5c16
+\col(1)Marin\col(0): Aaah... So lässt es sich leben!\stop
+\abtn oder \bbtn: Wir gehen raus, wann du willst.
+
+=== TX_5c17
+\col(1)Marin\col(0): Behältst du deine Mütze sogar im Wasser auf?
+
+=== TX_5c18
+\col(1)Marin\col(0): Nicht zu weit, ja? Der Held bist du. Nicht dein Schwimmring.
+
+=== TX_5c19
+\col(1)Marin\col(0): Siehst du meinen Ring?\stop
+Das bin ich als Möwe. Nur aufgeblasener!
+
+=== TX_5c1a
+\col(1)Marin\col(0): Eine Welt zu retten? Morgen.\stop
+Jetzt treiben wir.
+
+=== TX_5c1b
+\col(1)Marin\col(0): Siehst du den Himmel?\stop
+Kein einziges Riesenei. Wie erholsam.
+
+=== TX_5c1c
+\col(1)Marin\col(0): Hör auf zu strampeln!\stop
+Du schiebst mich in die Leiter!
+
+=== TX_5c1d
+\col(1)Marin\col(0): Ein Schatten! Da, unter dir!\stop
+...Ach so. Das ist deiner.
+
+=== TX_5c1e
+\col(1)Marin\col(0): Link?\stop
+...Nein, nichts. Mir geht es gut, das ist alles.
+
+=== TX_5c1f
+\col(1)Marin\col(0): Schon? Deine Finger sind ja ganz schrumpelig!\stop
+Ich gehe zurück zum Volleyball. Trockne dich gut ab!
+
+=== TX_5c20
+\col(1)Marin\col(0): Schon? Gut, weiter geht's!\stop
+Nicht so schnell, ich tropfe noch.
+
+=== TX_5c21
+\col(1)Zelda\col(0): Pst... Ich bin in einer Besprechung.\stop
+Mit der Sonne.
+
+=== TX_5c22
+\col(1)Zelda\col(0): Eine Prinzessin schnarcht nicht.\stop
+Sie meditiert. Sehr laut.
+
+=== TX_5c23
+\col(1)Zelda\col(0): Du stehst mir in der Sonne, Link.\stop
+...Nein, bleib.
+
+=== TX_5c24
+\col(1)Zelda\col(0): Meine Sonnenbrille? Damit mich keiner erkennt.\stop
+Hat nicht geklappt?
+
 === TX_5cc8
 \col(1)Brasia\col(0): Bong! Zeig mal dein Schwert, Kleiner...\stop
 Verrostet! Vor MEINER Schmiede! So eine Schande!\stop
@@ -2530,6 +2616,25 @@ Ruf sie an! Da drüben vor meinem Haus steht ein Telefon!
 
 === TX_5c58
 \col(1)Marin\col(0): Und das soll der Held sein?
+
+=== TX_5c25
+\col(1)Marin\col(0): Ich war eine Möwe!\stop
+Arme bin ich nicht gewohnt!
+
+=== TX_5c26
+\col(1)Marin\col(0): Ein Krebs hat mich in den Fuß gezwickt! Doch, doch!
+
+=== TX_5c27
+\col(1)Marin\col(0): Ich hab mich nur aufgewärmt! Das zählt nicht!
+
+=== TX_5cbf
+\col(1)Marin\col(0): Das Netz hat sich bewegt! Ganz allein!
+
+=== TX_5cf7
+\col(1)Marin\col(0): Ich musste niesen! Das wiederholen wir!
+
+=== TX_5cf8
+\col(1)Marin\col(0): Hör auf zu lächeln! Das lenkt mich ab!
 
 === TX_5c59
 Ein Picross ist ein verstecktes Bild.\stop
@@ -3584,7 +3689,8 @@ Diese Wand hat Risse.\n
 Das kriegt man bestimmt kaputt!
 
 === TX_5108
-Diese Fackel muss man anzünden.
+Diese Fackel muss man anzünden.\stop
+Die \col(1)Laterne\col(0) schafft das aus der Nähe, ohne Körner.
 
 === TX_5109
 Nanu? Da ist ein Schlüsselloch.
@@ -3698,8 +3804,8 @@ Mein Zinnschwert... kaputt! Wegtreten!
 Die Träume von hier haben wir schon gefressen! Komm spielen!
 
 === TX_2f13
-\pos(2)Hihihi! Ein kleiner Ritter, ganz allein? Ohne seine Möwe?\stop
-Die Träume von hier haben wir schon gefressen! Komm spielen!
+\pos(2)Hihihi! Ein kleiner Ritter, und seine Möwe hat jetzt Beine?\stop
+Die Träume von hier haben wir schon gefressen! Kommt spielen!
 
 === TX_2f14
 \slow()AUTSCH! Frecher Bengel! Da!
@@ -3812,3 +3918,120 @@ Egal, jetzt bin ich sauer! Ich nehm dein Zeug auch mit!
 === TX_0713
 Autsch...\stop
 Pass doch auf, wo du hinläufst! Ich kam durch so einen komischen Tunnel, flog fröhlich vor mich hin... Was machst du überhaupt hier? Na ja, ich nehm dein Zeug auch mit!
+
+=== TX_5a17
+Den Dungeon fortsetzen oder neu spielen?\stop
+\opt()Fortsetzen
+\opt()Von vorn
+
+=== TX_5a51
+Monster, Schlüssel, Truhen: alles ist wieder da!\stop
+Aber deine 100 % bleiben.
+
+=== TX_5a52
+Fackeln ohne Feuer? Nimm deine \col(1)Laterne\col(0)!\stop
+Stell dich direkt davor: Sie zündet sie ohne Körner an!
+
+=== TX_0e09
+\col(1)10 Glutkörner\col(0)\stop
+ \num1 Rubine
+\jump(TX_0e2b)
+
+=== TX_0032
+Du bekommst zehn \col(1)Glutkörner\col(0)!
+
+=== TX_5b0a
+Ich hab Füße, Link! Echte!\stop
+...Und sie tun mir schon weh.
+
+=== TX_5b0b
+Weißt du noch, das Gesetz?\stop
+Du trägst meine Muscheln! Alle fünfzig.
+
+=== TX_5b0c
+Früher bin ich geflogen. Jetzt laufe ich und meckere.\stop
+Guter Tausch, oder?
+
+=== TX_5b0d
+Ein Mädchen, das ständig redet, ein Junge, der nie was sagt.\stop
+Immer noch das perfekte Duo!
+
+=== TX_5b0e
+Wenn du in ein Loch fällst, kann ich dich nicht mehr auffangen...\stop
+Also pass auf, wo du hintrittst!
+
+=== TX_5b0f
+Hast du meinen Schwerthieb gesehen? Ich übe, wenn du schläfst.\stop
+An deinen Krügen. Tut mir leid.
+
+=== TX_5b17
+Jetzt mal im Ernst...\stop
+Was auf der Karte blinkt, das fehlt dir noch.\stop
+Nichts blinkt? Dann ab in den Pool!
+
+=== TX_5b18
+\col(1)Marin\col(0): Link! Deine Herzen! Zerschlag ein paar Krüge, schnell!\wait(80)
+
+=== TX_5b4b
+\col(1)Marin\col(0): Schön ist es hier, oder?\wait(80)
+
+=== TX_5b4c
+\col(1)Marin\col(0): Link? ...Ach, nichts. Ich wollte nur wissen, ob du da bist.\wait(80)
+
+=== TX_5b4d
+\col(1)Marin\col(0): Von oben war alles so klein. Hier unten ist es schöner!\wait(80)
+
+=== TX_5b7e
+\col(1)Marin\col(0): Warte! Ich laufe erst seit gestern!\wait(80)
+
+=== TX_5b7f
+\col(1)Marin\col(0): Oh, eine Möwe! ...Die kenn ich.\wait(80)
+
+=== TX_5c71
+\col(1)Marin\col(0): Ich hab Hunger. Kannst du wenigstens kochen?\wait(80)
+
+=== TX_5cc0
+\col(1)Marin\col(0): Du sagst nichts. Also bist du einverstanden. Perfekt!\wait(80)
+
+=== TX_5cc1
+\col(1)Marin\col(0): Gehen wir nachher schwimmen? Sag ja!\wait(80)
+
+=== TX_5cc2
+\col(1)Marin\col(0): Aus deiner Tunika war es hier weniger gruselig...\wait(80)
+
+=== TX_5cc3
+\col(1)Marin\col(0): Bleib hinter mir! ...Na gut, vor mir.\wait(80)
+
+=== TX_5cc4
+\col(1)Marin\col(0): Putzt denn keiner diese Dungeons?\wait(80)
+
+=== TX_5cc5
+\col(1)Marin\col(0): Hast du das gehört? ...Das war mein Bauch.\wait(80)
+
+=== TX_5cc6
+Ihr Bett, mit einem Herz drauf. Es riecht nach Meer.
+
+=== TX_5cc7
+Eine Plüschmöwe. Sie wurde viel geknuddelt.
+
+=== TX_5cb9
+\col(1)Marin\col(0): Link! Ich seh dich vom Volleyballfeld aus!\stop
+Finger weg von meinen Sachen!
+
+=== TX_5cba
+\col(1)Marin\col(0): Link, ich kenn dich: Ich hab alle Krüge aus meinem Haus geräumt!
+
+=== TX_5cbb
+\col(1)Marin\col(0): Und den von Tarin machst du auch nicht kaputt!
+
+=== TX_5cbc
+\col(1)Marin\col(0): Leg das zurück!\stop
+...Richtig herum!
+
+=== TX_5cbd
+\col(1)Marin\col(0): Soll ich rüberkommen, Link?\stop
+Ich bring mein Schwert mit!
+
+=== TX_5cbe
+\col(1)Marin\col(0): Hey! Ich steh genau hier, Link!\stop
+Finger weg von meinen Sachen!

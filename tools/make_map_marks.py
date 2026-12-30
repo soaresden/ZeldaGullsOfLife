@@ -82,7 +82,7 @@ def main():
     for square, ring, what in RINGS:
         marks.setdefault((1, square), []).append(('wRingsObtained+(%s>>3)' % ring, '1<<(%s&7)' % ring, what))
     missing = []
-    for g, r in chests():
+    for number, (g, r) in enumerate(chests()):
         if g in (0, 1):
             square = r
         elif (g, r) in OTHERS:
@@ -92,12 +92,13 @@ def main():
         else:
             missing.append('%d:%02x' % (g, r))
             continue
-        marks.setdefault((2, square), []).append(('%s+$%02x' % (FLAGS[g], r), '$20', 'le coffre de %d:%02x' % (g, r)))
+        marks.setdefault((2, square), []).append(('%s+$%02x' % (FLAGS[g], r), '$20, %d' % number, 'le coffre de %d:%02x' % (g, r)))
     assert not missing, 'coffres sans case sur la carte : %s' % missing
     lines = ["; Généré par tools/make_map_marks.py (ne pas modifier à la main) : les marques de l'après-jeu",
              '; sur la carte (code/ages/balladeMapMarks.s). Une marque : la sorte (0 quart de cœur, 1 anneau,',
              "; 2 coffre), la case, le nombre de choses ; puis chaque chose : l'octet qui dit si elle est prise",
-             "; (.dw), son masque (.db). La marque s'affiche si l'une d'elles reste à prendre.", 'mapMarks:']
+             "; (.dw), son masque (.db) ; pour un coffre, son numéro aussi (wBalladeChestsSeen). La marque s'affiche si",
+             "; l'une d'elles reste à prendre.", 'mapMarks:']
     for (kind, square), items in sorted(marks.items()):
         lines.append('\t.db $%02x, $%02x, %d' % (kind, square, len(items)))
         for addr, mask, what in items:

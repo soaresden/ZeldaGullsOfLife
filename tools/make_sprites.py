@@ -27,6 +27,13 @@ def read_frames(path):
     return [rows[i:i + 16] for i in range(0, len(rows), 16)]
 
 
+def read_parts(name):
+    """Les dessins d'un fichier de art/ où chacun a son titre (« = titre ») : {titre: rangées}"""
+    with open(os.path.join(ROOT, 'art', name + '.txt'), encoding='utf-8') as f:
+        blocks = f.read().split('\n= ')[1:]
+    return {b.split('\n')[0]: [r for r in b.split('\n')[1:] if r and r[0] != '#'] for b in blocks}
+
+
 def main():
     src = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_bunny_parrot.png')
     im = Image.open(src).convert('L')
@@ -344,18 +351,45 @@ def main():
     sheet.save(dst)
     print('->', os.path.relpath(dst, ROOT))
 
-    # Le bateau de Zelda (art/voilier.txt) : 32 x 32, même disposition
-    with open(os.path.join(ROOT, 'art', 'voilier.txt'), encoding='utf-8') as f:
-        rows = [r.strip() for r in f if r.strip() and not r.startswith('#')]
-    assert len(rows) == 32 and all(len(r) == 32 for r in rows)
+    # Le bateau de Zelda (art/voilier.txt), seize colonnes de 8 x 16 : la voile (3), le mât, la poupe, la crinière et la
+    # tête (4), le bas de la coque (5), l'œil fermé, la gueule ouverte (2) ; sa disposition : interactionOamDataBalladeBateau
+    parts = read_parts('voilier')
+    hull = parts['coque']
+    assert len(hull) == 32 and all(len(r) == 40 for r in hull) and all(len(r) == 24 for r in parts['voile'])
+    assert not any(r[8:16].strip('.') for r in hull[:16])
+    zelda, lion = {'.': 0, 'k': 1, 'g': 2, 'w': 3}, {'.': 0, 'g': 1, 'r': 2, 'k': 3}
+    cut = lambda rows, x, y: [r[x:x + 8] for r in rows[y:y + 16]]
+    cells = [(cut(parts['voile'], x, y), zelda) for x, y in ((0, 0), (8, 0), (16, 0), (4, 16))]
+    cells += [(cut(hull, x, y), lion) for x, y in ((0, 1), (16, 0), (24, 0), (32, 0))]
+    cells += [(cut(hull, x, 16), lion) for x in range(0, 40, 8)]
+    cells += [(cut(parts['clin'], 0, 0), lion), (cut(parts['gueule'], 0, 0), lion), (cut(parts['gueule'], 0, 16), lion)]
+    assert len(cells) == 16 and all(len(rows) == 16 and all(len(r) == 8 for r in rows) for rows, _ in cells)
     sheet = Image.new('P', (128, 16), 0)
     sheet.putpalette(pal + [0] * (768 - len(pal)))
-    for y, row in enumerate(rows):
-        for x, c in enumerate(row):
-            sheet.putpixel((x + y // 16 * 32, y % 16), {'.': 0, 'k': 1, 'r': 2, 'w': 3}[c])
+    for n, (rows, colors) in enumerate(cells):
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                sheet.putpixel((n * 8 + x, y), colors[c])
     dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_voilier.png')
     sheet.save(dst)
     print('->', os.path.relpath(dst, ROOT))
+
+    # Les bouées de la piscine (art/bouees.txt) : quatre images de 24 x 16, trois colonnes de 8 chacune ; et Zelda dans son
+    # hamac (art/hamac.txt) : ses morceaux, l'un après l'autre (16 colonnes)
+    floats = read_parts('bouees')
+    for name, images in (('bouees', [floats[n] for n in ('link_posee', 'mouette_posee', 'link_portee', 'mouette_portee')]),
+                         ('hamac', list(read_parts('hamac').values()))):
+        assert sum(len(im[0]) for im in images) <= 128, name
+        assert all(len(im) == 16 for im in images), name
+        sheet = Image.new('P', (128, 16), 0)
+        sheet.putpalette(pal + [0] * (768 - len(pal)))
+        for y in range(16):
+            row = ''.join(im[y] for im in images)
+            for x, c in enumerate(row):
+                sheet.putpixel((x, y), {'.': 0, 'k': 1, 'r': 2, 'g': 2, 'R': 2, 'B': 2, 'w': 3}[c])
+        dst = os.path.join(DISASM, 'gfx_compressible', 'ages', 'spr_ballade_%s.png' % name)
+        sheet.save(dst)
+        print('->', os.path.relpath(dst, ROOT))
 
     # Le casse-pierres des Gorons (art/briques.txt) : Roulo en boule, la poutre, un rubis, Roulo sonné
     frames = read_frames(os.path.join(ROOT, 'art', 'briques.txt'))

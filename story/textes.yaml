@@ -11,6 +11,32 @@
 groups:
 - group: 0x5a
   data:
+  - name: TX_5a17
+    index: 0x17
+    text: |-
+      Ce donjon, on le
+      continue, ou on
+      le refait?\stop
+      \opt()Continuer
+      \opt()De zéro
+  - name: TX_5a51
+    index: 0x51
+    text: |-
+      Monstres, clés,
+      coffres: tout
+      revient!\stop
+      Mais ton 100 %
+      ne bouge pas.
+  - name: TX_5a52
+    index: 0x52
+    text: |-
+      Des torches
+      éteintes? Sors
+      ta \col(1)Lanterne\col(0)!\stop
+      Colle-toi
+      devant: elle les
+      allume sans
+      graine!
   # L'autre meunier (1:66, $4d) : avant, après le Chant des Tempêtes
   - name: TX_5a6f
     index: 0x6f
@@ -2407,6 +2433,45 @@ groups:
       sa Mamie. Marée
       rêve encore.
 
+  # Au volley, Link marque : Marine râle (code/ages/balladeFin.s volley @complaints) ; TX_5aa8 au premier point,
+  # TX_5aa9 au deuxième, puis au hasard
+  - name: TX_5aa8
+    index: 0xa8
+    text: |-
+      \col(1)Marine\col(0): C'était
+      de la chance!
+  - name: TX_5aa9
+    index: 0xa9
+    text: |-
+      \col(1)Marine\col(0): Je te
+      laisse un point.\stop
+      Parce que je
+      suis sympa.
+  - name: TX_5aaa
+    index: 0xaa
+    text: |-
+      \col(1)Marine\col(0): J'avais
+      le soleil dans
+      les yeux!
+  - name: TX_5aab
+    index: 0xab
+    text: |-
+      \col(1)Marine\col(0): Ce
+      ballon triche!
+      Je l'ai vu!
+  - name: TX_5aac
+    index: 0xac
+    text: |-
+      \col(1)Marine\col(0): Zelda!
+      T'es de son
+      côté, avoue!
+  - name: TX_5ade
+    index: 0xde
+    text: |-
+      \col(1)Marine\col(0): Encore
+      un comme ça, et
+      tu rentres à la
+      nage!
   # Bulle (3:24), après le Récif : sa palme carbone
   # (c'était une planche de surf)
   - name: TX_5adf
@@ -3380,6 +3445,110 @@ groups:
 # ==============================================================================
 - group: 0x5b
   data:
+  - name: TX_5b0a
+    index: 0x0a
+    text: |-
+      J'ai des pieds,
+      Link! Des vrais!\stop
+      ...Et ils me font
+      déjà mal.
+  - name: TX_5b0b
+    index: 0x0b
+    text: |-
+      Tu te souviens
+      de la loi?\stop
+      Tu portes mes
+      coquillages! Il
+      y en a cinquante.
+  - name: TX_5b0c
+    index: 0x0c
+    text: |-
+      Avant, je volais.
+      Maintenant, je
+      marche et je
+      râle.\stop
+      Tu as gagné au
+      change, non?
+  - name: TX_5b0d
+    index: 0x0d
+    text: |-
+      Une fille qui
+      parle tout le
+      temps, un garçon
+      qui ne dit rien.\stop
+      On forme
+      toujours un duo
+      parfait!
+  - name: TX_5b0e
+    index: 0x0e
+    text: |-
+      Si tu tombes
+      dans un trou, je
+      ne peux plus te
+      rattraper...\stop
+      Alors regarde où
+      tu marches!
+  - name: TX_5b0f
+    index: 0x0f
+    text: |-
+      Tu as vu mon
+      coup d'épée? Je
+      m'entraîne quand
+      tu dors.\stop
+      Sur tes pots.
+      Pardon.
+  - name: TX_5b17
+    index: 0x17
+    text: |-
+      Bon, sérieux...\stop
+      Ce qui clignote
+      sur la carte,
+      c'est ce qu'il
+      te manque.\stop
+      Rien ne clignote?
+      Alors, piscine!
+  - name: TX_5b18
+    index: 0x18
+    text: |-
+      \col(1)Marine\col(0):
+      Link! Tes cœurs!
+      Casse des pots,
+      vite!\wait(80)
+  - name: TX_5b4b
+    index: 0x4b
+    text: |-
+      \col(1)Marine\col(0):
+      On est bien, là,
+      non?\wait(80)
+  - name: TX_5b4c
+    index: 0x4c
+    text: |-
+      \col(1)Marine\col(0):
+      Link?
+      ...Non, rien. Je
+      vérifiais que tu
+      étais là.\wait(80)
+  - name: TX_5b4d
+    index: 0x4d
+    text: |-
+      \col(1)Marine\col(0):
+      D'en haut, tout
+      était petit. Je
+      préfère d'ici!\wait(80)
+  - name: TX_5b7e
+    index: 0x7e
+    text: |-
+      \col(1)Marine\col(0):
+      Attends-moi! Je
+      marche depuis
+      hier, moi!\wait(80)
+  - name: TX_5b7f
+    index: 0x7f
+    text: |-
+      \col(1)Marine\col(0):
+      Oh, une mouette!
+      ...Je la connais,
+      celle-là.\wait(80)
   # La salle secrète (l'Easter Egg, 5:ef) : les remerciements, le music test, le sound test
   - name: TX_5b73
     index: 0x73
@@ -3591,7 +3760,7 @@ groups:
       \col(1)Marine\col(0): On
       fait quoi?\stop
       \opt()Volley \opt()Parler
-      \opt()Viens! \opt()Rien
+      \opt()Viens! \opt()Piscine \opt()Rien
   - name: TX_5b11
     index: 0x11
     text: |-
@@ -5187,6 +5356,114 @@ groups:
 
 - group: 0x5c
   data:
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      \col(1)Marine\col(0):
+      J'ai faim. Tu
+      sais cuisiner,
+      au moins?\wait(80)
+  - name: TX_5cc0
+    index: 0xc0
+    text: |-
+      \col(1)Marine\col(0):
+      Tu ne dis rien.
+      Donc tu es
+      d'accord!\wait(80)
+  - name: TX_5cc1
+    index: 0xc1
+    text: |-
+      \col(1)Marine\col(0):
+      Après, on va se
+      baigner? Dis oui!\wait(80)
+  - name: TX_5cc2
+    index: 0xc2
+    text: |-
+      \col(1)Marine\col(0):
+      De ta tunique,
+      ça faisait moins
+      peur, ici...\wait(80)
+  - name: TX_5cc3
+    index: 0xc3
+    text: |-
+      \col(1)Marine\col(0):
+      Reste derrière
+      moi! ...Bon,
+      devant.\wait(80)
+  - name: TX_5cc4
+    index: 0xc4
+    text: |-
+      \col(1)Marine\col(0):
+      Personne ne fait
+      le ménage, dans
+      ces donjons?\wait(80)
+  - name: TX_5cc5
+    index: 0xc5
+    text: |-
+      \col(1)Marine\col(0):
+      Tu as entendu?
+      ...C'était mon
+      ventre.\wait(80)
+  - name: TX_5cc6
+    index: 0xc6
+    text: |-
+      Son lit, avec un
+      cœur dessus. Il
+      sent la mer.
+  - name: TX_5cc7
+    index: 0xc7
+    text: |-
+      Une peluche de
+      mouette. Elle a
+      été très câlinée.
+  - name: TX_5cb9
+    index: 0xb9
+    text: |-
+      \col(1)Marine\col(0):
+      Link! Je te vois
+      depuis le
+      terrain de
+      volley!\stop
+      Touche pas à mes
+      affaires!
+  - name: TX_5cba
+    index: 0xba
+    text: |-
+      \col(1)Marine\col(0):
+      Link, je te
+      connais: j'ai
+      enlevé toutes
+      les jarres de ma
+      maison!
+  - name: TX_5cbb
+    index: 0xbb
+    text: |-
+      \col(1)Marine\col(0):
+      Et ne va pas
+      casser celle de
+      Tarkin non plus!
+  - name: TX_5cbc
+    index: 0xbc
+    text: |-
+      \col(1)Marine\col(0):
+      Repose ça!\stop
+      ...À l'endroit!
+  - name: TX_5cbd
+    index: 0xbd
+    text: |-
+      \col(1)Marine\col(0):
+      Tu veux que je
+      vienne, Link?\stop
+      J'arrive avec
+      mon épée, hein!
+  - name: TX_5cbe
+    index: 0xbe
+    text: |-
+      \col(1)Marine\col(0):
+      Hé! Je suis
+      juste là, Link!\stop
+      Touche pas à mes
+      affaires!
   # L'après-jeu (suite) : le téléphone de Zelda, Zelda sur l'île, Tarkin le voisin
   - name: TX_5c00
     index: 0x00
@@ -5370,6 +5647,157 @@ groups:
       Je ne vois pas
       de quoi tu
       parles.
+
+  # La piscine de Marine et le hamac de Zelda (code/ages/balladePiscine.s) : le téléphone, quand elle est au hamac
+  - name: TX_5c14
+    index: 0x14
+    text: |-
+      \col(1)Zelda\col(0): Je suis
+      dans le hamac,
+      Link...\stop
+      À côté du
+      volley. Chut, je
+      bronze!
+
+  # Les deux bouées ; Marine dans l'eau : la première phrase, huit autres, puis on sort (elle rentre ; elle suit Link)
+  - name: TX_5c15
+    index: 0x15
+    text: |-
+      Deux bouées!\stop
+      Un plouf avec
+      \col(1)Marine\col(0)?
+        \opt()Oui \opt()Non
+
+  - name: TX_5c16
+    index: 0x16
+    text: |-
+      \col(1)Marine\col(0): Aaah...
+      La belle vie!\stop
+      \abtn ou \bbtn: on
+      sort, quand tu
+      veux.
+
+  - name: TX_5c17
+    index: 0x17
+    text: |-
+      \col(1)Marine\col(0): Ton
+      bonnet, tu le
+      gardes même dans
+      l'eau?
+
+  - name: TX_5c18
+    index: 0x18
+    text: |-
+      \col(1)Marine\col(0): Pas
+      trop loin, hein?
+      Le Héros, c'est
+      toi. Pas ta
+      bouée.
+
+  - name: TX_5c19
+    index: 0x19
+    text: |-
+      \col(1)Marine\col(0): T'as
+      vu ma bouée?\stop
+      C'est moi en
+      mouette. En plus
+      gonflée!
+
+  - name: TX_5c1a
+    index: 0x1a
+    text: |-
+      \col(1)Marine\col(0): Un
+      monde à sauver?
+      Demain.\stop
+      Là, on flotte.
+
+  - name: TX_5c1b
+    index: 0x1b
+    text: |-
+      \col(1)Marine\col(0): Tu
+      vois ce ciel?\stop
+      Pas un seul œuf
+      géant. Ça me
+      repose.
+
+  - name: TX_5c1c
+    index: 0x1c
+    text: |-
+      \col(1)Marine\col(0): Arrête
+      de battre des
+      pieds!\stop
+      Tu m'envoies
+      dans l'échelle!
+
+  - name: TX_5c1d
+    index: 0x1d
+    text: |-
+      \col(1)Marine\col(0): Une
+      ombre, là, sous
+      toi!\stop
+      ...Ah non. C'est
+      la tienne.
+
+  - name: TX_5c1e
+    index: 0x1e
+    text: |-
+      \col(1)Marine\col(0): Link?\stop
+      ...Non, rien.
+      Je suis bien,
+      c'est tout.
+
+  - name: TX_5c1f
+    index: 0x1f
+    text: |-
+      \col(1)Marine\col(0): Déjà?
+      T'as les doigts
+      tout fripés!\stop
+      Je retourne au
+      volley.
+      Sèche-toi bien!
+
+  - name: TX_5c20
+    index: 0x20
+    text: |-
+      \col(1)Marine\col(0): Déjà?
+      Bon, on repart!\stop
+      Marche pas trop
+      vite, je goutte.
+
+  # Zelda dans son hamac
+  - name: TX_5c21
+    index: 0x21
+    text: |-
+      \col(1)Zelda\col(0): Chut...
+      Je suis en
+      réunion.\stop
+      Avec le soleil.
+
+  - name: TX_5c22
+    index: 0x22
+    text: |-
+      \col(1)Zelda\col(0): Une
+      princesse ne
+      ronfle pas.\stop
+      Elle médite.
+      Très fort.
+
+  - name: TX_5c23
+    index: 0x23
+    text: |-
+      \col(1)Zelda\col(0): Tu me
+      fais de l'ombre,
+      Link.\stop
+      ...Non, reste.
+
+  - name: TX_5c24
+    index: 0x24
+    text: |-
+      \col(1)Zelda\col(0): Mes
+      lunettes? C'est
+      pour passer
+      inaperçue.\stop
+      Raté?
 
   # Le vinaigre de Brasia, qui dérouille l'épée (code/ages/balladeVinaigre.s)
   - name: TX_5cc8
@@ -6242,6 +6670,45 @@ groups:
       \col(1)Marine\col(0): Et
       c'est ça, le
       héros?
+  # Au volley, Link marque : Marine râle (code/ages/balladeFin.s volley @complaints) ; TX_5aa8 au premier point,
+  # TX_5aa9 au deuxième, puis au hasard : la suite
+  - name: TX_5c25
+    index: 0x25
+    text: |-
+      \col(1)Marine\col(0): J'étais
+      une mouette!\stop
+      Les bras, j'ai
+      pas l'habitude!
+  - name: TX_5c26
+    index: 0x26
+    text: |-
+      \col(1)Marine\col(0): Un
+      crabe m'a pincé
+      le pied! Si, si!
+  - name: TX_5c27
+    index: 0x27
+    text: |-
+      \col(1)Marine\col(0): Je
+      m'échauffais! Ça
+      compte pas!
+  - name: TX_5cbf
+    index: 0xbf
+    text: |-
+      \col(1)Marine\col(0): Le
+      filet a bougé!
+      Tout seul!
+  - name: TX_5cf7
+    index: 0xf7
+    text: |-
+      \col(1)Marine\col(0): J'ai
+      éternué! On la
+      refait!
+  - name: TX_5cf8
+    index: 0xf8
+    text: |-
+      \col(1)Marine\col(0): Arrête
+      de sourire! Ça
+      me déconcentre!
   # La leçon de picross (code/ages/balladePicross.s ; tools/make_lecon.py STEPS), étape par étape : 5c59,
   # 5c8d à 5c92 ; les erreurs : 5c93 à 5c95
   - name: TX_5c59
@@ -7199,6 +7666,11 @@ groups:
 
 - group: 0x00
   data:
+  - name: TX_0032
+    index: 0x32
+    text: |-
+      Tu as eu dix
+      \col(1)graines de feu\col(0)!
   # Le vinaigre (l'objet $10)
   - name: TX_006f
     index: 0x6f
@@ -8541,7 +9013,10 @@ groups:
     index: 0x08
     text: |-
       Il faut allumer
-      cette torche.
+      cette torche.\stop
+      La \col(1)Lanterne\col(0) le
+      fait de près,
+      sans graine.
   - name: TX_5109
     index: 0x09
     text: |-
@@ -8601,6 +9076,13 @@ groups:
 # La boutique de Port-Veille (le marchand de Lynna, en français)
 - group: 0x0e
   data:
+  - name: TX_0e09
+    index: 0x09
+    text: |-
+      \col(1)10 graines de
+      feu\col(0)\stop
+       \num1 rubis
+      \jump(TX_0e2b)
   - name: TX_0e00
     index: 0x00
     text: |-
@@ -8765,11 +9247,11 @@ groups:
     text: |-
       \pos(2)Hi hi hi! Un
       petit chevalier,
-      tout seul? Sans
-      sa mouette?\stop
+      et sa mouette a
+      des jambes?\stop
       Les rêves d'ici,
       on les a déjà
-      mangés! Viens
+      mangés! Venez
       jouer!
 
   - name: TX_2f14

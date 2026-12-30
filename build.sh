@@ -41,8 +41,12 @@ export PYTHONUTF8=1
 "$PYTHON" -W ignore "$ROOT/tools/make_maison_ile.py"
 "$PYTHON" -W ignore "$ROOT/tools/make_terrain_volley.py"
 "$PYTHON" "$ROOT/tools/make_songe.py"
+# Le verglas et la neige du Palais Givré -> le décor 38
+"$PYTHON" "$ROOT/tools/make_neige.py"
 # L'île de Marine : la plage et son terrain de volley (après le Songe, dont elle copie aussi le décor) -> les décors 74, 75
 "$PYTHON" -W ignore "$ROOT/tools/make_terrain_plage.py"
+# Sa piscine, et les palmiers du hamac de Zelda (dans les mêmes décors)
+"$PYTHON" -W ignore "$ROOT/tools/make_piscine.py"
 "$PYTHON" "$ROOT/tools/make_mamono.py"
 "$PYTHON" "$ROOT/tools/make_tuto.py"
 "$PYTHON" "$ROOT/tools/make_phare.py"

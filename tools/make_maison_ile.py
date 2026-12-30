@@ -21,6 +21,7 @@ DECOR = 0x18
 SONGE = 0x7e
 ILE, SONGE_ILE = 0x74, 0x75     # l'île : une copie du $18 (et du $7e, le Songe), avec le terrain de volley en plus
 COURT = range(0xb0, 0xbf)       # les briques qui le dessinent, dans ces copies seulement (tools/make_terrain_plage.py)
+PISCINE = range(0x68, 0x80)     # celles de la piscine et des palmiers du hamac, pareil (tools/make_piscine.py)
 PLAGES = ((1, 0x65), (0, 0x66))     # la plage de l'île 1 (groupe, décor) : les mêmes briques (tools/make_village.py)
 # les briques, dans l'ordre du dessin (le toit, les murs) ; la porte copie la collision de $dd
 BRICKS = [[0xa6, 0xa7, 0xa8], [0x67, 0xde, 0xaa, 0x66]]
@@ -41,7 +42,7 @@ def used_bricks(but=()):
                 p = os.path.join(DISASM, 'rooms', 'ages', size, 'room%02x%02x.bin' % (LAYOUT_GROUP[g], r))
                 if os.path.exists(p):
                     bricks = set(open(p, 'rb').read())
-                    used |= bricks - set(COURT) if t in (ILE, SONGE_ILE) else bricks
+                    used |= bricks - set(COURT) - set(PISCINE) if t in (ILE, SONGE_ILE) else bricks
     return used
 
 

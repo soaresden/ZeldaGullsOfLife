@@ -39,7 +39,7 @@ SMALL_KEYS = 0xc672       # + numéro du donjon
 BOSS_KEYS = 0xc682
 LANGUAGE = 0xc62a
 MENU_TYPE, MENU_ACTIVE_STATE, PALETTE_THREAD = 0xcbcb, 0xcbcd, 0xc4ab   # wOpenedMenuType, wPaletteThread_mode
-MENU_VOYAGE, VOYAGE_CURSOR, VOYAGE_KNOWN = 0x0c, 0xcbb3, 0xcbb4   # code/ages/balladeVoyage.s
+MENU_VOYAGE, VOYAGE_CURSOR, VOYAGE_KNOWN, VOYAGE_COUNT, VOYAGE_LIST = 0x0c, 0xcbb3, 0xcbb4, 0xcbb7, 0xcbb8   # code/ages/balladeVoyage.s
 RUPEES = 0xc6ad           # wNumRupees (BCD)
 BOMBS = 0xc6b0            # wNumBombs
 GLOBAL_FLAGS = 0xc6d0     # wGlobalFlags (Ages)
@@ -276,17 +276,18 @@ class Game:
 
     # --- le menu de voyage (code/ages/balladeVoyage.s) ---
     def travel_menu(self, island=None, shot=None):
-        """Le Bateau-Rondin ou l'Arbre-Passage (A vient d'être pressé) : aller sur l'île (1-9) et
-        valider ; None : B, on reste. Rend le nombre d'îles proposées."""
+        """Le Bateau-Rondin ou l'Arbre-Passage (A vient d'être pressé) : aller sur l'île (1-9 ; 10 la
+        Fosse, 11 le Terrier, une fois découverts) et valider ; None : B, on reste. Rend le nombre d'îles proposées."""
         assert self.wait_until(lambda: self.m[MENU_TYPE] == MENU_VOYAGE and self.m[MENU_ACTIVE_STATE] == 1
                                and not self.m[PALETTE_THREAD], 200), 'le menu de voyage ne s\'ouvre pas'
         self.w(5)
         known = self.m[VOYAGE_KNOWN]
-        for _ in range(9):
-            if island is None or self.m[VOYAGE_CURSOR] == island:
+        lines = [self.m[VOYAGE_LIST + i] for i in range(self.m[VOYAGE_COUNT])]
+        assert island is None or island in lines, 'l\'île %s n\'est pas proposée (%s)' % (island, lines)
+        for _ in range(11):
+            if island is None or lines[self.m[VOYAGE_CURSOR] - 1] == island:
                 break
-            self.press('down' if island > self.m[VOYAGE_CURSOR] else 'up', 8)
-        assert island is None or self.m[VOYAGE_CURSOR] == island, 'l\'île %s n\'est pas proposée (%d)' % (island, known)
+            self.press('down' if lines.index(island) >= self.m[VOYAGE_CURSOR] else 'up', 8)
         self.w(10)
         if shot:
             self.shot(shot)

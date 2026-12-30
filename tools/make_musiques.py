@@ -73,7 +73,7 @@ assert all(len(n) == COUNT == len(SONGS) for n in NAMES.values()), 'un nom de mu
 IN_BANK = 32                                 # les noms d'une langue dans sa banque ; les autres : avec les dessins
 TEXT_X, NAME_X = 32, 2                       # la place d'un nom ; le nom, dedans
 ROW_W = W - TEXT_X
-PALETTES = V.PALETTES[:3] + [[(64, 40, 128), (64, 40, 128), (255, 232, 152), (255, 176, 216)]]
+PALETTES = V.PALETTES[:3] + [[(96, 64, 168), (96, 64, 168), (255, 232, 152), (255, 176, 216)]]
 BLANK = 0x80                                # la 1re tuile du titre (banque 0, $8800) : du vide
 
 

@@ -28,8 +28,9 @@
 #               (2,7) les Zols — (3,7) l'entrée — (4,7) la statue
 #
 # Le chemin (des allers-retours) : les Zols (petite clé 1) ; la statue sur le bouton (30 rubis) et
-# la porte à clé -> la Lanterne ; au pied du phare, les 2 torches ouvrent la tour, mais il faut une
-# 2e clé : brûler le mur fissuré de la salle de la Lanterne, frapper le cristal (un pont apparaît
+# la porte à clé -> la Lanterne, qui brûle le mur fissuré de gauche : on ressort au pied du phare (dans l'autre sens, ce
+# mur oblige à passer par la porte à clé) ; les 2 torches ouvrent la tour, mais il faut une
+# 2e clé : brûler le mur fissuré de droite de la salle de la Lanterne, frapper le cristal (un pont apparaît
 # dans la douve, à l'autre bout du rez-de-chaussée), la garde (volet), la douve (petite clé 2) ;
 # la tour : le bloc à serrure, les torches, le mini-boss, 3 torches (petite clé 3) ; la galerie :
 # la porte à clé du balcon ouest, la statue sur le bouton (la clé du boss) ; le balcon est (100
@@ -78,28 +79,28 @@ b3 a0 26 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 ba b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 bb
 
-# --- Le pied du phare : la tour est fermée tant que ses 2 torches sont éteintes ---
+# --- Le pied du phare : la tour est fermée tant que ses 2 torches sont éteintes ; à droite, un mur fissuré ---
 salle 4:14 decor 36
 b8 b0 b0 b0 b0 b0 b0 78 b0 b0 b0 b0 b0 b0 b9
 b3 a0 a0 a0 a0 08 a0 a0 a0 08 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a3 a3 a3 a0 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
-a0 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 a0
+a0 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 68
 b3 a0 a0 a0 a0 a3 a4 a4 a4 a3 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a3 a3 a3 a0 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 b3 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
 ba b2 b2 b2 b2 b2 b2 a0 b2 b2 b2 b2 b2 b2 bb
 
-# --- La Lanterne (est) : deux Stalfos ; à droite, un mur fissuré (il brûle) ; en bas, la porte à clé ---
+# --- La Lanterne (est) : deux Stalfos ; à droite et à gauche, un mur fissuré (il brûle) ; en bas, la porte à clé ---
 salle 4:15 decor 36
 b8 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b0 b9
 b3 10 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 10 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1
 b3 a0 a0 a0 a3 a3 a3 a3 a3 a3 a3 a0 a0 a0 b1
 b3 a0 a0 a0 a3 a4 a4 a4 a4 a4 a3 a0 a0 a0 b1
-a0 a0 a0 a0 a3 a4 a4 f1 a4 a4 a3 a0 a0 a0 68
+69 a0 a0 a0 a3 a4 a4 f1 a4 a4 a3 a0 a0 a0 68
 b3 a0 a0 a0 a3 a4 a4 a4 a4 a4 a3 a0 a0 a0 b1
 b3 a0 a0 a0 a3 a3 a3 a3 a3 a3 a3 a0 a0 a0 b1
 b3 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 b1

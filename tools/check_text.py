@@ -57,8 +57,9 @@ def main():
                     visible = visible.replace('\\num1', 'NNN').replace('\\num2', 'NNN')
                     # Seuls les textes de l'inventaire (objets, anneaux) ont encore des lettres de 8
                     # pixels ; ailleurs, tightText.py mesure la vraie largeur et arrête la compilation
-                    # (les autres langues que le français et l'anglais : des lignes plus serrées, en choix)
-                    if len(visible) > (16 if group['group'] in (0x09, 0x30) else 20 if name in FILES else 22):
+                    # (les autres langues que le français et l'anglais, et une ligne de choix : plus serrées)
+                    tight = name not in FILES or line.count('\\opt()') == 3
+                    if len(visible) > (16 if group['group'] in (0x09, 0x30) else 22 if tight else 20):
                         print('%s %s : %d caractères : %s' % (name, entry['name'], len(visible), line))
                         bad += 1
                     odd = {c for c in visible if ord(c) > 126 and c not in letters}

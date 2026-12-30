@@ -2,8 +2,8 @@
 
 L'écran (20 x 18 tuiles) : le titre, puis une ligne de deux tuiles de haut par île : son dessin (des
 sprites, art/voyage.txt), son numéro, son nom (la police du jeu, lettres resserrées). Une île pas
-encore repérée : « ? ». Après la fin, une 9e : la liste monte d'une ligne. La ligne choisie change de
-palette, et son dessin saute (code/ages/balladeVoyage.s).
+encore repérée : « ? ». Après la fin, une 9e. Puis les donjons cachés déjà découverts, sans numéro. Au-delà de
+huit lignes, la liste monte. La ligne choisie change de palette, et son dessin saute (code/ages/balladeVoyage.s).
 
 Écrit dans oracles-disasm/code/ages : balladeVoyageFr.s, balladeVoyageEn.s... (les tuiles des noms, un fichier par
 langue) et balladeVoyageGfx.s (les sprites), alignés pour la copie DMA ; balladeVoyageData.s (les cartes, les couleurs,
@@ -32,18 +32,25 @@ NAMES = {
     'En': ('Where to?', ['Mist Island', 'Jingle Hamlet', 'Lagoon of Vows', 'Ember Peak', 'Isle of Echoes',
                          'Nest of Winds', 'The Great Sleep', 'Eye of Insomnis', "Gull's Nest"]),
 }
+# Les donjons cachés (les lignes 10 et 11) : la Fosse, le Terrier (le nom le plus long en dernier, là où la flèche
+# « la suite » n'est jamais)
+HIDDEN = {'Fr': ['Fosse de Bulle', 'Terrier des Serpents'], 'En': ['Diving Pit', "Snakes' Burrow"]}
 for lang in langue.OTHERS:
     NAMES[langue.SUFFIX[lang]] = langue.words(lang)['titres'][0], langue.words(lang)['iles']
+    # (leurs noms sur la carte, en deux morceaux : « Schlangen- », « bau »)
+    HIDDEN[langue.SUFFIX[lang]] = [' '.join(langue.words(lang)['donjons'][k]).replace('- ', '') for k in ('fosse', 'terrier')]
 ICON_X, TEXT_X = 12, 34
+HIDDEN_X = TEXT_X + 9          # (le nom d'un donjon : presque sous les autres, là où ses tuiles servent le plus)
 # Le décor, comme la carte (Select) : le ciel et ses
-# nuages, la mer ; l'île choisie : la boîte noire de son nom. Quatre palettes (le fond, les vagues ou les
+# nuages, la mer ; l'île choisie : une ligne sombre. Quatre palettes (le fond, les vagues ou les
 # nuages, le texte, le numéro)
 SEA, WAVE = (152, 120, 216), (176, 148, 232)
 PALETTES = [
     [(136, 192, 240), (255, 255, 255), (32, 32, 96), (32, 32, 96)],     # le ciel, le titre
     # (une île : du sombre ; le blanc se perdait sur la mer, plus pâle selon l'écran ou l'émulateur)
     [SEA, WAVE, (24, 16, 64), (112, 16, 56)],
-    [(0, 0, 0), (0, 0, 0), (248, 216, 136), (255, 152, 40)],            # l'île choisie
+    # (l'île choisie : pas du noir, qui se confond avec le bord de l'écran sur la dernière ligne)
+    [(56, 24, 112), (56, 24, 112), (248, 216, 136), (255, 152, 40)],
     [SEA, WAVE, (112, 80, 176), (112, 80, 176)],                        # une île pas encore repérée
 ]
 F.SPR = {
@@ -138,11 +145,15 @@ def main():
         write(row, (W - end) // 2, title, 2, glyphs, widths)
         rows.append(row)
         for n, name in enumerate(names, 1):
-            for text in (name, '?'):
+            for text in (name, '?' if n < 9 else name):         # (la 9e et les donjons : là seulement une fois connus)
                 row = waves(n)
                 write(row, TEXT_X, str(n), 3, glyphs, widths)
                 end = write(row, TEXT_X + 12, text, 2, glyphs, widths)
                 rows.append(quiet(row, TEXT_X - 4, end + 4))
+        for n, name in enumerate(HIDDEN[lang], len(names) + 1):
+            row = waves(n)
+            end = write(row, HIDDEN_X, name, 2, glyphs, widths)
+            rows += [quiet(row, TEXT_X - 4, end + 4)] * 2
         tiles, index, maps = [(0,) * 64], {(0,) * 64: 0}, []
         for row in rows:
             cells = []
@@ -163,7 +174,7 @@ def main():
     (_, _, corner, pal), = lists['cadre']
     lists['cadre'] = [(3 * dy - (0 if dy > 0 else 0), ICON_X - 3 + 14 * dx, corner, pal | 0x20 * dx | 0x40 * (dy > 0))
                       for dy in (-1, 1) for dx in (0, 1)]
-    # La suite, retournée : la première île est plus haut
+    # La suite, retournée, à côté du titre : la première île est plus haut
     lists['retour'] = [(y - 9, x, t, p | 0x40) for y, x, t, p in lists['suite']]
     print('menu de voyage : %s tuiles, %d sprites différents (%d au plus par île)' % (
         ' / '.join(str(len(v[0])) for v in out.values()), len(spr.tiles), max(len(v) for v in lists.values())))
@@ -207,24 +218,27 @@ def main():
         L += ['', '; Le titre, puis chaque île : son nom, et sans lui (deux rangées de 20 tuiles)', 'voyageMap%s:' % lang]
         for m in maps:
             L += db(t ^ 0x80 for t in m)
-    L += ['', '; Les dessins des îles', 'voyageIcons:', '\t.dw ' + ' '.join('voyage_ile%d' % n for n in range(1, 10))]
+    L += ['', '; Les dessins des îles', 'voyageIcons:', '\t.dw ' + ' '.join('voyage_ile%d' % n for n in range(1, 12))]
     for name, l in lists.items():
         L += ['voyage_%s:' % name, '\t.db %d' % len(l)]
         L += ['\t.db $%02x $%02x $%02x $%02x' % (y + 16, x + 8, t, p) for y, x, t, p in l]
     save('balladeVoyageData.s', L)
 
     if len(sys.argv) > 1:
-        def screen(lang, known, cursor, here):
+        def screen(lang, known, cursor, here, hidden=()):
             tiles, maps = out[lang]
             im = Image.new('RGB', (W, H))
-            sprites = [(128, 'suite')] if known == 9 > cursor else [(16, 'retour')] if known == 9 else []
-            for line, k in enumerate([0] + [k + (cursor == 9) for k in range(1, 9)]):
-                m = maps[0] if not k else maps[2 * k - 1 + (k > known)]
-                pal = 0 if not k else 3 if k > known else 2 if k == cursor else 1
+            lines = list(range(1, max(known, 8) + 1)) + list(hidden)
+            scroll = max(lines.index(cursor) - 7, 0)
+            sprites = [(128, 'suite')] * (scroll + 8 < len(lines)) + [(0, 'retour')] * (scroll > 0)
+            known = [k for k in lines if k <= known or k > 9]
+            for line, k in enumerate([0] + lines[scroll:scroll + 8]):
+                m = maps[0] if not k else maps[2 * k - 1 + (k not in known)]
+                pal = 0 if not k else 3 if k not in known else 2 if k == cursor else 1
                 for i, t in enumerate(m):
                     for j, c in enumerate(tiles[t]):
                         im.putpixel((i % 20 * 8 + j % 8, line * 16 + i // 20 * 8 + j // 8), PALETTES[pal][c])
-                if k and k <= known:
+                if k in known:
                     sprites += [(line * 16 - (2 if k == cursor else 0), 'ile%d' % k)]
                     sprites = [(line * 16, 'cadre')] * (k == cursor) + sprites + [(line * 16, 'ici')] * (k == here)
             for dy, name in reversed(sprites):
@@ -237,7 +251,7 @@ def main():
                             im.putpixel((X, Y), F.SPR[F.SPR_PALETTES[p][c - 1]])
             return im.resize((W * 4, H * 4), 0)
         sheet = Image.new('RGB', (W * 8 + 8, H * 8 + 8))
-        for n, a in enumerate((('Fr', 8, 3, 8), ('Pt', 9, 9, 2), ('De', 9, 5, 1), ('Es', 3, 2, 1))):
+        for n, a in enumerate((('Fr', 9, 10, 8, (10, 11)), ('Pt', 9, 11, 2, (10, 11)), ('De', 5, 10, 1, (10,)), ('Es', 9, 11, 1, (10, 11)))):
             sheet.paste(screen(*a), (n % 2 * (W * 4 + 8), n // 2 * (H * 4 + 8)))
         sheet.save(sys.argv[1])
 

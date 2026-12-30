@@ -20,6 +20,7 @@ from make_map_marks import HEARTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
+ORDER = os.path.join(ROOT, 'story', 'coffres.txt')
 
 
 def chests():
@@ -42,6 +43,14 @@ def chests():
 
 def main():
     rooms = chests()
+    # Leur ordre est dans les parties sauvées (wBalladeChestsSeen, un bit par coffre) : un nouveau coffre va à la fin
+    known = open(ORDER, encoding='utf-8').read().split()
+    names = ['%d:%02x' % r for r in rooms]
+    assert not set(known) - set(names), 'coffres disparus (%s) : %s' % (ORDER, sorted(set(known) - set(names)))
+    rooms.sort(key=lambda r: known.index('%d:%02x' % r) if '%d:%02x' % r in known else len(known))
+    if len(rooms) > len(known):
+        open(ORDER, 'w', encoding='utf-8', newline='\n').write('\n'.join('%d:%02x' % r for r in rooms) + '\n')
+    assert len(rooms) <= 64, 'plus de 64 coffres : wBalladeChestsSeen est trop petit'
     lines = ['; Généré par tools/make_tracker.py (ne pas modifier à la main) : les coffres de la Ballade',
              '; (groupe, salle), pour l\'écran de progression (balladeTracker.count).',
              '.define BALLADE_TRACKER_CHESTS %d' % len(rooms), '', 'progressTrackerChests:']

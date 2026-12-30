@@ -31,8 +31,8 @@ fc fc 26 bf bf bf bf bf bf bf
 # tools/make_terrain_plage.py (il donne ces rangées et les vérifie). Marine y propose une partie (son écran : 3:2c) ---
 salle 5c decor 74
 fc fc fc fc fc fc fc fc fc fc
-21 21 21 21 21 21 21 21 22 fc
-80 81 bf bf bf bf bf bf 27 fc
+21 21 76 21 21 76 21 21 22 fc
+80 81 77 bf bf 77 bf bf 27 fc
 a0 a1 b0 b1 b1 b1 b2 bf 27 fc
 bf bf b3 b4 b4 b4 b5 bf 27 fc
 bf bf b6 b7 b7 b7 b8 bf 27 fc
@@ -50,16 +50,18 @@ fc fc fc fc 0e fc fc fc fc fc
 fc fc fc fc 0e fc fc fc fc fc
 fc fc fc fc fc fc fc fc fc fc
 
-# --- La plage aux palmiers (sud-est) ---
+# --- La plage aux palmiers (sud-est) : la piscine de Marine, sur la mer, son parasol et son transat (68 à 77 : dessinés par
+# tools/make_piscine.py, qui donne ces rangées et les vérifie). fa et fe (l'échelle) : une vraie eau, où Link nage ; on y
+# entre et on en sort par la margelle du haut (code/ages/balladePiscine.s) ---
 salle 6c decor 74
 bf bf bf bf bf bf bf bf 27 fc
+bf 80 81 bf bf 68 69 c5 27 fc
+bf a0 a1 bf bf 6a 6b 6c 27 fc
 bf bf bf bf bf bf bf bf 27 fc
-bf bf c5 bf bf bf 80 81 27 fc
-bf bf bf bf bf bf a0 a1 27 fc
-bf bf bf bf bf bf bf bf 27 fc
-fc fc fc fc fc fc fc fc fc fc
-fc fc fc fc fc fc fc fc fc fc
-fc fc fc fc fc fc fc fc fc fc
+bf bf 6d 6e 6e 6e 6f 6e 70 fc
+fc fc 71 fa fa fa fe fa 72 fc
+fc fc 71 fa fa fa fa fa 72 fc
+fc fc 73 74 74 74 74 74 75 fc
 
 # --- La maison, dedans : deux pièces (décor 79, tools/make_chambre.py), chacune sa porte en bas, et une
 # ouverture entre les deux (ligne 5).

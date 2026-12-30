@@ -56,10 +56,12 @@ salle 3:9e
 
 # La boutique : le marchand ($46), le bouclier ($47 $03 ; Link a celui de bois : le bouclier de fer
 # 150, puis le miroir 300), la fée en bouteille (60 rubis, $47 $09 : la potion d'Ages, devenue une
-# fée), 3 cœurs (10 rubis, $47 $01). Le prix s'écrit sous l'objet (shopItem.s)
+# fée), 3 cœurs (10 rubis, $47 $01). Les quatre articles à 32 pixels l'un de l'autre : le prix s'écrit
+# au-dessus (shopItem.s)
 salle 3:5e
-	obj_Interaction $47 $03 $28 $50 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
-	obj_Interaction $47 $09 $28 $68 ; la fée en bouteille (60)
+	obj_Interaction $47 $0b $28 $20 ; 10 graines de feu (10), avec la sacoche
+	obj_Interaction $47 $03 $28 $40 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
+	obj_Interaction $47 $09 $28 $60 ; la fée en bouteille (60)
 	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
 	obj_Interaction $46 $00 $58 $88
 
@@ -100,8 +102,8 @@ salle 4:1b
 salle 4:1c
 # L'entrée : le nom du donjon en entrant
 salle 4:24
-	; « Niveau 1 - Phare Éteint » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_0201)
-	obj_Interaction $12 $00 $88 $78
+	; « Niveau 1 - Phare Éteint » en entrant (texte TX_0201) ; après la fin : continuer, ou refaire de zéro
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
 # Le pied du phare : 2 torches allumées ouvrent la tour ; des chauves-souris
 salle 4:14
 	obj_Interaction $1e $14 $07 $00
@@ -174,11 +176,12 @@ salle 32
 salle 5:b0
 	obj_Interaction INTERAC_BALLADE_OBJECT $03 $18 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
-# La boutique de Pépin : un quart de cœur (300 rubis, une fois, $47 $15), 10 bombes (20 rubis,
+# La boutique de Pépin : des graines de feu ($47 $0b), un quart de cœur (300 rubis, une fois, $47 $15), 10 bombes (20 rubis,
 # $47 $04), 3 cœurs (10 rubis, $47 $01)
 salle 3:20
-	obj_Interaction $47 $15 $28 $50 ; un quart de cœur (300, une fois)
-	obj_Interaction $47 $04 $28 $68 ; 10 bombes (20)
+	obj_Interaction $47 $0b $28 $20 ; 10 graines de feu (10), avec la sacoche
+	obj_Interaction $47 $15 $28 $40 ; un quart de cœur (300, une fois)
+	obj_Interaction $47 $04 $28 $60 ; 10 bombes (20)
 	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
 	obj_Interaction $46 $00 $58 $88
 # La maison de Lila : Lila (INTERAC_BALLADE_OBJECT $04) ; le lit (link.s) mène dans son rêve
@@ -1033,8 +1036,8 @@ salle 5:ea
 # dans chaque salle, le contrôleur (les âmes, les ennemis qui reviennent, les portes des âmes)
 # Les serpents (ENEMY_ROPE) : gris, quatre coups d'épée (le contrôleur les règle)
 salle 4:d0
-	; « Le Terrier des Serpents » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_020b)
-	obj_Interaction $12 $00 $88 $78
+	; « Le Terrier des Serpents » en entrant (texte TX_020b) ; après la fin : continuer, ou refaire de zéro
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
@@ -1093,18 +1096,17 @@ salle 4:d7
 # Le Nid de la Mouette, l'île de Marine (après la fin ; story/salles/ile_marine.txt, code/ages/balladeFin.s)
 salle 5b
 	obj_Interaction INTERAC_BALLADE_CREUSE $15 $58 $38 ; le téléphone qui appelle Zelda
-	obj_Interaction INTERAC_BALLADE_CREUSE $24 $58 $78 ; Zelda, invitée au téléphone (GLOBALFLAG_BALLADE_ZELDA)
+	obj_Interaction INTERAC_BALLADE_CREUSE $39 $70 $10 ; le bateau de Zelda, quand elle est venue (GLOBALFLAG_BALLADE_ZELDA)
 salle 5c
 	obj_Interaction INTERAC_BALLADE_CREUSE $14 $28 $78 ; Marine
 	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
+	obj_Interaction INTERAC_BALLADE_CREUSE $3e $26 $40 ; Zelda dans son hamac, entre les deux petits palmiers (code/ages/balladePiscine.s)
 salle 6b
 	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58 ; le Bateau-Rondin
-# La plage aux palmiers : des monstres, pour se battre avec Marine
+# La plage aux palmiers : la piscine de Marine (code/ages/balladePiscine.s)
 salle 6c
-	obj_SpecificEnemyA $00 ENEMY_OCTOROK $00 $28 $28
-	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $38 $58
-	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $18 $48
-	obj_Interaction INTERAC_BALLADE_OBJECT $3a $38 $38 ; l'Arbre-Passage (île 9)
+	obj_Interaction INTERAC_BALLADE_CREUSE $3b $38 $6c ; les deux bouées
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $18 $38 ; l'Arbre-Passage (île 9)
 
 # L'Arbre-Passage (île 3)
 salle 07
@@ -1140,6 +1142,9 @@ salle 3:2a
 	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $5b $18 $88
 	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $53 $20 $18 ; son lit
+	obj_Interaction INTERAC_BALLADE_OBJECT $2e $38 $58 ; les peluches
+	obj_Interaction INTERAC_BALLADE_OBJECT $2e $68 $88
 # L'écran du volley (code/ages/balladeFin.s ; Marine, Zelda et le ballon y viennent tout seuls)
 salle 3:2c
 	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley

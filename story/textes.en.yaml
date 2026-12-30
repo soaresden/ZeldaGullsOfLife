@@ -8,6 +8,32 @@
 groups:
 - group: 0x5a
   data:
+  - name: TX_5a17
+    index: 0x17
+    text: |-
+      Continue this
+      dungeon, or play
+      it again?\stop
+      \opt()Continue
+      \opt()From scratch
+  - name: TX_5a51
+    index: 0x51
+    text: |-
+      Monsters, keys,
+      chests: it's all
+      back!\stop
+      But your 100%
+      won't change.
+  - name: TX_5a52
+    index: 0x52
+    text: |-
+      Unlit torches?
+      Take out your
+      \col(1)Lantern\col(0)!\stop
+      Stand right in
+      front: it lights
+      them without a
+      seed!
   # The other miller (1:66, $4d): before, after the Song of Storms
   - name: TX_5a6f
     index: 0x6f
@@ -2305,6 +2331,42 @@ groups:
       sing. Tide
       dreams again.
 
+  # Au volley, Link marque : Marine râle (code/ages/balladeFin.s volley @complaints)
+  - name: TX_5aa8
+    index: 0xa8
+    text: |-
+      \col(1)Marin\col(0): That was
+      pure luck!
+  - name: TX_5aa9
+    index: 0xa9
+    text: |-
+      \col(1)Marin\col(0): I'm
+      letting you have
+      a point.\stop
+      Because I'm nice.
+  - name: TX_5aaa
+    index: 0xaa
+    text: |-
+      \col(1)Marin\col(0): The sun
+      was in my eyes!
+  - name: TX_5aab
+    index: 0xab
+    text: |-
+      \col(1)Marin\col(0): That ball
+      cheats! I saw it!
+  - name: TX_5aac
+    index: 0xac
+    text: |-
+      \col(1)Marin\col(0): Zelda!
+      You're on his
+      side, admit it!
+  - name: TX_5ade
+    index: 0xde
+    text: |-
+      \col(1)Marin\col(0): One more
+      like that and
+      you're swimming
+      home!
   # Bulle (3:24), after the Reef: her carbon fin (it was a surfboard)
   - name: TX_5adf
     index: 0xdf
@@ -3255,6 +3317,109 @@ groups:
 # ==============================================================================
 - group: 0x5b
   data:
+  - name: TX_5b0a
+    index: 0x0a
+    text: |-
+      I have feet,
+      Link! Real ones!\stop
+      ...And they hurt
+      already.
+  - name: TX_5b0b
+    index: 0x0b
+    text: |-
+      Remember the
+      law?\stop
+      You carry my
+      seashells! All
+      fifty of them.
+  - name: TX_5b0c
+    index: 0x0c
+    text: |-
+      I used to fly.
+      Now I walk and I
+      grumble.\stop
+      You got the
+      better deal,
+      right?
+  - name: TX_5b0d
+    index: 0x0d
+    text: |-
+      A girl who never
+      stops talking, a
+      boy who never
+      says a word.\stop
+      Still the
+      perfect duo!
+  - name: TX_5b0e
+    index: 0x0e
+    text: |-
+      If you fall in a
+      hole, I can't
+      catch you
+      anymore...\stop
+      So watch your
+      step!
+  - name: TX_5b0f
+    index: 0x0f
+    text: |-
+      Did you see me
+      swing my sword?
+      I practise while
+      you sleep.\stop
+      On your pots.
+      Sorry.
+  - name: TX_5b17
+    index: 0x17
+    text: |-
+      Okay, seriously...\stop
+      Whatever blinks
+      on the map is
+      what you're
+      still missing.\stop
+      Nothing blinks?
+      Then: pool time!
+  - name: TX_5b18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0):
+      Link! Your
+      hearts! Smash
+      some pots, quick!\wait(80)
+  - name: TX_5b4b
+    index: 0x4b
+    text: |-
+      \col(1)Marin\col(0):
+      This is nice,
+      isn't it?\wait(80)
+  - name: TX_5b4c
+    index: 0x4c
+    text: |-
+      \col(1)Marin\col(0):
+      Link?
+      ...Nothing. Just
+      making sure
+      you're here.\wait(80)
+  - name: TX_5b4d
+    index: 0x4d
+    text: |-
+      \col(1)Marin\col(0):
+      From up there,
+      it was so tiny.
+      I like it here!\wait(80)
+  - name: TX_5b7e
+    index: 0x7e
+    text: |-
+      \col(1)Marin\col(0):
+      Wait up! I only
+      just learned to
+      walk!\wait(80)
+  - name: TX_5b7f
+    index: 0x7f
+    text: |-
+      \col(1)Marin\col(0):
+      Oh, a seagull!
+      ...I know that
+      one.\wait(80)
   # The secret room (the Easter Egg, 5:ef): thanks, music test, sound test
   - name: TX_5b73
     index: 0x73
@@ -3466,7 +3631,7 @@ groups:
       \col(1)Marin\col(0): What
       do we do?\stop
       \opt()Volley \opt()Talk
-      \opt()Come! \opt()Nothing
+      \opt()Come! \opt()Pool \opt()Nothing
   - name: TX_5b11
     index: 0x11
     text: |-
@@ -5021,6 +5186,115 @@ groups:
 
 - group: 0x5c
   data:
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      \col(1)Marin\col(0):
+      I'm hungry. Can
+      you cook, at
+      least?\wait(80)
+  - name: TX_5cc0
+    index: 0xc0
+    text: |-
+      \col(1)Marin\col(0):
+      You said nothing.
+      So you agree.
+      Perfect!\wait(80)
+  - name: TX_5cc1
+    index: 0xc1
+    text: |-
+      \col(1)Marin\col(0):
+      Swim later? Say
+      yes!\wait(80)
+  - name: TX_5cc2
+    index: 0xc2
+    text: |-
+      \col(1)Marin\col(0):
+      This place was
+      less scary from
+      your tunic...\wait(80)
+  - name: TX_5cc3
+    index: 0xc3
+    text: |-
+      \col(1)Marin\col(0):
+      Stay behind me!
+      ...Okay, in
+      front.\wait(80)
+  - name: TX_5cc4
+    index: 0xc4
+    text: |-
+      \col(1)Marin\col(0):
+      Does nobody ever
+      clean these
+      dungeons?\wait(80)
+  - name: TX_5cc5
+    index: 0xc5
+    text: |-
+      \col(1)Marin\col(0):
+      Did you hear
+      that? ...It was
+      my stomach.\wait(80)
+  - name: TX_5cc6
+    index: 0xc6
+    text: |-
+      Her bed, with a
+      heart on it. It
+      smells like the
+      sea.
+  - name: TX_5cc7
+    index: 0xc7
+    text: |-
+      A plush seagull.
+      It's been hugged
+      a lot.
+  - name: TX_5cb9
+    index: 0xb9
+    text: |-
+      \col(1)Marin\col(0):
+      Link! I can see
+      you from the
+      volleyball court!\stop
+      Hands off my
+      stuff!
+  - name: TX_5cba
+    index: 0xba
+    text: |-
+      \col(1)Marin\col(0):
+      Link, I know
+      you: I took all
+      the pots out of
+      my house!
+  - name: TX_5cbb
+    index: 0xbb
+    text: |-
+      \col(1)Marin\col(0):
+      And don't you go
+      smashing
+      Tarin's, either!
+  - name: TX_5cbc
+    index: 0xbc
+    text: |-
+      \col(1)Marin\col(0):
+      Put that back!\stop
+      ...The right way
+      up!
+  - name: TX_5cbd
+    index: 0xbd
+    text: |-
+      \col(1)Marin\col(0):
+      Do you want me
+      to come over
+      there, Link?\stop
+      I'll bring my
+      sword!
+  - name: TX_5cbe
+    index: 0xbe
+    text: |-
+      \col(1)Marin\col(0):
+      Hey! I'm right
+      here, Link!\stop
+      Hands off my
+      stuff!
   # L'après-jeu (suite) : le téléphone de Zelda, Zelda sur l'île, Tarkin le voisin
   - name: TX_5c00
     index: 0x00
@@ -5194,6 +5468,154 @@ groups:
       raccoon?\stop
       I don't know
       what you mean.
+
+  - name: TX_5c14
+    index: 0x14
+    text: |-
+      \col(1)Zelda\col(0): I'm in
+      the hammock,
+      Link...\stop
+      By the volley
+      court. Shh, I'm
+      sunbathing!
+
+  - name: TX_5c15
+    index: 0x15
+    text: |-
+      Two swim rings!\stop
+      A dip with
+      \col(1)Marin\col(0)?
+        \opt()Yes \opt()No
+
+  - name: TX_5c16
+    index: 0x16
+    text: |-
+      \col(1)Marin\col(0): Aaah...
+      This is the
+      life!\stop
+      \abtn or \bbtn: we
+      get out when you
+      like.
+
+  - name: TX_5c17
+    index: 0x17
+    text: |-
+      \col(1)Marin\col(0): You
+      keep your cap on
+      even in the
+      water?
+
+  - name: TX_5c18
+    index: 0x18
+    text: |-
+      \col(1)Marin\col(0): Not
+      too far, okay?
+      You're the Hero.
+      Your ring isn't.
+
+  - name: TX_5c19
+    index: 0x19
+    text: |-
+      \col(1)Marin\col(0): Seen
+      my swim ring?\stop
+      It's me as a
+      gull. Just more
+      inflated!
+
+  - name: TX_5c1a
+    index: 0x1a
+    text: |-
+      \col(1)Marin\col(0): A
+      world to save?
+      Tomorrow.\stop
+      Now, we float.
+
+  - name: TX_5c1b
+    index: 0x1b
+    text: |-
+      \col(1)Marin\col(0): See
+      that sky?\stop
+      Not one giant
+      egg. So restful.
+
+  - name: TX_5c1c
+    index: 0x1c
+    text: |-
+      \col(1)Marin\col(0): Stop
+      kicking your
+      feet!\stop
+      You're pushing
+      me into the
+      ladder!
+
+  - name: TX_5c1d
+    index: 0x1d
+    text: |-
+      \col(1)Marin\col(0): A
+      shadow! There,
+      under you!\stop
+      ...Oh. It's
+      yours.
+
+  - name: TX_5c1e
+    index: 0x1e
+    text: |-
+      \col(1)Marin\col(0): Link?\stop
+      ...No, nothing.
+      I'm happy,
+      that's all.
+
+  - name: TX_5c1f
+    index: 0x1f
+    text: |-
+      \col(1)Marin\col(0): Already?
+      Your fingers are
+      all wrinkly!\stop
+      I'm going back
+      to the court.
+      Dry off well!
+
+  - name: TX_5c20
+    index: 0x20
+    text: |-
+      \col(1)Marin\col(0): Already?
+      Fine, off we go!\stop
+      Not too fast,
+      I'm dripping.
+
+  - name: TX_5c21
+    index: 0x21
+    text: |-
+      \col(1)Zelda\col(0): Shh...
+      I'm in a
+      meeting.\stop
+      With the sun.
+
+  - name: TX_5c22
+    index: 0x22
+    text: |-
+      \col(1)Zelda\col(0): A
+      princess doesn't
+      snore.\stop
+      She meditates.
+      Loudly.
+
+  - name: TX_5c23
+    index: 0x23
+    text: |-
+      \col(1)Zelda\col(0): You're
+      blocking my sun,
+      Link.\stop
+      ...No, stay.
+
+  - name: TX_5c24
+    index: 0x24
+    text: |-
+      \col(1)Zelda\col(0): My
+      sunglasses? So
+      no one knows
+      it's me.\stop
+      Didn't work?
 
   # Brasia's vinegar, which takes the rust off the sword (code/ages/balladeVinaigre.s)
   - name: TX_5cc8
@@ -6039,6 +6461,43 @@ groups:
     text: |-
       \col(1)Marin\col(0): And
       that's the hero?
+  # Au volley, Link marque : Marine râle (code/ages/balladeFin.s volley @complaints) : la suite
+  - name: TX_5c25
+    index: 0x25
+    text: |-
+      \col(1)Marin\col(0): I was a
+      seagull!\stop
+      I'm not used to
+      having arms!
+  - name: TX_5c26
+    index: 0x26
+    text: |-
+      \col(1)Marin\col(0): A crab
+      pinched my toe!
+      Yes, it did!
+  - name: TX_5c27
+    index: 0x27
+    text: |-
+      \col(1)Marin\col(0): That was
+      my warm-up! It
+      doesn't count!
+  - name: TX_5cbf
+    index: 0xbf
+    text: |-
+      \col(1)Marin\col(0): The net
+      moved! All by
+      itself!
+  - name: TX_5cf7
+    index: 0xf7
+    text: |-
+      \col(1)Marin\col(0): I had to
+      sneeze! Do-over!
+  - name: TX_5cf8
+    index: 0xf8
+    text: |-
+      \col(1)Marin\col(0): Stop
+      smiling! It's
+      distracting me!
   # The picross lesson (code/ages/balladePicross.s; tools/make_lecon.py STEPS), step by step: 5c59, 5c8d
   # to 5c92; the mistakes: 5c93 to 5c95
   - name: TX_5c59
@@ -6974,6 +7433,11 @@ groups:
 
 - group: 0x00
   data:
+  - name: TX_0032
+    index: 0x32
+    text: |-
+      You got ten
+      \col(1)Ember Seeds\col(0)!
   # The vinegar (item $10)
   - name: TX_006f
     index: 0x6f
@@ -7857,6 +8321,14 @@ groups:
 # Dungeon and item messages
 - group: 0x51
   data:
+  - name: TX_5108
+    index: 0x08
+    text: |-
+      This torch has
+      to be lit.\stop
+      The \col(1)Lantern\col(0) can
+      do it up close,
+      without a seed.
   - name: TX_5110
     index: 0x10
     text: |-
@@ -7867,6 +8339,12 @@ groups:
 # The Port-Veille shop: the bottled fairy (the potion of Ages)
 - group: 0x0e
   data:
+  - name: TX_0e09
+    index: 0x09
+    text: |-
+      \col(1)10 Ember Seeds\col(0)\stop
+       \num1 Rupees
+      \jump(TX_0e2b)
   - name: TX_0e1d
     index: 0x1d
     text: |-
@@ -7942,9 +8420,8 @@ groups:
     text: |-
       \pos(2)Hee hee hee! A
       little knight,
-      all alone?
-      Without his
-      seagull?\stop
+      and his seagull
+      has legs now?\stop
       We already ate
       the dreams
       around here!
