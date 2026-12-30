@@ -4,14 +4,14 @@
   color: var(--ink); background: var(--sand); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 8px 0 var(--ink); }
 #atelier .dedans { display: grid; grid-template-columns: 1fr 1.25fr; gap: calc(1.6 * var(--u)) calc(3 * var(--u)); padding: calc(2.4 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); }
 #atelier h2 { grid-column: 1 / -1; margin: 0; padding-right: 2em; color: var(--ink); text-shadow: none; font-size: calc(4.6 * var(--u)); line-height: 1.1; }
-#atelier button, #atelier .donner { font: 600 calc(2.2 * var(--u))/1.1 var(--pix); color: var(--ink); cursor: pointer; }
+#atelier button, #atelier .donner { font: 800 max(13.5px, calc(2.05 * var(--u)))/1.15 Nunito, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
 #atelier .fermer { position: absolute; top: calc(1.6 * var(--u)); right: calc(2 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); min-width: 34px; min-height: 34px;
   padding: 0; font-size: calc(3 * var(--u)); background: none; border: 0; }
 #atelier .image { grid-row: 2 / span 4; margin: 0; align-self: center; background: #2b2b40; padding: calc(1.4 * var(--u)); border-radius: 12px 12px 34px 12px; box-shadow: 0 5px 0 var(--ink); }
 #atelier .apercu { display: block; width: 100%; aspect-ratio: 10 / 9; image-rendering: pixelated; border: 3px solid #111; border-radius: 4px; background: #000; }
 /* ce qui se choisit dans le jeu : un petit dessin, deux lignes */
-#atelier .dans { display: grid; grid-template-columns: calc(9.5 * var(--u)) 1fr; column-gap: calc(1.6 * var(--u)); align-items: center; margin: 0; font: 600 calc(1.9 * var(--u))/1.2 Nunito, system-ui, sans-serif; }
-#atelier .dans b { align-self: end; font: 700 calc(2.3 * var(--u))/1.15 var(--pix); }
+#atelier .dans { display: grid; grid-template-columns: calc(9.5 * var(--u)) 1fr; column-gap: calc(1.6 * var(--u)); align-items: center; margin: 0; font: 600 max(12.5px, calc(1.9 * var(--u)))/1.2 Nunito, system-ui, sans-serif; }
+#atelier .dans b { align-self: end; font: 800 max(13.5px, calc(2.1 * var(--u)))/1.15 Nunito, system-ui, sans-serif; }
 #atelier .dans span { align-self: start; }
 #atelier .dans > i { grid-row: 1 / span 2; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(.7 * var(--u)); font-size: calc(1.75 * var(--u)); }
 #atelier .ecrans { font-size: calc(2.2 * var(--u)) !important; }
@@ -28,14 +28,13 @@
 #atelier .donner { display: grid; gap: .25em; position: relative; padding: calc(1.3 * var(--u)); text-align: center; background: #fff7e0; border: 3px dashed var(--ink); border-radius: 8px; }
 #atelier .donner:hover, #atelier.survol .donner { background: #fff; }
 #atelier .donner.donnee { background: #c9f3d3; border-style: solid; }
-#atelier .donner b { font-weight: 700; }
-#atelier .donner small { font: 600 calc(1.75 * var(--u))/1.2 Nunito, system-ui, sans-serif; opacity: .8; }
+#atelier .donner small { font: 600 max(12.5px, calc(1.75 * var(--u)))/1.2 Nunito, system-ui, sans-serif; opacity: .8; }
 #atelier .donner input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 #atelier .donner:focus-within { outline: 3px solid var(--sea1); outline-offset: 2px; }
-#atelier .prendre { width: 100%; min-height: calc(6.6 * var(--u)); font-size: calc(2.9 * var(--u)); font-weight: 700; background: #ffe08a; border: 4px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 var(--ink); }
+#atelier .prendre { width: 100%; min-height: calc(6.6 * var(--u)); font: 500 max(18px, calc(2.9 * var(--u)))/1.1 var(--pix); background: #ffe08a; border: 4px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 var(--ink); }
 #atelier .prendre:disabled { opacity: .45; cursor: default; }
 #atelier .prendre:not(:disabled):hover { background: #fff3c8; }
-#atelier .verdict { min-height: 2.5em; margin: calc(1.2 * var(--u)) 0 0; font: 700 calc(1.85 * var(--u))/1.25 Nunito, system-ui, sans-serif; text-align: center; }
+#atelier .verdict { min-height: 2.5em; margin: calc(1.2 * var(--u)) 0 0; font: 700 max(12.5px, calc(1.85 * var(--u)))/1.25 Nunito, system-ui, sans-serif; text-align: center; }
 #atelier .verdict.non { color: #a01024; } #atelier .verdict.oui { color: #17662f; }
 
 /* en hauteur (un téléphone) : une colonne, l'image au-dessus tant qu'il y a la place */
@@ -44,4 +43,13 @@
   #atelier .dedans { grid-template-columns: 1fr; padding: calc(1.6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); }
   #atelier .image { grid-row: auto; justify-self: center; width: min(100%, calc(100dvh - 72 * var(--u))); padding: calc(1 * var(--u)); }
   #atelier h2 { font-size: calc(4 * var(--u)); }
+}
+/* couché (un téléphone) : l'image plus petite, les textes prennent la place */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  #atelier { width: min(96vw, 700px); }
+  #atelier .dedans { grid-template-columns: .75fr 1.6fr; gap: 6px 14px; padding: 8px 14px 10px; }
+  #atelier h2 { font-size: 22px; }
+  #atelier .image { padding: 6px; border-radius: 8px 8px 22px 8px; }
+  #atelier .dans { grid-template-columns: 62px 1fr; }
+  #atelier .donner { padding: 5px; } #atelier .prendre { min-height: 38px; } #atelier .verdict { margin-top: 5px; }
 }

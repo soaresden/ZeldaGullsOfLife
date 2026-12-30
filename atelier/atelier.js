@@ -1,6 +1,6 @@
 /* L'atelier : on donne sa ROM d'Oracle of Ages (USA), et le jeu sort tout prêt. Tout se passe dans le navigateur : la
    ROM n'est envoyée nulle part. Le patch : atelier/patchs/gulls.bps (tools/make_patchs.py). La langue et la place des
-   cœurs se choisissent dans le jeu. La fenêtre parle la langue du navigateur, si c'est une des cinq du jeu. */
+   cœurs se choisissent dans le jeu. La fenêtre parle la langue de la page (SB_LANG). */
 'use strict';
 const ATELIER = {
   fr: { titre: 'Fabrique ton jeu', langues: 'Cinq langues', langues2: 'Le jeu demande la tienne au début.', coeurs: 'Les cœurs en haut ou en bas', coeurs2: 'Dans le jeu : menu, page Options.',
@@ -33,8 +33,7 @@ const dit = SBT;                                  // (la langue de la page, pour
 
 (function () {
   const $ = s => document.querySelector('#atelier ' + s), boite = document.getElementById('atelier');
-  const premiere = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2)).find(l => ATELIER[l]) || 'en';
-  const langue = SB_LANG === 'fr' ? 'fr' : premiere === 'fr' ? 'en' : premiere, t = ATELIER[langue];
+  const langue = ATELIER[SB_LANG] ? SB_LANG : 'en', t = ATELIER[langue];
   let rom = null, patch = null;
   boite.lang = langue;
   boite.querySelectorAll('[data-mot]').forEach(e => { e.textContent = t[e.dataset.mot]; });
