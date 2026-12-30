@@ -157,7 +157,7 @@ function appliquer() {
   }
   if (nouvelle && reglages.vibre && doigts.size) boite.tic();
 }
-function toutLacher() { doigts.clear(); clavier.clear(); manette = new Set(); appliquer(); }
+function toutLacher() { doigts.clear(); clavier.clear(); sansStick.clear(); manette = new Set(); appliquer(); }
 
 for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
   document.addEventListener(nom, e => {
@@ -183,10 +183,13 @@ for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   if (nom === 'keydown') clavier.add(t); else clavier.delete(t);
   appliquer();
 });
+// Une manette sans stick, que le navigateur ne voit pas : la coquille Android dit ses boutons (Jeu.java, dispatchKeyEvent).
+const sansStick = new Set(); let unSansStick = false;
+window.bouton = (i, oui) => { unSansStick = true; if (oui) sansStick.add(i); else sansStick.delete(i); };
 let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
-  const tenus = new Set(), pousse = new Set();              // (les numéros des boutons tenus ; le stick)
-  let uneManette = false;
+  const tenus = new Set(sansStick), pousse = new Set();     // (les numéros des boutons tenus ; le stick)
+  let uneManette = unSansStick;
   for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
     if (!p) continue;
     uneManette = true;

@@ -4,6 +4,7 @@
          lit rien sur le téléphone. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
     <application android:label="Gulls of Life" android:icon="@mipmap/icone" android:theme="@style/Jeu"
         android:allowBackup="true" android:usesCleartextTraffic="false" android:hardwareAccelerated="true"
         android:appCategory="game">
