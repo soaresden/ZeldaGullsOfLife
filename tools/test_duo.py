@@ -3,8 +3,8 @@
 - sur son île (1:5c), « Viens ! » : elle suit Link d'écran en écran, et sur une autre île ;
 - quand l'épée de Link sort, elle frappe aussi (son coup d'épée blesse les ennemis tout près) ;
 - quand Link ne fait rien, elle chante la Ballade du Poisson-Rêve ; dès qu'il bouge, elle s'arrête ;
-- en revenant dans un donjon (le Phare), il est comme neuf : ses salles perdent leurs drapeaux (la
-  salle du boss garde son réceptacle).
+- en revenant dans un donjon (le Phare), « De zéro » le remet à neuf : ses salles perdent leurs drapeaux (la
+  salle du boss garde son réceptacle ; tous les donjons : tools/test_refaire.py).
 
 Usage : python tools/test_duo.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -19,7 +19,7 @@ os.makedirs(OUT, exist_ok=True)
 FOLLOW = 0xc4bf
 ACTIVE_MUSIC = 0xcc35
 INTERAC = 0xeb
-ENEMY_OCTOROK = 0x09
+ENEMY_ROPE = 0x10
 errors = []
 
 
@@ -62,19 +62,20 @@ g.shot(os.path.join(OUT, 'd01_viens.png'))
 # Elle le suit : la plage aux palmiers (1:6c, au sud)
 g.warp(1, 0x6c, 0x15)
 g.settled()
-monsters = len(g.enemies(ENEMY_OCTOROK))
 g.w(90)
 check(g.where() == (1, 0x6c) and len(objects(0x19)) == 1, 'elle suit Link sur la plage aux palmiers (1:6c)')
 g.shot(os.path.join(OUT, 'd02_plage.png'))
 
-# Son épée : un Octorok tout près d'elle perd des points de vie
-octo = g.enemies(ENEMY_OCTOROK)
-check(monsters >= 1, 'des monstres sur la plage')
-if not octo:                                # (avec une épée forte, elle les bat toute seule)
-    print('ok   Marine les a tous battus')
-if octo and objects(0x19):
+# Son épée : un serpent du Terrier (4:d0) tout près d'elle perd des points de vie
+g.warp(4, 0xd0, 0x97)
+g.settled()
+g.w(30)
+g.text_through()
+snakes = g.enemies(ENEMY_ROPE)
+check(snakes and objects(0x19), 'des monstres, et Marine')
+if snakes and objects(0x19):
     m = objects(0x19)[0]
-    b = octo[0]
+    b = snakes[0]
     g.m[(m << 8) + 0x40 + 0x0b] = g.m[b + 0x0b]
     g.m[(m << 8) + 0x40 + 0x0d] = g.m[b + 0x0d] - 0x0e
     g.m[(m << 8) + 0x40 + 0x31] = 3            # elle regarde à droite
@@ -89,7 +90,7 @@ if octo and objects(0x19):
             hit = True
     g.w(10)
     check(hit, 'quand Link frappe, Marine frappe aussi')
-    check(g.m[b + 0x29] < life or not g.m[b], "son coup d'épée blesse l'Octorok (%d -> %d)" % (life, g.m[b + 0x29]))
+    check(g.m[b + 0x29] < life or not g.m[b], "son coup d'épée blesse le serpent (%d -> %d)" % (life, g.m[b + 0x29]))
     g.shot(os.path.join(OUT, 'd03_epee.png'))
 
 # Link ne fait rien : elle chante ; il bouge : elle s'arrête (au calme, sur le ponton)
@@ -109,7 +110,7 @@ g.w(150)
 check(len(objects(0x19)) == 1, 'elle vient aussi sur les autres îles (1:9a)')
 g.shot(os.path.join(OUT, 'd05_port.png'))
 
-# Un donjon comme neuf : le Phare (on entre par sa porte du Songe, 0:7b)
+# Un donjon refait de zéro : le Phare (on entre par sa porte du Songe, 0:7b)
 flags = ROOM_FLAGS[4]
 g.m[flags + 0x1e] = 0x30 | 0x01      # visitée, coffre ouvert, une porte à clé
 g.m[flags + 0x13] = 0xb0             # la salle du boss : visitée, réceptacle pris, boss battu
@@ -121,7 +122,11 @@ for _ in range(8):
     if g.where()[0] == 4:
         break
 g.settled()
+g.choose(1)
+g.text_through()
+g.settled()
 g.w(60)
+g.text_through()
 check(g.where()[0] == 4, 'dans le Phare (%d:%02x)' % g.where())
 check(g.m[flags + 0x1e] == 0x10, 'les salles du Phare sont comme neuves (4:1e : %02x)' % g.m[flags + 0x1e])
 check(g.m[flags + 0x13] == 0x30, 'la salle du boss : le boss revient, pas le réceptacle (4:13 : %02x)' % g.m[flags + 0x13])
@@ -141,3 +146,4 @@ g.settled()
 g.w(60)
 check(len(objects(0x14)) == 1 and not objects(0x19), 'elle est de nouveau sur la plage de son île')
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))
+sys.exit(bool(errors))

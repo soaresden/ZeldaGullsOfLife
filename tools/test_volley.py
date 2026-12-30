@@ -5,7 +5,7 @@
 - gratuit ; l'écran du match ; rien que la plume ; les deux joueurs se font toujours face ; Zelda sur sa
   chaise d'arbitre suit le ballon des yeux ;
 - Link renvoie le ballon ; deux touches de suite : le point est pour Marine, qui se moque ;
-- le ballon dans le camp de Marine : le point est pour Link ; il gagne : le double bisou, sa vie remonte ;
+- le ballon dans le camp de Marine : le point est pour Link, et Marine râle (TX_5aa8, TX_5aa9, puis une autre) ; il gagne : le double bisou, sa vie remonte ;
 - retour sur la plage, ses objets rendus ; Marine gagne : pas de bisou.
 
 Usage : python tools/test_volley.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
@@ -20,6 +20,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 STATE, LINK, MARINE = 0xc5ac, 0xc5ad, 0xc5ae
 HEALTH, TEXT, FEATHER_LEVEL = 0xc6aa, 0xcba0, 0xc6f8
+COMPLAINTS = [0x5aa8, 0x5aa9, 0x5aaa, 0x5aab, 0x5aac, 0x5ade, 0x5c25, 0x5c26, 0x5c27, 0x5cbf, 0x5cf7, 0x5cf8]
 errors = []
 
 
@@ -74,6 +75,35 @@ def run(lang):
 
     def state(value, limit=400):
         return g.wait_until(lambda: m[STATE] == value, limit)
+
+    def fall(x, last, away):
+        """Le ballon tombe au sol à ce x (last : le dernier qui l'a touché) ; Link attend au x away."""
+        state(4)
+        for _ in range(500):
+            m[0xd00d] = away
+            if m[STATE] == 4 and m[ball() + 0x39] == 0:
+                m[ball() + 0x0d] = x
+                m[ball() + 0x33] = m[ball() + 0x34] = 0
+                m[ball() + 0x35] = last
+            g.w(1)
+            if m[STATE] == 5:
+                return
+
+    def complaint(name):
+        """Après un point : (la réplique, l'attente sans elle)."""
+        said = frames = reading = 0
+        while m[STATE] == 5:
+            g.w(1)
+            frames += not m[TEXT]
+            if m[TEXT] and not said:
+                said = g.text
+                g.w(50)
+                shot(name)
+            if m[TEXT]:                                 # A, pour la suite, image par image
+                (g.pb.button_press if reading % 16 == 0 else g.pb.button_release)('a')
+                reading += 1
+        g.pb.button_release('a')
+        return said, frames
 
     g.level(1, 'Ville', lang)
     g.text_through()
@@ -154,6 +184,17 @@ def run(lang):
     g.w(40)
     shot('moquerie')
     g.text_through()
+
+    # Link marque : Marine râle (au premier point, au deuxième, puis au hasard), sans que l'attente soit plus longue
+    state(4)
+    last = 0
+    for n in range(4):
+        fall(0x5c, 2, 0x14)
+        said, frames = complaint('rale_%d' % (n + 1))
+        check(m[LINK] == n + 1, 'le ballon tombe chez Marine : point pour Link (%d)' % m[LINK])
+        check(said in COMPLAINTS[2:] and said != last if n > 1 else said == COMPLAINTS[n], 'elle râle : %x' % said)
+        check(frames <= 56, "l'attente, la réplique à part : %d images" % frames)
+        last = said
 
     # Link gagne : le double bisou
     state(4)

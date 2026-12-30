@@ -1,5 +1,5 @@
-"""Test de la liste des musiques (code/ages/balladeMusiques.s) : Zelda, en visite sur l'île de Marine
-(1:5b), demande si on veut écouter de la musique.
+"""Test de la liste des musiques (code/ages/balladeMusiques.s) : Zelda, dans son hamac, sur l'île de Marine
+(1:5c), demande si on veut écouter de la musique.
 
 - Non : une de ses répliques, ou la salle cachée ; Oui : la liste, en plein écran ;
 - Haut, Bas (la liste fait le tour), Gauche et Droite (cinq d'un coup) : l'air choisi est à l'écran, et
@@ -46,12 +46,12 @@ class Test:
         g.text_through()
         for f in (GLOBALFLAG_FIN, GLOBALFLAG_ZELDA):
             g.m[GLOBAL_FLAGS + (f >> 3)] |= 1 << (f & 7)
-        g.warp(1, 0x5b, 0x45)
+        g.warp(1, 0x5c, 0x34)
         g.settled()
         g.w(60)
         g.text_through()
         self.zelda = next(p for p in range(0xd040, 0xe000, 0x100)
-                          if g.m[p] and g.m[p + 1] == 0xeb and g.m[p + 2] == 0x24)
+                          if g.m[p] and g.m[p + 1] == 0xeb and g.m[p + 2] == 0x3e)
 
     def check(self, ok, what):
         self.lines.append(('ok   ' if ok else 'RATÉ ') + self.lang + ' : ' + what)
@@ -65,10 +65,10 @@ class Test:
     def talk(self):
         """Devant Zelda, A : sa question."""
         g, m = self.g, self.g.m
-        # (à sa gauche : un gros coquillage est sous elle)
-        m[0xd00b], m[0xd00d] = m[self.zelda + 0x0b], m[self.zelda + 0x0d] - 16
+        # (sous son hamac)
+        m[0xd00b], m[0xd00d] = m[self.zelda + 0x0b] + 14, m[self.zelda + 0x0d]
         g.w(4)
-        g.face('right')
+        g.face('up')
         g.press('a', 10)
         g.wait_text()
         return g.text
@@ -120,7 +120,7 @@ def visit(out, lang):
     t.shoot('1_question', 'Zelda propose')
     g.choose(3, 4)
     g.wait_text()
-    t.check(g.text in (0x5c0b, 0x5c0c, 0x5c0d, 0x5c0e, 0x5c4d), 'non : une de ses répliques (%04x)' % g.text)
+    t.check(g.text in (0x5c0b, 0x5c0c, 0x5c0d, 0x5c0e, 0x5c4d, *range(0x5c21, 0x5c25)), 'non : une de ses répliques (%04x)' % g.text)
     g.text_through()
     t.check(t.open(), 'oui : la liste')
     t.check(m[CURSOR] == 0 and m[PLAYING] == 0 and t.names_right(), "la liste, « Comme d'habitude » marqué")
@@ -162,19 +162,19 @@ def visit(out, lang):
         return m[MUSIC] == want and a != t.heard(want)[1]
 
     t.check(plays(song) and m[VOLUME] == 3, "l'air choisi continue sur l'île ($%02x)" % m[MUSIC])
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], 'Link a la main')
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED], 'Link a la main')
     x = m[0xd00d]
     g.hold('left', 20)
     t.check(m[0xd00d] != x, 'il marche')
     t.shoot('6_retour', "l'île, après (%d octets de dessin changés)" % diff)
-    for room, pos, what in ((0x5c, 0x45, 'le terrain de volley'), (0x32a, 0x55, 'chez Marine'), (0x5b, 0x45, 'la plage')):
+    for room, pos, what in ((0x5b, 0x45, 'la plage'), (0x32a, 0x55, 'chez Marine'), (0x5c, 0x34, 'le terrain de volley')):
         g.warp(room >> 8 or 1, room & 255, pos)
         g.settled()
         g.w(60)
         g.text_through()
         t.check(plays(song), "%s : toujours l'air choisi ($%02x)" % (what, m[MUSIC]))
     # « Comme d'habitude » : la Ballade revient ; puis de nouveau l'air choisi
-    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
+    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x3e)
     t.open()
     t.check(m[PLAYING] == 8, "la liste se souvient de l'air choisi")
     g.press('a', 10)
@@ -192,13 +192,13 @@ def visit(out, lang):
     g.settled()
     g.w(60)
     t.check(m[MUSIC] not in (song, ILE), "ailleurs : la musique de l'endroit ($%02x)" % m[MUSIC])
-    g.warp(1, 0x5b, 0x45)
+    g.warp(1, 0x5c, 0x34)
     g.settled()
     g.w(60)
     g.text_through()
     t.check(m[MUSIC] == ILE, "de retour sur l'île : la Ballade ($%02x)" % m[MUSIC])
     t.zelda = next(p for p in range(0xd040, 0xe000, 0x100)
-                   if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
+                   if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x3e)
     m[ROOM_EF] |= 0x10
     t.open()
     g.press('start', 10)

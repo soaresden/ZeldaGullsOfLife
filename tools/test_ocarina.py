@@ -81,8 +81,7 @@ def gift(out, lang):
     m[0xd00b], m[0xd00d] = y + 0x20, x
     g.w(4)
     g.hold('up', 30)
-    g.press('a', 20)
-    t.check(m[0xd00b] > y + 0x14 and not m[TEXT_ACTIVE], 'sous Zelda : le coquillage, on ne passe pas')
+    t.check(m[0xd00b] == y + 14, 'sous le hamac de Zelda, on ne passe pas (%d)' % (m[0xd00b] - y))
     t.check(t.talk() == 0x5c99, "20 grilles déjà faites : son cadeau (%04x)" % g.text)
     pages = 0
     while not g.has(OCARINA) and pages < 10:

@@ -109,7 +109,8 @@ for _ in range(2000):
         g.w(30)
         continue
     ly, lx = g.link()
-    if abs(ly - 0x58) > 6 or abs(lx - 0x78) > 6:
+    # (en place, il ne bouge plus : redescendre le tournerait vers elle, et elle s'enfuirait)
+    if abs(ly - 0x46) > 6 or abs(lx - 0x78) > 6:
         g.stand(5, 7)
         g.stand(4, 7)
         g.hold('up', 3)

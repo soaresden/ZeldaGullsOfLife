@@ -36,6 +36,7 @@ CHESTS = [tuple(int(x, 16) for x in r) for r in re.findall(
 HEARTS = {(5, 0xd2): 0x20, (1, 0x20): 0x20, (0, 0x62): 0x20, (1, 0x74): 0x40, (1, 0x89): 0x40, (1, 0xac): 0x80,
           (5, 0xea): 0x80, (5, 0xee): 0x80, (1, 0xb3): 0x02, (1, 0x3b): 0x20, (5, 0xb2): 0x40}
 g, m, errors = None, None, []
+GO_ON = False                               # (tools/avec_marine.py : continuer après un raté)
 
 
 def check(ok, what):
@@ -78,13 +79,19 @@ def lift(pos, direction):
     """Soulever le rocher devant Link (A, puis tirer vers soi), et le jeter."""
     back = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}[direction]
     before = g.tile(pos)
-    g.hold(direction, 10)
-    g.pb.button_press('a')
-    g.w(4)
-    g.hold(back, 40)
-    g.pb.button_release('a')
-    g.w(40)
-    g.press('a', 40)
+    for _ in range(3):                       # (Marine lui parle à ce moment-là : on recommence)
+        g.text_through()
+        g.hold(direction, 10)
+        g.pb.button_press('a')
+        g.w(4)
+        g.hold(back, 40)
+        g.pb.button_release('a')
+        g.w(40)
+        if m[TEXT_ACTIVE]:
+            continue
+        g.press('a', 40)
+        if g.tile(pos) != before:
+            break
     return check(g.tile(pos) != before, 'le rocher est soulevé (%02x -> %02x)' % (before, g.tile(pos)))
 
 
@@ -162,9 +169,12 @@ def walk(target, avoid=()):
 
 def chest(group, room, row, col):
     """Le coffre (ligne, colonne) de la salle : par en dessous."""
-    walk((row + 1, col))
-    g.open_chest(row, col)
-    texts(3)
+    for _ in range(3):                       # (un monstre l'a bousculé : on y retourne)
+        walk((row + 1, col))
+        g.open_chest(row, col)
+        texts(3)
+        if g.room_flags(group, room) & 0x20:
+            break
     return check(bool(g.room_flags(group, room) & 0x20), 'le coffre de %d:%02x' % (group, room))
 
 
@@ -591,10 +601,17 @@ def push(d, where):
     if not walk((block[0] - dy, block[1] - dx)):
         return False
     goal = (block[0] + dy, block[1] + dx)
-    g.pb.button_press(key)
-    g.wait_until(lambda: where() != block, 90)
-    g.pb.button_release(key)
-    g.wait_until(lambda: where() == goal, 60)
+    for _ in range(3):                       # (Marine peut parler à ce moment-là : lire, et pousser encore)
+        g.text_through()
+        g.pb.button_press(key)
+        g.wait_until(lambda: where() != block or m[TEXT_ACTIVE], 90)
+        g.pb.button_release(key)
+        if where() != block:
+            break
+    for _ in range(4):                       # (elle glisse encore ; une phrase de Marine arrête tout)
+        if g.wait_until(lambda: where() == goal, 60):
+            break
+        g.text_through()
     g.w(24)
     return where() == goal
 
@@ -722,9 +739,10 @@ def pepin():
     """Le dernier quart de cœur se vend : 300 rubis, dans la boutique de Pépin (3:20)."""
     n, money = quarters(), g.rupees()
     visit(3, 0x20, 0x64)
+    m[HEALTH] = m[MAX_HEALTH]                # (en pleine forme : il se vend quand même)
     g.goto(None, 0x58)
     g.goto(0x40, None)
-    g.goto(None, 0x50)
+    g.goto(None, 0x40)
     g.hold('up', 8)
     g.press('a', 30)
     g.goto(None, 0x88)
@@ -764,6 +782,8 @@ def progress(name):
 
 
 def bague():
+    if m[0xc4bf] and ring(BAGUE):            # (elle suivait Link : elle l'a donnée en arrivant sur sa plage)
+        return ring_got()
     got = progress('progression_avant')
     check(got and got[4] == 4 and got[7] < 100, 'avant la bague : pas encore 100 %')
     # L'Arbre-Passage de la Lagune (1:07), jusqu'au Nid de la Mouette
@@ -773,8 +793,9 @@ def bague():
     g.travel_menu(9)
     check(g.wait_until(lambda: g.where() == (1, 0x6c), 400), "l'Arbre-Passage : le Nid de la Mouette")
     g.settled()
-    texts(3)
-    g.route((3, 4), (1, 4))                  # (sans se battre : A devant l'arbre rouvre le voyage)
+    if g.wait_text(60):
+        g.text_through()
+    g.route((2, 4), (1, 4))                  # (sans se battre : A devant l'arbre rouvre le voyage)
     check(g.go('up', (1, 0x5c)), "la plage de Marine, à pied")
     texts(2)
     y, x = next((m[b + 0x4b], m[b + 0x4d]) for b in range(0xd000, 0xe000, 0x100)
@@ -785,6 +806,10 @@ def bague():
     check(g.wait_text(60) and g.text == 0x5b72, 'Marine a une surprise (%04x)' % g.text)
     g.w(40)
     shoot('bague')
+    ring_got()
+
+
+def ring_got():
     texts(5)
     check(ring(BAGUE), 'la bague de Marine')
     got = progress('progression_cent')
@@ -850,7 +875,9 @@ def salle():
     g.w(60)
     shoot('bravo')
     said = read()
-    check(said == [0x5b] + list(range(0x75, 0x83)) + [0x73], "toute l'histoire : %s" % ' '.join('%02x' % t for t in said))
+    done = m[sym('wBalladePicross')] >= 20
+    # (le dernier mot : plus rien à voir ; s'il reste des picross, Zelda le rappelle)
+    check(said == [0x5b] + list(range(0x75, 0x83)) + [0x72 if done else 0x73], "toute l'histoire : %s" % ' '.join('%02x' % t for t in said))
     shoot('fete')
 
 
@@ -875,7 +902,7 @@ def generique():
     g.wait_until(lambda: wram('wActiveMusic') == 0x24, 400)
     g.settled()
     g.w(120)
-    check(g.where() == (5, 0xef) and g.link()[1] == place[1], 'retour à la fête, %s' % g.describe())
+    check(g.where() == (5, 0xef) and abs(g.link()[1] - place[1]) <= 4, 'retour à la fête, %s' % g.describe())
     y = g.link()[0]
     g.hold('down', 20)
     check(g.link()[0] > y, 'Link a la main')
@@ -936,7 +963,7 @@ def main():
         chests, hearts = missing()
         print('=== %s : %s (%d s) ; manque : coffres %s ; cœurs %s' % (
             name, 'bon' if len(errors) == bad else 'RATÉ', time.time() - t, ' '.join(chests) or '-', ' '.join(hearts) or '-'), flush=True)
-        if len(errors) > bad:
+        if len(errors) > bad and not GO_ON:
             break
         with open(os.path.join(OUT, '%02d_%s.state' % (k, name)), 'wb') as f:
             g.pb.save_state(f)

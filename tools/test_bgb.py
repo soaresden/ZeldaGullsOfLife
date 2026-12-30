@@ -52,10 +52,10 @@ def save(out, name='partie', room=0xd9, pos=0x32, link=None):
     if link:
         m[0xd00b], m[0xd00d] = link
         m[0xc689] = 0                       # (rien sur A : il ne sert qu'à parler)
-        g.face('right')
-    # Où la partie reprendra : ici, tourné vers l'arbre (ou vers Zelda, à droite)
+        g.face('up')
+    # Où la partie reprendra : ici, tourné vers l'arbre (ou vers Zelda, dans son hamac)
     y, x = g.link()
-    for k, v in ((RESPAWN, 1), (RESPAWN + 1, room), (RESPAWN + 3, 1 if link else 0), (RESPAWN + 4, y), (RESPAWN + 5, x)):
+    for k, v in ((RESPAWN, 1), (RESPAWN + 1, room), (RESPAWN + 3, 0), (RESPAWN + 4, y), (RESPAWN + 5, x)):
         m[k] = v
     for b in ('start', 'select'):
         g.pb.button_press(b)
@@ -103,7 +103,7 @@ def main():
         roms.append(os.path.join(out, hud + '.gbc'))
         subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'options.py'), ROM, 'hud=' + hud, roms[-1]],
                        check=True, stdout=subprocess.DEVNULL)
-    sav, island = save(out), save(out, 'ile', 0x5b, 0x55, (0x50, 0x60))       # (à un pas de Zelda ; le jeu reprend 8 points plus bas)
+    sav, island = save(out), save(out, 'ile', 0x5c, 0x34, (0x2c, 0x40))       # (sous le hamac de Zelda ; le jeu reprend 8 points plus bas)
     bag = [('start', 60), ('a', 30), ('a', 31), ('a', 33), ('b', 30), ('start', 80)]
     travel = [('up', 20), ('a', 90), ('down', 20), ('up', 20), ('up', 20), ('b', 120)]
     steps = [('la partie', [])]
@@ -113,8 +113,8 @@ def main():
     ring = [('start', 60), ('select', 80)] + [('down', 10)] * 3
     dye = ring + [('a', 40)] + [('right', 4)] * 32 + [('down', 8)] + [('left', 4)] * 24     # (tout à fond)
     steps += [('tunique 1', ring), ('tunique 2', dye), ('tunique 3', dye + [('a', 60)])]
-    first = len(steps)          # (la suite : devant Zelda, sur l'île de Marine)
-    talk = [('right', 4)] * 2 + [('a', 90)] * TALK
+    first = len(steps)          # (la suite : sous le hamac de Zelda, sur l'île de Marine)
+    talk = [('up', 4)] * 3 + [('a', 90)] * TALK
     music = [('a', 150), ('down', 20), ('right', 20), ('right', 20), ('up', 20), ('a', 60), ('left', 30), ('b', 150), ('a', 90)]
     steps += [('sa question', talk)] + [('musique %d' % n, talk + music[:n]) for n in range(1, len(music) + 1)]
     # Le tuto : ses phrases, une faute (le coup, Zelda râle), la rangée du bas, l'étape d'après ; Select,
@@ -146,14 +146,16 @@ def main():
         shifted = count(top.crop((0, 16, 160, 144)), low.crop((0, 0, 160, 128))) + count(
             top.crop((0, 0, 160, 16)), low.crop((0, 128, 160, 144)))
         n = min(full, shifted)
+        # (la carte : ce qui reste à trouver clignote, pas au même instant dans les deux)
+        limit = 4 * LIMIT if name == 'un nom sur la carte' else LIMIT
         # (les écrans de Zelda : ni la mer ni le sable de l'île en haut à gauche)
         if opened(name) and top.crop((0, 24, 8, 64)).tobytes() == beach.crop((0, 24, 8, 64)).tobytes():
             print("RATÉ %s : l'écran ne s'est pas ouvert" % name)
             bad.append(name)
         if name == 'sa question':
             beach = top
-        print('%s %s : %d points différents (barre en haut / en bas)' % ('ok  ' if n < LIMIT else 'RATÉ', name, n))
-        if n >= LIMIT:
+        print('%s %s : %d points différents (barre en haut / en bas)' % ('ok  ' if n < limit else 'RATÉ', name, n))
+        if n >= limit:
             bad.append(name)
     # La tunique : les icônes de la page, pareilles avant et après le réglage (la zone blanche, avec la barre en bas)
     before, after = (Image.open(files[2 * [s[0] for s in steps].index('tunique %d' % n) + 1]).convert('RGB').resize((160, 144), 0).crop((8, 8, 152, 80)) for n in (1, 3))

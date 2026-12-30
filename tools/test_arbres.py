@@ -19,7 +19,7 @@ GLOBALFLAG_BALLADE_FIN = 0x5d
 TREE_ARRIVAL = 0xc59d
 # L'arbre de chaque île : salle, ligne, colonne (Link arrive juste dessous)
 TREES = [(0x9b, 1, 4), (0x11, 2, 3), (0x07, 4, 2), (0x2a, 5, 2), (0x52, 5, 7), (0x67, 2, 1),
-         (0xb1, 2, 7), (0xd9, 2, 2), (0x6c, 3, 3)]
+         (0xb1, 2, 7), (0xd9, 2, 2), (0x6c, 1, 3)]
 NAMES = ['Brume', 'Grelot', 'Lagune', 'Braise', 'Échos', 'Nid', 'Sommeil', 'Œil', 'Mouette']
 errors, shots = [], []
 

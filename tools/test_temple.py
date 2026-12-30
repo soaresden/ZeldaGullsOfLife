@@ -19,9 +19,16 @@ from langue import chosen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
-pb.set_emulation_speed(0)
-m = pb.memory
+ETAT = os.environ.get('ETAT')          # (une partie, à l'entrée du Phare : tools/refaire_avec_marine.py)
+if ETAT:
+    import debug_menu
+    G = debug_menu.Game()
+    G.level(1, 'Donjon')
+    pb, m = G.pb, G.m
+else:
+    pb = PyBoy(os.environ.get('ROM') or os.path.join(ROOT, 'out', 'gulls_of_life.gbc'), window='null', sound_emulated=True, ram_file=chosen('fr'))
+    pb.set_emulation_speed(0)
+    m = pb.memory
 ROOM_LAYOUT = 0xcf00
 TORCHES = 0xcc8f          # wNumTorchesLit
 RUPEES = 0xc6ad           # wNumRupees (BCD)
@@ -186,26 +193,31 @@ def route(*cells):
         stand(row, col)
 
 
-# --- Nouvelle partie, la plage ---
-for c in 'w900 start w150 start w60 a w60 a w80 a w10 start w20 a w60 a w60 a'.split():
-    w(int(c[1:])) if c[0] == 'w' else press(c)
-w(400)
-for i in range(160):
-    press('a', 22)
-    if m[0xcc8a] == 0 and i > 60:
-        break
-w(60)
+if ETAT:
+    for slot, item in ((0xc688, 5), (0xc689, 0x11)):       # (l'épée, la Lanterne)
+        place = next(i for i in range(0xc688, 0xc688 + 18) if m[i] == item)
+        m[place], m[slot] = m[slot], item
+else:
+    # --- Nouvelle partie, la plage ---
+    for c in 'w900 start w150 start w60 a w60 a w80 a w10 start w20 a w60 a w60 a'.split():
+        w(int(c[1:])) if c[0] == 'w' else press(c)
+    w(400)
+    for i in range(160):
+        press('a', 22)
+        if m[0xcc8a] == 0 and i > 60:
+            break
+    w(60)
 
-# --- L'épée : le vieux pêcheur (1:ab, case 3,5) ---
-warp(1, 0xab, 0x45)
-walk('up', 4)
-press('a', 40)
-text_through(70)
-w(60)
-check(5 in (m[0xc688], m[0xc689]), "l'épée du pêcheur")
+    # --- L'épée : le vieux pêcheur (1:ab, case 3,5) ---
+    warp(1, 0xab, 0x45)
+    walk('up', 4)
+    press('a', 40)
+    text_through(70)
+    w(60)
+    check(5 in (m[0xc688], m[0xc689]), "l'épée du pêcheur")
 
-# --- Le Phare : l'entrée, puis les Zols (clé 1) ---
-warp(4, 0x24, 0x97)
+    # --- Le Phare : l'entrée, puis les Zols (clé 1) ---
+    warp(4, 0x24, 0x97)
 text_through(6)
 route((5, 7), (5, 2))
 go('left', 0x1e)
@@ -258,7 +270,15 @@ go('left', 0x15)
 
 # --- La garde (volet), la douve (le pont, la clé 2) ---
 route((8, 13), (8, 1), (5, 1))
+check(tile(5, 0) == 0x69, 'à gauche, le mur fissuré ferme le raccourci')
+lantern('left')
+w(60)
+check(tile(5, 0) != 0x69, 'la Lanterne le brûle (%02x)' % tile(5, 0))
+shot('mur_gauche')
 go('left', 0x14)
+w(20)
+shot('raccourci')
+check(tile(5, 14) != 0x68, 'au pied du phare, le passage est ouvert aussi (%02x)' % tile(5, 14))
 route((5, 1))
 go('left', 0x1b)
 clear_enemies()
@@ -387,7 +407,7 @@ head = [b for b in bs if m[b + ENEMY['subid']] == 3]
 check(bool(body and ghost and head), 'Jack est là')
 if body and ghost and head:
     body, ghost, head = body[0], ghost[0], head[0]
-    check(m[body + ENEMY['health']] == 24, 'Jack : 24 points de vie')
+    check(0 < m[body + ENEMY['health']] <= 24, 'Jack : 24 points de vie (%d : l\'épée a pu le toucher pendant son texte)' % m[body + ENEMY['health']])
     # (Jack remet sa tête s'il en a le temps : on recommence, comme un joueur ; trois essais au plus)
     for attempt in range(3):
         m[body + ENEMY['health']] = 0

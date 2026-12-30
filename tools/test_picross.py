@@ -1,4 +1,4 @@
-"""Test des picross de Zelda (code/ages/balladePicross.s) : en visite sur l'île de Marine (1:5b), elle
+"""Test des picross de Zelda (code/ages/balladePicross.s) : dans son hamac sur l'île de Marine (1:5c), elle
 propose la musique, un picross, le tuto, ou rien.
 
 - la 1re fois, sa leçon (tools/make_lecon.py) : chaque étape, ses phrases, les cases en jaune ; elle refuse
@@ -417,14 +417,14 @@ def play(out, lang):
     g.w(4)
     t.check(t.lesson_cell(0, 3) == 1, 'une case de la leçon')
     t.close()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start : la leçon s'arrête, l'île")
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED], "Start : la leçon s'arrête, l'île")
     t.open(2)
     t.check(not any(m[BANK, LESSON_GRID:LESSON_GRID + 64]), 'elle recommence du début')
     t.lesson()
     t.check(t.album_drawn(0, [0]), 'le carnet : un crayon sur la grille commencée')
     t.check(t.play(0) and bytes(m[BANK, GRID:GRID + 0xf3]) == before and t.drawn(0), 'la grille en cours, comme on l\'avait laissée')
     t.close()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start, puis B : retour sur l'île")
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED], "Start, puis B : retour sur l'île")
     x = m[LINK + 0x0d]
     g.hold('left', 20)
     t.check(m[LINK + 0x0d] != x, 'Link marche')
@@ -433,13 +433,13 @@ def play(out, lang):
     g.settled()
     g.text_through()
     t.check(g.where() == (5, 0xc7), 'un tour en Prison')
-    g.warp(1, 0x5c, 0x45)
-    g.settled()
     g.warp(1, 0x5b, 0x45)
+    g.settled()
+    g.warp(1, 0x5c, 0x34)
     g.settled()
     g.w(60)
     g.text_through()
-    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
+    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x3e)
     t.check(t.open_grid() and bytes(m[BANK, GRID:GRID + 0xf3]) == before and t.drawn(0), 'la grille est gardée, même après un donjon')
     for n in range(P.COUNT):
         ok = m[LEVEL] == n and t.drawn(n)
@@ -637,7 +637,7 @@ def hearts(out, lang):
     t.hear(M.STEPS[0][0])
     t.hear(M.STEPS[1][0])
     t.close()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED] and m[MUSIC] == island, "Start : l'île")
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED] and m[MUSIC] == island, "Start : l'île")
     g.stop()
     return t.lines, t.shots
 
@@ -663,7 +663,7 @@ def album(out, lang):
     g.wait_until(lambda: not m[MENU_TYPE], 300)
     g.w(40)
     g.text_through()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "Start : l'île")
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED], "Start : l'île")
 
     # les chiffres, un par un : une rangée de la 8e à plusieurs chiffres
     n = 7
@@ -739,11 +739,11 @@ def album(out, lang):
     g.warp(5, 0xc7, 0x55)
     g.settled()
     g.text_through()
-    g.warp(1, 0x5b, 0x45)
+    g.warp(1, 0x5c, 0x34)
     g.settled()
     g.w(60)
     g.text_through()
-    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x24)
+    t.zelda = next(p for p in range(0xd040, 0xe000, 0x100) if m[p] and m[p + 1] == 0xeb and m[p + 2] == 0x3e)
     t.check(t.open() and t.album_drawn(7, kept), "un tour en Prison, et sur l'île : les crayons sont là")
     for k in sorted(kept):
         ok = t.play(k) and bytes(m[BANK, GRID:GRID + 0xf3]) == kept[k] and t.drawn(k)
@@ -770,7 +770,7 @@ def album(out, lang):
     g.press('a', 3)
     t.check(t.ready(ALBUM) and m[DONE] == 33 and m[LEVEL] == 13, 'son compte ne bouge plus')
     t.close()
-    t.check(g.where() == (1, 0x5b) and not m[DISABLED], "l'île")
+    t.check(g.where() == (1, 0x5c) and not m[DISABLED], "l'île")
     g.stop()
     return t.lines, t.shots
 

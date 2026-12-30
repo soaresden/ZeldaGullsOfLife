@@ -130,7 +130,9 @@ check(len(objects(0x0b)) >= 1, 'des âmes s\'échappent')
 g.shot(os.path.join(OUT, 'r03_ames.png'))
 g.w(200)
 check(g.m[SOULS] == before + 3, 'le gantelet absorbe trois âmes (%d -> %d)' % (before, g.m[SOULS]))
-g.w(400)
+for _ in range(4):
+    g.m[HEALTH] = g.m[HEALTH + 1]           # (Link attend sans se battre : les serpents le mordent)
+    g.w(100)
 check(len(g.enemies(ENEMY_ROPE)) >= 1, 'les serpents reviennent')
 check(g.tile(0x07) == 0x78, 'la porte des âmes est fermée (3 âmes)')
 g.m[SOULS] = 19

@@ -64,9 +64,9 @@ g = Game()
 if 'salle' in PART:
     g.level(1, 'Ville')
     g.text_through()
-    # une grande place, sans rien autour : la plage aux palmiers de l'île de Marine (1:6c)
+    # une grande place, sans rien autour : la plage du réveil (1:aa)
     ready(False, 0)
-    g.warp(1, 0x6c, 0x44)
+    g.warp(1, 0xaa, 0x44)
     g.settled()
     g.w(40)
     g.face('right')
@@ -76,7 +76,7 @@ if 'salle' in PART:
     g.w(200)
 
     ready(True, 0)
-    g.warp(1, 0x6c, 0x44)
+    g.warp(1, 0xaa, 0x44)
     g.settled()
     g.w(40)
     g.face('right')
@@ -93,7 +93,7 @@ if 'salle' in PART:
     for direction, dy, dx, pos in (('right', 0, 80, 0x42), ('left', 0, -80, 0x47), ('down', 80, 0, 0x14), ('up', -80, 0, 0x44),
                                    ('right', 0, 80, 0x46)):
         ready(True, 1)
-        g.warp(1, 0x6c, pos)
+        g.warp(1, 0xaa, pos)
         g.settled()
         g.w(50)
         g.face(direction)
@@ -105,7 +105,7 @@ if 'salle' in PART:
         g.press('select', 2)
         gull, top, frames, at = False, 0, 0, (0, 0)
         for k in range(110):
-            g.m[HEALTH], g.m[0xd02b] = g.m[MAX_HEALTH], 0x10      # (les Octoroks de la plage)
+            g.m[HEALTH], g.m[0xd02b] = g.m[MAX_HEALTH], 0x10
             g.w(1)
             gull = gull or bool(interactions(0xe7, 6))
             if k == 14:

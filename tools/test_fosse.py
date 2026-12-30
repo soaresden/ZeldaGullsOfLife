@@ -59,15 +59,29 @@ def swim(direction, n):
 
 
 def swim_to(row, col, limit=80):
-    """Nager jusqu'au centre d'une case (en x, puis en y ; à quelques pixels près : Link glisse)."""
-    y, x = row * 16 + 8, col * 16 + 8
-    for axis, target, minus, plus in (('x', x, 'left', 'right'), ('y', y, 'up', 'down')):
-        for _ in range(limit):
-            ly, lx = g.link()
-            cur = lx if axis == 'x' else ly
-            if abs(cur - target) <= 3:
-                break
-            swim(minus if cur > target else plus, 4 if abs(cur - target) > 10 else 1)
+    """Nager jusqu'au centre d'une case (en x, puis en y ; à quelques pixels près : Link glisse). Bloqué par un
+    mur, de travers après une glissade : on se recentre sur l'autre axe et on recommence."""
+    target, room = {'y': row * 16 + 8, 'x': col * 16 + 8}, g.where()
+    keys = {'x': ('left', 'right'), 'y': ('up', 'down')}
+
+    def gap(axis):
+        y, x = g.link()
+        return {'y': y, 'x': x}[axis] - target[axis]
+    for _ in range(4):
+        stuck = False
+        for axis in 'xy':
+            still = 0
+            for _ in range(limit):
+                d = gap(axis)
+                if abs(d) <= 3 or g.where() != room:
+                    break
+                swim(keys[axis][d < 0], 4 if abs(d) > 10 else 1)
+                still = still + 1 if gap(axis) == d else 0
+                if still >= 6:
+                    stuck = True
+                    break
+        if not stuck or g.where() != room:
+            break
 
 
 def down_to(room, limit=40):

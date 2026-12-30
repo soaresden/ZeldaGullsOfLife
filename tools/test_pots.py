@@ -57,7 +57,7 @@ for island in sorted(set(ISLAND.values())):
             old = g.tile(row * 16 + col)
             for key, dy, dx in SIDES:
                 y, x = row + dy, col + dx
-                if 0 <= y <= 9 and 0 <= x <= 13 and not g.m[0xce00 + y * 16 + x] and g.tile(y * 16 + x) not in (0xf4, 0xf5, 0x8a, 0xfa):
+                if 0 <= y <= 9 and 0 <= x <= 13 and not g.m[0xce00 + y * 16 + x] and g.tile(y * 16 + x) not in (0xf4, 0xf5, 0x8a, 0xdd, 0xde, 0xdf, 0xfb, 0xfa):
                     break
             else:
                 check(False, '%s : aucune case libre à côté' % name)
