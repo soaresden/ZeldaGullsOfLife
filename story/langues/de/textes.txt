@@ -71,7 +71,7 @@ Die Wand klang hohl. Gut gemacht, Link!
 === TX_5a1d
 Der Handschuh hat seine Seele aufgesaugt.\stop
 Er wird zur Reliquie: zum \col(1)Seelenarmband\col(0)!\stop
-Deine Wirbelattacke saugt jetzt die Seelen der Gegner um dich herum auf.
+Halt dein Schwert geladen: Es saugt die Herzen der Gegner um dich herum auf.
 
 === TX_5a15
 Moment... Wo ist eigentlich dein ganzes Zeug?\stop
@@ -367,7 +367,7 @@ Was?! Du hast alle gefunden?!\stop
 Na ja... gut gemacht, Kleiner.
 
 === TX_5a4a
-Jede Zahl: die Stufen der Monster drum herum.
+Jede Zahl: die Summe der Monsterstufen drum herum.
 
 === TX_5a4b
 Leicht: 10 Rubine
@@ -876,12 +876,12 @@ Okay. Hör zu. An deiner Stelle würde ich \col(1)Sichern und Ende\col(0) wähle
 Such das \col(1)Master Sword\col(0)! Die Zora weiß bestimmt was!
 
 === TX_5ae6
-\col(1)Blubb\col(0): Noch mal runter in die Grube?
+\col(1)Blubb\col(0): Noch mal tauchen?
 \opt()Ja \opt()Nein
 
 === TX_5ae7
-Weiter unten ist das Wasser schwarz wie Tinte...\stop
-Alles wird dunkel...
+*Weiter unten ist das Wasser schwarz wie Tinte...\stop
+Alles wird dunkel...*
 
 === TX_5ae8
 \col(1)Marin\col(0): SCHAU, WAS ICH IN DEINEN TASCHEN GEFUNDEN HAB!\stop
@@ -1214,16 +1214,6 @@ An Nintendo und Capcom: Oracle of Ages, Link's Awakening.\stop
 Kleine Grüße an: Konami, Pierre Bachelet, Taylor Davis, Euro-Mir.\stop
 Und an dich, weil du alles gesehen hast!
 
-=== TX_5b74
-Musik \num1
-\opt()+1 \opt()-1
-\opt()Los \opt()Fertig
-
-=== TX_5b75
-Geräusch \num1
-\opt()+1 \opt()-1
-\opt()Los \opt()Fertig
-
 === TX_5b76
 \col(1)Marin\col(0): Ein bunter Würfel! Schieb ihn, dann rollt er...\stop
 Sein Feld, zwischen den 4 Feuerschalen, will oben Blau sehen!\stop
@@ -1292,7 +1282,7 @@ Aber erst spielen wir Volleyball!
 === TX_5b10
 \col(1)Marin\col(0): Was machen wir?\stop
 \opt()Volley \opt()Reden
-\opt()Komm! \opt()Pool \opt()Nichts
+\opt()Komm! \opt()Nichts
 
 === TX_5b11
 \col(1)Marin\col(0): Jeder nur eine Berührung! Zwei am Stück: Punkt für den anderen!\stop
@@ -1430,7 +1420,8 @@ Schau gut zu!
 === TX_5b4a
 \col(1)Blubb\col(0): Kurz bevor er dich berührt, zieh dein Schwert: Dann gleitest du durch ihn durch!\stop
 Nicht davor. Nicht danach. Genau rechtzeitig.\stop
-Du hast den \col(1)perfekten Konter\col(0) gelernt!
+Du hast den \col(1)perfekten Konter\col(0) gelernt!\stop
+Noch mal? Das Schwert, in meiner Vitrine!
 
 === TX_5b35
 \col(1)Marin\col(0): Gut gemacht! Du bist ein echter Ritter!
@@ -2004,6 +1995,15 @@ Ich musste dich retten, sonst wärst du ohnmächtig geworden!\stop
 Und Vorsicht vor dem Tiefenrausch!\stop
 Um tiefer zu kommen, brauchst du noch eine Strophe von Marin!
 
+=== TX_5bff
+\col(1)Blubb\col(0): Ein Schwert, ein Hieb: der \col(1)perfekte Konter\col(0)!\stop
+Tauch 3 m tief und sprich mich dann an: Ich bringe ihn dir bei!
+
+=== TX_5bfe
+\col(1)Blubb\col(0): Ein ganz seltener Handschuh! Ich hatte zwei.\stop
+Einen habe ich in den Bergen verloren...\stop
+Wenn du ihn findest, komm her! Ich sage dir, was er kann!
+
 === TX_5be7
 In der Kommode liegt ein Kleid mit roten Blumen...\stop
 Das trug Marin auf Cocolint.
@@ -2181,19 +2181,20 @@ Ich weiß nicht, wovon du redest.
 Neben dem Volleyballfeld. Pst, ich sonne mich!
 
 === TX_5c15
-Zwei Schwimmringe!\stop
-Ein Bad mit \col(1)Marin\col(0)?
+Das Wasser ist herrlich!\stop
+Die Mädels rufen?
   \opt()Ja \opt()Nein
 
 === TX_5c16
 \col(1)Marin\col(0): Aaah... So lässt es sich leben!\stop
-\abtn oder \bbtn: Wir gehen raus, wann du willst.
+\col(1)Zelda\col(0): Komm und plaudere mit uns, Link!
 
 === TX_5c17
 \col(1)Marin\col(0): Behältst du deine Mütze sogar im Wasser auf?
 
 === TX_5c18
-\col(1)Marin\col(0): Nicht zu weit, ja? Der Held bist du. Nicht dein Schwimmring.
+\col(1)Marin\col(0): Nicht zu weit, ja?\stop
+Ein Held ohne Schwimmring geht unter.
 
 === TX_5c19
 \col(1)Marin\col(0): Siehst du meinen Ring?\stop
@@ -2220,12 +2221,13 @@ Du schiebst mich in die Leiter!
 ...Nein, nichts. Mir geht es gut, das ist alles.
 
 === TX_5c1f
-\col(1)Marin\col(0): Schon? Deine Finger sind ja ganz schrumpelig!\stop
-Ich gehe zurück zum Volleyball. Trockne dich gut ab!
+\col(1)Marin\col(0) und \col(1)Zelda\col(0): WIR GEHEN RAUS!\stop
+\col(1)Marin\col(0): Deine Finger sind ja ganz schrumpelig!\stop
+Trockne dich gut ab!
 
 === TX_5c20
-\col(1)Marin\col(0): Schon? Gut, weiter geht's!\stop
-Nicht so schnell, ich tropfe noch.
+\col(1)Marin\col(0) und \col(1)Zelda\col(0): WIR GEHEN RAUS!\stop
+\col(1)Marin\col(0): Nicht so schnell, ich tropfe noch.
 
 === TX_5c21
 \col(1)Zelda\col(0): Pst... Ich bin in einer Besprechung.\stop
@@ -2265,11 +2267,11 @@ Bei voller Energie schießt es einen Strahl!
 Aber jetzt hab ich Lust auf Salat!
 
 === TX_5ccd
-Kein Fleckchen Rost an deinem Schwert.\stop
-Der Essig? Ab in den Salat!
+*Kein Fleckchen Rost an meinem Schwert.\stop
+Der Essig? Ab in den Salat!*
 
 === TX_5cce
-Unter Wasser? Da hätten nur die Fische was davon.
+*Unter Wasser? Da hätten nur die Fische was davon.*
 
 === TX_5ccf
 \col(1)Marin\col(0): Du, dein Schwert ist immer noch verrostet.\stop
@@ -2464,8 +2466,31 @@ Ein klein wenig früher!
 \col(1)Blubb\col(0): BUMM! Genau so! Du hast es drauf!
 
 === TX_5cff
-\col(1)Blubb\col(0): Tauchen wir?
-\opt()Ja \opt()Tuto \opt()Nein
+\col(1)Blubb\col(0): Üben wir?
+\opt()Ja \opt()Nein
+
+=== TX_5c44
+\col(1)Blubb\col(0): Hallo, Schüler!\stop
+Du hast gerade etwas Seltenes gefunden! Ich zeige dir, wie es geht.\stop
+Die Herzen der Gegner... es saugt sie auf!\stop
+Halt \abtn gedrückt. Das Schwert leuchtet? Nicht loslassen!
+
+=== TX_5c45
+\col(1)Blubb\col(0): Halt \abtn gedrückt. Das Schwert leuchtet? Nicht loslassen!
+
+=== TX_5c46
+\col(1)Blubb\col(0): Siehst du? Ihre Herzen kommen zu dir!\stop
+Solange du festhältst, alle zwei Sekunden noch eins!\stop
+Sehr praktisch, wenn dir das Herz fehlt... ganz wörtlich!\stop
+Du bist dran! Halt \abtn, bis zum Schluss.\stop
+\bbtn: Wir hören auf.
+
+=== TX_5c47
+\col(1)Blubb\col(0): Bravo, Schüler!\stop
+Du musst nichts ausrüsten: Es bleibt an deinem Handgelenk.\stop
+Aber Bosse geben ihr Herz nicht her!\stop
+Noch mal? Meine Vitrine, im Klub!\stop
+Sayonara, \Link-san!
 
 === TX_5c28
 Was man fest träumt...\wait(200)
@@ -2516,10 +2541,10 @@ Lasst mich los! LASST MICH LOS!\stop
 \Link!!! \Link!!!
 
 === TX_5c36
-Autsch... Was für ein Sturz! Dein Kopf!\stop
-Und alles ist weg: dein Schwert, dein Schild...\stop
+*Autsch... Was für ein Sturz! Mein Kopf!\stop
+Und alles ist weg: mein Schwert, mein Schild...\stop
 Marin steckt da oben in einem Käfig!\stop
-Nichts wie raus hier! Diese Statue in der Wand...
+Ich muss hier raus! Diese Statue in der Wand...*
 
 === TX_5c37
 Hey! Der Gefangene! ZURÜCK IN DIE ZELLE!
@@ -2546,7 +2571,10 @@ Marin ist da oben...
 === TX_5c3e
 \col(1)Marin\col(0): \Link! Ich bin hier, im Käfig!\stop
 Das ist dein Spiegelbild... Dark Link!\stop
-Den schaffst du! LOS!
+Ins Leere schlagen bringt bei ihm nichts!\stop
+Du musst es kommen sehen! Er blitzt auf, er stürmt los...\stop
+Und dann EIN Schlag! Ganz genau!\stop
+Blubb hat dir davon erzählt, oder? Los! Rette mich!
 
 === TX_5c3f
 \col(1)Marin\col(0): \Link! Du hast ihn besiegt!\stop
@@ -2557,6 +2585,22 @@ Ich dachte, ich seh dich nie wieder...
 Folge den Pfeilen mit dem Steuerkreuz,\stop
 genau dann, wenn sie die grauen berühren!\stop
 Und halt die Leiste voll!
+
+=== TX_5c41
+\col(1)Marin\col(0): \Link! Ich bin hier, im Käfig!\stop
+Das ist dein Spiegelbild... Dark Link!\stop
+Ins Leere schlagen bringt bei ihm nichts!\stop
+Du musst es kommen sehen! Er blitzt auf, er stürmt los...\stop
+Und dann EIN Schlag, kurz bevor er dich trifft!\stop
+Ganz genau! Los! Rette mich!
+
+=== TX_5c42
+\col(1)Marin\col(0): Nein, nicht ins Leere!\stop
+Warte, bis er aufblitzt... Er kommt... JETZT! Nur ein Schlag!
+
+=== TX_5c43
+\col(1)Marin\col(0): Warte! Und dein Schwert? Immer noch ganz verrostet!\stop
+Geh zurück zu Brasias Schmiede. Sie hat bestimmt \col(1)Essig\col(0)!
 
 === TX_5c48
 Daneben! Hör zu, ich sing's dir vor...\wait(120)
@@ -2875,10 +2919,9 @@ Das findest du selbst.
 === TX_5c92
 Das Triforce!\stop
 Siehst du? Kein Glück: nur Köpfchen.\stop
-Und hier ein Trick für die großen.\stop
-Eine 8 in einer Reihe von 10... Schieb sie nach links, dann nach rechts.\stop
-Die 6 in der Mitte bleiben schwarz: ganz sicher!\stop
+Fang bei einem neuen Gitter mit den großen Zahlen an.\stop
 Pass auf deine drei Herzen auf: Jedes falsche Kästchen kostet eins!\stop
+Du hängst fest? Drück Select: Ich habe Tipps, und Joker!\stop
 Du bist dran! Und wenn du's vergisst, frag mich einfach.
 
 === TX_5c93
@@ -2894,8 +2937,8 @@ Nein! In die Mitte. Und die 3. Reihe hat ihre zwei schon.
 Sie hat ihre zwei schwarzen: fertig! In den Rest Kreuze, mit B.
 
 === TX_5c97
-Marin ist nicht bei dir! Sag ihr auf ihrer Insel, sie soll mitkommen.\stop
-Sie wirft Bomben superweit!
+*Marin ist nicht bei mir! Ich kann sie auf ihrer Insel abholen.\stop
+Sie wirft Bomben superweit!*
 
 === TX_5c98
 Vielleicht hab ich zu viel von dir erwartet.\stop
@@ -3000,14 +3043,15 @@ Unter dem Sand schlafen Monster!\stop
 A, auf dem gelben Feld: Grab!
 
 === TX_5cb3
-Eine Zahl: die Stufen der Monster ringsum, zusammengezählt.
+Eine Zahl ist eine Summe: die Stufen der Monster ringsum.
 
 === TX_5cb4
 Eine 1: ein kleines Monster, L-1. Wie du!\stop
 Das schaffst du: Grab!
 
 === TX_5cb5
-Besiegt! Du wächst: L-2!\stop
+Besiegt! Hier reicht eins: L-2!\stop
+Im echten Spiel brauchst du mehrere.\stop
 Um diese 1 ist sonst nichts mehr: Grab!
 
 === TX_5cb6
@@ -3483,6 +3527,10 @@ Lilas Ritter aus Holz.
 === TX_0943
 Sanduhr
 Stoppt die Zeit, sammelt Schläge.
+
+=== TX_0944
+Seelenarmband
+Geladenes Schwert: saugt Herzen auf.
 
 === TX_0942
 Zeldas Okarina
@@ -4035,3 +4083,125 @@ Ich bring mein Schwert mit!
 === TX_5cbe
 \col(1)Marin\col(0): Hey! Ich steh genau hier, Link!\stop
 Finger weg von meinen Sachen!
+
+=== TX_5300
+\opt()Zeldas Tipps
+\opt()Joker \opt()Nein
+
+=== TX_5301
+Fang mit den großen Zahlen an: Oft füllen sie die ganze Höhe oder die ganze Breite!\stop
+Eine 14 von 14? Alles schwarz!
+
+=== TX_5302
+Zähl mal! 1, 3 und 8 in einer Reihe von 14?\stop
+12 schwarze, dazwischen je eine Lücke: 14! Die Reihe ist gelöst!
+
+=== TX_5303
+Nimm die Mitte! Eine 8 in einer Reihe von 10?\stop
+Schieb sie nach links, dann nach rechts: Die 6 in der Mitte sind sicher!
+
+=== TX_5304
+Ein schwarzes Kästchen ganz am Rand?\stop
+Die Zahl auf dieser Seite beginnt dort: Zähl und mal aus!
+
+=== TX_5305
+Ein Fehler? Er hilft dir: Die Zahl endet dort!\stop
+Versuch lieber die andere Seite.
+
+=== TX_5306
+Du findest nichts mehr?\stop
+Schau genau hin: Nach einer Weile zeigt ein Pfeil, wo du suchen musst!
+
+=== TX_5307
+\col(1)Brasia\col(0): Bong! Zeig mal dein Schwert, Kleiner...\stop
+Aber... das ist ja das \col(1)Master Sword\col(0)!\stop
+Und ich hebe dir meinen \col(1)Essig\col(0) auf, gegen den Rost...\stop
+Ach, nimm ihn trotzdem!
+
+=== TX_5308
+\col(1)Marin\col(0): Zeig mal... Gib her!\stop
+Genau das hättest du für das \col(1)Glanzschwert\col(0) gebraucht!\stop
+Und das habe ich dir von Anfang an gesagt!\stop
+NIE HÖRST DU MIR ZU!
+
+=== TX_5309
+*Ups... Den hätte ich für mein L-1-Schwert nehmen sollen.\stop
+Der hätte es zum Glänzen gebracht!\stop
+Zum Glück ist Marin nicht hier...*
+
+=== TX_530a
+\col(1)Marin\col(0): Du brichst mir das Herz, Link...\stop
+Ich gehe!
+
+=== TX_530b
+*Aua... Mein Herz...\stop
+Ich muss Marin finden, sie ist richtig sauer...*
+
+=== TX_530c
+*Ich muss Marin finden, sie ist richtig sauer.\stop
+Vielleicht am Strand?*
+
+=== TX_530d
+\col(1)Marin\col(0): Hmpf! Dann trink sie doch, deine Flasche!\stop
+Link bittet um Verzeihung...
+
+=== TX_530e
+\col(1)Marin\col(0): ...\stop
+Na gut. Ich verzeihe dir.\stop
+Aber nächstes Mal HÖRST DU MIR ZU! \heart
+
+=== TX_530f
+\col(1)Marin\col(0) und \col(1)Zelda\col(0): NEIN, LINK!\stop
+Unter Wasser werden unsere Bikinis nicht angeguckt!\stop
+Komm sofort wieder hoch!
+
+=== TX_5310
+\col(1)Marin\col(0): NEIN, LINK!\stop
+Unter Wasser wird mein Bikini nicht angeguckt!\stop
+Komm sofort wieder hoch!
+
+=== TX_5311
+\col(1)Marin\col(0) und \col(1)Zelda\col(0): WIR KOMMEN!
+
+=== TX_5312
+\col(1)Marin\col(0): Ein Pool zu zweit ist etwas traurig...\stop
+Ruf Zelda an! Das Telefon steht vor meinem Haus.
+
+=== TX_5313
+\col(1)Marin\col(0): Papa kann nicht schwimmen.\stop
+Er sagt, das Wasser hat Angst vor ihm.
+
+=== TX_5314
+\col(1)Marin\col(0): Als Möwe habe ich einem Fischer das Brot geklaut.\stop
+...Dreimal.
+
+=== TX_5315
+\col(1)Marin\col(0): In der ersten Nacht hast du in meinem Bett geschnarcht.\stop
+Ich dachte, ein Moblin wäre da!
+
+=== TX_5316
+\col(1)Marin\col(0): Einmal hat eine Krabbe mein Lied beklatscht.\stop
+Mit den Scheren. Das macht klack.
+
+=== TX_5317
+\col(1)Zelda\col(0): Alle nennen dich Zelda.\stop
+Und mich fragen sie, wo mein Schwert ist.
+
+=== TX_5318
+\col(1)Zelda\col(0): Ich werde so oft entführt, mein Koffer ist immer gepackt.
+
+=== TX_5319
+\col(1)Zelda\col(0): Im Schloss ist Baden verboten.\stop
+Das Gesetz habe ich unterschrieben. Mist.
+
+=== TX_531a
+\col(1)Zelda\col(0): Impa glaubt, ich bin in der Bibliothek.\stop
+Seit drei Tagen. Psst!
+
+=== TX_531b
+\col(1)Zelda\col(0): Ich habe mal deine Mütze anprobiert.\stop
+Da waren zwanzig Rubine drin. Danke!
+
+=== TX_531c
+\col(1)Zelda\col(0): Ganon hat mir mal Blumen geschenkt.\stop
+Es waren Peahats.

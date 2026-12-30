@@ -226,10 +226,10 @@ groups:
       It becomes a
       relic: the
       \col(1)Soul Bracelet\col(0)!\stop
-      Your Spin Attack
-      draws out the
-      souls of foes
-      around you.
+      Keep your sword
+      charged: it draws
+      out the hearts of
+      foes around you.
 
   # Where did all the items of Link's Awakening go?
   - name: TX_5a15
@@ -1038,6 +1038,7 @@ groups:
     index: 0x4a
     text: |-
       Each number: the
+      sum of the
       monster levels
       around it.
 
@@ -2470,18 +2471,17 @@ groups:
     index: 0xe6
     text: |-
       \col(1)Bulle\col(0): Dive
-      into the Pit
       again?
-        \opt()Yes \opt()No
+      \opt()Yes \opt()No
 
   - name: TX_5ae7
     index: 0xe7
     text: |-
-      Further down,
+      *Further down,
       the water is as
       black as ink...\stop
       Everything goes
-      dark...
+      dark...*
 
   - name: TX_5ae8
     index: 0xe8
@@ -3443,18 +3443,6 @@ groups:
       Davis, Euro-Mir.\stop
       And to you, for
       seeing it all!
-  - name: TX_5b74
-    index: 0x74
-    text: |-
-      Music \num1
-       \opt()+1 \opt()-1
-       \opt()Play \opt()Done
-  - name: TX_5b75
-    index: 0x75
-    text: |-
-      Sound \num1
-       \opt()+1 \opt()-1
-       \opt()Play \opt()Done
 
   # the Toy Chest (4:3b): the rolling cube
   - name: TX_5b76
@@ -3631,7 +3619,8 @@ groups:
       \col(1)Marin\col(0): What
       do we do?\stop
       \opt()Volley \opt()Talk
-      \opt()Come! \opt()Pool \opt()Nothing
+      \opt()Come! \opt()Nothing
+
   - name: TX_5b11
     index: 0x11
     text: |-
@@ -3947,7 +3936,10 @@ groups:
       after. Right on
       time.\stop
       You learned the
-      \col(1)perfect parry\col(0)!
+      \col(1)perfect parry\col(0)!\stop
+      To see it again:
+      the sword, in my
+      showcase!
 
   # Marine félicite Link après chaque boss (INTERAC_MARINE $08, code/ages/balladeMarine.s)
   - name: TX_5b35
@@ -4960,6 +4952,31 @@ groups:
       of Marin's
       verses!
 
+  - name: TX_5bfe
+    index: 0xfe
+    text: |-
+      \col(1)Bulle\col(0): A very
+      rare gauntlet! I
+      used to have two.\stop
+      I lost one in the
+      mountains...\stop
+      If you find it,
+      come back! I'll
+      tell you what it
+      does!
+
+  - name: TX_5bff
+    index: 0xff
+    text: |-
+      \col(1)Bulle\col(0): One
+      sword, one move:
+      the \col(1)perfect
+      parry\col(0)!\stop
+      Dive down to 3 m,
+      then come talk to
+      me: I'll teach
+      you!
+
   - name: TX_5be7
     index: 0xe7
     text: |-
@@ -5482,9 +5499,9 @@ groups:
   - name: TX_5c15
     index: 0x15
     text: |-
-      Two swim rings!\stop
-      A dip with
-      \col(1)Marin\col(0)?
+      The water's
+      lovely!\stop
+      Call the girls?
         \opt()Yes \opt()No
 
   - name: TX_5c16
@@ -5493,9 +5510,8 @@ groups:
       \col(1)Marin\col(0): Aaah...
       This is the
       life!\stop
-      \abtn or \bbtn: we
-      get out when you
-      like.
+      \col(1)Zelda\col(0): Come
+      and chat, Link!
 
   - name: TX_5c17
     index: 0x17
@@ -5509,9 +5525,9 @@ groups:
     index: 0x18
     text: |-
       \col(1)Marin\col(0): Not
-      too far, okay?
-      You're the Hero.
-      Your ring isn't.
+      too far, okay?\stop
+      A Hero with no
+      swim ring sinks.
 
   - name: TX_5c19
     index: 0x19
@@ -5568,20 +5584,21 @@ groups:
   - name: TX_5c1f
     index: 0x1f
     text: |-
-      \col(1)Marin\col(0): Already?
-      Your fingers are
-      all wrinkly!\stop
-      I'm going back
-      to the court.
+      \col(1)Marin\col(0) and \col(1)Zelda\col(0):
+      WE'RE GETTING OUT!\stop
+      \col(1)Marin\col(0): Your
+      fingers are all
+      wrinkly!\stop
       Dry off well!
 
   - name: TX_5c20
     index: 0x20
     text: |-
-      \col(1)Marin\col(0): Already?
-      Fine, off we go!\stop
-      Not too fast,
-      I'm dripping.
+      \col(1)Marin\col(0) and \col(1)Zelda\col(0):
+      WE'RE GETTING OUT!\stop
+      \col(1)Marin\col(0): Not
+      too fast, I'm
+      dripping.
 
   - name: TX_5c21
     index: 0x21
@@ -5675,18 +5692,18 @@ groups:
   - name: TX_5ccd
     index: 0xcd
     text: |-
-      Not a speck of
-      rust on your
+      *Not a speck of
+      rust on my
       sword.\stop
       The vinegar? On
-      the salad!
+      the salad!*
 
   - name: TX_5cce
     index: 0xce
     text: |-
-      Underwater? The
+      *Underwater? The
       fish would get
-      it all.
+      it all.*
 
   - name: TX_5ccf
     index: 0xcf
@@ -6147,9 +6164,64 @@ groups:
   - name: TX_5cff
     index: 0xff
     text: |-
-      \col(1)Bulle\col(0): Shall
-      we dive?
-      \opt()Yes \opt()Tuto \opt()No
+      \col(1)Bulle\col(0): Shall we
+      train?
+      \opt()Yes \opt()No
+
+  - name: TX_5c44
+    index: 0x44
+    text: |-
+      \col(1)Bulle\col(0): Hello,
+      disciple!\stop
+      You just found a
+      rare item! I'll
+      teach you how to
+      use it.\stop
+      It draws out your
+      enemies' hearts!\stop
+      Hold \abtn. When your
+      sword shines,
+      don't let go!
+  - name: TX_5c45
+    index: 0x45
+    text: |-
+      \col(1)Bulle\col(0): Hold \abtn.
+      When your sword
+      shines, don't
+      let go!
+  - name: TX_5c46
+    index: 0x46
+    text: |-
+      \col(1)Bulle\col(0): See?
+      Their hearts come
+      to you!\stop
+      As long as you
+      hold on, one more
+      every two
+      seconds!\stop
+      Very handy when
+      you're short on
+      heart... quite
+      literally!\stop
+      Your turn! Hold
+      \abtn, to the end.\stop
+      \bbtn: we stop.
+  - name: TX_5c47
+    index: 0x47
+    text: |-
+      \col(1)Bulle\col(0): Bravo,
+      disciple!\stop
+      Nothing to equip:
+      it stays on your
+      wrist.\stop
+      But bosses hold
+      on tight to their
+      hearts!\stop
+      To do it again:
+      my showcase, at
+      the club!\stop
+      Sayonara,
+      \Link-san!
 
   - name: TX_5c28
     index: 0x28
@@ -6243,17 +6315,17 @@ groups:
   - name: TX_5c36
     index: 0x36
     text: |-
-      Ouch... What a
-      fall! Your head!\stop
+      *Ouch... What a
+      fall! My head!\stop
       And they took it
-      all: your sword,
-      your shield...\stop
+      all: my sword,
+      my shield...\stop
       Marin is in a
       cage, up there!\stop
-      Got to get out
-      of here! That
-      statue in the
-      wall...
+      I have to get
+      out of here!
+      That statue in
+      the wall...*
   - name: TX_5c37
     index: 0x37
     text: |-
@@ -6311,8 +6383,18 @@ groups:
       It's your own
       reflection...
       Dark Link!\stop
-      You can beat
-      him! GO!
+      Swinging at thin
+      air won't work
+      on him!\stop
+      You have to see
+      it coming! He
+      flashes, he
+      charges you...\stop
+      Then ONE strike!
+      Right on time!\stop
+      Bulle told you
+      about it, right?
+      Come on! Save me!
   - name: TX_5c3f
     index: 0x3f
     text: |-
@@ -6335,6 +6417,48 @@ groups:
       ones!\stop
       And keep the
       gauge full!
+  # Marin: the Dark Link fight (Bulle hasn't taught Link the parry yet; the reminder), then the vinegar
+  - name: TX_5c41
+    index: 0x41
+    text: |-
+      \col(1)Marin\col(0):
+      \Link! I'm here,
+      in the cage!\stop
+      It's your own
+      reflection...
+      Dark Link!\stop
+      Swinging at thin
+      air won't work
+      on him!\stop
+      You have to see
+      it coming! He
+      flashes, he
+      charges you...\stop
+      Then ONE strike,
+      just before he
+      hits you!\stop
+      Be precise!
+      Come on! Save me!
+  - name: TX_5c42
+    index: 0x42
+    text: |-
+      \col(1)Marin\col(0): No,
+      not at thin air!\stop
+      Wait for the
+      flash... Here he
+      comes... NOW!
+      Just one strike!
+  - name: TX_5c43
+    index: 0x43
+    text: |-
+      \col(1)Marin\col(0): Wait!
+      What about your
+      sword? It's
+      still all rusty!\stop
+      Go back to
+      Brasia's forge.
+      She must have
+      some \col(1)vinegar\col(0)!
   # The final boss as a rhythm game (balladeRhythm): TX_5c4b after the first round lost, she sings the
   # phrase and the notes appear; TX_5c49 your turn; TX_5c4a and TX_5c48 the next times
   - name: TX_5c48
@@ -7039,20 +7163,16 @@ groups:
       See? No luck
       involved: just
       brains.\stop
-      And here's a
-      trick for the
-      big ones.\stop
-      An 8 in a row of
-      10... Push it
-      left, then
-      right.\stop
-      The 6 in the
-      middle stay
-      black: for sure!\stop
+      On a new grid,
+      start with the
+      big numbers.\stop
       Mind your three
       hearts: a wrong
       square costs you
       one!\stop
+      Stuck? Press
+      Select: I have
+      tips, and jokers!\stop
       Your turn! And
       if you forget,
       just ask me.
@@ -7085,12 +7205,12 @@ groups:
   - name: TX_5c97
     index: 0x97
     text: |-
-      Marin isn't with
-      you! Ask her to
-      come, on her
-      island.\stop
+      *Marin isn't
+      with me! I can
+      go get her on
+      her island.\stop
       She throws bombs
-      super far!
+      super far!*
   # Zelda, quand on perd un picross (trois fautes)
   - name: TX_5c98
     index: 0x98
@@ -7333,10 +7453,10 @@ groups:
   - name: TX_5cb3
     index: 0xb3
     text: |-
-      A number: the
-      levels of the
-      monsters around,
-      added up.
+      A number is a
+      sum: the levels
+      of the monsters
+      around it.
 
   - name: TX_5cb4
     index: 0xb4
@@ -7350,8 +7470,10 @@ groups:
   - name: TX_5cb5
     index: 0xb5
     text: |-
-      Beaten! You
-      grow: L-2!\stop
+      Beaten! Here one
+      is enough: L-2!\stop
+      In a real game,
+      it takes several.\stop
       Nothing else
       around this 1:
       dig!
@@ -7381,6 +7503,301 @@ groups:
       Small ones
       first, big ones
       last!
+
+- group: 0x53
+  data:
+  # Select, dans une grille de picross : Zelda, ses astuces (code/ages/balladePicross.s)
+  - name: TX_5300
+    index: 0x00
+    text: |2-
+       \opt()Zelda's Tips
+       \opt()Joker \opt()No
+
+  - name: TX_5301
+    index: 0x01
+    text: |-
+      Start with the
+      big numbers: they
+      often fill the
+      whole height, or
+      the whole width!\stop
+      A 14 out of 14?
+      All black!
+
+  - name: TX_5302
+    index: 0x02
+    text: |-
+      Count! 1, 3 and
+      8, in a row of
+      14?\stop
+      12 black, and a
+      gap between each:
+      14! That row is
+      done!
+
+  - name: TX_5303
+    index: 0x03
+    text: |-
+      Aim for the
+      middle! An 8, in
+      a row of 10?\stop
+      Push it left,
+      then right: the 6
+      in the middle are
+      safe!
+
+  - name: TX_5304
+    index: 0x04
+    text: |-
+      A black cell
+      right on the
+      edge?\stop
+      The number on
+      that side starts
+      there: count and
+      fill!
+
+  - name: TX_5305
+    index: 0x05
+    text: |-
+      A mistake? It
+      helps: the number
+      ends there!\stop
+      Try the other
+      side instead.
+
+  - name: TX_5306
+    index: 0x06
+    text: |-
+      Can't find
+      anything more?\stop
+      Watch closely:
+      after a while, an
+      arrow shows where
+      to look!
+
+  - name: TX_5307
+    index: 0x07
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Let me see your
+      sword, kid...\stop
+      But... that's
+      the \col(1)Master
+      Sword\col(0)!\stop
+      And here I was,
+      saving you my
+      \col(1)vinegar\col(0) for the
+      rust...\stop
+      Oh well, take it
+      anyway!
+
+  - name: TX_5308
+    index: 0x08
+    text: |-
+      \col(1)Marin\col(0): Let me
+      see... Give me
+      that!\stop
+      That's what you
+      needed to get
+      the \col(1)Shining
+      Sword\col(0)!\stop
+      And I told you
+      from the very
+      start!\stop
+      YOU NEVER
+      LISTEN!
+
+  - name: TX_5309
+    index: 0x09
+    text: |-
+      *Oops... I
+      should have used
+      it on my L-1
+      sword.\stop
+      It would have
+      made it shine!\stop
+      Good thing Marin
+      isn't here...*
+
+  # Marin gets angry, sulks, forgives (code/ages/balladeBoude.s); diving in her pool (balladePiscine.s)
+  - name: TX_530a
+    index: 0x0a
+    text: |-
+      \col(1)Marin\col(0): You're
+      breaking my
+      heart, Link...\stop
+      I'm leaving!
+
+  - name: TX_530b
+    index: 0x0b
+    text: |-
+      *Ouch... My
+      heart...\stop
+      I have to find
+      Marin, she's
+      really angry...*
+
+  - name: TX_530c
+    index: 0x0c
+    text: |-
+      *I have to find
+      Marin, she's
+      really angry.\stop
+      At the beach,
+      maybe?*
+
+  - name: TX_530d
+    index: 0x0d
+    text: |-
+      \col(1)Marin\col(0): Hmph!
+      Go and drink
+      your bottle,
+      then!\stop
+      Link says he's
+      sorry...
+
+  - name: TX_530e
+    index: 0x0e
+    text: |-
+      \col(1)Marin\col(0): ...\stop
+      Oh, all right.
+      I forgive you.\stop
+      But next time,
+      LISTEN TO ME!
+      \heart
+
+  - name: TX_530f
+    index: 0x0f
+    text: |-
+      \col(1)Marin\col(0) and \col(1)Zelda\col(0):
+      NO, LINK!\stop
+      No peeking at
+      our bikinis
+      underwater!\stop
+      Come back up
+      right now!
+
+  - name: TX_5310
+    index: 0x10
+    text: |-
+      \col(1)Marin\col(0): NO,
+      LINK!\stop
+      No peeking at my
+      bikini
+      underwater!\stop
+      Come back up
+      right now!
+
+  - name: TX_5311
+    index: 0x11
+    text: |-
+      \col(1)Marin\col(0) and \col(1)Zelda\col(0):
+      WE'RE COMING!
+
+  - name: TX_5312
+    index: 0x12
+    text: |-
+      \col(1)Marin\col(0): A
+      pool for two is
+      a bit sad...\stop
+      Call Zelda! The
+      phone is outside
+      my house.
+
+  - name: TX_5313
+    index: 0x13
+    text: |-
+      \col(1)Marin\col(0): Dad
+      can't swim.\stop
+      He says it's the
+      water that's
+      afraid of him.
+
+  - name: TX_5314
+    index: 0x14
+    text: |-
+      \col(1)Marin\col(0): As a
+      gull, I stole a
+      fisherman's
+      snack.\stop
+      ...Three times.
+
+  - name: TX_5315
+    index: 0x15
+    text: |-
+      \col(1)Marin\col(0): The
+      first night, you
+      snored in my
+      bed.\stop
+      I thought a
+      Moblin had got
+      in!
+
+  - name: TX_5316
+    index: 0x16
+    text: |-
+      \col(1)Marin\col(0): Once,
+      a crab applauded
+      my song.\stop
+      With its claws.
+      It goes clack.
+
+  - name: TX_5317
+    index: 0x17
+    text: |-
+      \col(1)Zelda\col(0):
+      People call you
+      Zelda.\stop
+      Me, they ask
+      where my sword
+      is.
+
+  - name: TX_5318
+    index: 0x18
+    text: |-
+      \col(1)Zelda\col(0): I get
+      kidnapped so
+      often, my bag is
+      always packed.
+
+  - name: TX_5319
+    index: 0x19
+    text: |-
+      \col(1)Zelda\col(0): At the
+      castle, swimming
+      is forbidden.\stop
+      I signed that
+      law myself.
+      Drat.
+
+  - name: TX_531a
+    index: 0x1a
+    text: |-
+      \col(1)Zelda\col(0): Impa
+      thinks I'm in
+      the library.\stop
+      For three days
+      now. Shh!
+
+  - name: TX_531b
+    index: 0x1b
+    text: |-
+      \col(1)Zelda\col(0): I
+      tried your cap
+      on, once.\stop
+      I found twenty
+      rupees in it.
+      Thanks!
+
+  - name: TX_531c
+    index: 0x1c
+    text: |-
+      \col(1)Zelda\col(0): Ganon
+      gave me flowers,
+      once.\stop
+      They were
+      Peahats.
 
 - group: 0x30
   data:
@@ -8062,6 +8479,13 @@ groups:
       Hourglass
       Stops time;
       blows build up.
+
+  - name: TX_0944
+    index: 0x44
+    text: |-
+      Soul Bracelet
+      Charged sword:
+      drains hearts.
 
   - name: TX_0942
     index: 0x42

@@ -802,7 +802,7 @@ def read_medley():
             continue
         m = re.fullmatch(r'==\s*(\S+)\s*==', line)
         if m:
-            cur = dict(nom=m.group(1), tempo=None, mesure=None, voix={}, take=None, chanson=None, fleches=None)
+            cur = dict(nom=m.group(1), tempo=None, mesure=None, voix={}, take=None, chanson=None, fleches=None, pas=[], faute=4)
             raw.append(cur)
             continue
         m = re.fullmatch(r'(\w+)\s*:\s*(.*)', line)
@@ -813,7 +813,11 @@ def read_medley():
         if w[0] in ('tempo', 'mesure', 'chanson') and len(w) == 2:
             cur[w[0]] = int(w[1])
         elif w[0] == 'fleches' and w[1] in NR51_MASK:
-            cur['fleches'] = w[1], float(w[2])
+            cur['fleches'] = w[1], float(w[2]) if len(w) > 2 else None
+        elif w[0] == 'pas':
+            cur['pas'] += w[1:]
+        elif w[0] == 'faute':
+            cur['faute'] = int(w[1])
         elif w[0] == 'prendre':
             cur['take'] = w[1], w[2], *map(int, w[3].split('-'))
         else:
@@ -867,13 +871,13 @@ def build_medley(sections):
 def dance_charts(sections):
     """La danse de la machine : les cinq chansons du medley (le numéro de la musique, la voix du thème dans
     NR51, le début en images, la première flèche, son titre), puis toutes les flèches (le temps en images
-    depuis le début du medley, + 1 comme l'horloge ; la flèche, 0-3 = gauche bas haut droite, de la note
-    la plus grave à la plus aiguë de la chanson)."""
+    depuis le début du medley, + 1 comme l'horloge ; la flèche, 0-3 = gauche bas haut droite : les pas écrits
+    dans la partition, ou de la note la plus grave à la plus aiguë de la chanson)."""
     from make_musiques import SONGS as TITLES
     titles = [t[0] for t in TITLES]
     lines = ['; Généré par tools/make_music.py depuis music/medley.txt : ne pas éditer à la main.', '',
              '; .db la musique, la voix du thème (NR51) ; .dw le début ; .dw la première flèche ; .db son titre (l\'air de',
-             '; balladeMusiques, 512 octets chacun, sur 256), 0', 'balladeDanseSongs:']
+             '; balladeMusiques, 512 octets chacun, sur 256), ce que coûte une faute', 'balladeDanseSongs:']
     charts, song = [], 0
     for s in sections:
         if s['chanson']:
@@ -882,22 +886,38 @@ def dance_charts(sections):
         if not s['fleches']:
             continue
         voice, mindur = s['fleches']
-        pos, kept = 0.0, []
+        steps, bar = [x for x in s['pas']], 0
+        pos, kept, chosen = 0.0, [], []
         for e in s['voix'][voice]:
             if e[0] != 'note':
                 continue
             t = s['debut'] + round(pos * s['tempo']) + 1
-            if e[1] is not None and e[2] >= mindur - 1e-6 and (not kept or t - kept[-1][0] >= DANCE_MIN_GAP):
+            if steps and pos >= (bar + 1) * s['mesure'] - 1e-6:
+                # (les barres des pas tombent sur celles de la musique)
+                if steps.pop(0) != '|':
+                    raise ScoreError('medley.txt, %s, mesure %d : trop de pas' % (s['nom'], bar + 1))
+                bar += 1
+            if steps and e[1] is not None:
+                step = steps.pop(0)
+                if step not in 'GBHD.':
+                    raise ScoreError('medley.txt, %s, mesure %d : pas assez de pas' % (s['nom'], bar + 1))
+                if step != '.':
+                    kept.append((t, e[1]))
+                    chosen.append('GBHD'.index(step))
+            elif mindur is not None and e[1] is not None and e[2] >= mindur - 1e-6 and \
+                    (not kept or t - kept[-1][0] >= DANCE_MIN_GAP):
                 kept.append((t, e[1]))
             pos += e[2]
+        if [x for x in steps if x != '|']:
+            raise ScoreError('medley.txt, %s : trop de pas (%s)' % (s['nom'], ' '.join(steps)))
         pitches = sorted(set(p for _, p in kept))
         title = titles.index(MEDLEY[song - 1][1])
         assert title < 32
         lines += ['\t.db %s, $%02x' % (MEDLEY[song - 1][0], NR51_MASK[voice]), '\t.dw $%04x' % begin,
-                  '\t.dw balladeDanseChart%d' % song, '\t.db $%02x, $00' % (title * 2)]
+                  '\t.dw balladeDanseChart%d' % song, '\t.db $%02x, $%02x' % (title * 2, s['faute'])]
         charts += ['; chanson %d : %s (%s)' % (song, s['nom'].lower(), voice), 'balladeDanseChart%d:' % song]
-        for t, p in kept:
-            lane = pitches.index(p) * 4 // max(4, len(pitches)) if len(pitches) >= 4 \
+        for k, (t, p) in enumerate(kept):
+            lane = chosen[k] if chosen else pitches.index(p) * 4 // max(4, len(pitches)) if len(pitches) >= 4 \
                 else pitches.index(p) + (4 - len(pitches)) // 2
             charts.append('\t.dw $%04x\n\t.db %d ; %s %s' % (t, lane, note_name(p), 'gauche bas haut droite'.split()[lane]))
         charts.append('')

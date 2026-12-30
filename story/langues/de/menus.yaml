@@ -40,7 +40,7 @@ lecon:
 - ['A', ': ausmalen   ', 'B', ': ein Kreuz']
 - ['Start', ': Ende   ', 'Select', ': Musik']
 # Zeldas Picross-Heft: unter dem nächsten Rätsel, unter einem gesperrten, der Titel, die Tasten
-carnet: ['Noch zu lösen', 'Noch gesperrt', 'Zeldas Heft', ['A', ': spielen     ', 'B', ': zurück']]
+carnet: ['Noch zu lösen', 'Noch gesperrt', 'Zeldas Heft', ['A', ': spielen     ', 'Select', ': Musik']]
 # Unter dem Tuto des Jahrmarkts
 tuto:
 - ['A', ': graben   ', 'B', ': markieren']

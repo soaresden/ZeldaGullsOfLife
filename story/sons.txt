@@ -1,0 +1,179 @@
+# Le sound test de la salle secrète (tools/make_sons.py) : le numéro | français | anglais | portugais | allemand | espagnol | le dessin
+# Les musiques qui ne sont pas dans le carnet de Zelda (ses titres : tools/make_musiques.py, SONGS)
+@musiques
+24 | La fête | The party | A festa | Das Fest | La fiesta | fete
+29 | Le vrai générique | The real credits | Os créditos de verdade | Der echte Abspann | Los créditos de verdad | triforce
+bd | La harpe | The harp | A harpa | Die Harfe | El arpa | harpe
+05 | Le mégamedley | The megamedley | O megamedley | Das Megamedley | El megamedley | danse
+d5 | Marine et le Palais | Marin and the Palace | Marin e o Palácio | Marin und der Palast | Marin y el Palacio | flocon
+47 | En rythme 1 | In rhythm 1 | No ritmo 1 | Im Rhythmus 1 | Con ritmo 1 | haut
+49 | En rythme 2 | In rhythm 2 | No ritmo 2 | Im Rhythmus 2 | Con ritmo 2 | droite
+4b | En rythme 3 | In rhythm 3 | No ritmo 3 | Im Rhythmus 3 | Con ritmo 3 | bas
+37 | En rythme 4 | In rhythm 4 | No ritmo 4 | Im Rhythmus 4 | Con ritmo 4 | gauche
+48 | Marine chante | Marin sings | Marin canta | Marin singt | Marin canta | marine
+86 | Maple | Maple | Maple | Maple | Maple | maple
+02 | Mini-jeu | Minigame | Minijogo | Minispiel | Minijuego | de
+03 | La plaine | The plain | A planície | Die Ebene | La llanura | arbre
+04 | La plaine d'antan | The plain of old | A planície de outrora | Die Ebene von einst | La llanura de antaño | pousse
+06 | L'essence | The essence | A essência | Die Essenz | La esencia | essence1
+0d | La salle de l'essence | The essence room | A sala da essência | Der Raum der Essenz | La sala de la esencia | essence2
+10 | Essence gagnée | Essence won | Essência obtida | Essenz erhalten | Esencia lograda | essence3
+07 | Le palais d'Ambi | Ambi's palace | O palácio de Ambi | Ambis Palast | El palacio de Ambi | ambi
+09 | Game over | Game over | Game over | Game over | Game over | crane
+0e | La maison | The house | A casa | Das Haus | La casa | maison
+0f | La fontaine des fées | The fairy fountain | A fonte das fadas | Der Feenbrunnen | La fuente de las hadas | petite_fee
+11 | Choix de la partie | File select | Escolha do jogo | Spielstand wählen | Elegir partida | epee
+12 | Le chemin de Maku | The Maku path | O caminho de Maku | Der Maku-Weg | El camino de Maku | maku2
+1e | L'arbre Maku | The Maku tree | A árvore Maku | Der Maku-Baum | El árbol Maku | maku
+1b | Le dernier donjon | The last dungeon | A última masmorra | Das letzte Verlies | La última mazmorra | grande_cle
+1f | Tristesse | Sadness | Tristeza | Traurigkeit | Tristeza | larme
+20 | Triomphe | Triumph | Triunfo | Triumph | Triunfo | link_leve
+21 | Désastre | Disaster | Desastre | Unheil | Desastre | eclair
+22 | Sous l'eau | Underwater | Debaixo d'água | Unter Wasser | Bajo el agua | link_nage
+28 | La tour noire | The black tower | A torre negra | Der schwarze Turm | La torre negra | tour
+2f | Le souterrain | The underpass | O subterrâneo | Der Tunnel | El subterráneo | portail
+36 | La grotte | The cave | A caverna | Die Höhle | La cueva | chauve_souris
+3e | La grotte des Gorons | The Goron cave | A caverna dos Gorons | Die Goronen- höhle | La cueva de los Goron | goron
+39 | Le grand Moblin | The great Moblin | O grande Moblin | Der große Moblin | El gran Moblin | moblin
+35 | Ralph | Ralph | Ralph | Ralph | Ralph | ralph
+32 | Le boss final | The final boss | O chefe final | Der letzte Boss | El jefe final | masque_veran
+34 | Ganon | Ganon | Ganon | Ganon | Ganon | ganon
+3f | Le prologue 1 | The prologue 1 | O prólogo 1 | Der Prolog 1 | El prólogo 1 | livre
+40 | Le prologue 2 | The prologue 2 | O prólogo 2 | Der Prolog 2 | El prólogo 2 | livre_ouvert
+4a | Avant la fin | Before the end | Antes do fim | Vor dem Ende | Antes del final | sablier
+
+@bruitages
+d6 | La mouette | The gull | A gaivota | Die Möwe | La gaviota | mouette_vole
+94 | Marine chante 1 | Marin sings 1 | Marin canta 1 | Marin singt 1 | Marin canta 1 | marine
+cf | Marine chante 2 | Marin sings 2 | Marin canta 2 | Marin singt 2 | Marin canta 2 | ile5
+97 | Bravo! | Bravo! | Bravo! | Bravo! | ¡Bravo! | fete
+4c | Objet trouvé | Item found | Item encontrado | Gegenstand gefunden | Objeto hallado | link_leve
+6c | Coffre | Chest | Baú | Truhe | Cofre | coffret
+4d | Énigme résolue 1 | Puzzle solved 1 | Enigma resolvido 1 | Rätsel gelöst 1 | Enigma resuelto 1 | cle
+5b | Énigme résolue 2 | Puzzle solved 2 | Enigma resolvido 2 | Rätsel gelöst 2 | Enigma resuelto 2 | grande_cle
+61 | Rubis | Rupee | Rupia | Rubin | Rupia | rubis
+57 | Cœur | Heart | Coração | Herz | Corazón | coeur
+8b | Cœur complet | Full heart | Coração completo | Ganzes Herz | Corazón completo | coeurs
+60 | Dernier cœur | Last heart | Último coração | Letztes Herz | Último corazón | demi
+9c | Ramassé | Picked up | Apanhado | Eingesammelt | Recogido | gros_rubis
+ab | Épée obtenue | Sword won | Espada obtida | Schwert erhalten | Espada lograda | epee_or
+74 | Coup d'épée | Sword swing | Golpe de espada | Schwerthieb | Golpe de espada | coup
+4f | Épée chargée | Sword charged | Espada carregada | Schwert geladen | Espada cargada | epee_bleue
+6b | Attaque tournante | Spin attack | Ataque giratório | Wirbel- attacke | Ataque giratorio | link_tourne
+5d | Rayon d'épée | Sword beam | Raio da espada | Schwert- strahl | Rayo de espada | rayon_epee
+b1 | Épée géante | Giant sword | Espada gigante | Riesen- schwert | Espada gigante | epee_geante
+6a | Entaille | Cut | Corte | Schnitt | Tajo | croissant
+75 | Coup de poing | Punch | Soco | Faustschlag | Puñetazo | poing
+a6 | Frappe | Strike | Batida | Treffer | Impacto | impact
+76 | Bouclier | Shield | Escudo | Schild | Escudo | bouclier_miroir
+50 | Cling! | Clink! | Clim! | Kling! | ¡Clinc! | etincelles
+58 | Mur creux | Hollow wall | Parede oca | Hohle Wand | Pared hueca | brique
+52 | Bombe posée | Bomb lands | Bomba no chão | Bombe landet | Bomba al suelo | bombe
+6f | Explosion | Explosion | Explosão | Explosion | Explosión | explosion
+79 | Grosse explosion | Big explosion | Grande explosão | Große Explosion | Gran explosión | grosse_explosion
+bc | Tout s'écroule | It all collapses | Tudo desaba | Alles stürzt ein | Todo se derrumba | rocher
+78 | Boomerang | Boomerang | Bumerangue | Bumerang | Bumerán | boomerang
+a7 | Grappin | Hookshot | Gancho | Haken | Gancho | grappin
+7a | Gants magnétiques | Magnetic gloves | Luvas magnéticas | Magnet- handschuhe | Guantes magnéticos | aimant
+a9 | Pelle | Shovel | Pá | Schaufel | Pala | pelle
+83 | Poudre magique | Magic powder | Pó mágico | Zauber- pulver | Polvo mágico | sachet
+cb | Lance- graines | Seed shooter | Lança- sementes | Körner- schleuder | Lanza- semillas | lance_graines
+5e | Graine | Seed | Semente | Korn | Semilla | graine
+7b | Graine mystère | Mystery seed | Semente do mistério | Rätselkorn | Semilla misteriosa | graine_mystere
+85 | Graine parfumée | Scent seed | Semente perfumada | Duftkorn | Semilla aromática | graine_parfum
+90 | Graine du vent | Gale seed | Semente do vento | Sturmkorn | Semilla del viento | graine_vent
+72 | Torche | Torch | Tocha | Fackel | Antorcha | feu
+6d | Herbe coupée | Cut grass | Grama cortada | Gras gemäht | Hierba cortada | herbe
+a5 | Rocher brisé | Broken rock | Rocha quebrada | Fels bricht | Roca rota | rocher
+51 | Lancer | Throw | Arremesso | Wurf | Lanzar | link_lance
+53 | Saut | Jump | Pulo | Sprung | Salto | plume
+a3 | Atterrissage | Landing | Pouso | Landung | Aterrizaje | poussiere
+87 | Plouf! | Splash! | Tchibum! | Platsch! | ¡Plaf! | plouf
+88 | Nage | Swimming | Nado | Schwimmen | Nadar | palmes
+5f | Aïe! | Ouch! | Ai! | Aua! | ¡Ay! | bulle_aie
+65 | Link tombe | Link falls | Link cai | Link fällt | Link cae | link_tombe
+59 | Dans le trou | Into the hole | No buraco | Ins Loch | Al agujero | vide
+64 | Link à terre | Link is down | Link no chão | Link am Boden | Link en el suelo | link_assomme
+4e | Ennemi touché | Enemy hit | Inimigo atingido | Feind getroffen | Enemigo tocado | octorok
+73 | Ennemi vaincu | Enemy beaten | Inimigo vencido | Feind besiegt | Enemigo vencido | vaincu
+8f | Ennemi qui saute | Enemy jumps | Inimigo pula | Feind springt | Enemigo que salta | tektite
+63 | Boss touché | Boss hit | Chefe atingido | Boss getroffen | Jefe tocado | araignee
+67 | Boss vaincu | Boss beaten | Chefe vencido | Boss besiegt | Jefe vencido | crane
+70 | Porte | Door | Porta | Tür | Puerta | porte
+6e | Entrée | Way in | Entrada | Eingang | Entrada | caverne
+7d | Grille ouverte | Gate opens | Portão aberto | Tor offen | Verja abierta | herse
+7e | Interrupteur 1 | Switch 1 | Interruptor 1 | Schalter 1 | Interruptor 1 | bouton
+8e | Interrupteur 2 | Switch 2 | Interruptor 2 | Schalter 2 | Interruptor 2 | levier
+71 | Bloc poussé | Pushed block | Bloco empurrado | Block rückt | Bloque empujado | bloc
+7f | Cube qui roule | Rolling cube | Cubo rolando | Rollender Würfel | Cubo que rueda | cube
+b0 | Mécanisme | Mechanism | Mecanismo | Räderwerk | Mecanismo | engrenage
+82 | Rouleau | Roller | Rolo | Walze | Rodillo | rouleau
+80 | Wagonnet | Minecart | Vagonete | Lore | Vagoneta | wagonnet
+81 | Boum! | Boom! | Bum! | Bumm! | ¡Pum! | impact
+b8 | Ça tremble | Rumbling | Tremor | Beben | Temblor | secousse
+b3 | Le sol craque | Cracking floor | O chão racha | Der Boden knackt | El suelo cruje | dalle
+b2 | Grand fracas | Great crash | Grande estrondo | Großes Getöse | Gran estruendo | grosse_bombe
+c2 | Écluse | Floodgate | Comporta | Schleuse | Compuerta | ecluse
+aa | Vague | Wave | Onda | Welle | Ola | vague
+d3 | Vent | Wind | Vento | Wind | Viento | ile6
+d2 | Éclair | Lightning | Relâmpago | Blitz | Relámpago | eclair
+ac | Décharge | Shock | Choque | Strom- schlag | Calambre | etincelle
+5c | Énergie | Energy | Energia | Energie | Energía | anneau
+8a | Puissance | Power | Poder | Kraft | Poder | bracelet
+a4 | Rayon 1 | Beam 1 | Raio 1 | Strahl 1 | Rayo 1 | onde_rouge
+ba | Rayon 2 | Beam 2 | Raio 2 | Strahl 2 | Rayo 2 | onde_rose
+bb | Rayon 3 | Beam 3 | Raio 3 | Strahl 3 | Rayo 3 | onde_verte
+98 | Pouf! | Poof! | Puf! | Puff! | ¡Puf! | nuage
+c0 | Méta- morphose | Transfor- mation | Metamor- fose | Verwandlung | Metamor- fosis | tourbillon
+9a | Changé en bébé | Turned into a baby | Virou bebê | Wird zum Baby | Hecho un bebé | bebe
+c1 | Renaissance | Rebirth | Renascer | Wieder- geburt | Renacer | fleur
+b4 | Disparition | Vanishing | Sumiço | Verschwinden | Desaparición | magicien
+b9 | Sans fin | Endless | Sem fim | Endlos | Sin fin | infini
+8c | La fée soigne | Fairy heals | A fada cura | Die Fee heilt | El hada cura | petite_fee
+91 | L'eau pure | Clear water | Água pura | Reines Wasser | Agua pura | bouteille
+77 | L'essence tombe | Essence falls | A essência cai | Die Essenz fällt | Cae la esencia | essence3
+8d | Télé- portation | Teleport | Teleporte | Teleport | Teletrans- porte | anneau_large
+95 | Le passage | The passage | A passagem | Der Durchgang | El pasaje | portail
+d1 | Voyage: départ | Time trip: go | Viagem: partida | Zeitreise: Abfahrt | Viaje: salida | lune
+d4 | Voyage: arrivée | Time trip: end | Viagem: chegada | Zeitreise: Ankunft | Viaje: llegada | soleil
+ad | L'air des échos | Tune of echoes | Canção dos ecos | Lied der Echos | Melodía del eco | harpe_rouge
+ae | L'air des courants | Tune of currents | Canção das correntes | Lied der Strömung | Melodía de la corriente | harpe_bleue
+af | L'air des âges | Tune of ages | Canção das eras | Lied der Zeiten | Melodía de las eras | harpe_rose
+9b | Petit air | Little tune | Musiquinha | Kleine Melodie | Musiquilla | note_bleue
+9d | Flûte de Ricky | Ricky's flute | Flauta de Ricky | Rickys Flöte | Flauta de Ricky | flute_brune
+9e | Flûte de Dimitri | Dimitri's flute | Flauta de Dimitri | Dimitris Flöte | Flauta de Dimitri | flute_rouge
+9f | Flûte de Moosh | Moosh's flute | Flauta de Moosh | Mooshs Flöte | Flauta de Moosh | flute_bleue
+c3 | Ricky | Ricky | Ricky | Ricky | Ricky | ricky
+c4 | Dimitri | Dimitri | Dimitri | Dimitri | Dimitri | dimitri
+c5 | Moosh | Moosh | Moosh | Moosh | Moosh | moosh
+c7 | Goron | Goron | Goron | Gorone | Goron | goron
+cd | Pas de danse | Dance step | Passo de dança | Tanzschritt | Paso de baile | danse
+b5 | Tingle | Tingle | Tingle | Tingle | Tingle | tingle
+b6 | Tokay | Tokay | Tokay | Tokay | Tokay | tokay
+c6 | Deku | Deku | Deku | Deku | Deku | deku
+ce | Maku | Maku | Maku | Maku | Maku | maku
+a0 | Poule | Chicken | Galinha | Huhn | Gallina | poule
+a1 | Singe | Monkey | Macaco | Affe | Mono | singe
+96 | Fantôme | Ghost | Fantasma | Geist | Fantasma | revenant
+7c | Battement d'ailes | Flapping wings | Bater de asas | Flügel- schlag | Aleteo | mouette_vole
+62 | Gelée | Jelly | Geleia | Gelee | Gelatina | gelee
+bf | Stalfos en charge | Stalfos charging | Stalfos carregando | Stalfos lädt auf | Stalfos cargando | stalfos
+c9 | Veran tourne | Veran circles | Veran gira | Veran kreist | Veran gira | araignee
+a8 | Veran attaque | Veran attacks | Veran ataca | Veran greift an | Veran ataca | veran
+be | Veran tire | Veran shoots | Veran atira | Veran schießt | Veran dispara | veran2
+92 | Rubis avalé 1 | Rupee gulp 1 | Rupia engolida 1 | Rubin ver- schluckt 1 | Rupia tragada 1 | like
+93 | Rubis avalé 2 | Rupee gulp 2 | Rupia engolida 2 | Rubin ver- schluckt 2 | Rupia tragada 2 | like
+99 | Bien visé! | Nice hit! | Boa rebatida! | Guter Schlag! | ¡Buen golpe! | volley
+c8 | Ding! | Ding! | Ding! | Ding! | ¡Ding! | cible
+cc | Sifflet | Whistle | Apito | Pfeife | Silbato | sifflet
+d0 | Cloche de pirate | Pirate bell | Sino de pirata | Piraten- glocke | Campana pirata | cloche
+a2 | Boussole | Compass | Bússola | Kompass | Brújula | boussole
+54 | Menu ouvert | Menu opens | Menu aberto | Menü auf | Menú abierto | livre_ouvert
+55 | Menu fermé | Menu closes | Menu fechado | Menü zu | Menú cerrado | livre
+84 | Curseur | Cursor | Cursor | Cursor | Cursor | curseur
+56 | Choix | Choice | Escolha | Auswahl | Elección | coche
+5a | Erreur | Error | Erro | Fehler | Error | croix
+66 | Texte 1 | Text 1 | Texto 1 | Text 1 | Texto 1 | bulle
+89 | Texte 2 | Text 2 | Texto 2 | Text 2 | Texto 2 | bulle
+68 | Mystère 1 | Mystery 1 | Mistério 1 | Geheimnis 1 | Misterio 1 | bulle_quoi
+69 | Mystère 2 | Mystery 2 | Mistério 2 | Geheimnis 2 | Misterio 2 | bulle_quoi

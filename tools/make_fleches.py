@@ -1,9 +1,11 @@
-"""Le mur de la salle d'entraînement de Bulle (3:2e) : des hiéroglyphes, huit flèches et une épée, qui donnent le chemin de
+"""Les murs de Bulle. Dans sa salle d'entraînement (3:2e) : des hiéroglyphes, huit flèches et une épée, qui donnent le chemin de
 la Fosse (code/ages/balladeObjects.s, FOSSE_WAY ; story/salles/fosse.txt). Bulle n'en parle pas ; Marine met sur la piste
 (TX_5cf5).
 
 Le décor $69 : une copie du décor des maisons ($2b), où huit briques (la rangée du haut, colonnes 1 à 8) deviennent la frise.
 Les flèches sont gravées dans la palette du mur (3), deux par deux ; l'épée, au bout, dans la palette bleue (7).
+
+Le même décor sert au club (3:24), pour ses deux vitrines, le gantelet et l'épée (art/vitrines.txt), sur leur socle.
 
 Usage : python tools/make_fleches.py [APERÇU.png]   (après tools/make_maison_dx.py, avant tools/make_rooms.py)
 """
@@ -18,11 +20,12 @@ DISASM = os.path.join(ROOT, 'oracles-disasm')
 SOURCE, DECOR = 0x2b, 0x69
 WAY = 'GDDGGGDD'
 BRICKS = list(range(0x00, 0x08))        # (des rideaux de ce décor : la salle ne s'en sert pas)
+CASES = {0x09: ('gantelet', 0), 0x0a: ('lame', 7), 0x0b: ('socle', 2)}   # (brique : dessin, palette ; la $08 fait parler Link)
 WALL, BLUE = 3, 7
 
 
-def read_art():
-    text = open(os.path.join(ROOT, 'art', 'fleches.txt'), encoding='utf-8').read()
+def read_art(name):
+    text = open(os.path.join(ROOT, 'art', name), encoding='utf-8').read()
     art = {}
     for part in text.split('\n= ')[1:]:
         name, *rows = [row for row in part.split('\n') if row and row[0] != '#']
@@ -68,27 +71,30 @@ def main():
     maps = bytearray(open(layout % ('Mappings', SOURCE), 'rb').read())
     cols = bytearray(open(layout % ('Collisions', SOURCE), 'rb').read())
     text = open(os.path.join(ROOT, 'story', 'salles', 'lagune_interieurs.txt'), encoding='utf-8').read()
-    room = re.search(r'^salle 3:2e decor %02x\n((?:(?:[0-9a-f]{2} ?)+\n)+)' % DECOR, text, re.M).group(1)
-    room = [[int(b, 16) for b in row.split()] for row in room.strip().split('\n')]
+    rooms = [re.search(r'^salle %s decor %02x\n((?:(?:[0-9a-f]{2} ?)+\n)+)' % (n, DECOR), text, re.M).group(1) for n in ('3:2e', '3:24')]
+    room, club = [[[int(b, 16) for b in row.split()] for row in r.strip().split('\n')] for r in rooms]
     assert room[0][1:9] == BRICKS, 'la rangée du haut'
-    keep = {maps[b * 8 + q] ^ 0x80 for row in room for b in row if b not in BRICKS for q in range(4)}
+    assert set(CASES) <= {b for row in club for b in row}, 'les vitrines'
+    keep = {maps[b * 8 + q] ^ 0x80 for row in room + club for b in row if b not in BRICKS and b not in CASES for q in range(4)}
     free = [n for n in range(0x80, 256) if n not in keep]
 
     def pixel(n, x, y):
         return (255 - gfx.getpixel((n % 16 * 8 + x, n // 16 * 8 + y))) // 85
     wall = [[pixel(maps[0xb0 * 8 + y // 8 * 2 + x // 8] ^ 0x80, x % 8, y % 8) for x in range(16)] for y in range(16)]
-    rows, placed = frieze(read_art(), wall), {}
-    for k, brick in enumerate(BRICKS):
+    rows, placed = frieze(read_art('fleches.txt'), wall), {}
+    bricks = [(brick, [row[k * 16:k * 16 + 16] for row in rows], BLUE if k == 7 else WALL) for k, brick in enumerate(BRICKS)]
+    bricks += [(brick, read_art('vitrines.txt')[name], palette) for brick, (name, palette) in CASES.items()]
+    for brick, picture_rows, palette in bricks:
         entry, attributes = [], []
         for ty, tx in ((0, 0), (0, 8), (8, 0), (8, 8)):
-            tile = tuple(tuple(rows[ty + y][k * 16 + tx + x] for x in range(8)) for y in range(8))
+            tile = tuple(tuple(picture_rows[ty + y][tx + x] for x in range(8)) for y in range(8))
             if tile not in placed:
                 n = placed[tile] = free.pop(0)
                 for y in range(8):
                     for x in range(8):
                         gfx.putpixel((n % 16 * 8 + x, n // 16 * 8 + y), 255 - 85 * tile[y][x])
             entry.append(placed[tile] ^ 0x80)
-            attributes.append(0x08 | (BLUE if k == 7 else WALL))
+            attributes.append(0x08 | palette)
         maps[brick * 8:brick * 8 + 8] = bytes(entry + attributes)
         cols[brick] = 0x0f
     out = gfx.convert('P')
@@ -101,7 +107,7 @@ def main():
         view = Image.new('L', (128, 16))
         view.putdata([255 - 85 * c for row in rows for c in row])
         view.resize((1024, 128), 0).save(sys.argv[1])
-    print('les flèches du mur de Bulle : %d tuiles (décor $%02x)' % (len(placed), DECOR))
+    print('les flèches et les vitrines de Bulle : %d tuiles (décor $%02x)' % (len(placed), DECOR))
 
 
 if __name__ == '__main__':

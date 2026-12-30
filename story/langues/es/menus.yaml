@@ -40,7 +40,7 @@ lecon:
 - ['A', ': rellenar   ', 'B', ': una cruz']
 - ['Start', ': fin  ', 'Select', ': música']
 # El cuaderno de picross de Zelda: debajo del próximo, debajo de uno cerrado, el título, los botones
-carnet: ['Por resolver', 'Aún cerrado', 'El cuaderno de Zelda', ['A', ': jugar     ', 'B', ': volver']]
+carnet: ['Por resolver', 'Aún cerrado', 'El cuaderno de Zelda', ['A', ': jugar     ', 'Select', ': música']]
 # Debajo del tuto del buscaminas
 tuto:
 - ['A', ': cavar   ', 'B', ': marcar']

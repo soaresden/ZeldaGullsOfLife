@@ -70,7 +70,7 @@ Esa pared sonaba a hueco. ¡Qué buen oído, Link!
 === TX_5a1d
 El guantelete ha absorbido su alma.\stop
 Se convierte en una reliquia: ¡el \col(1)Brazalete de Almas\col(0)!\stop
-Tu ataque giratorio atrae las almas de los enemigos cercanos.
+Mantén tu espada cargada: absorbe los corazones de los enemigos cercanos.
 
 === TX_5a15
 Espera... ¿Y todos tus trastos?\stop
@@ -366,7 +366,7 @@ Je, je... ¡La casa siempre gana!
 Bueno... bien hecho, pequeño.
 
 === TX_5a4a
-Cada número: los niveles de los monstruos de alrededor.
+Cada número: la suma de los niveles de los monstruos de alrededor.
 
 === TX_5a4b
 Fácil: 10 rupias. Difícil: 30, ¡y el premio gordo! El tuto: gratis.\stop
@@ -874,12 +874,12 @@ Bueno. Escucha. Yo que tú le daba a \col(1)Guardar y Salir\col(0).\stop
 ¡Busca la \col(1)Master Sword\col(0)! ¡Seguro que la Zora sabe algo!
 
 === TX_5ae6
-\col(1)Burbuja\col(0): ¿Volvemos a la Fosa?
+\col(1)Burbuja\col(0): ¿Otro chapuzón?
 \opt()Sí \opt()No
 
 === TX_5ae7
-Más abajo, el agua es negra como la tinta...\stop
-Todo se vuelve oscuro...
+*Más abajo, el agua es negra como la tinta...\stop
+Todo se vuelve oscuro...*
 
 === TX_5ae8
 \col(1)Marin\col(0): ¡MIRA LO QUE HABÍA EN TUS BOLSILLOS!\stop
@@ -1212,16 +1212,6 @@ A Nintendo y Capcom: Oracle of Ages, Link's Awakening.\stop
 Los guiños: Konami, Pierre Bachelet, Taylor Davis, Euro-Mir.\stop
 ¡Y a ti, por haberlo visto todo!
 
-=== TX_5b74
-Música \num1
-\opt()+1 \opt()-1
-\opt()Oír \opt()Fin
-
-=== TX_5b75
-Sonido \num1
-\opt()+1 \opt()-1
-\opt()Oír \opt()Fin
-
 === TX_5b76
 \col(1)Marin\col(0): ¡Un cubo de colores! Empújalo y rueda...\stop
 ¡Su sitio, entre los 4 braseros, quiere el azul arriba!\stop
@@ -1291,7 +1281,7 @@ Tú, ve a ver a tu princesa...\stop
 === TX_5b10
 \col(1)Marin\col(0): ¿Qué hacemos?\stop
 \opt()Vóley \opt()Hablar
-\opt()¡Ven! \opt()Piscina \opt()Nada
+\opt()¡Ven! \opt()Nada
 
 === TX_5b11
 \col(1)Marin\col(0): ¡Un toque cada uno! Dos seguidos: ¡punto para el otro!\stop
@@ -1429,7 +1419,8 @@ Guárdala en combate.\stop
 === TX_5b4a
 \col(1)Burbuja\col(0): Cuando esté a punto de tocarte, saca la espada: ¡pasas a través de él!\stop
 Ni antes ni después. Justo a tiempo.\stop
-¡Has aprendido la \col(1)parada perfecta\col(0)!
+¡Has aprendido la \col(1)parada perfecta\col(0)!\stop
+Para verlo otra vez: ¡la espada, en mi vitrina!
 
 === TX_5b35
 \col(1)Marin\col(0): ¡Bien hecho! ¡Eres todo un caballero!
@@ -2004,6 +1995,15 @@ En el fondo, a 8 m, una espada duerme en la arena...\stop
 ¡Cuidado con la narcosis!\stop
 ¡Para bajar más, te hace falta otra estrofa de Marin!
 
+=== TX_5bff
+\col(1)Burbuja\col(0): Una espada, un solo gesto: ¡la \col(1)parada perfecta\col(0)!\stop
+Bucea hasta 3 m y luego háblame: ¡te la enseño!
+
+=== TX_5bfe
+\col(1)Burbuja\col(0): ¡Un guantelete muy raro! Tenía dos.\stop
+Perdí uno en las montañas...\stop
+Si lo encuentras, ¡vuelve! ¡Te diré para qué sirve!
+
 === TX_5be7
 En la cómoda, un vestido de flores rojas...\stop
 El que Marin llevaba en Koholint.
@@ -2181,19 +2181,20 @@ No sé de qué me hablas.
 Al lado del vóley. Chis, ¡estoy tomando el sol!
 
 === TX_5c15
-¡Dos flotadores!\stop
-¿Un baño con \col(1)Marin\col(0)?
+¡El agua está buenísima!\stop
+¿Llamamos a las chicas?
   \opt()Sí \opt()No
 
 === TX_5c16
 \col(1)Marin\col(0): Aaah... ¡Esto es vida!\stop
-\abtn o \bbtn: salimos cuando quieras.
+\col(1)Zelda\col(0): ¡Ven a charlar, Link!
 
 === TX_5c17
 \col(1)Marin\col(0): ¿No te quitas el gorro ni en el agua?
 
 === TX_5c18
-\col(1)Marin\col(0): No te alejes, ¿eh? El Héroe eres tú. Tu flotador, no.
+\col(1)Marin\col(0): No te alejes, ¿eh?\stop
+Un Héroe sin flotador se hunde.
 
 === TX_5c19
 \col(1)Marin\col(0): ¿Has visto mi flotador?\stop
@@ -2220,12 +2221,13 @@ Ni un solo huevo gigante. Qué descanso.
 ...No, nada. Estoy a gusto, eso es todo.
 
 === TX_5c1f
-\col(1)Marin\col(0): ¿Ya? ¡Tienes los dedos arrugados!\stop
-Vuelvo al vóley. ¡Sécate bien!
+\col(1)Marin\col(0) y \col(1)Zelda\col(0): ¡SALIMOS!\stop
+\col(1)Marin\col(0): ¡Tienes los dedos arrugados!\stop
+¡Sécate bien!
 
 === TX_5c20
-\col(1)Marin\col(0): ¿Ya? Bueno, ¡en marcha!\stop
-No corras, que voy goteando.
+\col(1)Marin\col(0) y \col(1)Zelda\col(0): ¡SALIMOS!\stop
+\col(1)Marin\col(0): No corras, que voy goteando.
 
 === TX_5c21
 \col(1)Zelda\col(0): Chis... Estoy reunida.\stop
@@ -2265,11 +2267,11 @@ Equípala en el otro botón.
 Eso sí, ¡me apetece una ensalada!
 
 === TX_5ccd
-Tu espada no tiene ni una mancha de óxido.\stop
-¿El vinagre? ¡A la ensalada!
+*Mi espada no tiene ni una mancha de óxido.\stop
+¿El vinagre? ¡A la ensalada!*
 
 === TX_5cce
-¿Bajo el agua? Se lo llevarían los peces.
+*¿Bajo el agua? Se lo llevarían los peces.*
 
 === TX_5ccf
 \col(1)Marin\col(0): Oye, tu espada sigue oxidada.\stop
@@ -2464,8 +2466,31 @@ Deja que se acerque mucho...
 \col(1)Burbuja\col(0): ¡BUM! ¡Eso es! ¡Lo has pillado!
 
 === TX_5cff
-\col(1)Burbuja\col(0): ¿Buceamos?
-\opt()Sí \opt()Tuto \opt()No
+\col(1)Burbuja\col(0): ¿Entrenamos?
+\opt()Sí \opt()No
+
+=== TX_5c44
+\col(1)Burbuja\col(0): ¡Hola, discípulo!\stop
+¡Acabas de conseguir un objeto raro! Te enseñaré a usarlo.\stop
+Los corazones de los enemigos... ¡los absorbe!\stop
+Mantén \abtn. ¿Brilla la espada? ¡No sueltes!
+
+=== TX_5c45
+\col(1)Burbuja\col(0): Mantén \abtn. ¿Brilla la espada? ¡No sueltes!
+
+=== TX_5c46
+\col(1)Burbuja\col(0): ¿Ves? ¡Sus corazones vienen a ti!\stop
+Mientras aguantes, ¡uno más cada dos segundos!\stop
+Muy práctico cuando te falta corazón... ¡literalmente!\stop
+¡Te toca! Mantén \abtn hasta el final.\stop
+\bbtn: paramos.
+
+=== TX_5c47
+\col(1)Burbuja\col(0): ¡Bravo, discípulo!\stop
+Nada que equipar: se queda en tu muñeca.\stop
+¡Pero los jefes no sueltan su corazón!\stop
+Para repetirlo: ¡mi vitrina, en el club!\stop
+¡Sayonara, \Link-san!
 
 === TX_5c28
 Lo que se sueña con fuerza...\wait(200)
@@ -2516,10 +2541,10 @@ Cerrado... ¡Gana el juego del Feriante en Difícil!
 ¡¡¡\Link!!! ¡¡¡\Link!!!
 
 === TX_5c36
-Ay... ¡Qué caída! ¡Qué dolor de cabeza!\stop
-Y te lo han quitado todo: la espada, el escudo...\stop
+*Ay... ¡Qué caída! ¡Mi cabeza!\stop
+Y me lo han quitado todo: la espada, el escudo...\stop
 ¡Marin está en una jaula, ahí arriba!\stop
-¡Hay que salir de aquí! Esa estatua, en la pared...
+¡Tengo que salir de aquí! Esa estatua, en la pared...*
 
 === TX_5c37
 ¡Eh! ¡El prisionero! ¡AL CALABOZO!
@@ -2546,7 +2571,10 @@ Marin está ahí arriba...
 === TX_5c3e
 \col(1)Marin\col(0): ¡\Link! ¡Estoy aquí, en la jaula!\stop
 Es tu propio reflejo... ¡Dark Link!\stop
-¡Puedes vencerlo! ¡VAMOS!
+¡Con él no sirve de nada golpear al aire!\stop
+¡Tienes que anticiparte! Brilla, se lanza sobre ti...\stop
+Y entonces, ¡UN SOLO golpe! ¡Con precisión!\stop
+Burbuja ya te habló de eso, ¿no? ¡Vamos! ¡Sálvame!
 
 === TX_5c3f
 \col(1)Marin\col(0): ¡\Link! ¡Le has ganado!\stop
@@ -2557,6 +2585,22 @@ Creí que no volvería a verte...
 Sigue las flechas con la cruceta,\stop
 ¡justo cuando toquen las grises!\stop
 ¡Y mantén la barra llena!
+
+=== TX_5c41
+\col(1)Marin\col(0): ¡\Link! ¡Estoy aquí, en la jaula!\stop
+Es tu propio reflejo... ¡Dark Link!\stop
+¡Con él no sirve de nada golpear al aire!\stop
+¡Tienes que anticiparte! Brilla, se lanza sobre ti...\stop
+Y entonces, ¡UN SOLO golpe, justo antes de que te toque!\stop
+¡Con precisión! ¡Vamos! ¡Sálvame!
+
+=== TX_5c42
+\col(1)Marin\col(0): ¡No, al aire no!\stop
+Espera a que brille... Se lanza... ¡AHORA! ¡Un solo golpe!
+
+=== TX_5c43
+\col(1)Marin\col(0): ¡Espera! ¿Y tu espada? ¡Sigue toda oxidada!\stop
+Vuelve a la forja de Brasia. ¡Seguro que tiene \col(1)vinagre\col(0)!
 
 === TX_5c48
 ¡Fallaste! Escucha, te la canto...\wait(120)
@@ -2875,10 +2919,9 @@ Te dejo encontrarla.
 === TX_5c92
 ¡La Trifuerza!\stop
 ¿Ves? Nada de suerte: solo cabeza.\stop
-Y un truco para las grandes.\stop
-Un 8 en una fila de 10... Empújalo a la izquierda y luego a la derecha.\stop
-Las 6 del medio siguen negras: ¡seguro!\stop
+En una cuadrícula nueva, empieza por los números grandes.\stop
 Cuida tus tres corazones: ¡cada casilla equivocada te quita uno!\stop
+¿Atascado? Pulsa Select: ¡tengo trucos y comodines!\stop
 ¡Te toca! Y si se te olvida, pregúntame.
 
 === TX_5c93
@@ -2894,8 +2937,8 @@ Cuida tus tres corazones: ¡cada casilla equivocada te quita uno!\stop
 Ya tiene sus dos negras: ¡listo! Cruces en el resto, con B.
 
 === TX_5c97
-¡Marin no está contigo! Pídele que venga, en su isla.\stop
-¡Lanza las bombas lejísimos!
+*¡Marin no está conmigo! Puedo ir a buscarla a su isla.\stop
+¡Lanza las bombas lejísimos!*
 
 === TX_5c98
 Quizás esperaba demasiado de ti.\stop
@@ -3000,14 +3043,15 @@ Pues eso. Lo que NO hay que hacer. ¡Te toca!
 A, en la casilla amarilla: ¡cava!
 
 === TX_5cb3
-Un número: los niveles de los monstruos de alrededor, sumados.
+Un número es una suma: los niveles de los monstruos de alrededor.
 
 === TX_5cb4
 Un 1: un monstruo pequeño, L-1. ¡Como tú!\stop
 Puedes vencerlo: ¡cava!
 
 === TX_5cb5
-¡Vencido! Creces: ¡L-2!\stop
+¡Vencido! Aquí basta uno: ¡L-2!\stop
+En la partida hacen falta varios.\stop
 Ya no hay nada más junto a este 1: ¡cava!
 
 === TX_5cb6
@@ -3483,6 +3527,10 @@ El caballero de madera de Lila.
 === TX_0943
 Reloj de Arena
 Detiene el tiempo y suma los golpes.
+
+=== TX_0944
+Brazalete de Almas
+Espada cargada: absorbe corazones.
 
 === TX_0942
 Ocarina de Zelda
@@ -4031,3 +4079,125 @@ Una gaviota de peluche. Le han dado muchos abrazos.
 === TX_5cbe
 \col(1)Marin\col(0): ¡Eh! ¡Estoy justo aquí, Link!\stop
 ¡No toques mis cosas!
+
+=== TX_5300
+\opt()Trucos de Zelda
+\opt()Comodín \opt()No
+
+=== TX_5301
+Empieza por los números grandes: ¡a menudo ocupan todo el alto o todo el ancho!\stop
+¿Un 14 de 14? ¡Todo negro!
+
+=== TX_5302
+¡Cuenta! ¿1, 3 y 8 en una fila de 14?\stop
+12 negras y un hueco entre cada una: ¡14! ¡Fila resuelta!
+
+=== TX_5303
+¡Ve al centro! ¿Un 8 en una fila de 10?\stop
+Empújalo a la izquierda y luego a la derecha: ¡las 6 del medio son seguras!
+
+=== TX_5304
+¿Una casilla negra justo en el borde?\stop
+El número de ese lado empieza ahí: ¡cuenta y rellena!
+
+=== TX_5305
+¿Un error? Te ayuda: ¡el número acaba ahí!\stop
+Prueba por el otro lado.
+
+=== TX_5306
+¿Ya no encuentras nada?\stop
+Fíjate bien: al rato, ¡una flecha te muestra dónde buscar!
+
+=== TX_5307
+\col(1)Brasia\col(0): ¡Bong! A ver esa espada, chico...\stop
+Pero... ¡si es la \col(1)Master Sword\col(0)!\stop
+Y yo guardándote mi \col(1)vinagre\col(0) para el óxido...\stop
+Bah, ¡llévatelo igual!
+
+=== TX_5308
+\col(1)Marin\col(0): A ver... ¡Dame eso!\stop
+¡Es lo que hacía falta para tener la \col(1)Espada Brillante\col(0)!\stop
+¡Y te lo dije desde el principio!\stop
+¡NUNCA ME ESCUCHAS!
+
+=== TX_5309
+*Ups... Tendría que haberlo usado con mi espada L-1.\stop
+¡Le habría dado brillo!\stop
+Menos mal que Marin no está aquí...*
+
+=== TX_530a
+\col(1)Marin\col(0): Me partes el corazón, Link...\stop
+¡Me voy!
+
+=== TX_530b
+*Ay... Mi corazón...\stop
+Tengo que encontrar a Marin, está muy enfadada...*
+
+=== TX_530c
+*Tengo que encontrar a Marin, está muy enfadada.\stop
+¿En la playa, quizás?*
+
+=== TX_530d
+\col(1)Marin\col(0): ¡Hmpf! ¡Pues bébete tu botella!\stop
+Link pide perdón...
+
+=== TX_530e
+\col(1)Marin\col(0): ...\stop
+Bueno, vale. Te perdono.\stop
+Pero la próxima vez, ¡ESCÚCHAME! \heart
+
+=== TX_530f
+\col(1)Marin\col(0) y \col(1)Zelda\col(0): ¡NO, LINK!\stop
+¡No se miran nuestros bikinis bajo el agua!\stop
+¡Sube ahora mismo!
+
+=== TX_5310
+\col(1)Marin\col(0): ¡NO, LINK!\stop
+¡No se mira mi bikini bajo el agua!\stop
+¡Sube ahora mismo!
+
+=== TX_5311
+\col(1)Marin\col(0) y \col(1)Zelda\col(0): ¡YA VAMOS!
+
+=== TX_5312
+\col(1)Marin\col(0): Una piscina para dos es un poco triste...\stop
+¡Llama a Zelda! El teléfono está delante de mi casa.
+
+=== TX_5313
+\col(1)Marin\col(0): Papá no sabe nadar.\stop
+Dice que es el agua la que le tiene miedo.
+
+=== TX_5314
+\col(1)Marin\col(0): De gaviota, le robé la merienda a un pescador.\stop
+...Tres veces.
+
+=== TX_5315
+\col(1)Marin\col(0): La primera noche, roncabas en mi cama.\stop
+¡Creí que había entrado un Moblin!
+
+=== TX_5316
+\col(1)Marin\col(0): Un día, un cangrejo aplaudió mi canción.\stop
+Con las pinzas. Hace clac.
+
+=== TX_5317
+\col(1)Zelda\col(0): La gente te llama Zelda.\stop
+Y a mí me preguntan dónde está mi espada.
+
+=== TX_5318
+\col(1)Zelda\col(0): Me secuestran tanto que mi maleta está siempre lista.
+
+=== TX_5319
+\col(1)Zelda\col(0): En el castillo está prohibido bañarse.\stop
+La ley la firmé yo. Vaya.
+
+=== TX_531a
+\col(1)Zelda\col(0): Impa cree que estoy en la biblioteca.\stop
+Desde hace tres días. ¡Chis!
+
+=== TX_531b
+\col(1)Zelda\col(0): Una vez me probé tu gorro.\stop
+Había veinte rupias dentro. ¡Gracias!
+
+=== TX_531c
+\col(1)Zelda\col(0): Una vez, Ganon me regaló flores.\stop
+Eran Peahats.

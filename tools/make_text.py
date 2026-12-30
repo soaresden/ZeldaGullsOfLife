@@ -5,8 +5,9 @@
 - text/ages/text_pt.yaml, text_de.yaml, text_es.yaml : les autres, avec story/langues/<langue>/textes.txt
 
 Dans chaque fichier de story/ :
-- les groupes 0x5a et 0x5b (libres dans Ages) contiennent tous nos textes ; ils sont ajoutés à la
-  fin (le 0x5b : la fin du jeu et l'après-jeu, le 0x5a étant plein) ;
+- les groupes 0x5a à 0x5c et 0x53 (libres dans Ages) contiennent tous nos textes (le 0x5b : la fin du jeu et
+  l'après-jeu ; tous pleins, sauf le 0x53) ; le 0x53 est à sa place, avant le 0x54 : les textes tiennent dans trois
+  morceaux de 64 Ko, et le dernier, avec les trois autres, est plein ;
 - les entrées des autres groupes remplacent le texte d'Ages du même nom (ex. TX_001c, « Tu as
   retrouvé ton épée ») ; les textes d'Ages qu'on ne remplace pas restent en anglais.
 
@@ -29,7 +30,7 @@ import langue as L  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISASM = os.path.join(ROOT, 'oracles-disasm')
 BASE = 'text/ages/text.yaml'
-OUR_GROUPS = (0x5a, 0x5b, 0x5c)    # le 0x5b : la fin du jeu et l'après-jeu (le 0x5a est plein) ; le 0x5c : la suite
+OUR_GROUPS = (0x5a, 0x5b, 0x5c, 0x53)    # le 0x5b : la fin du jeu et l'après-jeu (le 0x5a est plein) ; 0x5c, 0x53 : la suite
 
 
 def entry_block(text):
@@ -89,7 +90,12 @@ def build(base, lang, out_name):
         nxt = re.search(r'\n- group:', block[1:])
         if nxt:
             block = block[:nxt.start() + 1]
-        blocks.append(block.rstrip('\n'))
+        block = block.rstrip('\n')
+        after = '\n- group: 0x%02x\n' % (g + 1)
+        if after in base:
+            base = base.replace(after, '\n' + block + '\n\n' + after[1:], 1)
+        else:
+            blocks.append(block)
     ours = '\n\n'.join(blocks)
     with open(os.path.join(DISASM, out_name), 'w', encoding='utf-8', newline='\n') as f:
         f.write(base.rstrip('\n') + '\n\n# ===== Gulls of Life (story/%s) =====\n' % source_name)

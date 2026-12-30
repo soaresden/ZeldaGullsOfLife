@@ -25,6 +25,7 @@ export PYTHONUTF8=1
 "$PYTHON" "$ROOT/tools/make_voyage.py"
 "$PYTHON" "$ROOT/tools/make_reglages.py"
 "$PYTHON" "$ROOT/tools/make_musiques.py"
+"$PYTHON" "$ROOT/tools/make_sons.py"
 "$PYTHON" "$ROOT/tools/make_picross.py"
 "$PYTHON" "$ROOT/tools/make_lecon.py"
 

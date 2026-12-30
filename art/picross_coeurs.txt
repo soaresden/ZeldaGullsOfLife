@@ -27,6 +27,44 @@ rrr..rrr
 rrr..rrr
 ..r..r..
 ..r..r..
+# Un indice, un indice pris (la palette 2, celle des bijoux de Zelda : w orange  r rouge  k clair)
+@ampoule
+..www...
+.wkkkw..
+wkkkkkw.
+wkkkkkw.
+.wkkkw..
+..rrr...
+..www...
+........
+@prise
+..www...
+.w...w..
+w.....w.
+w.....w.
+.w...w..
+..w.w...
+..www...
+........
+# La flèche qui montre la ligne à regarder : vers la droite, vers le bas (la palette 3)
+@fleche
+...kk...
+kkkkrk..
+krrrrrk.
+krwwwrrk
+krrrrrk.
+kkkkrk..
+...kk...
+........
+@flechebas
+.kkkkk..
+.krrrk..
+.krwrk..
+kkrwrkk.
+krrwrrk.
+.krrrk..
+..krk...
+...k....
 # Le carnet : un coin du cadre de la carte choisie (la palette 0 : w rouge  r blanc  k bleu nuit)
 @cadre
 wwwwwwww

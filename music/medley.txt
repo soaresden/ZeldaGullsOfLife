@@ -7,6 +7,8 @@
 #   mesure N                       unités par mesure
 #   chanson N                      la chanson N commence ici (son titre s'affiche ; on y revient si on perd)
 #   fleches VOIX N                 les notes de cette voix, à partir de N unités, sont des flèches
+#   fleches VOIX, puis pas ...     chaque note de cette voix, une par une : G, B, H, D (la direction), . (pas de flèche)
+#   faute N                        ce qu'une faute enlève à la jauge (sinon 4)
 # La dernière section est le bouquet final : la machine explose dessus.
 
 # --- 1. La Berceuse de Zelda : la harpe seule, puis le thème ---
@@ -46,7 +48,11 @@ chanson 4
 prendre gerudo.txt INTRO 1-2
 == GERUDO ==
 prendre gerudo.txt A 1-8
-fleches basse 2
+# Les notes du thème : do# fa# sol# LA. Quatre notes serrées = un quart de tour du pouce (gauche, bas, droite, haut)
+fleches basse
+faute 3
+pas G B D H  G B D H | G B D H  G B D H | G B D H  G B D H | B D B G  D . D . D H . |
+pas G B D H  G B D H | G B D H  G B D H | G B D H  G B D H | B . G . G . B . D . H . H . D . |
 
 # --- 5. Lorule Castle ---
 == PONT5 ==
@@ -54,7 +60,11 @@ chanson 5
 prendre lorule.txt INTRO 1-2
 == LORULE ==
 prendre lorule.txt A 1-8
-fleches melodie 2
+# Le thème en entier : MI la si do MI
+fleches melodie
+faute 3
+pas H G B D  H G B D | B H D G G B | H H D B  H G B D | B D H  H D B G . B D |
+pas H G B D  H G B D | B H D G G B | H H D B  H G B D | D G B D B |
 
 # --- Le bouquet : trois coups, et l'accord ---
 == BOUQUET ==

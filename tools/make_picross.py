@@ -6,8 +6,11 @@ dans ses couleurs, avec son nom. L'outil vérifie que chaque grille se résout l
 jamais deviner (donc une seule solution), et que les chiffres tiennent à l'écran.
 
 L'écran (20 x 18 tuiles) : une case = une tuile, un chiffre = une tuile ; la grille et ses chiffres au
-milieu, « 7/20 » en haut à gauche, et dessous les trois cœurs (toujours libre : la grille commence au
-plus tôt à la 4e colonne et à la 4e rangée).
+milieu, « 7/20 » en haut à gauche, et dessous les trois cœurs et les trois indices (toujours libre : la grille
+commence au plus tôt à la 4e colonne et à la 4e rangée).
+
+Quand on ne trouve plus, une flèche montre une ligne : l'ordre (steps) pour résoudre chaque grille, ligne par ligne, la plus
+facile d'abord. La première étape qui n'est pas encore faite est toujours trouvable avec ce qui est déjà posé.
 
 Le carnet, où l'on choisit sa grille : ses 20 cartes, 5 par rangée, de 4 x 3 tuiles ; une grille finie
 montre son sprite, la prochaine son numéro sur fond jaune, les autres « ? ». Dessous, le nom de la carte
@@ -59,8 +62,8 @@ LEVELS = [
 NAMES = {'Fr': [lv[5] for lv in LEVELS], 'En': [lv[6] for lv in LEVELS]}
 COUNT = 20
 # Le carnet : après les noms, ce qu'on lit sous la prochaine grille, sous une grille fermée, le titre, l'aide
-NOTEBOOK = {'Fr': ['À résoudre', 'Encore fermée', 'Le carnet de Zelda', ['A', ': jouer     ', 'B', ': retour']],
-            'En': ['To be solved', 'Still locked', "Zelda's notebook", ['A', ': play     ', 'B', ': back']]}
+NOTEBOOK = {'Fr': ['À résoudre', 'Encore fermée', 'Le carnet de Zelda', ['A', ': jouer     ', 'Select', ': musique']],
+            'En': ['To be solved', 'Still locked', "Zelda's notebook", ['A', ': play     ', 'Select', ': music']]}
 for lang in V.langue.OTHERS:
     NAMES[V.langue.SUFFIX[lang]] = V.langue.words(lang)['picross']
     NOTEBOOK[V.langue.SUFFIX[lang]] = V.langue.words(lang)['carnet']
@@ -80,6 +83,7 @@ PALETTES = [
 CURSOR = [(248, 40, 40), (255, 255, 255), INK]       # les couleurs 1 à 3 du sprite
 HEARTS = {'w': (255, 255, 255), 'r': (224, 32, 48), 'k': (24, 16, 56)}    # celles des cœurs (palette 3)
 HEART_TILE = 0x40                                    # leur 1re tuile de sprite ($8400), après celles de Zelda
+CORNER_TILE, PENCIL_TILE = HEART_TILE + 14, HEART_TILE + 16
 PENCIL = (21, 12)                                    # le crayon, dans la carte d'une grille commencée
 # Le carnet : le titre et l'aide ; le nom, les cartes fermées ; rouge, orange, vert, bleu ; la prochaine ; le ballon.
 # Un sprite prend la palette la plus proche (CARDS ; ses couleurs 1 à 3 y deviennent PICKS)
@@ -148,6 +152,71 @@ def solve(rows, cols):
         if not moved:
             return 0
     return passes
+
+
+def steps(d):
+    """L'ordre pour la résoudre : (la ligne, ses cases qu'on y trouve) ; les rangées, puis les colonnes à partir de $10. À
+    chaque fois, la ligne la plus facile : un seul chiffre qui la remplit, puis des chiffres qui la remplissent avec un trou
+    entre chaque, puis un gros chiffre tout seul (son milieu est sûr : 12 cases sur 14, dix à noircir) ; ensuite, avec ce qui
+    est déjà posé : celles qui n'ont plus qu'une façon, celles où on noircit, celles qui ont le moins de façons."""
+    h, w, out = d['h'], d['w'], []
+    g = [[None] * w for _ in range(h)]
+    lines = [(y, c, [(y, x) for x in range(w)]) for y, c in enumerate(d['rows'])]
+    lines += [(0x10 + x, c, [(y, x) for y in range(h)]) for x, c in enumerate(d['cols'])]
+    ways = {n: fits(c, len(cells)) for n, c, cells in lines}
+    # le milieu : les cases noires qu'un chiffre donne à lui seul, la grille vide
+    middle = {n: [j for j in range(len(cells)) if len(c) == 1 and all(f[j] for f in ways[n])] for n, c, cells in lines}
+    while any(None in r for r in g):
+        best = None
+        for n, clue, cells in lines:
+            now = [g[y][x] for y, x in cells]
+            if None not in now:
+                continue
+            ways[n] = ok = [f for f in ways[n] if all(c is None or c == v for c, v in zip(now, f))]
+            found = [j for j, v in enumerate(now) if v is None and len({f[j] for f in ok}) == 1]
+            full = sum(clue) + len(clue) - 1 == len(cells)
+            sure = sum(now[j] is None for j in middle[n])
+            key = (not full, full and len(clue) > 1, -sure,
+                   len(ok) > 1, not any(ok[0][j] for j in found), len(ok), -len(found), n)
+            if found and (best is None or key < best[0]):
+                best = key, n, cells, ok[0], found
+        _, n, cells, values, found = best
+        now = [g[y][x] for y, x in cells]
+        for j in found:
+            g[cells[j][0]][cells[j][1]] = values[j]
+        out.append((n, cells, now, {cells[j]: values[j] for j in found}))
+    # on ne garde que l'utile : les cases à noircir, et les croix sans lesquelles la suite ne se trouverait pas
+    kept, needed, clues = [], set(), {n: c for n, c, _ in lines}
+    for n, cells, now, found in reversed(out):
+        found = {c: v for c, v in found.items() if v or c in needed}
+        if not found:
+            continue
+        known = {c: v for c, v in zip(cells, now) if v is not None}
+        ways = fits(clues[n], len(cells))
+        for c in sorted(known, key=lambda c: known[c]):
+            less = {k: v for k, v in known.items() if k != c}
+            ok = [f for f in ways if all(less.get(k, v) == v for k, v in zip(cells, f))]
+            if all(f[cells.index(k)] == v for f in ok for k, v in found.items()):
+                known = less
+        needed |= {c for c, v in known.items() if not v}
+        kept.append((n, sum(1 << cells.index(c) for c in found)))
+    return kept[::-1]
+
+
+def arrow(d, n):
+    """La flèche d'une ligne : (y, x en pixels + son sens : 0 vers la droite, 1 la gauche, 2 le bas, 3 le haut). Juste devant ses
+    chiffres, ou de l'autre côté de la grille ; sans place, elle clignote sur la dernière case."""
+    if n < 0x10:
+        y, x = d['gy'] + n, d['gx'] - len(d['rows'][n]) - 1
+        turn = x < 0
+        if turn:
+            x = min(d['gx'] + d['w'], 19)
+        return y * 8, x * 8 + turn
+    x, y = d['gx'] + n - 0x10, d['gy'] - len(d['cols'][n - 0x10]) - 1
+    turn = y < 0
+    if turn:
+        y = min(d['gy'] + d['h'], 17)
+    return y * 8, x * 8 + 2 + turn
 
 
 def sprite(name, row, col):
@@ -231,15 +300,15 @@ def cursor_tiles():
 
 
 def heart_tiles():
-    """Un cœur, un cœur perdu, la colère, un coin du cadre et le crayon du carnet (art/picross_coeurs.txt) :
-    des sprites de 8 x 16."""
+    """Un cœur, un cœur perdu, la colère, un indice, un indice pris, les deux flèches, un coin du cadre et le crayon du
+    carnet (art/picross_coeurs.txt) : des sprites de 8 x 16."""
     out = []
     for line in open(os.path.join(V.ROOT, 'art', 'picross_coeurs.txt'), encoding='utf-8').read().split('\n'):
         if line.startswith('@'):
             out.append([])
         elif out and line and line[0] != '#':
             out[-1] += [' wrk'.index(c) if c != '.' else 0 for c in line]
-    assert len(out) == 5 and all(len(t) % 8 == 0 for t in out)
+    assert len(out) == 9 and all(len(t) % 8 == 0 for t in out)
     return [t + [0] * (128 - len(t)) for t in out]
 
 
@@ -349,7 +418,7 @@ def main():
     L += ['picrossCursorTiles:']
     for t in cursor:
         L += db(rows2bpp(t), 32)
-    L += ['picrossHeartTiles: ; un cœur, un cœur perdu, la colère, le cadre et le crayon du carnet (art/picross_coeurs.txt)']
+    L += ['picrossHeartTiles: ; les cœurs, la colère, les indices, les flèches, le cadre et le crayon du carnet (art/picross_coeurs.txt)']
     for t in heart_tiles():
         L += db(rows2bpp(t), 32)
     for label, rows in (('albumPictures: ; le carnet : le milieu des cartes, 96 octets chacune ; les sprites', pictures),
@@ -397,12 +466,17 @@ def main():
     L += ['picrossCursorSprites:', '\t.db 2', '\t.db $0f $07 $00 $00', '\t.db $0f $0f $02 $00']
     for i, name in enumerate(('Heart', 'HeartLost', 'Anger')):
         L += ['picross%sSprite:' % name, '\t.db 1', '\t.db $10 $08 $%02x $03' % (HEART_TILE + 2 * i)]
+    for i, name in enumerate(('Hint', 'HintUsed')):
+        L += ['picross%sSprite:' % name, '\t.db 1', '\t.db $10 $08 $%02x $02' % (HEART_TILE + 6 + 2 * i)]
+    # (retournée de haut en bas, elle passe dans la moitié du bas de son sprite)
+    for name, y, tile, attr in (('Right', 0x10, 10, 0x03), ('Left', 0x10, 10, 0x23), ('Down', 0x10, 12, 0x03), ('Up', 0x08, 12, 0x43)):
+        L += ['picrossArrow%sSprite:' % name, '\t.db 1', '\t.db $%02x $08 $%02x $%02x' % (y, HEART_TILE + tile, attr)]
     # le cadre de la carte choisie (il respire) : un coin, retourné ; le crayon d'une grille commencée
     for far in (0, 1):
         L += ['albumCursorSprites%d:' % far, '\t.db 4']
         L += ['\t.db $%02x $%02x $%02x $%02x' % (0x10 + (8 + far if down else -far), 0x08 + (24 + far if right else -far),
-                                             HEART_TILE + 6, 0x20 * right + 0x40 * down) for down in (0, 1) for right in (0, 1)]
-    L += ['albumPencilSprite:', '\t.db 1', '\t.db $%02x $%02x $%02x $03' % (0x10 + PENCIL[1], 0x08 + PENCIL[0], HEART_TILE + 8)]
+                                             CORNER_TILE, 0x20 * right + 0x40 * down) for down in (0, 1) for right in (0, 1)]
+    L += ['albumPencilSprite:', '\t.db 1', '\t.db $%02x $%02x $%02x $03' % (0x10 + PENCIL[1], 0x08 + PENCIL[0], PENCIL_TILE)]
     L += ['', 'albumPalettes:'] + ['\t.dw ' + ' '.join(rgb15(c) for c in p) for p in ALBUM]
     L += ['albumColors: ; la banque et la palette du sprite de chaque grille', '\t.db ' + ' '.join('$%02x' % (8 | c) for c in CARDS)]
     # une grille commencée : son numéro, le contraire, ses cœurs, puis quatre cases par octet
@@ -412,6 +486,11 @@ def main():
     L += ['']
     L += ['picrossLevels:'] + ['\t.dw picross%d' % (n + 1) for n in range(COUNT)]
     L += ['\t.dw picrossLesson_level ; la leçon (tools/make_lecon.py)']
+    order = [steps(d) for d in levels]
+    L += ['picrossSteps:'] + ['\t.dw picrossSteps%d' % (n + 1) for n in range(COUNT)]
+    L += ["; L'ordre pour les résoudre : une ligne (+ $10 : une colonne), un bit par case qu'on y trouve, sa flèche ; $ff"]
+    for n, o in enumerate(order, 1):
+        L += ['picrossSteps%d:' % n] + db([b for k, v in o for b in (k, v & 255, v >> 8, *arrow(levels[n - 1], k))] + [255], 25)
     L += ['', "; Largeur, hauteur, la place de la grille (x, y), les chiffres par rangée, par colonne ; la solution",
           "; (un mot par rangée, la case de gauche dans le bit 0) ; les couleurs du sprite ; les chiffres des",
           '; rangées, des colonnes ; le sprite, 16 x 16']

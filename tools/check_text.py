@@ -3,7 +3,7 @@ story/langues/<langue>/textes.txt pour les autres ; tools/traduire.py verifier l
 
 - chaque ligne tient dans la boîte (16 caractères dans l'inventaire, 20 ailleurs : les lettres y sont
   resserrées et les lignes recoupées par oracles-disasm/tools/build/tightText.py) ;
-- toutes les langues ont exactement les mêmes textes dans nos groupes ($5a, $5b) ;
+- toutes les langues ont exactement les mêmes textes dans nos groupes ($5a à $5c, $53) ;
 - pas de caractère absent de la police du jeu.
 
 Usage : python tools/check_text.py
@@ -24,7 +24,7 @@ FILES = {'en': 'textes.en.yaml', 'fr': 'textes.yaml'}
 
 
 def ours(doc):
-    return {e['name'] for g in doc['groups'] if g['group'] in (0x5a, 0x5b) for e in g['data']}
+    return {e['name'] for g in doc['groups'] if g['group'] in (0x5a, 0x5b, 0x5c, 0x53) for e in g['data']}
 
 
 def main():

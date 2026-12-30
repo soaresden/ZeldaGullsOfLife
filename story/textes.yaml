@@ -243,11 +243,11 @@ groups:
       relique: le
       \col(1)Bracelet des
       âmes\col(0)!\stop
-      Ton attaque
-      tourbillon
-      aspire l'âme des
-      ennemis autour
-      de toi.
+      Garde ton épée
+      chargée: elle
+      aspire les cœurs
+      des ennemis
+      autour de toi.
 
   # Juste avant : où sont passés tous les objets de Link's Awakening ?
   - name: TX_5a15
@@ -1080,8 +1080,8 @@ groups:
     index: 0x4a
     text: |-
       Chaque chiffre:
-      les niveaux des
-      monstres autour.
+      la somme des
+      niveaux autour.
 
   - name: TX_5a4b
     index: 0x4b
@@ -2577,18 +2577,17 @@ groups:
     index: 0xe6
     text: |-
       \col(1)Bulle\col(0): On
-      replonge dans la
-      Fosse?
-        \opt()Oui \opt()Non
+      replonge?
+      \opt()Oui \opt()Non
 
   - name: TX_5ae7
     index: 0xe7
     text: |-
-      Plus bas, l'eau
+      *Plus bas, l'eau
       est noire comme
       de l'encre...\stop
       Tout devient
-      noir...
+      noir...*
 
   - name: TX_5ae8
     index: 0xe8
@@ -3571,18 +3570,6 @@ groups:
       Davis, Euro-Mir.\stop
       Et à toi, pour
       avoir tout fini!
-  - name: TX_5b74
-    index: 0x74
-    text: |-
-      Musique \num1
-       \opt()+1 \opt()-1
-       \opt()Jouer \opt()Fin
-  - name: TX_5b75
-    index: 0x75
-    text: |-
-      Bruitage \num1
-       \opt()+1 \opt()-1
-       \opt()Jouer \opt()Fin
 
   # le Coffre à Jouets (4:3b) : le cube qui roule
   - name: TX_5b76
@@ -3760,7 +3747,8 @@ groups:
       \col(1)Marine\col(0): On
       fait quoi?\stop
       \opt()Volley \opt()Parler
-      \opt()Viens! \opt()Piscine \opt()Rien
+      \opt()Viens! \opt()Rien
+
   - name: TX_5b11
     index: 0x11
     text: |-
@@ -4085,7 +4073,10 @@ groups:
       après. Juste à
       temps.\stop
       Tu as appris le
-      \col(1)contre parfait\col(0)!
+      \col(1)contre parfait\col(0)!\stop
+      Pour le revoir,
+      touche ma vitrine
+      à l'épée!
 
   # Marine félicite Link après chaque boss (INTERAC_MARINE $08, code/ages/balladeMarine.s)
   - name: TX_5b35
@@ -5120,6 +5111,34 @@ groups:
       couplet de
       Marine!
 
+  # Bulle et le Bracelet des Âmes : le tuto (code/ages/balladeLecon.s)
+  - name: TX_5bfe
+    index: 0xfe
+    text: |-
+      \col(1)Bulle\col(0): Un
+      gantelet très
+      rare! J'en avais
+      deux.\stop
+      J'en ai perdu un
+      dans les
+      montagnes...\stop
+      Si tu le trouves,
+      reviens! Je te
+      dirai à quoi il
+      sert!
+
+  - name: TX_5bff
+    index: 0xff
+    text: |-
+      \col(1)Bulle\col(0): Une
+      épée, un seul
+      geste: le \col(1)contre
+      parfait\col(0)!\stop
+      Plonge à 3 m,
+      puis viens me
+      parler: je te
+      l'apprends!
+
   - name: TX_5be7
     index: 0xe7
     text: |-
@@ -5663,9 +5682,9 @@ groups:
   - name: TX_5c15
     index: 0x15
     text: |-
-      Deux bouées!\stop
-      Un plouf avec
-      \col(1)Marine\col(0)?
+      L'eau est bonne!\stop
+      On appelle les
+      filles?
         \opt()Oui \opt()Non
 
   - name: TX_5c16
@@ -5673,9 +5692,9 @@ groups:
     text: |-
       \col(1)Marine\col(0): Aaah...
       La belle vie!\stop
-      \abtn ou \bbtn: on
-      sort, quand tu
-      veux.
+      \col(1)Zelda\col(0): Viens
+      donc papoter,
+      Link!
 
   - name: TX_5c17
     index: 0x17
@@ -5689,10 +5708,9 @@ groups:
     index: 0x18
     text: |-
       \col(1)Marine\col(0): Pas
-      trop loin, hein?
-      Le Héros, c'est
-      toi. Pas ta
-      bouée.
+      trop loin, hein?\stop
+      Un Héros sans
+      bouée, ça coule.
 
   - name: TX_5c19
     index: 0x19
@@ -5749,20 +5767,21 @@ groups:
   - name: TX_5c1f
     index: 0x1f
     text: |-
-      \col(1)Marine\col(0): Déjà?
-      T'as les doigts
-      tout fripés!\stop
-      Je retourne au
-      volley.
+      \col(1)Marine\col(0) et \col(1)Zelda\col(0):
+      ON SORT!\stop
+      \col(1)Marine\col(0): T'as
+      les doigts tout
+      fripés!\stop
       Sèche-toi bien!
 
   - name: TX_5c20
     index: 0x20
     text: |-
-      \col(1)Marine\col(0): Déjà?
-      Bon, on repart!\stop
-      Marche pas trop
-      vite, je goutte.
+      \col(1)Marine\col(0) et \col(1)Zelda\col(0):
+      ON SORT!\stop
+      \col(1)Marine\col(0): Marche
+      pas trop vite,
+      je goutte.
 
   # Zelda dans son hamac
   - name: TX_5c21
@@ -5861,18 +5880,18 @@ groups:
   - name: TX_5ccd
     index: 0xcd
     text: |-
-      Pas une tache de
-      rouille sur ton
-      épée.\stop
+      *Pas une tache
+      de rouille sur
+      mon épée.\stop
       Le vinaigre?
-      Dans la salade!
+      Dans la salade!*
 
   - name: TX_5cce
     index: 0xce
     text: |-
-      Sous l'eau? Il
+      *Sous l'eau? Il
       partirait avec
-      les poissons.
+      les poissons.*
 
   - name: TX_5ccf
     index: 0xcf
@@ -6352,8 +6371,65 @@ groups:
     index: 0xff
     text: |-
       \col(1)Bulle\col(0): On
-      plonge?
-      \opt()Oui \opt()Tuto \opt()Non
+      s'entraîne?
+      \opt()Oui \opt()Non
+
+  # Bulle et le Bracelet des Âmes : le tuto (code/ages/balladeLecon.s)
+  - name: TX_5c44
+    index: 0x44
+    text: |-
+      \col(1)Bulle\col(0): Coucou,
+      disciple!\stop
+      Tu viens d'avoir
+      un objet rare! Je
+      vais t'apprendre
+      à l'utiliser.\stop
+      Les cœurs des
+      ennemis... il les
+      aspire!\stop
+      Garde \abtn enfoncé.
+      L'épée brille?
+      Ne lâche pas!
+  - name: TX_5c45
+    index: 0x45
+    text: |-
+      \col(1)Bulle\col(0): Garde \abtn
+      enfoncé. L'épée
+      brille? Ne lâche
+      pas!
+  - name: TX_5c46
+    index: 0x46
+    text: |-
+      \col(1)Bulle\col(0): Tu vois?
+      Leurs cœurs
+      viennent à toi!\stop
+      Tant que tu
+      tiens bon, un de
+      plus toutes les
+      deux secondes!\stop
+      Très pratique
+      quand tu manques
+      de cœur... au
+      sens propre!\stop
+      À toi! Garde \abtn,
+      jusqu'au bout.\stop
+      \bbtn: on arrête.
+  - name: TX_5c47
+    index: 0x47
+    text: |-
+      \col(1)Bulle\col(0): Bravo,
+      disciple!\stop
+      Rien à équiper:
+      il reste à ton
+      poignet.\stop
+      Mais les boss ont
+      le cœur bien
+      accroché!\stop
+      Pour refaire ça:
+      ma vitrine, chez
+      moi!\stop
+      Sayonara,
+      \Link-san!
 
   - name: TX_5c28
     index: 0x28
@@ -6449,17 +6525,18 @@ groups:
   - name: TX_5c36
     index: 0x36
     text: |-
-      Aïe... Quelle
-      chute! Ta tête!\stop
-      Et on t'a tout
-      pris: ton épée,
-      ton bouclier...\stop
+      *Aïe... Quelle
+      chute! Ma tête!\stop
+      Et ils m'ont
+      tout pris: mon
+      épée, mon
+      bouclier...\stop
       Marine est en
       cage, là-haut!\stop
       Il faut sortir
       d'ici! Cette
       statue, dans le
-      mur...
+      mur...*
   - name: TX_5c37
     index: 0x37
     text: |-
@@ -6517,8 +6594,18 @@ groups:
       C'est ton
       reflet... Dark
       Link!\stop
-      Tu peux le
-      battre! VAS-Y!
+      Taper dans le
+      vide ne sert à
+      rien, avec lui!\stop
+      Il faut que tu
+      anticipes! Il
+      brille, il fonce
+      sur toi...\stop
+      Et là, UN SEUL
+      coup! Précis!\stop
+      Bulle t'en a
+      parlé, non?
+      Allez! Sauve-moi!
   - name: TX_5c3f
     index: 0x3f
     text: |-
@@ -6540,6 +6627,51 @@ groups:
       grises!\stop
       Et garde la
       jauge pleine!
+  # Marine : le combat de Dark Link (Bulle n'a pas encore appris le contre à Link ; le rappel), puis le vinaigre
+  - name: TX_5c41
+    index: 0x41
+    text: |-
+      \col(1)Marine\col(0):
+      \Link! Je suis
+      là, dans la
+      cage!\stop
+      C'est ton
+      reflet... Dark
+      Link!\stop
+      Taper dans le
+      vide ne sert à
+      rien, avec lui!\stop
+      Il faut que tu
+      anticipes! Il
+      brille, il fonce
+      sur toi...\stop
+      Et là, UN SEUL
+      coup, juste
+      avant qu'il te
+      touche!\stop
+      Sois précis!
+      Allez! Sauve-moi!
+  - name: TX_5c42
+    index: 0x42
+    text: |-
+      \col(1)Marine\col(0): Non,
+      pas dans le vide!\stop
+      Attends qu'il
+      brille... Il
+      fonce... LÀ!
+      Un seul coup!
+  - name: TX_5c43
+    index: 0x43
+    text: |-
+      \col(1)Marine\col(0): Attends!
+      Et ton épée?
+      Toujours toute
+      rouillée!\stop
+      Retourne voir
+      Brasia à sa
+      forge. Elle a
+      sûrement du
+      \col(1)vinaigre\col(0)!
   # Le boss de fin en rythme (balladeRhythm) : TX_5c4b au premier tour raté, elle
   # chante la phrase et les notes apparaissent ; TX_5c49 à Link ; TX_5c4a et TX_5c48 les fois suivantes
   - name: TX_5c48
@@ -7271,21 +7403,18 @@ groups:
       Tu vois? Jamais
       de hasard: que
       du cerveau.\stop
-      Et pour les
-      grandes, une
-      astuce.\stop
-      Un 8 dans une
-      rangée de 10...
-      Pousse-le à
-      gauche, puis à
-      droite.\stop
-      Les 6 du milieu
-      restent noires:
-      c'est sûr!\stop
+      Sur une nouvelle
+      grille, commence
+      par les gros
+      chiffres.\stop
       Attention à tes
       trois cœurs: une
       case fausse, et
       tu en perds un!\stop
+      Bloqué? Appuie
+      sur Select: j'ai
+      des tips, et des
+      jokers!\stop
       Allez, à toi! Et
       si tu oublies,
       redemande-moi.
@@ -7317,13 +7446,14 @@ groups:
   - name: TX_5c97
     index: 0x97
     text: |-
-      Marine n'est pas
-      avec toi! Sur son
-      île, dis-lui de
-      venir.\stop
+      *Marine n'est
+      pas avec moi! Je
+      peux aller la
+      chercher sur son
+      île.\stop
       Elle lance les
       bombes super
-      loin!
+      loin!*
   # Zelda, quand on perd un picross (trois fautes)
   - name: TX_5c98
     index: 0x98
@@ -7567,10 +7697,10 @@ groups:
   - name: TX_5cb3
     index: 0xb3
     text: |-
-      Un chiffre: les
+      Un chiffre, c'est
+      une somme: les
       niveaux des
-      monstres autour,
-      additionnés.
+      monstres autour.
 
   - name: TX_5cb4
     index: 0xb4
@@ -7584,8 +7714,10 @@ groups:
   - name: TX_5cb5
     index: 0xb5
     text: |-
-      Battu! Tu
-      grandis: L-2!\stop
+      Battu! Ici, un
+      suffit: L-2!\stop
+      En partie, il en
+      faut plusieurs.\stop
       Plus rien autour
       de ce 1: creuse!
 
@@ -7614,6 +7746,316 @@ groups:
       Les petits
       d'abord, les
       gros à la fin!
+
+- group: 0x53
+  data:
+  # Select, dans une grille de picross : Zelda, ses astuces (code/ages/balladePicross.s)
+  - name: TX_5300
+    index: 0x00
+    text: |2-
+       \opt()Tips de Zelda
+       \opt()Joker \opt()Non
+
+  - name: TX_5301
+    index: 0x01
+    text: |-
+      Commence par les
+      gros chiffres:
+      souvent, ils font
+      toute la hauteur,
+      ou toute la
+      largeur!\stop
+      Un 14 sur 14?
+      Tout noir!
+
+  - name: TX_5302
+    index: 0x02
+    text: |-
+      Compte! 1, 3 et
+      8, dans une
+      rangée de 14?\stop
+      12 noires, et un
+      trou entre
+      chaque: 14! Elle
+      est trouvée!
+
+  - name: TX_5303
+    index: 0x03
+    text: |-
+      Vise le milieu!
+      Un 8, dans une
+      rangée de 10?\stop
+      Pousse-le à
+      gauche, puis à
+      droite: les 6 du
+      milieu sont sûres!
+
+  - name: TX_5304
+    index: 0x04
+    text: |-
+      Une case noire
+      tout au bord?\stop
+      Le chiffre de ce
+      côté part de là:
+      compte, noircis!
+
+  - name: TX_5305
+    index: 0x05
+    text: |-
+      Une faute? Elle
+      t'aide: le
+      chiffre finit là!\stop
+      Cherche plutôt de
+      l'autre côté.
+
+  - name: TX_5306
+    index: 0x06
+    text: |-
+      Tu ne trouves
+      plus rien?\stop
+      Regarde bien: au
+      bout d'un moment,
+      une flèche montre
+      où chercher!
+
+  # Le vinaigre, avec la Master Sword (code/ages/balladeVinaigre.s)
+  - name: TX_5307
+    index: 0x07
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Fais voir ton
+      épée, petit...\stop
+      Mais... c'est la
+      \col(1)Master Sword\col(0)!\stop
+      Et moi qui te
+      gardais mon
+      \col(1)vinaigre\col(0), contre
+      la rouille...\stop
+      Allez, prends-le
+      quand même!
+
+  - name: TX_5308
+    index: 0x08
+    text: |-
+      \col(1)Marine\col(0): Fais
+      voir...
+      Donne-moi ça!\stop
+      C'est ce qu'il
+      aurait fallu
+      pour avoir
+      l'\col(1)Épée
+      brillante\col(0)!\stop
+      Et je te l'ai
+      dit dès le
+      début!\stop
+      TU M'ÉCOUTES
+      PAS!
+
+  - name: TX_5309
+    index: 0x09
+    text: |-
+      *Oups...
+      J'aurais dû
+      l'utiliser sur
+      mon épée L-1.\stop
+      Ça lui aurait
+      donné de
+      l'éclat!\stop
+      Heureusement,
+      Marine n'est pas
+      là...*
+
+  # Marine se fâche, boude, pardonne (code/ages/balladeBoude.s) ; plonger dans sa piscine (balladePiscine.s)
+  - name: TX_530a
+    index: 0x0a
+    text: |-
+      \col(1)Marine\col(0): Tu me
+      fais mal au
+      cœur, Link...\stop
+      Je m'en vais!
+
+  - name: TX_530b
+    index: 0x0b
+    text: |-
+      *Aïe... Mon
+      cœur...\stop
+      Il faut que je
+      retrouve Marine,
+      elle est
+      vraiment
+      fâchée...*
+
+  - name: TX_530c
+    index: 0x0c
+    text: |-
+      *Il faut que je
+      retrouve Marine,
+      elle est
+      vraiment
+      fâchée.\stop
+      À la plage,
+      peut-être?*
+
+  - name: TX_530d
+    index: 0x0d
+    text: |-
+      \col(1)Marine\col(0): Hmpf!
+      Va donc la
+      boire, ta
+      bouteille!\stop
+      Link demande
+      pardon...
+
+  - name: TX_530e
+    index: 0x0e
+    text: |-
+      \col(1)Marine\col(0): ...\stop
+      Bon, d'accord.
+      Je te pardonne.\stop
+      Mais la
+      prochaine fois,
+      ÉCOUTE-MOI!
+      \heart
+
+  - name: TX_530f
+    index: 0x0f
+    text: |-
+      \col(1)Marine\col(0) et \col(1)Zelda\col(0):
+      NON, LINK!\stop
+      On ne regarde
+      pas nos bikinis
+      sous l'eau!\stop
+      Remonte tout de
+      suite!
+
+  - name: TX_5310
+    index: 0x10
+    text: |-
+      \col(1)Marine\col(0): NON,
+      LINK!\stop
+      On ne regarde
+      pas mon bikini
+      sous l'eau!\stop
+      Remonte tout de
+      suite!
+
+  # À la piscine : les filles arrivent ; à deux ; les anecdotes de Marine, puis de Zelda (balladePiscine.s)
+  - name: TX_5311
+    index: 0x11
+    text: |-
+      \col(1)Marine\col(0) et \col(1)Zelda\col(0):
+      ON ARRIVE!
+
+  - name: TX_5312
+    index: 0x12
+    text: |-
+      \col(1)Marine\col(0): La
+      piscine à deux,
+      c'est un peu
+      triste...\stop
+      Appelle Zelda!
+      Le téléphone est
+      devant chez moi.
+
+  - name: TX_5313
+    index: 0x13
+    text: |-
+      \col(1)Marine\col(0): Papa
+      ne sait pas
+      nager.\stop
+      Il dit que c'est
+      l'eau qui a peur
+      de lui.
+
+  - name: TX_5314
+    index: 0x14
+    text: |-
+      \col(1)Marine\col(0): En
+      mouette, j'ai
+      volé le goûter
+      d'un pêcheur.\stop
+      ...Trois fois.
+
+  - name: TX_5315
+    index: 0x15
+    text: |-
+      \col(1)Marine\col(0): La
+      première nuit,
+      tu ronflais dans
+      mon lit.\stop
+      J'ai cru qu'un
+      Moblin était
+      entré!
+
+  - name: TX_5316
+    index: 0x16
+    text: |-
+      \col(1)Marine\col(0): Un
+      jour, un crabe a
+      applaudi ma
+      chanson.\stop
+      Avec les pinces.
+      Ça fait clac.
+
+  - name: TX_5317
+    index: 0x17
+    text: |-
+      \col(1)Zelda\col(0): Les
+      gens t'appellent
+      Zelda.\stop
+      Moi, ils me
+      demandent où est
+      mon épée.
+
+  - name: TX_5318
+    index: 0x18
+    text: |-
+      \col(1)Zelda\col(0): On
+      m'enlève si
+      souvent que ma
+      valise est
+      toujours prête.
+
+  - name: TX_5319
+    index: 0x19
+    text: |-
+      \col(1)Zelda\col(0): Au
+      château, il est
+      interdit de se
+      baigner.\stop
+      C'est moi qui ai
+      signé la loi.
+      Zut.
+
+  - name: TX_531a
+    index: 0x1a
+    text: |-
+      \col(1)Zelda\col(0): Impa
+      me croit à la
+      bibliothèque.\stop
+      Depuis trois
+      jours. Chut!
+
+  - name: TX_531b
+    index: 0x1b
+    text: |-
+      \col(1)Zelda\col(0): J'ai
+      essayé ton
+      bonnet, une
+      fois.\stop
+      J'y ai trouvé
+      vingt rubis.
+      Merci!
+
+  - name: TX_531c
+    index: 0x1c
+    text: |-
+      \col(1)Zelda\col(0): Ganon
+      m'a offert des
+      fleurs, une
+      fois.\stop
+      C'étaient des
+      Peahats.
 
 - group: 0x30
   data:
@@ -8626,6 +9068,14 @@ groups:
       Sablier
       Temps arrêté,
       coups décuplés.
+
+  - name: TX_0944
+    index: 0x44
+    text: |-
+      Bracelet des
+      âmes
+      Épée chargée:
+      elle aspire tout
 
   - name: TX_0942
     index: 0x42

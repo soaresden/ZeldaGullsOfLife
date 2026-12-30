@@ -35,11 +35,11 @@ CELLS = [('aubergiste', 'b'), ('pinceau', 'r'), ('noe', 'b'), ('bonnet', 'o'), (
 # Où ils sont : (rangée, colonne)
 WHERE = {'lila': (4, 2), 'heloise': (4, 4), 'roi': (4, 10), 'pinceau': (4, 12), 'bonnet': (5, 3), 'brasia': (5, 11),
          'marchand': (6, 2), 'gaspard': (6, 4), 'facteur': (6, 10), 'sonneur': (6, 12), 'aubergiste': (7, 3),
-         'noe': (7, 5), 'beche': (7, 9), 'meunier': (7, 11), 'tic': (8, 1), 'fee': (8, 5),
+         'noe': (7, 5), 'beche': (7, 9), 'meunier': (7, 11), 'tic': (8, 1), 'fee': (4, 5),
          'bulle1': (8, 10), 'bulle2': (8, 11)}
 TRIO = [(4, 6), (4, 7), (4, 8)]         # Zelda, Marine, Tarkin (story/salles/objets.txt)
 FIRE = (6, 7)
-SHELLS, SIGN = [(9, 1), (9, 3)], (9, 13)      # les musiques, les bruitages ; les remerciements
+SHELLS, SIGN = [(8, 6), (8, 8)], (8, 13)      # les musiques, les bruitages, sous le feu ; les remerciements
 DOOR = (10, 12)
 HORIZON, SHORE, FENCE = 40, 64, 160
 
@@ -49,23 +49,41 @@ RGB = {'V': (9, 5, 17), 'R': (25, 9, 14), 'O': (31, 16, 6), 'Y': (31, 25, 9), 'U
        's': (24, 16, 13), 'd': (19, 12, 11), 'p': (18, 10, 5), 'k': (0, 0, 0), 'b': (3, 16, 31), 'r': (31, 1, 5),
        'o': (31, 14, 1), 'c': (31, 26, 17)}
 PALETTES = {2: 'VROK', 3: 'OYUK', 4: 'sdpK', 5: 'skbc', 6: 'skrc', 7: 'skoc'}
-SHELL = """
+# Les deux coquillages du sound test, une note de musique dedans : les musiques, les bruitages
+SHELL_ART = ["""
 ................
-......kkkk......
-....kkccoock....
-...kccooookkk...
-..kccookkkoook..
-..kcookcckkook..
-.kccokcoockook..
-.kcookcokcokok..
-.kcookcckcokok..
-.kcoookkkcokok..
-.kccoooocookkk..
-..kccoooookcck..
-..kkcccccckccck.
-...kkkkkkkkcccck
-..........kkkkk.
-................""".strip().split('\n')
+.....kkkkkk.....
+...kkooooookk...
+..koooccccoook..
+..koocckkcccok..
+.kooccckkkcccok.
+.kooccckckkccok.
+.kocccckcckccok.
+.kocccckcccccok.
+.koockkkcccccok.
+.kookkkkcccccok.
+..kookkcccccok..
+..koooccccoook..
+...kkoooooocckk.
+.....kkkkkkkcccc
+...........kkkk.""", """
+................
+.....kkkkkk.....
+...kkooooookk...
+..koooccccoook..
+..koockkkkkcok..
+.koocckkkkkccok.
+.koocckccckccok.
+.koccckccckccok.
+.koccckccckccok.
+.kookkkckkkccok.
+.kookkkckkkccok.
+..koocccccccok..
+..koooccccoook..
+...kkoooooocckk.
+.....kkkkkkkcccc
+...........kkkk."""]
+SHELL_ART = [a.strip().split('\n') for a in SHELL_ART]
 SIGN_ART = """
 ................
 ..kkkkkkkkkkkk..
@@ -175,7 +193,7 @@ def paint():
         for i in range(256):
             v = art.getpixel((n * 16 + i % 16, i // 16)) // 85
             put(c * 16 + i % 16, r * 16 + i // 16, ('s', 'k', color, 'c')[v])
-    for (r, c), rows in [(s, SHELL) for s in SHELLS] + [(SIGN, SIGN_ART)]:
+    for (r, c), rows in [*zip(SHELLS, SHELL_ART), (SIGN, SIGN_ART)]:
         for i in range(256):
             ch = rows[i // 16][i % 16]
             put(c * 16 + i % 16, r * 16 + i // 16, 's' if ch == '.' else ch)
@@ -225,6 +243,10 @@ def reach(solid):
     for r, c in solid - {FIRE}:
         if not {(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)} & seen:
             sys.exit('foule : personne ne peut aller parler en rangée %d, colonne %d' % (r, c))
+    # les appareils et le panneau : par-devant, et rien ne les cache
+    for r, c in [*SHELLS, SIGN]:
+        if (r + 1, c) not in seen:
+            sys.exit('foule : on ne peut pas se mettre devant la rangée %d, colonne %d' % (r, c))
 
 
 def main():

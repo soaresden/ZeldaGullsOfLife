@@ -40,7 +40,7 @@ lecon:
 - ['A', ': pintar   ', 'B', ': um X']
 - ['Start', ': sair ', 'Select', ': música']
 # O caderno de picross de Zelda: embaixo do próximo, embaixo de um fechado, o título, os botões
-carnet: ['Para resolver', 'Ainda fechado', 'O caderno de Zelda', ['A', ': jogar     ', 'B', ': voltar']]
+carnet: ['Para resolver', 'Ainda fechado', 'O caderno de Zelda', ['A', ': jogar     ', 'Select', ': música']]
 # Embaixo do tuto do campo minado
 tuto:
 - ['A', ': cavar   ', 'B', ': marcar']
