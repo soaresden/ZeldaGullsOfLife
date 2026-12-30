@@ -10,7 +10,7 @@ de test caché :
 - l'arène (4:d7) : à 64 âmes, le boss (la machine possédée, en grand dans le décor) sort de l'ombre ;
   elle danse (la dernière chanson seulement : tools/test_danse.py teste tout) ; elle explose : le
   Bracelet des Âmes, puis retour à l'entrée du Terrier ; l'épée ne lance pas de rayon (le Bracelet
-  n'agit que sur l'attaque tourbillon : il aspire les âmes).
+  n'agit que tant que l'épée reste chargée : il aspire les cœurs).
 
 Usage : python tools/test_terrier.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
 """
@@ -184,16 +184,19 @@ g.text_through()
 # Marine félicite Link (INTERAC_MARINE $08) : sa réplique, une fois les textes finis
 check(g.wait_text(150), 'Marine félicite Link')
 g.text_through()
-for _ in range(300):
-    g.w(1)
-    if g.where() == (4, 0xd0):
-        break
+# La première fois : Bulle, dans sa salle d'entraînement (tools/test_ames.py) ; B : on arrête
+check(g.wait_until(lambda: g.where() == (3, 0x2e), 300), "la salle d'entraînement : le tuto du Bracelet")
+check(g.wait_text(300) and g.text == 0x5c44, 'Bulle : « Coucou, disciple ! » (%04x)' % g.text)
+g.text_through()
+g.w(20)
+g.pb.button('b', 4)
+g.wait_until(lambda: g.where() == (4, 0xd0), 300)
 g.settled()
 g.w(40)
 check(g.where() == (4, 0xd0), "puis retour à l'entrée du Terrier")
 g.text_through()
 
-# Plus de rayon des âmes (le Bracelet n'agit que sur le tourbillon) : l'épée en B, un coup. Pas à pleine vie : dans
+# Plus de rayon des âmes (le Bracelet n'agit que l'épée chargée) : l'épée en B, un coup. Pas à pleine vie : dans
 # l'aventure d'une traite, l'épée est au niveau 2, et son rayon à elle part à pleine vie
 g.m[INV_B] = 0x05
 g.m[HEALTH] = 0x04

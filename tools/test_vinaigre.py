@@ -6,7 +6,10 @@
 - sans l'épée sur l'autre bouton : rien ne change ; sous l'eau non plus ;
 - avec elle : la bouteille est vide, l'épée passe au niveau 2, Marine le lit ; rechargé, c'est gardé ; Brasia
   retourne à ses vagues ; à pleine vie, l'épée lance un rayon ; aucun drapeau de salle n'a changé ;
-- avec la Master Sword (niveau 3) : le vinaigre finit en salade, l'épée reste au niveau 3 ; Brasia ne le donne plus ;
+- avec la Master Sword (niveau 3) : la bouteille gardée, c'est Marine qui la prend (« Tu m'écoutes pas ! »), l'épée reste au
+  niveau 3 ; Brasia ne la redonne pas (si elle ne l'a jamais donnée : test_boude.py) ;
+- le Bracelet en poche, dehors, Marine y renvoie Link d'elle-même, une seule fois ; pas dans le village de Brasia, ni sans
+  le Bracelet, ni avec une épée neuve ou le vinaigre en poche ;
 - Marine rappelle Brasia (Select) tant que l'épée est rouillée ;
 - le vinaigre ne compte pas dans les 100 % : les comptes de l'écran de progression ne bougent pas.
 
@@ -130,6 +133,35 @@ g.m[SWORD_LEVEL] = g.m[g.symbol('wBraceletLevel')[1]] = 1
 if not owns(g, BRACELET):
     g.m[next(INV_B + 2 + i for i in range(16) if not g.m[INV_B + 2 + i])] = BRACELET
 put(g, SWORD, BRACELET)
+
+# Marine y pense toute seule, une fois, dehors
+HINT = 0x7b               # GLOBALFLAG_BALLADE_VINAIGRE
+
+
+def hinted(room, sword=1, bracelet=True, vinegar=False):
+    """Arriver dehors avec ces objets-là : Marine renvoie-t-elle Link chez Brasia (TX_5c43) ?"""
+    for item, have in ((BRACELET, bracelet), (VINEGAR, vinegar)):
+        g.m[TREASURES + item // 8] = g.m[TREASURES + item // 8] & ~(1 << item % 8) | have << item % 8
+    g.m[SWORD_LEVEL], g.text = sword, 0
+    g.warp(1, room, 0x55)
+    for _ in range(12):
+        if g.m[TEXT_ACTIVE] and g.text == 0x5c43:
+            return True
+        g.text_through()
+        g.w(20)
+    return False
+
+
+g.text_through()
+g.m[0xc6d0 + HINT // 8] &= ~(1 << HINT % 8)
+OUTSIDE = 0x48
+check(not hinted(OUTSIDE, bracelet=False), 'sans le Bracelet : elle ne dit rien', g)
+check(not hinted(OUTSIDE, sword=2), "l'épée neuve : elle ne dit rien", g)
+check(not hinted(OUTSIDE, vinegar=True), 'le vinaigre en poche : elle ne dit rien', g)
+check(not hinted(0x2a), 'chez Brasia : elle ne dit rien', g)
+check(hinted(OUTSIDE), 'dehors, le Bracelet en poche : « Et ton épée? » (TX_5c43)', g)
+read(g, 'b_pense')
+check(not hinted(OUTSIDE), 'une seule fois', g)
 
 # Marine (Select) rappelle Brasia, une fois sur deux
 def select_talk():
@@ -270,14 +302,14 @@ g.press('start', 90)
 ts.quit_game(g, 2)
 check(ts.boot(g) and g.m[SWORD_LEVEL] == 2 and not g.has(VINEGAR), 'rechargé : le niveau 2 est gardé', g)
 
-# --- Déjà la Master Sword : la bouteille gardée ne sert plus, elle finit en salade
+# --- Déjà la Master Sword : la bouteille gardée ne sert plus, Marine la prend
 ready.seek(0)
 g.pb.load_state(ready)
 g.m[SWORD_LEVEL] = 3
 put(g, SWORD, VINEGAR)
 g.press('b', 20)
-check(g.wait_text(60) and g.text == 0x5ccd, 'avec la Master Sword : la salade (TX_5ccd)', g)
-read(g, 'j_salade')
+check(g.wait_text(60) and g.text == 0x5308, 'avec la Master Sword : « Tu m\'écoutes pas ! » (TX_5308)', g)
+read(g, 'j_trop_tard')
 check(g.m[SWORD_LEVEL] == 3 and not owns(g, VINEGAR) and not g.has(VINEGAR), 'elle reste au niveau 3, la bouteille est vide', g)
 g.warp(1, 0x2a, 0x42)
 check(talk(g, 4, 2) and g.text == 0x5a83, 'Brasia ne donne plus de vinaigre', g)

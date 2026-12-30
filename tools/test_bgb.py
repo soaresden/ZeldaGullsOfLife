@@ -147,7 +147,7 @@ def main():
             top.crop((0, 0, 160, 16)), low.crop((0, 128, 160, 144)))
         n = min(full, shifted)
         # (la carte : ce qui reste à trouver clignote, pas au même instant dans les deux)
-        limit = 4 * LIMIT if name == 'un nom sur la carte' else LIMIT
+        limit = 4 * LIMIT if name in ('la carte', 'un nom sur la carte') else LIMIT
         # (les écrans de Zelda : ni la mer ni le sable de l'île en haut à gauche)
         if opened(name) and top.crop((0, 24, 8, 64)).tobytes() == beach.crop((0, 24, 8, 64)).tobytes():
             print("RATÉ %s : l'écran ne s'est pas ouvert" % name)

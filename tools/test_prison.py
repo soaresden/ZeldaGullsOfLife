@@ -47,7 +47,7 @@ SWORD_LEVEL = 0xc6b2
 RHYTHM_STAGE = 0xcdec          # wBalladeRhythmStage
 FLAG_PRISON, FLAG_ASSOMME, FLAG_BOUE, FLAG_PORC, FLAG_TEMPS = 0x6a, 0x6b, 0x76, 0x77, 0x78
 AMBI_GUARD, LINK_MIMIC, GANON = 0x54, 0x64, 0x04
-MARINE, CREUSE, CAGE = 0xe7, 0xeb, 0x09          # INTERAC_MARINE, INTERAC_BALLADE_CREUSE et sa cage
+MARINE, CREUSE, CAGE, PORTAL = 0xe7, 0xeb, 0x09, 0x7e          # INTERAC_MARINE, INTERAC_BALLADE_CREUSE et sa cage, INTERAC_MINIBOSS_PORTAL
 MUSIC, ROOM_MUSIC = Game.symbol('wActiveMusic')[1], Game.symbol('wActiveMusic2')[1]
 GRAB_STATE = Game.symbol('wLinkGrabState')[1]
 MENU_DISABLED = Game.symbol('wMenuDisabled')[1]
@@ -414,13 +414,15 @@ check(caught_by_guard(), 'vu au 2F : le cachot')
 g.text_through()
 check(g.m[CHECKPOINT] == 2, "l'étage retenu : 2F (%d)" % g.m[CHECKPOINT])
 g.w(60)
-check(g.tile(0x11) == 0x17, 'le passage au fond de la cellule')
+check(interactions(PORTAL, 0x02) and g.tile(0x11) == g.tile(0x21), 'le téléporteur au fond de la cellule, posé sur le sol')
 shoot('p07_passage', 'Le passage de la cellule')
 g.stand(1, 1)
 g.w(20)
+shoot('p07b_teleporte', 'Il tourne dans le téléporteur')
+g.wait_until(lambda: g.where() == (5, 0xc2), 400)
 g.settled()
 g.w(30)
-check(g.where() == (5, 0xc2) and at(8, 7), "le passage : l'arrivée du 2F")
+check(g.where() == (5, 0xc2) and at(8, 7), "le téléporteur : l'arrivée du 2F")
 check(chest(1, 7, '2F : le Boomerang, les bombes, la Cape', 'p08_boomerang'), 'le coffre du Boomerang')
 check(owns(ITEM_BOOMERANG) and owns(TREASURE_FEATHER), 'le Boomerang et la Cape rendus')
 # Le pouvoir de Marine (Select avec une bombe) : elle est en cage
@@ -499,7 +501,8 @@ check(g.go('left', (5, 0xc4)), '5F : Dark Link, Marine en cage (5:c4)')
 check(g.wait_text(300), 'Marine : « Link! Je suis là, dans la cage! »')
 g.w(20)
 shoot('p12_cage', 'Marine en cage encourage Link')
-check(g.text == 0x5c3e, 'elle est là, en cage (TX_%04x)' % g.text)
+# (« Bulle t'en a parlé ! », ou ce qu'il faut faire si Link n'a pas appris le contre parfait)
+check(g.text == (0x5c3e if g.global_flag(0x61) else 0x5c41), 'elle est là, en cage (TX_%04x)' % g.text)
 g.text_through()
 spoken = [(room, text) for room, text in g.said if text in MARINE_TEXTS and room != 0xc4]
 check(len(MARINE_TEXTS) > 100 and not spoken, 'prisonnière, Marine n\'a rien dit avant (%s)' % ', '.join('5:%02x TX_%04x' % t for t in spoken))

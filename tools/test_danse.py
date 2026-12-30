@@ -7,8 +7,9 @@ directement dans l'arène (4:d7) avec 64 âmes :
 - une faute : la jauge baisse de 4, le thème se tait (NR51) jusqu'au prochain coup juste ;
 - rien, ou la mauvaise direction : la jauge se vide, Link perd un cœur, la chanson reprend à son début ;
 - une flèche sur trois ratée ne passe pas, une sur six passe ;
-- les chansons suivantes : l'horloge ne revient jamais en arrière ; au bouquet elle explose, Link est
-  libre, plus de flèches, de cibles ni de jauge ; le Bracelet des Âmes.
+- Gerudo : quatre notes serrées, la première oubliée : une seule faute, les trois autres sont justes ;
+- les chansons suivantes : l'horloge ne revient jamais en arrière ; au bouquet elle explose, plus de
+  flèches, de cibles ni de jauge ; le Bracelet des Âmes, et Link est libre.
 
 Usage : python tools/test_danse.py DOSSIER_CAPTURES juste|fautes   (ROM=chemin ; les deux parties en même temps)
 """
@@ -17,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from debug_menu import INV_A, INV_B, Game, sheet
-from danse_bot import CHARTS_DATA, NR51, now, play_song, ram, rex_var
+from danse_bot import BUTTONS, CHARTS_DATA, NR51, now, play_song, ram, rex_var
 
 OUT = sys.argv[1]
 PART = sys.argv[2]
@@ -26,6 +27,7 @@ SOULS, SOUL_STATE = 0xc6c4, 0xc6c5
 HEALTH, MAX_HEALTH = 0xc6aa, 0xc6ab
 INTERAC, TEXT = 0xeb, 0xcba0
 NO_STATUS_BAR = Game.symbol('wDontUpdateStatusBar')[1]
+CAMERA_Y, CAMERA_X = 0xffaa, 0xffac   # hCameraY, hCameraX
 NAMES = ['la Berceuse', 'la Déesse', 'les Tempêtes', 'Gerudo', 'Lorule']
 errors, shots = [], []
 
@@ -57,7 +59,7 @@ def gauge():
 
 
 def bricks():
-    return [g.tile(0x6a + 16 * i) for i in range(4)]
+    return [g.tile(0x4b + 16 * i) for i in range(4)]
 
 
 def dancing():
@@ -89,7 +91,8 @@ if PART == 'fautes':
 g.text_through()
 dancing()
 g.w(4)
-check(ram(g, 0xd00b) == 0x80 and ram(g, 0xd00d) == 0x78, 'Link figé face à la machine')
+check(ram(g, 0xd00b) == 0x78 and ram(g, 0xd00d) == 0x78, 'Link figé face à la machine')
+check((g.m[CAMERA_Y], g.m[CAMERA_X]) == (8, 0x28), "l'écran montre la machine en entier")
 check(g.m[0xcc8a] & 1 == 1 and g.m[0xcc02] == 1, 'Link et le menu bloqués')
 check(len(objects(0x28)) == 1, 'les quatre cibles')
 check(bricks() == [0xe3, 0xe4, 0xe5, 0xe6] and gauge() == 10, 'la jauge, à moitié pleine')
@@ -122,7 +125,7 @@ if PART == 'juste':
         perfect(n, {0: (400, 700), 1: (60, 500), 2: (60, 700), 3: (60, 600), 4: (60, 700)}[n])
         g.w(2)
     check(rex_var(g, b, 0x04) >= 3, 'le bouquet : elle explose')
-    check(g.m[0xcc8a] & 1 == 0 and g.m[0xcc02] == 0, 'Link libre')
+    check(g.m[0xcc8a] & 1 == 1, 'Link la regarde')
     g.w(10)
     check(not objects(0x27) and not objects(0x28), 'plus de flèches ni de cibles')
     check(bricks() == [0xa0] * 4 and g.m[NO_STATUS_BAR] == 0, 'plus de jauge ni de titre')
@@ -133,6 +136,7 @@ if PART == 'juste':
         if g.m[SOUL_STATE] & 2:
             break
     check(g.m[SOUL_STATE] & 2 == 2, 'le gantelet absorbe son âme : le Bracelet des Âmes')
+    check(g.m[0xcc8a] & 1 == 0 and g.m[0xcc02] == 0, 'Link libre')
 
 else:
     # Une faute au milieu : la jauge tombe, le thème se tait ; un coup juste : il revient
@@ -181,5 +185,20 @@ else:
     dancing()
     hits, judged = play_song(g, b, miss_every=6)
     check(rex_var(g, b, 0x30) == 3, 'une sur six ratée : la chanson passe (%d/%d)' % (hits, judged))
+    # Gerudo : des notes à 7 images l'une de l'autre, plus serrées que la marge
+    g.m[1, (b << 8) + 0x70] = 2
+    g.m[1, (b << 8) + 0x72] = 1
+    dancing()
+    times = [t for t, _ in CHARTS_DATA[3]]
+    check(min(y - x for x, y in zip(times, times[1:])) == 7, 'Gerudo : les notes du thème, une par une (%d)' % len(times))
+    hits, judged = play_song(g, b, count=4)
+    for _ in range(200):
+        if times[5] - now(g, b) <= 1:
+            break
+        g.w(1)
+    for lane in (1, 3, 2):
+        g.pb.button(BUTTONS[lane], 4)
+        g.w(7)
+    check(gauge() == 10 + 4 - 3 + 3, 'la première des quatre oubliée : une faute, trois coups justes (la jauge à %d)' % gauge())
 sheet(shots, path('planche_%s.png' % PART))
 print('\nTout est bon.' if not errors else '\n%d problème(s)' % len(errors))

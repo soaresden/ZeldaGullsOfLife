@@ -17,10 +17,14 @@ propose la musique, un picross, le tuto, ou rien.
   20e : l'île, Zelda félicite Link, et lui offre son ocarina (la suite : tools/test_ocarina.py) ;
 - trois cœurs : noircir une case blanche en coûte un (l'écran tremble, une croix à la place, Zelda surgit,
   puis la grille revient telle quelle) ; au troisième, sa phrase, et on recommence ; pareil dans le tuto ;
-- la musique : sa berceuse ; Select : la liste, on choisit, B : retour à la même case ; l'île garde la
-  sienne ; la fois suivante, la chanson choisie ; « Comme d'habitude » : la berceuse.
+- la musique : sa berceuse ; Select, dans le carnet ou le tuto : la liste, on choisit, B : retour à la même carte ; l'île
+  garde la sienne ; la fois suivante, la chanson choisie ; « Comme d'habitude » : la berceuse ;
+- les indices : Select, dans une grille, trois fois : Zelda cligne de l'œil et noircit la case qui aide le plus (d'abord
+  une noire marquée d'une croix) ; les trois icônes, la grille gardée, une grille finie par un indice ;
+- la flèche : après 20 secondes sans rien poser, sur la première ligne où il y a quelque chose à trouver ; les 20 grilles
+  se résolvent en la suivant.
 
-Usage : python tools/test_picross.py DOSSIER [en|fr|pt|de|es] [grilles|coeurs|carnet]...   (ROM=chemin pour une autre ROM)
+Usage : python tools/test_picross.py DOSSIER [en|fr|pt|de|es] [grilles|coeurs|carnet|indices|fleche]...   (ROM=chemin pour une autre ROM)
 """
 import concurrent.futures as cf
 import os
@@ -38,9 +42,11 @@ ALBUM = 15              # (le mode du carnet)
 LESSON, FACE = 0xcbc1, 0xcbc2
 BANK, GRID = Game.symbol('w5BalladePicross')
 LESSON_GRID = Game.symbol('w5BalladeLecon')[1]
+KEPT = Game.symbol('w5BalladePicrossKept')
 LESSON_FLAG = 0x6c
 LINK = 0xd000
-LIVES, SONG = 0xf2, 0xf5
+LIVES, SONG, HINTS = 0xf2, 0xf5, 0xf9
+TIMER = LEVEL + 13
 BERCEUSE = 0x08
 
 
@@ -122,8 +128,8 @@ class Picross(Test):
                     return False
         sprites = [tuple(m[0xfe00 + i:0xfe04 + i]) for i in range(0, 160, 4) if 0 < m[0xfe00 + i] < 160]
         place = lambda n: (16 + 16 + n // 5 * 24, 8 + n % 5 * 32)
-        pencils = {(y - P.PENCIL[1], x - P.PENCIL[0]) for y, x, t, _ in sprites if t == P.HEART_TILE + 8}
-        corner = [(y, x) for y, x, t, a in sprites if t == P.HEART_TILE + 6 and a == 0]
+        pencils = {(y - P.PENCIL[1], x - P.PENCIL[0]) for y, x, t, _ in sprites if t == P.PENCIL_TILE}
+        corner = [(y, x) for y, x, t, a in sprites if t == P.CORNER_TILE and a == 0]
         return pencils == {place(n) for n in started} and len(corner) == 1 and max(
             abs(a - b) for a, b in zip(corner[0], place(here))) <= 1
 
@@ -572,7 +578,7 @@ def hearts(out, lang):
     g.pb.button_release('a')
     t.check(t.cell(x, y) == 1 and t.cell(x + 1, y) == 2 and t.lives() == lives - 1, 'bouton tenu : pareil')
     g.w(80)
-    # Select : la liste, et retour
+    # Select, dans le carnet : la liste, et retour
     def select(song):
         g.press('select', 4)
         ok = g.wait_until(lambda: m[MENU_ACTIVE_STATE] == 1 and m[0xcbc2] == 0 and g.m[0xcbb3 + 12] == 8, 300)
@@ -588,20 +594,21 @@ def hearts(out, lang):
         g.wait_until(lambda: m[MENU_ACTIVE_STATE] == 1 and not m[PALETTE_THREAD], 300)
         g.w(4)
         return ok
-    before, cursor = bytes(m[BANK, GRID:GRID + 256]), m[CURSOR]
+    t.check(t.to_album() and t.pick(7), 'le carnet')
+    before = bytes(m[KEPT[0], KEPT[1]:0xdfff])
     bank, base = sym('musicNumbers')
     songs = m[bank, base:base + 34]
     select(2)
-    now = bytes(m[BANK, GRID:GRID + 256])
-    t.check(now[:0xf3] == before[:0xf3] and m[CURSOR] == cursor and m[MODE] == 0 and t.drawn(0), 'Select, puis B : la même case de la même grille')
+    t.check(m[MODE] == ALBUM and m[LEVEL] == 7 and t.album_drawn(0, [0, 19]) and bytes(m[KEPT[0], KEPT[1]:0xdfff]) == before,
+            'Select, puis B : la même carte du carnet')
     t.check(m[MUSIC] == songs[2] and m[VOLUME] == 3, 'avec la chanson choisie ($%02x)' % m[MUSIC])
-    t.shoot('9_retour', 'retour au picross')
+    t.shoot('9_retour', 'retour au carnet')
     t.close()
     t.check(m[MUSIC] == island and not m[0xc5be], "sur l'île : la sienne")
-    t.open_grid()
+    t.open()
     t.check(m[MUSIC] == songs[2], 'la fois suivante : la chanson choisie')
     select(0)
-    t.check(m[MUSIC] == BERCEUSE and t.drawn(0), "« Comme d'habitude » : la berceuse")
+    t.check(m[MUSIC] == BERCEUSE and t.album_drawn(0, [0, 19]), "« Comme d'habitude » : la berceuse")
     t.close()
     # le tuto : Select au milieu d'une étape ; puis trois fautes
     t.open(2)
@@ -775,11 +782,229 @@ def album(out, lang):
     return t.lines, t.shots
 
 
+def hints(out, lang):
+    """Select, dans une grille : Zelda, ses astuces au hasard, ou un joker (trois par grille)."""
+    t = new(out, lang)
+    g, m = t.g, t.g.m
+    m[GLOBAL_FLAGS + (LESSON_FLAG >> 3)] |= 1 << (LESSON_FLAG & 7)
+    m[DONE] = 20
+
+    def sprites():
+        return [tuple(m[0xfe00 + i:0xfe04 + i]) for i in range(0, 160, 4) if 0 < m[0xfe00 + i] < 160]
+
+    def icons(lives, left):
+        H = P.HEART_TILE
+        got = {(y, x, n) for y, x, n, _ in sprites() if x < 33 and y < 40 and n < H + 10}
+        return got == {(24, 9 + 8 * i, H if i < lives else H + 2) for i in range(3)} | {(33, 9 + 8 * i, H + 6 if i < left else H + 8) for i in range(3)}
+
+    def best(d):
+        """La case qui aide le plus, comme @hintCell."""
+        miss = [(y, x) for y in reversed(range(d['h'])) for x in reversed(range(d['w'])) if d['grid'][y][x] and t.cell(x, y) != 1]
+        crossed = [c for c in miss if t.cell(c[1], c[0]) == 2]
+        if crossed:
+            return crossed[0]
+        # (la première étape où il reste une noire : la ligne de la flèche)
+        for line, mask in P.steps(d):
+            cells = [(line, i) for i in range(d['w'])] if line < 16 else [(i, line - 16) for i in range(d['h'])]
+            cells = [c for i, c in enumerate(cells) if mask >> i & 1 and c in miss]
+            if cells:
+                return min(cells, key=lambda c: sum(y == c[0] for y, _ in miss) + sum(x == c[1] for _, x in miss))
+
+    def menu(answer, label=None):
+        """Select : Zelda demande ; la réponse."""
+        g.press('select', 2)
+        ok = m[MODE] == 20 and g.wait_until(lambda: g.options_shown() == 3, 200)
+        g.w(4)
+        ok &= g.text == 0x5300 and t.zelda_drawn()
+        if label:
+            t.shoot('10_choix', label)
+        g.choose(answer, 3)
+        return ok
+
+    def tip():
+        """Une astuce : son numéro, une fois lue."""
+        ok = menu(0)
+        g.wait_until(lambda: m[TEXT_ACTIVE], 60)
+        n = g.text - 0x5301
+        g.text_through()
+        g.w(8)
+        return n if ok and m[MODE] == 0 else None
+
+    def ask(d, shots=False):
+        want = best(d)
+        ok = menu(1)
+        g.w(2)
+        ok &= m[MODE] == 19
+        for f in range(100):
+            if m[MODE] != 19:
+                break
+            g.w(1)
+            if f == 4:
+                ok &= t.zelda_drawn() and M.FACES[m[FACE]] == 'clin'
+                if shots:
+                    t.shoot('10_zelda', 'un indice')
+            if f == 34 and shots:
+                t.shoot('10_case', 'sa case')
+        g.w(3)
+        return ok and (m[CURSOR] >> 4, m[CURSOR] & 15) == want and t.cell(want[1], want[0]) == 1
+
+    for n in (0, 7, 19):
+        d = P.level(n)
+        ok = (t.open_grid(n) if n == 0 else t.play(n)) and icons(3, 3)
+        t.check(ok, 'la grille %d : trois cœurs, trois jokers' % (n + 1))
+        for k in range(3):
+            ok = ask(d, n == 7 and k == 0) and t.drawn(n) and icons(3, 2 - k) and m[MODE] == 0
+            t.check(ok, "l'indice %d : Zelda, puis une case noire dans la ligne la plus facile, le curseur dessus" % (k + 1))
+            seen = any(g.w(1) or any(s[2] in (P.HEART_TILE + 10, P.HEART_TILE + 12) for s in sprites()) for _ in range(40))
+            t.check(seen, 'et la flèche, tout de suite')
+            if n == 7 and k == 0:
+                t.shoot('10_fleche', 'un joker : sa case, et la flèche')
+        before = bytes(m[BANK, GRID:GRID + 240])
+        ok = menu(1)
+        g.w(6)
+        t.check(ok and m[MODE] == 0 and bytes(m[BANK, GRID:GRID + 240]) == before and t.drawn(n), 'plus de joker : rien')
+        ok = menu(2)
+        g.w(6)
+        t.check(ok and m[MODE] == 0 and bytes(m[BANK, GRID:GRID + 240]) == before and t.drawn(n), 'Non : on reprend')
+        if n == 7:
+            got = [tip() for _ in range(24)]
+            t.check(set(got) == set(range(6)) and all(a != b for a, b in zip(got, got[1:])), 'les six astuces, au hasard, jamais deux fois de suite : %s' % got)
+            t.check(bytes(m[BANK, GRID:GRID + 240]) == before and icons(3, 0) and t.drawn(n), "l'astuce ne change rien à la grille")
+        ok = t.to_album() and t.play(n) and bytes(m[BANK, GRID:GRID + 240]) == before and icons(3, 0) and t.drawn(n)
+        t.check(ok, 'le carnet, et retour : les indices restent pris')
+        t.to_album()
+    # une noire marquée d'une croix d'abord ; un seul indice pris, rien d'autre : la grille est commencée
+    d = P.level(4)
+    t.play(4)
+    x, y = next((x, y) for y in range(d['h']) for x in range(d['w']) if d['grid'][y][x])
+    t.go(x, y)
+    g.press('b', 2)
+    g.w(4)
+    ok = t.cell(x, y) == 2 and best(d) == (y, x) and ask(d) and t.cell(x, y) == 1
+    t.check(ok, "la croix sur une case noire : c'est elle que Zelda corrige")
+    # trois fautes : une grille neuve, trois indices
+    white = [(x, y) for y in range(d['h']) for x in range(d['w']) if not d['grid'][y][x]][:3]
+    for x, y in white:
+        t.go(x, y)
+        g.press('a', 2)
+        g.w(80)
+    g.w(100)
+    g.press('a', 3)
+    g.w(90)
+    g.press('a', 3)
+    g.wait_until(lambda: m[MODE] == 0, 300)
+    g.w(10)
+    g.wait_until(lambda: not m[PALETTE_THREAD], 300)
+    g.w(4)
+    t.check(icons(3, 3) and not any(m[BANK, GRID:GRID + 240]), 'perdue, puis recommencée : trois indices')
+    # une faute et deux indices : gardés ensemble
+    t.go(*white[0])
+    g.press('a', 2)
+    g.w(80)
+    ok = ask(d) and ask(d) and icons(2, 1)
+    t.check(ok and t.to_album() and t.play(4) and icons(2, 1) and t.drawn(4), 'une faute, deux indices : gardés')
+    # la dernière case, par un indice
+    todo = [(x, y) for y in range(d['h']) for x in range(d['w']) if d['grid'][y][x] and t.cell(x, y) != 1]
+    for x, y in todo[:-1]:
+        m[BANK, GRID + y * 16 + x] = 1
+    ok = ask(d)
+    t.check(ok and m[MODE] in (1, 2), 'la dernière case, par un indice : la grille est finie')
+    g.wait_until(lambda: m[MODE] == 3, 200)
+    g.w(4)
+    t.shoot('10_fini', 'finie par un indice')
+    t.check(t.picture(4), 'son dessin')
+    g.press('a', 3)
+    t.ready(ALBUM)
+    t.close()
+    g.stop()
+    return t.lines, t.shots
+
+
+def arrow(out, lang, levels=range(P.COUNT)):
+    """La flèche : pas avant 20 secondes, puis à chaque étape, sur chaque grille."""
+    t = new(out, lang)
+    g, m = t.g, t.g.m
+    m[GLOBAL_FLAGS + (LESSON_FLAG >> 3)] |= 1 << (LESSON_FLAG & 7)
+    m[DONE] = 20
+    H = P.HEART_TILE
+
+    def sprites():
+        return [tuple(m[0xfe00 + i:0xfe04 + i]) for i in range(0, 160, 4) if 0 < m[0xfe00 + i] < 160]
+
+    looks = {0: (H + 10, 0x03, 16), 1: (H + 10, 0x23, 16), 2: (H + 12, 0x03, 16), 3: (H + 12, 0x43, 8)}
+
+    def arrows():
+        seen = set()
+        for _ in range(34):
+            g.w(1)
+            seen |= {(y, x, n, a & 0xe7) for y, x, n, a in sprites() if n in (H + 10, H + 12)}
+        return seen
+
+    t.open_grid(0)
+    m[TIMER] = 0
+    late = next((f for f in range(1500) if g.w(1) or any(n in (H + 10, H + 12) for _, _, n, _ in sprites())), None)
+    t.check(late is not None and 1150 < late < 1260, 'la flèche apparaît après 20 secondes (%s images)' % late)
+    t.shoot('11_fleche', 'la flèche')
+    x, y = next((x, y) for y, r in enumerate(P.level(0)['grid']) for x, v in enumerate(r) if v)
+    t.go(x, y)
+    t.check(len(arrows()) == 1, 'on bouge : elle reste')
+    g.press('a', 2)
+    t.check(not arrows(), 'une case posée : elle disparaît')
+    t.to_album()
+    for n in levels:
+        d, order = P.level(n), P.steps(P.level(n))
+        w, h, grid = d['w'], d['h'], d['grid']
+        t.play(n)
+        m[BANK, GRID:GRID + 240] = [0] * 240
+        good = seen = 0
+
+        def right(line):
+            return all((t.cell(x, y) == 1) == bool(grid[y][x]) for y, x in line)
+
+        def known(y, x):
+            if grid[y][x]:
+                return t.cell(x, y) == 1
+            return t.cell(x, y) != 0 or right([(y, i) for i in range(w)]) or right([(i, x) for i in range(h)])
+
+        for k, (line, mask) in enumerate(order):
+            cells = [(line, i) for i in range(w)] if line < 16 else [(i, line - 16) for i in range(h)]
+            cells = [c for i, c in enumerate(cells) if mask >> i & 1]
+            # (des blanches seulement, dans des lignes déjà justes : rien à montrer)
+            if all(known(*c) for c in cells):
+                continue
+            m[TIMER] = 148
+            g.wait_until(lambda: m[TIMER] >= 150, 40)
+            y, x = P.arrow(d, line)
+            tile, attr, top = looks[x & 3]
+            got = arrows()
+            seen += 1
+            good += got == {(y + top, (x & 0xf8) + 8, tile, attr)}
+            if got != {(y + top, (x & 0xf8) + 8, tile, attr)} and seen - good == 1:
+                print('     grille %d, étape %d : %s au lieu de %s' % (n + 1, k, got, (y + top, (x & 0xf8) + 8, tile, attr)))
+            if n in (7, 9, 18) and k in (0, len(order) // 2):
+                # (rouverte : les cases posées par le test se redessinent)
+                t.to_album()
+                t.play(n)
+                m[TIMER] = 148
+                g.wait_until(lambda: m[TIMER] >= 150, 40)
+                g.wait_until(arrows, 5)
+                t.shoot('11_fleche_%d_%d' % (n + 1, k), 'grille %d, étape %d' % (n + 1, k + 1))
+            for cy, cx in cells:
+                m[BANK, GRID + cy * 16 + cx] = 1 if grid[cy][cx] else 2
+        full = all(t.cell(x, y) == 1 for y in range(h) for x in range(w) if grid[y][x])
+        t.check(good == seen and full, 'grille %d : la flèche juste %d fois sur %d, et tout est noirci' % (n + 1, good, seen))
+        m[BANK, GRID:GRID + 240] = [0] * 240
+        t.to_album()
+    t.close()
+    g.stop()
+    return t.lines, t.shots
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     errors, shots = 0, []
-    jobs = {'grilles': play, 'coeurs': hearts, 'carnet': album}
+    jobs = {'grilles': play, 'coeurs': hearts, 'carnet': album, 'indices': hints, 'fleche': arrow}
     langs = [a for a in sys.argv[2:] if a not in jobs] or langue.CODES
     what = [a for a in sys.argv[2:] if a in jobs] or list(jobs)
     with cf.ProcessPoolExecutor(6) as pool:

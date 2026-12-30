@@ -2,10 +2,15 @@
 
 - la nage : plus de monstres ; Link entre dans l'eau par la margelle, à chaque colonne, va dans les quatre coins et
   ressort tout seul ; les bords l'arrêtent ; les passages vers les autres écrans ; sans rêve cassé dans le Songe (0:6c) ;
-- le menu de Marine (1:5c), dans les cinq langues : « Piscine » ; fondu ; Link et Marine sur leurs bouées, une seule Marine ;
-  sa vie se remplit ; les phrases, une à la fois, toutes différentes ; A ou B : on sort, au bord, Link a la main ;
-  Marine est de nouveau au volley ; « Rien », « Viens! », « Volley », « Parler » font comme avant ;
-- quand Marine suit Link : A devant les bouées ; Non : rien ; Oui : pareil, et elle le suit encore après ;
+- la question, quand Link entre dans l'eau (une fois ; de nouveau s'il en est ressorti) ; Non : rien ; Oui sans Zelda : « appelle
+  Zelda » ; Oui : « ON ARRIVE ! », un éclair, Marine et Zelda dans leurs bouées, sa vie se remplit, Link nage ;
+- A près d'elles : leurs anecdotes, toutes, l'une après l'autre ; elles se tournent vers lui, et sont solides ;
+- B : il plonge, elles le grondent, il remonte ;
+- il sort de l'eau : un éclair, « ON SORT ! », elles ne sont plus là, Link a la main ; quand Marine suivait Link, elle le suit
+  de nouveau ;
+- le menu de Marine (1:5c) : « Rien », « Viens! », « Volley », « Parler » ;
+- en nageant avec Marine : B, il plonge, elle le gronde (elle seule : Zelda est à son hamac), il remonte ; sans
+  Marine, il plonge comme d'habitude ;
 - jamais plus de dix sprites sur une ligne pendant la baignade ;
 - Zelda : pas de hamac tant qu'elle n'est pas venue ; dans son hamac, solide, elle se balance et remplit son carnet de
   picross ; quand on lui parle, le hamac s'arrête, elle le pose, salue et cligne des yeux ; après chaque
@@ -14,7 +19,7 @@
   « Rien », la liste des musiques, le carnet de picross : on revient devant elle ; ses répliques ; le téléphone dit où
   elle est ; pendant le volley, elle est arbitre ; après, de nouveau au hamac.
 
-Usage : python tools/test_piscine.py DOSSIER_CAPTURES [nage|scene|langues|suivre|hamac]...   (ROM=chemin pour une autre ROM)
+Usage : python tools/test_piscine.py DOSSIER_CAPTURES [nage|plonge|scene|sans_zelda|langues|suivre|menu|hamac]...   (ROM=chemin pour une autre ROM)
 """
 import concurrent.futures as cf
 import os
@@ -26,16 +31,19 @@ sys.path.insert(0, HERE)
 import langue  # noqa: E402
 from debug_menu import GLOBAL_FLAGS, HEALTH, MAX_HEALTH, MENU_ACTIVE_STATE, MENU_TYPE, MENU_VOYAGE, PALETTE_THREAD, SELECTED_POSITION, TEXT_ACTIVE, TREASURES, Game  # noqa: E402
 
-PARTS = ('nage', 'scene', 'langues', 'suivre', 'hamac')
+PARTS = ('nage', 'plonge', 'scene', 'sans_zelda', 'langues', 'suivre', 'menu', 'hamac')
 STATE, FOLLOW, MUSIC, SELECTED = 0xc5ac, 0xc4bf, 0xcc35, 0xcba5
 DISABLED, MENU_OFF = 0xcc8a, 0xcc02
 NOCTAMBULE = 0xcde6                         # wBalladeNoctambule : ce qui reste avant le réveil
 FIN, ZELDA, LESSON = 0x5d, 0x66, 0x6c
+SWIMMING = Game.symbol('wLinkSwimmingState')[1]
 FLIPPERS = 0x2e
 ISLAND = 0x44                               # la musique de l'île
 ARRIVED, ISLAND_MARINE, SHELL, UMPIRE, FOLLOWER = 0x24, 0x14, 0x15, 0x2d, 0x19
-RINGS, IN_POOL, RING, HAMMOCK = 0x3b, 0x3c, 0x3d, 0x3e
-CHATS = range(0x5c17, 0x5c1f)
+RINGS, IN_POOL, RING, HAMMOCK, ZELDA_IN = 0x3b, 0x3c, 0x3d, 0x3e, 0x46
+MARINE_TALES = set(range(0x5c17, 0x5c1f)) | set(range(0x5313, 0x5317))
+ZELDA_TALES = set(range(0x5317, 0x531d))
+BATHING = 0x20
 OCARINA = 0x12
 # Zelda dans son hamac : on lui parle, où elle en est (0 : elle lit, 7 et 8 : elle écoute), sa lecture, son image
 SPOKEN, GREETING, STORY, IMAGE = 0x3a, 0x3b, 0x3d, 0x1e
@@ -110,55 +118,107 @@ class Pool:
         ys = [m[0xfe00 + 4 * k] - 16 for k in range(40) if 0 < m[0xfe00 + 4 * k] < 160]
         return max(sum(y <= line < y + 16 for y in ys) for line in range(144))
 
-    # --- la baignade, commencée (le fondu) ---
-    def bathe(self, follow, phrases=3, button='b'):
+    # --- la baignade ---
+    def enter(self, option=None, name=None):
+        """De la margelle, Link entre dans l'eau : la question ; et sa réponse."""
+        g, m = self.g, self.g.m
+        g.stand(4, 4)
+        g.text = 0
+        g.pb.button_press('down')
+        g.wait_until(lambda: m[TEXT_ACTIVE], 120)
+        g.pb.button_release('down')
+        asked = g.text
+        if name:
+            self.shot_choices(name)
+        if option is not None and asked:
+            g.choose(option, 2)
+        return asked
+
+    def close(self):
+        g, m = self.g, self.g.m
+        for _ in range(60):
+            if not m[TEXT_ACTIVE]:
+                return
+            g.press('a', 12)
+
+    def bathe(self, follow):
+        """« Oui » : elles arrivent."""
         g, m = self.g, self.g.m
         m[HEALTH] = 4
-        ok = g.wait_until(lambda: g.where() == (1, 0x6c) and self.objects(IN_POOL) and not m[PALETTE_THREAD], 400)
-        self.check(ok and m[STATE] == (0x21 if follow else 0x20), 'on est dans la piscine (état $%02x)' % m[STATE])
-        rings = self.objects(RING)
-        her = self.objects(IN_POOL)
-        self.check(len(her) == 1 and len(rings) == 2 and not self.objects(FOLLOWER) and not self.objects(ISLAND_MARINE),
-                   'une seule Marine, deux bouées')
-        g.w(50)
-        self.check(m[0xd004] == 8 and m[MENU_OFF] and m[DISABLED], 'Link ne fait que flotter')
+        self.check(g.wait_text(60) and g.text == 0x5311, '« ON ARRIVE ! » (%04x)' % g.text)
+        g.w(40)
+        self.shot('on_arrive')
+        self.close()
+        g.wait_until(lambda: m[PALETTE_THREAD], 30)
+        g.w(8)
+        self.shot('eclair_arrive')
+        self.check(g.wait_until(lambda: m[TEXT_ACTIVE], 200) and g.text == 0x5c16 and m[STATE] == BATHING, 'un éclair, et elles sont là (%04x)' % g.text)
+        g.w(70)
         self.shot('dans_l_eau')
+        self.close()
+        self.check([len(self.objects(n)) for n in (IN_POOL, ZELDA_IN, RING, FOLLOWER, ISLAND_MARINE)] == [1, 1, 2, 0, 0],
+                   'une Marine, une Zelda, deux bouées')
+        g.w(30)
         self.check(m[HEALTH] == m[MAX_HEALTH], 'sa vie se remplit (%d)' % m[HEALTH])
-        seen, crowd, places = [], 0, set()
-        for n in range(phrases + 1):
-            for _ in range(900):
+        y, x = g.link()
+        g.hold('right', 12)
+        self.check(m[0xd00d] > x and m[SWIMMING] and m[MENU_OFF], 'Link nage, sans menu')
+
+    def tales(self, page, tales, name, count=None):
+        """Toutes ses anecdotes (Link au-dessous d'elle, ou à côté)."""
+        g, m = self.g, self.g.m
+        seen, crowd, turns = [], 0, set()
+        for n in range(count or len(tales)):
+            y, x = m[page + 0x0b], m[page + 0x0d]
+            m[0xd00b], m[0xd00d], m[0xd008] = y + (2 if name == 'marine' else -3), x - 17, 1
+            g.hold('right', 4)
+            g.text = 0
+            g.press('a', 6)
+            g.wait_text(30)
+            seen.append(g.text)
+            turns.add(m[page + 0x7f])
+            for _ in range(70):
                 g.w(1)
                 crowd = max(crowd, self.crowded())
-                places.add((m[0xd00b], m[0xd00d]))
-                if m[TEXT_ACTIVE]:
-                    break
-            seen.append(g.text)
-            g.w(70)
-            self.shot('phrase_%d' % n)
-            for _ in range(40):
-                if not m[TEXT_ACTIVE]:
-                    break
-                g.press('a', 12)
-        self.check(seen[0] == 0x5c16 and all(t in CHATS for t in seen[1:]) and len(set(seen)) == len(seen),
-                   'Marine parle : ' + ' '.join('%04x' % t for t in seen))
+            self.shot('%s_%02d' % (name, n))
+            self.close()
+            g.w(6)
+        self.check(set(seen) <= tales and len(set(seen)) == len(seen), '%s raconte : %s' % (name, ' '.join('%04x' % t for t in seen)))
         self.check(crowd <= 10, 'au plus %d sprites sur une ligne' % crowd)
-        self.check(len(places) == 8, 'il flotte (%d places)' % len(places))
-        self.check(m[STATE] in (0x20, 0x21) and m[MUSIC] == ISLAND, "la musique de l'île ($%02x)" % m[MUSIC])
-        for key in ('up', 'start', 'select', 'right'):
-            g.press(key, 12)
-        self.check(m[STATE] in (0x20, 0x21) and not m[TEXT_ACTIVE] and not m[MENU_TYPE], 'les autres boutons ne font rien')
-        g.press(button, 20)
-        self.check(g.wait_text(60) and g.text == (0x5c20 if follow else 0x5c1f), '%s : on sort (%04x)' % (button.upper(), g.text))
+
+    def dive(self):
+        g, m = self.g, self.g.m
+        for n in range(2):
+            m[0xd00b], m[0xd00d] = 0x5c, 0x38
+            g.w(30)
+            g.text = 0
+            g.press('b', 16)
+            self.shot('il_plonge')
+            self.check(g.wait_text(60) and g.text == 0x530f, 'B : il plonge, elles le grondent (%04x)' % g.text)
+            g.w(70)
+            self.shot('bikinis')
+            self.close()
+            g.w(30)
+            self.check(m[STATE] == BATHING and not m[TEXT_ACTIVE] and not m[SWIMMING] & 0x80, 'il remonte')
+
+    def leave(self, follow):
+        g, m = self.g, self.g.m
+        m[0xd00b], m[0xd00d] = 0x54, 0x48
+        g.w(10)
+        g.text = 0
+        g.pb.button_press('up')
+        g.wait_until(lambda: m[PALETTE_THREAD], 200)
+        g.pb.button_release('up')
+        g.w(6)
+        self.shot('eclair_sort')
+        self.check(g.wait_text(200) and g.text == (0x5c20 if follow else 0x5c1f), "sorti de l'eau : un éclair, « ON SORT ! » (%04x)" % g.text)
         g.w(60)
         self.shot('on_sort')
-        while m[TEXT_ACTIVE]:
-            g.press('a', 12)
-        g.wait_until(lambda: m[STATE] == 0, 400)
-        g.settled()
-        g.w(60)
+        self.close()
+        g.w(40)
         self.shot('au_bord')
-        self.check(g.where() == (1, 0x6c) and m[STATE] == 0 and g.link() == (0x48, 0x48), 'au bord de la piscine (%d, %d)' % g.link())
-        self.check(len(self.objects(RINGS)) == 1 and not self.objects(RING) and not self.objects(IN_POOL), 'les bouées sont de nouveau sur le sable')
+        self.check(not m[STATE] and not m[SWIMMING] and len(self.objects(RINGS)) == 1
+                   and not any(self.objects(n) for n in (RING, IN_POOL, ZELDA_IN)), 'elles sont rentrées, les bouées sont sur le sable')
         self.check(len(self.objects(FOLLOWER)) == m[FOLLOW] == follow, 'Marine %s' % ('suit encore Link' if follow else 'est rentrée'))
         self.check(m[MUSIC] == ISLAND and self.free(), 'Link a la main')
 
@@ -173,20 +233,21 @@ def nage(t):
     for col in range(3, 8):
         g.stand(4, 4)
         g.goto(None, col * 16 + 8)
+        g.hold('down', 30)
+        g.choose(1, 2)
         g.hold('down', 90)
         deep = g.link()
         t.shot('colonne_%d' % col)
         g.hold('up', 110)
         t.check(0x60 < deep[0] < 0x70 and m[0xd00b] < 0x4c and m[HEALTH], 'colonne %d : il nage (%d, %d), il ressort (%d, %d)' % (col, *deep, *g.link()))
-    g.stand(4, 4)
-    g.hold('down', 30)
+    t.enter(1)
     corners = []
     for key in ('left', 'down', 'right', 'up', 'left'):
         g.hold(key, 160)
         corners.append(g.link())
         t.shot('bord_' + key)
         if not swim():
-            g.hold('down', 40)
+            t.enter(1)
     t.check(all(0x28 < x < 0x88 and y < 0x70 for y, x in corners), 'les bords : ' + ' '.join('%d,%d' % c for c in corners))
     g.hold('up', 120)
     t.check(not swim(), "sorti de l'eau")
@@ -213,43 +274,108 @@ def nage(t):
     t.check(deep[0] > 0x60 and not swim(), 'dans le Songe, on nage et on ressort aussi')
 
 
-def ask(t, option, name=None):
+def plonge(t):
     g, m = t.g, t.g.m
+    for follow, zelda, want in ((0, True, 0), (1, True, 0x5310), (1, False, 0x5310)):
+        t.flag(ZELDA, zelda)
+        m[FOLLOW] = follow
+        t.warp(0x6c, 0x34)
+        t.check(t.enter(1) == 0x5c15, 'la question (%04x)' % g.text)
+        g.hold('down', 60)
+        t.check(m[SWIMMING] & 15 == 3 and m[0xd00b] >= 0x50, 'Link nage')
+        g.text = 0
+        g.press('b', 16)
+        t.shot('plonge_%d%d' % (follow, zelda))
+        if not want:
+            t.check(m[SWIMMING] & 0x80 and not m[TEXT_ACTIVE] and not g.text, 'seul, il plonge')
+            g.w(130)
+            t.check(not m[SWIMMING] & 0x80, 'il remonte')
+            continue
+        t.check(g.wait_text(60) and g.text == want, 'avec Marine : elle seule parle (%04x)' % g.text)
+        g.w(90)
+        t.shot('gronde_%04x' % want)
+        g.text_through()
+        g.w(20)
+        t.check(not m[SWIMMING] & 0x80 and not m[TEXT_ACTIVE], 'il remonte aussitôt')
+        t.shot('remonte_%04x' % want)
+        g.w(60)
+        t.check(not m[TEXT_ACTIVE], 'elles ne le disent pas deux fois')
+        y = m[0xd00b]
+        g.hold('up', 120)
+        t.check(m[0xd00b] < y, 'il nage encore, il ressort')
+
+
+def ask(t, option, name=None):
+    g = t.g
     ok = t.talk(t.objects(ISLAND_MARINE)[0]) == 0x5b10
     if name:
         t.shot_choices(name)
-    g.choose(option, 5)
+    g.choose(option, 4)
     return ok
 
 
 def scene(t):
     g, m = t.g, t.g.m
+    t.warp(0x6c, 0x34)
+    t.check(t.enter(1, 'question') == 0x5c15, "il entre dans l'eau : la question (%04x)" % g.text)
+    g.text = 0
+    g.hold('down', 60)
+    g.hold('left', 40)
+    t.check(not g.text and not m[STATE] and not t.objects(IN_POOL), 'Non : il nage seul, on ne redemande pas')
+    m[0xd00b], m[0xd00d] = 0x54, 0x48
+    g.hold('up', 60)
+    t.check(t.enter(0) == 0x5c15, 'ressorti, rentré : on redemande (%04x)' % g.text)
+    t.bathe(0)
+    t.tales(t.objects(IN_POOL)[0], MARINE_TALES, 'marine')
+    t.tales(t.objects(ZELDA_IN)[0], ZELDA_TALES, 'zelda')
+    # elles sont solides : Link en fait le tour
+    p, = t.objects(IN_POOL)
+    m[0xd00b], m[0xd00d] = m[p + 0x0b], m[p + 0x0d] - 28
+    g.hold('right', 90)
+    t.check(m[0xd00d] < m[p + 0x0d] - 8 or abs(m[0xd00b] - m[p + 0x0b]) > 7, 'Marine est solide')
+    for key in ('left', 'down', 'right', 'left', 'down'):
+        g.hold(key, 30)
+        t.shot('tour_' + key)
+        if not m[SWIMMING]:
+            break
+    if m[SWIMMING]:
+        t.dive()
+        t.leave(0)
+    else:
+        t.check(False, 'il est sorti trop tôt')
+    t.check(t.enter(0) == 0x5c15, 'encore une fois (%04x)' % g.text)
+    t.bathe(0)
+    t.leave(0)
     t.warp(0x5c, 0x37)
-    ask(t, 4)
-    g.w(40)
-    t.check(m[STATE] == 0 and m[FOLLOW] == 0 and not m[TEXT_ACTIVE] and t.free(), '« Rien » : rien')
-    ask(t, 1)
-    t.check(g.wait_text(60) and (g.text == 0x5c4f or 0x5b19 <= g.text <= 0x5b1c), '« Parler » (%04x)' % g.text)
-    g.text_through()
-    ask(t, 3, 'menu')
-    t.bathe(0, 8)
-    t.warp(0x5c, 0x37)
-    t.check(len(t.objects(ISLAND_MARINE)) == 1 and t.objects(HAMMOCK), 'Marine est de nouveau au volley')
-    ask(t, 3)
-    t.bathe(0, 1, 'a')
-    t.warp(0x5c, 0x37)
-    ask(t, 0)
-    t.check(g.wait_text(60) and g.text == 0x5b11, '« Volley » : les règles (%04x)' % g.text)
+    t.check(len(t.objects(ISLAND_MARINE)) == 1 and t.objects(HAMMOCK), 'Marine est au volley, Zelda à son hamac')
+
+
+def sans_zelda(t):
+    g, m = t.g, t.g.m
+    t.flag(ZELDA, False)
+    for follow in (0, 1):
+        m[FOLLOW] = follow
+        t.warp(0x6c, 0x34)
+        t.check(t.enter(0) == 0x5c15, "il entre dans l'eau : la question (%04x)" % g.text)
+        t.check(g.wait_text(60) and g.text == 0x5312, 'à deux, c\'est triste (%04x)' % g.text)
+        g.w(70)
+        t.shot('triste_%d' % follow)
+        t.close()
+        g.w(30)
+        g.text = 0
+        g.hold('left', 30)
+        t.check(not g.text and m[SWIMMING] and not m[DISABLED] and not m[MENU_OFF] and not t.objects(IN_POOL), 'il nage, une seule fois')
 
 
 def langues(t):
-    g = t.g
+    t.warp(0x6c, 0x34)
+    t.check(t.enter(0, 'question') == 0x5c15, "il entre dans l'eau : la question (%04x)" % t.g.text)
+    t.bathe(0)
+    t.tales(t.objects(IN_POOL)[0], MARINE_TALES, 'marine')
+    t.tales(t.objects(ZELDA_IN)[0], ZELDA_TALES, 'zelda')
+    t.leave(0)
     t.warp(0x5c, 0x37)
     ask(t, 3, 'menu')
-    t.bathe(0, 8)
-    p = t.objects(RINGS)[0]
-    t.check(t.talk(p) == 0x5c15, 'les bouées (%04x)' % g.text)
-    t.shot_choices('question')
 
 
 def suivre(t):
@@ -261,21 +387,34 @@ def suivre(t):
     g.w(30)
     t.check(m[FOLLOW] == 1 and len(t.objects(FOLLOWER)) == 1, '« Viens! » : elle suit Link')
     t.warp(0x6c, 0x34)
-    p = t.objects(RINGS)[0]
-    t.check(t.talk(p) == 0x5c15, 'les bouées (%04x)' % g.text)
-    t.shot_choices('question')
-    g.choose(1, 2)
+    t.check(t.enter(1) == 0x5c15, "il entre dans l'eau : la question (%04x)" % g.text)
     g.w(40)
-    t.check(m[STATE] == 0 and len(t.objects(FOLLOWER)) == 1 and t.free(), 'Non : rien')
-    t.talk(p)
-    g.choose(0, 2)
+    t.check(m[STATE] == 0 and len(t.objects(FOLLOWER)) == 1 and t.free(), 'Non : elle nage avec lui')
+    m[0xd00b], m[0xd00d] = 0x54, 0x48
+    g.hold('up', 60)
+    t.enter(0)
     t.bathe(1)
+    t.tales(t.objects(IN_POOL)[0], MARINE_TALES, 'marine', 3)
+    t.dive()
+    t.leave(1)
     t.warp(0x5c, 0x37)
     t.check(len(t.objects(FOLLOWER)) == 1 and not t.objects(ISLAND_MARINE), 'au volley, elle suit toujours')
-    # la salle, dans tous les sens : on ne passe pas à travers les bouées, on en fait le tour
     t.warp(0x6c, 0x34)
     g.hold('right', 60)
     t.check(m[0xd00d] < 0x54, 'les bouées sont solides (x = %d)' % m[0xd00d])
+
+
+def menu(t):
+    g, m = t.g, t.g.m
+    t.warp(0x5c, 0x37)
+    ask(t, 3, 'menu')
+    g.w(40)
+    t.check(m[STATE] == 0 and m[FOLLOW] == 0 and not m[TEXT_ACTIVE] and t.free(), '« Rien » : rien')
+    ask(t, 1)
+    t.check(g.wait_text(60) and (g.text == 0x5c4f or 0x5b19 <= g.text <= 0x5b1c), '« Parler » (%04x)' % g.text)
+    g.text_through()
+    ask(t, 0)
+    t.check(g.wait_text(60) and g.text == 0x5b11, '« Volley » : les règles (%04x)' % g.text)
 
 
 def hamac(t):

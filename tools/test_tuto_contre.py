@@ -8,7 +8,8 @@
 - à toi : trop tôt, trop tard (aucun cœur perdu), au bout de trois essais le jeu montre encore le moment et attend
   A ; réussi : retour devant Bulle, « Tu as appris le contre parfait ! » ;
 - arrêter (B, Select, Start) à tout moment : le contre est appris quand même, aucun menu ne s'ouvre ;
-- refaire : Bulle propose « Oui, Tuto, Non » ; Oui plonge, le quart de cœur encore signalé ; Tuto recommence ;
+- refaire : l'épée, dans la vitrine de Bulle (« On s'entraîne ? ») ; elle, elle ne demande plus que « On replonge ? » :
+  Oui plonge, le quart de cœur encore signalé ;
 - ses objets, son anneau, ses cœurs et son point de retour reviennent ; sauvegarder et quitter après ; éteindre
   au milieu ne laisse rien ;
 - Bulle et son tuto d'abord, Marine ensuite (balladeBubulle.s) ; Marine qui suit Link attend au club.
@@ -241,17 +242,43 @@ def ask(want):
     g.face('up')
     g.press('a', 20)
     index = g.text & 0xff
-    g.wait_until(lambda: g.options_shown() == 3, 200)
+    g.wait_until(lambda: g.options_shown() == 2, 200)
     g.w(60)
-    check(index == 0xff and g.options_shown() == 3, 'Bulle : « On plonge ? » Oui, Tuto, Non')
-    if want == 1:
-        shoot('« On plonge ? » Oui, Tuto, Non')
-    g.choose(want, 3)
+    check(index == 0xe6 and g.options_shown() == 2, 'Bulle : « On replonge ? » Oui, Non')
+    if want:
+        shoot('« On replonge ? » Oui, Non')
+    g.choose(want, 2)
+    g.w(30)
+
+
+def showcase(want):
+    """La vitrine à l'épée ; want : la réponse à « On s'entraîne ? »"""
+    g.stand(4, 2)
+    g.face('up')
+    g.press('a', 20)
+    g.wait_until(lambda: g.options_shown() == 2, 200)
+    g.w(60)
+    check(g.text == 0x5cff and g.options_shown() == 2, "la vitrine à l'épée : « On s'entraîne ? » (%04x)" % g.text)
+    if want == 0:
+        shoot("La vitrine à l'épée")
+    g.choose(want, 2)
     g.w(30)
 
 
 def part_again():
-    """Une fois le contre appris : Oui, Tuto, Non"""
+    """La vitrine à l'épée : rien avant 3 m ; puis le tuto ; et Bulle : Oui, Non"""
+    g.warp(*CLUB, 0x53)
+    g.w(60)
+    g.text_through()
+    g.stand(4, 2)
+    g.face('up')
+    g.press('a', 40)
+    check(g.text == 0x5bff and g.m[TEXT_ACTIVE], "la vitrine à l'épée, avant 3 m : « Plonge à 3 m ! » (%04x)" % g.text)
+    g.w(60)
+    shoot("La vitrine à l'épée, avant 3 m")
+    g.text_through()
+    g.w(30)
+    check(g.where() == CLUB and not g.m[DISABLED], 'Link reste au club')
     flag(LEARNED, 1)
     flag(READY, 1)
     flag(0x5a, 1)           # la planche de surf
@@ -259,14 +286,16 @@ def part_again():
     g.warp(*CLUB, 0x53)
     g.w(60)
     before = kept()
-    ask(1)
-    check(until(lambda: g.where() == ROOM), 'Tuto : la salle')
+    showcase(1)
+    check(g.where() == CLUB and not g.m[DISABLED] and not g.m[TEXT_ACTIVE], 'Non : rien')
+    showcase(0)
+    check(until(lambda: g.where() == ROOM), 'Oui : la salle')
     g.m[SWORD_LEVEL] = 3    # (ses rayons partent, le cœur plein)
     check(until(lambda: master() == (TRY, WAIT), 2500), 'avec la Master Sword, la démonstration va au bout')
     check(press_at(0x10) == 0xfe, 'le contre avec la Master Sword')
     back(False)
     check(kept() == before, 'ses objets, son point de retour : comme avant')
-    ask(2)
+    ask(1)
     check(g.text & 0xff == 0xe3 and g.where() == CLUB, 'Non : « Quand tu veux ! »')
     g.text_through()
     g.m[SWORD_LEVEL] = 1

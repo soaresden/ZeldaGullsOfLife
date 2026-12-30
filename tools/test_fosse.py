@@ -243,6 +243,7 @@ g.text_through()
 g.w(45)
 shoot('f05b_noir', "L'écran devient noir")
 check(surface(), 'une syncope : Bulle remonte Link au club')
+check(1 <= g.m[HEALTH] <= 8, 'il se réveille avec un demi-cœur (%d quarts, deux secondes après au plus)' % g.m[HEALTH])
 check(g.m[DISABLE_TRANSITIONS] == 0, "les transitions d'écran remarchent")
 check(g.wait_text(120) and (g.text & 0xff) == 0x34, 'Bulle apprend le contre parfait')
 # (le tuto lui-même : tools/test_tuto_contre.py ; ici, on l'arrête)
@@ -265,7 +266,7 @@ g.w(300)
 check(16 <= g.m[HEALTH] <= 24, 'au club, il reprend son souffle : un cœur par seconde (2 -> %d quarts en 5 secondes)' % g.m[HEALTH])
 
 # À bout de souffle
-check(dive(8) == 0xff, 'le contre appris : « On plonge ? » Oui, Tuto, Non (TX_5cff)')
+check(dive(8) == 0xe6, 'le contre appris : « On replonge ? » Oui, Non (TX_5ae6)')
 for _ in range(1500):
     g.w(5)
     if g.m[TEXT_ACTIVE]:

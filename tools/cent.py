@@ -669,17 +669,26 @@ def forge():
     chest(4, 0xb2, 5, 11)
 
 
+def hook(way):
+    """Le grappin échange Link et ce qu'il touche ; encore une fois si Marine a parlé juste à ce moment-là."""
+    x = g.link()[1]
+    for _ in range(3):
+        g.wait_no_text()
+        g.face(way)
+        g.press('b', 160)
+        if abs(g.link()[1] - x) > 8:
+            break
+
+
 def cathedrale():
     visit(5, 0x7c, 0x97)
     texts(2)
     g.stand(5, 7, y_first=True)           # (au bord du trou : le grappin porte à cinq cases)
     equip(INV_B, SWITCH_HOOK)
-    g.face('left')
-    g.press('b', 120)
+    hook('left')
     g.stand(5, 3)
     g.w(90)
-    g.face('right')
-    g.press('b', 160)
+    hook('right')
     check(g.tile(0x53) == 0xdb, 'le diamant est sur le bouton')
     chest(5, 0x7c, 3, 11)
     visit(5, 0x93, 0x52)

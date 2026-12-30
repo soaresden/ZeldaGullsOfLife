@@ -1,8 +1,8 @@
 """Test du Sablier :
 - la Lune qui tombe (1F, 5:c1) donne le Sablier : c'est dans tools/test_prison.py (le donjon entier) ;
-- 5F, Dark Link (5:c4), par le menu de test (île 8, M-boss) : on retourne le Sablier, les ennemis
-  sont figés (wDisabledObjects) et ne
-  blessent pas Link ; on frappe un Link de l'ombre plusieurs fois : les coups sont comptés ;
+- 5F (5:c4), par le menu de test (île 8, M-boss), un Darknut à la place de Dark Link (qui ne craint que le contre
+  parfait : tools/test_darklink.py) : on retourne le Sablier, les ennemis sont figés (wDisabledObjects) et ne
+  blessent pas Link ; on en frappe un plusieurs fois : les coups sont comptés ;
 - à la fin, les coups éclatent : la vie de l'ennemi baisse en plus (1 + 2 + ... + n-1), le temps
   repart ; le Sablier ne se retourne plus tant que le sable n'est pas retombé.
 Usage : python tools/test_sablier.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
@@ -58,9 +58,17 @@ for _ in range(60):
     if not g.m[DISABLED_OBJECTS] and not g.m[TEXT_ACTIVE]:
         break
 g.w(30)
-foes = g.enemies()
-check(len(foes) > 0, 'des Link de l\'ombre (%d)' % len(foes))
+foes = g.enemies(0x64)
+check(len(foes) == 1, 'Dark Link')
+# Un Darknut à sa place
 target = foes[0]
+y, x = g.m[target + 0x0b], g.m[target + 0x0d]
+for i in range(0x40):
+    g.m[target + i] = 0
+g.m[target], g.m[target + 1], g.m[target + 0x0b], g.m[target + 0x0d] = 1, 0x21, y, x
+g.w(20)
+g.m[target + 0x29] = 24
+foes = [target]
 for b in foes:
     print('   ennemi %02x vie %d en %02x,%02x' % (g.m[b + 1], g.m[b + 0x29], g.m[b + 0x0b], g.m[b + 0x0d]))
 g.m[INV_B] = TREASURE_SABLIER
@@ -70,7 +78,7 @@ check(g.m[DISABLED_OBJECTS] & 0x0c == 0x0c, 'le Sablier retourné : ennemis et t
 check(sablier() is not None, "l'interaction du Sablier")
 pos = (g.m[target + 0x0b], g.m[target + 0x0d])
 g.w(30)
-check((g.m[target + 0x0b], g.m[target + 0x0d]) == pos, 'un Link de l\'ombre ne bouge plus')
+check((g.m[target + 0x0b], g.m[target + 0x0d]) == pos, "l'ennemi ne bouge plus")
 shoot('s02_fige', 'Le temps arrêté : le décor assombri')
 life0 = g.m[target + 0x29]
 health0 = g.m[HEALTH]

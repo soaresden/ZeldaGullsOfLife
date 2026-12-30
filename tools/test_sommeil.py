@@ -151,7 +151,7 @@ def crystal():
     g.w(16)
     g.pb.button_release('right')
     g.pb.button_release('b')         # on tire
-    g.w(50)
+    return g.wait_until(lit, 50)     # (trop tôt, il ne reste allumé que 40 images)
 
 
 def burn():
@@ -173,8 +173,7 @@ def dream(row, col):
 
 
 # Dans le désordre : rien ne tient
-crystal()
-check(lit(), 'le cristal frappé le premier : il s\'allume', g)
+check(crystal(), 'le cristal frappé le premier : il s\'allume', g)
 shoot(g, 's05b_desordre', 'Trop tôt : il va s\'éteindre')
 g.w(60)
 check(g.tile(0x54) == CRYSTAL and not solved(), '... et s\'éteint : il fallait creuser avant', g)

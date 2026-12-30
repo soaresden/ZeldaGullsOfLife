@@ -6,6 +6,8 @@
   chaise d'arbitre suit le ballon des yeux ;
 - Link renvoie le ballon ; deux touches de suite : le point est pour Marine, qui se moque ;
 - le ballon dans le camp de Marine : le point est pour Link, et Marine râle (TX_5aa8, TX_5aa9, puis une autre) ; il gagne : le double bisou, sa vie remonte ;
+- le ballon reste toujours à l'écran : renvoyé par Marine du fond de son camp, il part bien à gauche ; au bord, il
+  rebondit ; pendant de vraies parties, il ne saute jamais d'un côté à l'autre, et le point est pour le bon camp ;
 - retour sur la plage, ses objets rendus ; Marine gagne : pas de bisou.
 
 Usage : python tools/test_volley.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
@@ -160,6 +162,75 @@ def run(lang):
         g.w(1)
         looks.add((m[zelda + 0x3e], m[zelda + 0x3f]))
     check(len(looks) >= 2, 'Zelda suit le ballon des yeux')
+
+    # Du fond de son camp, Marine le renvoie toujours vers Link (elle vise au hasard : plusieurs fois)
+    def track(frames, move=None):
+        """Suivre le ballon : ses x, ses sauts (plus de 8 pixels en une image, hors service), les mauvais points."""
+        xs, jumps, wrong, last, score, side = [], [], [], None, (m[LINK], m[MARINE]), None
+        for i in range(frames):
+            if move:
+                move(i)
+            g.w(1)
+            if m[TEXT]:
+                g.text_through(16)
+                last = None
+                continue
+            if m[STATE] not in (4, 5) or not objects(0x17):
+                last = None
+                continue
+            b = ball()
+            x = m[b + 0x0d]
+            if m[b + 0x39] or m[b + 4] == 0:
+                last = None
+                continue
+            xs.append(x)
+            if last is not None and abs(x - last) > 8 and not (abs(x - 0x50) == 10):
+                jumps.append((last, x))
+            now = m[LINK], m[MARINE]
+            if now != score:
+                if m[b + 0x31] < 3 and (now[0] > score[0]) != (x >= 0x50):
+                    wrong.append((x, score, now))
+                score = now
+                if max(now) > 3:
+                    m[LINK] = m[MARINE] = 0
+                    score = 0, 0
+            last = x
+        return xs, jumps, wrong
+
+    state(4, 900)
+    back = []
+    for n in range(14):
+        state(4, 900)
+        g.wait_until(lambda: m[STATE] == 4 and m[ball() + 0x39] == 0, 300)
+        b, me = ball(), objects(0x18)[0]
+        m[LINK] = m[MARINE] = 0
+        m[me + 0x0d], m[me + 0x33] = 0x96, 0x96             # (elle est tout au fond, le ballon aussi)
+        m[b + 0x0d], m[b + 0x31], m[b + 0x32], m[b + 0x35] = 0x98, 30, 0xf0, 1
+        m[b + 0x33] = m[b + 0x34] = 0
+        g.wait_until(lambda: m[b + 0x35] == 2, 60)
+        if m[b + 0x35] == 2:
+            back.append(m[b + 0x34] >= 0x80)
+        m[0xd00d] = 0x28
+        g.w(70)
+        if m[TEXT]:
+            g.text_through(16)
+    check(len(back) >= 8 and all(back), 'du fond, Marine renvoie toujours le ballon vers Link (%d sur %d)' % (sum(back), len(back)))
+
+    # De vraies parties : Link court sous le ballon, avec un peu de retard, et saute parfois
+    def follow(i):
+        if m[STATE] != 4 or not objects(0x17):
+            return
+        b = ball()
+        aim = m[b + 0x36] if m[b + 0x35] == 2 else 0x28
+        key = 'right' if m[0xd00d] < aim - 3 else 'left' if m[0xd00d] > aim + 3 else None
+        if key and i % 5:
+            g.pb.button(key, 1)
+        if i % 97 == 0:
+            g.pb.button('a', 12)
+    xs, jumps, wrong = track(3600, follow)
+    check(xs and 8 <= min(xs) and max(xs) <= 0x98, "le ballon reste à l'écran (de %d à %d)" % (min(xs), max(xs)))
+    check(not jumps, 'il ne saute jamais (%s)' % jumps[:4])
+    check(not wrong, 'le point est pour le bon camp (%s)' % wrong[:4])
 
     # deux touches de suite
     state(4, 900)

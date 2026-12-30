@@ -6,7 +6,7 @@
   (5:ef) ; sans elle, ce n'est qu'un miroir ;
 - la 1re fois : Link va près du feu, l'acclamation (« BRAVO! 100 %! »), l'histoire, le dernier
   mot ; pas la 2e ; la musique de la fête ;
-- tout le monde parle (la foule du décor, Marine, Zelda, Tarkin), le panneau, le music test ;
+- tout le monde parle (la foule du décor, Marine, Zelda, Tarkin), le panneau, le sound test ;
 - la question de Marine : non, elle « efface » la sauvegarde sur une musique de boss (RIEN n'y touche) ; oui,
   le second générique, et retour à la même place ;
 - la porte du retour, poussée vers le bas : chez Marine.
@@ -18,7 +18,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from debug_menu import GLOBAL_FLAGS, Game
+from debug_menu import GLOBAL_FLAGS, MENU_ACTIVE_STATE, MENU_TYPE, PALETTE_THREAD, Game
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -203,18 +203,32 @@ for done, want, left in ((0, 0x74, 0x20), (13, 0x74, 7), (20, 0x5d, None), (39, 
     g.text_through()
     g.w(10)
 
-# Le panneau, le music test
-check(talk(0xa6, 0xd8, 'up') is not None, 'le panneau : les remerciements')
+# Le panneau, le sound test : à pied, depuis la porte
+def walk(row, col, what):
+    """Link va se mettre devant, sans être posé là par le test."""
+    g.stand(row, col)
+    here = abs(link()[0] - row * 16 - 8) <= 2 and abs(link()[1] - col * 16 - 8) <= 2
+    check(here, 'on peut aller à pied devant %s : %s' % (what, link()))
+    g.face('up')
+    g.press('a', 10)
+
+
+g.m[0xd00b], g.m[0xd00d] = 0x98, 0xc8       # (là où l'on arrive)
+g.w(4)
+walk(9, 13, 'le panneau')
+check(g.wait_text(60), 'le panneau : les remerciements')
 shoot('e03_merci')
 read(60)
-check(talk(0xa6, 0x18, 'up') is not None, 'le music test')
-g.choose(0, 4)              # +1
-g.w(20)
-g.choose(2, 4)              # Jouer
-g.w(20)
-g.choose(3, 4)              # Fin
-g.w(20)
-g.text_through()
+for col, what in ((8, 'les bruitages'), (6, 'les musiques')):
+    walk(9, col, what)
+    check(g.wait_until(lambda: g.m[MENU_ACTIVE_STATE] == 1 and not g.m[PALETTE_THREAD], 200), "%s : le sound test s'ouvre (test_sons.py)" % what)
+    g.w(20)
+    check(g.m[0xcbb3] == (col == 8), 'dans sa colonne')
+    shoot('e03_sons%d' % col)
+    g.press('b', 10)
+    check(g.wait_until(lambda: not g.m[MENU_TYPE] and not g.m[PALETTE_THREAD], 200), 'il se ferme')
+    g.w(30)
+shoot('e03_coquillages')
 
 # La question : non (la sauvegarde ne bouge pas), puis oui
 before = sram()

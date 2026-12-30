@@ -2,7 +2,8 @@
 
 - la première visite, en mouette ou humaine : au refrain, elle chante toute seule, trois bulles suivent les notes et se
   ferment seules, puis elle s'excuse ; plus rien au refrain suivant, la musique continue ;
-- la visite suivante : sa question à l'entrée ; « Oui » : le refrain tout de suite, et toute la mélodie de la chanson
+- la partie reprise avant la fin du palais : ni question, ni chanson ;
+- la visite suivante, le palais fini : sa question à l'entrée ; « Oui » : le refrain tout de suite, et toute la mélodie de la chanson
   jusqu'au refrain suivant, sans excuses ; « Non » : rien ;
 - après la fin : humaine, elle a sa vraie voix ; si elle ne suit pas Link, rien ; quand Link ne fait rien, elle chante la
   mélodie sans couper la musique, jusqu'à la fin du refrain ; dans un autre donjon, elle se tait ;
@@ -42,7 +43,7 @@ def check(ok, what):
 class Visit:
     """Link entre dans le Palais Givré (4:55), le nom du donjon est lu."""
 
-    def __init__(self, name, sung=False, end=False, follow=False, speed=None):
+    def __init__(self, name, sung=False, end=False, follow=False, speed=None, done=None):
         self.name = name
         self.texts = []
 
@@ -63,6 +64,8 @@ class Visit:
             m[sym('wTextSpeed')] = speed
         self.flag(CHANTE, sung)
         self.flag(FIN, end)
+        done = sung if done is None else done  # (le palais fini : la 7e essence)
+        m[sym('wEssencesObtained')] = m[sym('wEssencesObtained')] & 0xbf | 0x40 * done
         m[sym('wBalladeMarineFollow')] = int(follow)
         g.warp(4, 0x55, 0x97)
         g.wait_until(lambda: m[TEXT_ON], 300)
@@ -247,6 +250,12 @@ def yes():
     check(v.m[sym('wBalladeChante')] == 0, 'oui : dehors, prête pour la prochaine visite')
 
 
+def resumed():
+    v = Visit('reprise', sung=True, done=False)
+    v.silent(3400, 'le palais pas fini : ni question ni chanson')
+    check(v.m[sym('wActiveMusic')] == 0x16, 'reprise : la musique du palais')
+
+
 def no():
     v = Visit('non', sung=True, speed=4)
     v.question(False)
@@ -341,7 +350,7 @@ def hint():
               'indice : %s (%s)' % ('chanson entendue, plus d\'indice' if sung else 'elle parle du refrain', ' '.join('%02x' % s for s in seen)))
 
 
-PARTS = {'premiere': first, 'premhum': first_human, 'oui': yes, 'non': no, 'humaine': human, 'repos': idle, 'absente': away, 'indice': hint}
+PARTS = {'premiere': first, 'premhum': first_human, 'oui': yes, 'reprise': resumed, 'non': no, 'humaine': human, 'repos': idle, 'absente': away, 'indice': hint}
 for part in sys.argv[2:] or PARTS:
     PARTS[part]()
 sheet(shots, os.path.join(OUT, 'planche%s.png' % ('_' + sys.argv[2] if sys.argv[2:] else '')))

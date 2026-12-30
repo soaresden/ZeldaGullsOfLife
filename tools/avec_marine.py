@@ -72,7 +72,7 @@ def fetch():
     g.face('up')
     g.press('a', 30)
     check(g.wait_text(60) and g.text == 0x5b10, 'Marine : « On fait quoi? » (%04x)' % g.text)
-    g.choose(2, 5)
+    g.choose(2, 4)
     texts(2)
     check(m[FOLLOW] == 1 and len(follows()) == 1, 'Marine vient avec Link')
 

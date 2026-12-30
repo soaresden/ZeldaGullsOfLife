@@ -11,7 +11,8 @@ Donjon). Chaque énigme est résolue comme un joueur :
   du boss) ; 62 l'allée de glace ; la porte du boss ; Givrolin ; l'essence ; la fin du chapitre 7 ;
 - dehors (1:b2), la porte ouverte se voit toujours (jamais un trou noir) : en sortant du palais, en arrivant par un bord.
 
-Seule triche : le mini-boss et le boss sont retirés (leur vie mise à zéro), et Link garde sa vie
+Seule triche : le mini-boss, le boss et les ennemis du carrefour (4:59 : ils repoussent Link contre le mur, qui ne se
+défend pas) sont retirés (leur vie mise à zéro), et Link garde sa vie
 pleine.
 
 Usage : python tools/test_palais.py DOSSIER_CAPTURES   (ROM=chemin pour une autre ROM)
@@ -199,6 +200,7 @@ g.route((5, 1))
 check(g.go('left', (4, 0x59)), "le carrefour de l'ouest (4:59)")
 
 # --- 5b : deux torches, deux graines en biais (la petite clé 1)
+g.clear_enemies()
 g.route((3, 13), (3, 7), (1, 7))
 check(g.go('up', (4, 0x5b)), 'les torches (4:5b)')
 g.stand(9, 10)
@@ -363,9 +365,9 @@ hp = g.m[rr + 0x29]
 g.m[0xc6c5] |= 0x02
 g.m[0xd00b], g.m[0xd00d] = g.m[rr + 0x0b] + 20, g.m[rr + 0x0d]
 g.face('up')
-g.hold('a', 70)
+g.hold('a', 200)
 g.w(20)
-check(g.m[rr + 0x29] == hp, 'le tourbillon du Bracelet laisse Givrolin entier (%d -> %d)' % (hp, g.m[rr + 0x29]))
+check(g.m[rr + 0x29] == hp, 'l\'épée chargée et le Bracelet laissent Givrolin entier (%d -> %d)' % (hp, g.m[rr + 0x29]))
 # Givrolin a quatre formes (l'épée, les bombes, le Lance-Graines, le bracelet) ; sa vie ne compte
 # pas : on le met à la fin de la dernière (état $0c, sous-état 4, var35 = 3 coups : enemyBoss_dead)
 for _ in range(12):

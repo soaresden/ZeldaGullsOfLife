@@ -318,7 +318,11 @@ g.text_through()
 check(g.wait_text(200), 'Marine lit le vent')
 g.w(40)
 shoot('c15_vent', 'Marine lit le vent')
-g.text_through(60)
+for _ in range(20):
+    if g.global_flag(GLOBALFLAG_BALLADE_ISLAND6):
+        break
+    g.text_through(60)
+    g.w(10)
 check(g.global_flag(GLOBALFLAG_BALLADE_ISLAND6), 'le Nid des Vents est repéré')
 
 sheet(shots, os.path.join(OUT, 'planche.png'))

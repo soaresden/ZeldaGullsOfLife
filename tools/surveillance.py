@@ -170,7 +170,9 @@ class Surveillance:
         spot = lambda: 'Marine y %02x x %02x, brique %02x' % (y, x, tile)
         side = self('wTilesetFlags') & 0x20         # (en vue de côté : l'eau et le vide sont le décor)
         self.long('MUR', not z and wall == 0x0f, n, 60, spot)
-        self.long('TROU', not z and not side and tile in HOLES, n, 60, spot)
+        # (les deux pieds : au bord, un pixel au-dessus du vide, elle tient)
+        feet = [m[self.at['wRoomLayout'] + (((y + 4) & 0xf0) | (x + dx & 0xff) >> 4)] for dx in (-3, 3)]
+        self.long('TROU', not z and not side and all(t in HOLES for t in feet), n, 60, spot)
         self.long('EAU', not z and not side and not swims and tile in WATER, n, 60, spot)
         dy, dx = abs(y - here[0]), abs(x - here[1])
         self.long('LOIN', max(dy, dx) > 96, n, 360, spot)

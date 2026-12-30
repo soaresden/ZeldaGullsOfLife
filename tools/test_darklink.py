@@ -1,23 +1,27 @@
 """Test du duel contre Dark Link (la Tour Sans-Nuit, 5F, 5:c4 ; code/ages/balladeDarkLink.s).
 
+Seul le contre parfait (l'épée au dernier moment, pendant sa fente) le blesse.
 - immobile : Link reste à côté de lui, de travers, sans bouger : des coups d'épée, jamais de bombe ;
 - colle : Link le suit partout ; pareil, et Dark Link n'hésite pas entre deux directions ;
 - coin : pareil, Dark Link acculé dans un coin de la salle ;
 - loin : Link reste loin : des flèches et des bombes ;
-- colere : ses huit derniers coups : il clignote orange et gris, enchaîne les fentes, ne souffle plus ;
-- prudent : sans rien tricher (la vraie vie, l'épée de base), un joueur qui s'écarte et ne frappe que
-  quand il souffle arrive au bout, au moins une fois sur huit combats : c'est dur, mais on peut gagner ;
-- battu, battu3 : avec l'épée de base et la Master Sword, 28 coups (20, puis 8 en berserker). Battu à l'épée, par la vraie porte ; la cage s'ouvre ; on repasse dans la salle plus tard (on
-  remonte la tour après être mort) : il n'est pas revenu.
+- colere : ses derniers contres : il clignote orange et gris, enchaîne les fentes ;
+- objets : épée hors de sa fente, bombes, graines, boomerang, grappin : rien ne le blesse, ni ne l'arrête ;
+- bon, moyen, maladroit : un joueur simulé (ses coups tombent à 3, 5 ou 7 images près) le bat, sans tricher sur sa vie ;
+- tape : un joueur qui frappe sans arrêt ne lui fait rien ; Marine lui redit quoi faire (TX_5c42) ;
+- battu, battu3 : par la vraie porte, avec l'épée de base sans la leçon de Bulle (Marine : TX_5c41), et la Master Sword
+  avec elle (TX_5c3e) ; sept contres ; la cage s'ouvre ; on repasse dans la salle plus tard (on remonte la tour après
+  être mort) : il n'est pas revenu.
 
 Usage : python tools/test_darklink.py DOSSIER [scenario]   (ROM=chemin pour une autre ROM)
 """
 import os
+import random
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-SCENARIOS = ('immobile', 'colle', 'coin', 'loin', 'colere', 'prudent', 'battu', 'battu3')
+SCENARIOS = ('immobile', 'colle', 'coin', 'loin', 'colere', 'objets', 'bon', 'moyen', 'maladroit', 'tape', 'battu', 'battu3')
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 if len(sys.argv) < 3:
@@ -36,7 +40,9 @@ name = sys.argv[2]
 LINK_MIMIC, ARROW, BOMB = 0x64, 0x1a, 0x47
 FLAGS, LIFE, MAX_LIFE = 0xca00 + 0xc4, 0xc6aa, 0xc6ab       # (les drapeaux de la salle 5:c4)
 LINK_Y, LINK_X, SWORD_LEVEL = 0xd00b, 0xd00d, 0xc6b2
-HITS, BERSERK = 28, 8
+PARRIES, BERSERK = 7, 3
+LESSON = 0xc6d0 + 0x61 // 8, 1 << 0x61 % 8         # (la leçon de Bulle : GLOBALFLAG_BALLADE_CONTRE)
+INV_B, INV_A = 0xc688, 0xc689
 GREY = 'ff7f00004a29bf14'         # (blanc, noir, gris, rouge des yeux)
 fails = 0
 g = Game()
@@ -76,42 +82,75 @@ def step_to(near):
     return True
 
 
+def duel(error, seed=1, limit=60 * 100, mash=False, cheat=False, each=None):
+    """Le duel, joué par un humain simulé : il attend la garde de Dark Link, et frappe juste avant le choc, à « error »
+    images près (écart type). Rend (images, contres, vie perdue en quarts, textes vus)."""
+    rnd = random.Random(seed)
+    n, parries, lost, said, press, phase = 0, 0, 0, [], None, 0
+    hp, life = m[dark() + 0x29], m[LIFE]
+    while dark() and m[LIFE] and n < limit:
+        p = dark()
+        dy, dx = gap()
+        far = max(abs(dy), abs(dx))
+        lost += max(0, life - m[LIFE])
+        if cheat and m[LIFE] < 8:
+            m[LIFE] = m[MAX_LIFE]
+        life = m[LIFE]
+        parries, hp = parries + (m[p + 0x29] < hp), m[p + 0x29]
+        if m[p + 0x31] != phase:
+            phase = m[p + 0x31]
+            if phase == 1 and not mash:
+                press = n + m[p + 6] + max(0, (far - 15) / 3) - 4 + rnd.gauss(0, error)
+        if mash and n % 17 == 0 or press is not None and n >= press:
+            g.pb.button('b', 3)
+            press = None
+        if phase in (0, 3, 4) and press is None:
+            step_to(30)
+        if m[TEXT_ACTIVE]:
+            said.append(g.text)
+            g.text_through()
+        if each:
+            each(n, p)
+        g.w(1)
+        n += 1
+    return n, parries + (hp and not dark()), lost, said
+
+
 g.level(8, 'Boss', 'fr')
 m[FLAGS] = 0                    # (le menu de test arrive après lui : on remet la salle à zéro)
 m[0xc6bf] &= 0x7f
 
 if name in ('battu', 'battu3'):
     m[SWORD_LEVEL] = 3 if name == 'battu3' else 1
+    m[LESSON[0]] = m[LESSON[0]] | LESSON[1] if name == 'battu3' else m[LESSON[0]] & ~LESSON[1]
+    m[INV_B], m[INV_A] = 5, 0
     g.warp(5, 0xcb, 0x57)
     g.w(60)
     g.text_through()
     g.route((5, 7), (5, 1))
     check(g.go('left', (5, 0xc4)), 'entré par la porte (5:c4)')
+    g.wait_text(200)
+    check(g.text == (0x5c3e if name == 'battu3' else 0x5c41), 'Marine dit comment le battre (TX_%04x)' % g.text)
     g.w(60)
     g.text_through()
     check(dark() is not None, 'Dark Link est là')
-    n, hits, life, angry, colors, grey = 0, 0, m[dark() + 0x29], None, set(), set()
-    check(life == HITS, '%d coups à donner' % life)
-    while dark() and n < 9000:
-        m[LIFE] = m[MAX_LIFE]
-        p = dark()
-        hits, life = hits + (m[p + 0x29] < life), m[p + 0x29]
+    check(m[dark() + 0x29] == PARRIES, '%d contres à donner' % m[dark() + 0x29])
+    angry, colors, grey = [], set(), set()
+
+    def look(n, p):
         if m[p + 0x38]:
-            if angry is None:
-                angry = hits, n
-            if n - angry[1] in (3, 7, 30, 200, 260, 330):
-                g.shot(os.path.join(OUT, '%s_colere%03d.png' % (name, n - angry[1])))
+            if not angry:
+                angry.append((n, m[p + 0x29]))
+            if n - angry[0][0] in (3, 7, 30, 200):
+                g.shot(os.path.join(OUT, '%s_colere%03d.png' % (name, n - angry[0][0])))
             colors.add(m[p + 0x1c] & 7)
         if n % 20 == 0:
             grey.add(palette(7))
-        if not step_to(14) and n % 16 == 0:
-            g.pb.button('b', 3)
-        g.w(1)
-        n += 1
-    check(n < 9000, "battu à l'épée en %.0f s" % (n / 60))
-    check(angry and angry[0] == HITS - BERSERK, 'en colère au %s (à %.0f s)' % (
-        '%de coup' % angry[0] if angry else '?', angry[1] / 60 if angry else 0))
-    check(hits in (HITS - 1, HITS), 'battu en %d coups (épée de niveau %d)' % (HITS, m[SWORD_LEVEL]))
+    n, parries, lost, said = duel(4, seed=3, cheat=True, each=look)
+    check(not dark(), "battu à l'épée en %.0f s" % (n / 60))
+    check(angry and angry[0][1] == BERSERK, 'en colère quand il en reste %d (à %.0f s)' % (
+        angry[0][1] if angry else -1, angry[0][0] / 60 if angry else 0))
+    check(parries == PARRIES, 'battu en %d contres (épée de niveau %d)' % (parries, m[SWORD_LEVEL]))
     check(colors >= {3, 7} and grey == {GREY}, 'il clignote orange et gris (sa couleur ne change pas, même si Link pousse une statue)')
     for _ in range(24):
         g.text_through()
@@ -138,42 +177,74 @@ g.warp(5, 0xc4, 0x67)
 g.w(90)
 g.text_through()
 g.w(30)
-if name == 'prudent':
-    # Pas de triche : la vie baisse pour de vrai. Le combat a sa part de hasard : jusqu'à huit essais, partis plus ou moins tard
-    ready = os.path.join(OUT, 'prudent.state')
+if name in ('bon', 'moyen', 'maladroit', 'tape'):
+    # Pas de triche : la vie baisse pour de vrai. Le combat a sa part de hasard : quatre combats, partis plus ou moins tard
+    ready = os.path.join(OUT, name + '.state')
     with open(ready, 'wb') as f:
         g.pb.save_state(f)
-    for late in (0, 7, 13, 22, 31, 44, 58, 75):
+    won = 0
+    for seed, late in enumerate((0, 13, 31, 58) if name != 'tape' else (0, 31)):
         with open(ready, 'rb') as f:
             g.pb.load_state(f)
         g.w(late)
-        m[LIFE], m[SWORD_LEVEL], n, reach = m[MAX_LIFE], 1, 0, None
-        while dark() and m[LIFE] and n < 60 * 400:
-            p = dark()
+        m[LIFE], m[SWORD_LEVEL], m[INV_B], m[INV_A] = m[MAX_LIFE], 1, 5, 0
+        n, parries, lost, said = duel({'bon': 3, 'moyen': 5, 'maladroit': 7}.get(name), seed, 60 * (40 if name == 'tape' else 100), name == 'tape')
+        won += dark() is None and m[LIFE] > 0
+        print('     %s en %d s : %d contres, %.1f cœurs perdus sur %d' % (
+            'gagné' if not dark() else 'perdu' if not m[LIFE] else 'pas fini', n // 60, parries, lost / 4, m[MAX_LIFE] // 4), flush=True)
+        if name == 'tape':
+            check(not parries and dark(), 'frapper sans arrêt : pas un contre')
+            check(0x5c42 in said, 'Marine lui redit quoi faire (%s)' % ' '.join('%04x' % t for t in said))
+    if name != 'tape':
+        need = {'bon': 4, 'moyen': 3, 'maladroit': 2}[name]
+        check(won >= need, '%d combats gagnés sur 4 (au moins %d)' % (won, need))
+    sys.stdout.flush()
+    os._exit(bool(fails))
+if name == 'objets':
+    # (objet, graine choisie, nom) ; Link à côté de lui ; chacun trois fois
+    m[LESSON[0]] |= LESSON[1]
+    TOOLS = [(0x05, None, 'épée'), (0x03, None, 'bombe'), (0x06, None, 'boomerang'), (0x0a, None, 'grappin')]
+    TOOLS += [(0x19, s, 'graine %d' % s) for s in range(5)] + [(0x0f, s, 'lance-graines %d' % s) for s in range(5)]
+    for item, seed, label in TOOLS:
+        slow, touched = 0, 0
+        for _ in range(3):
+            for k in range(300):        # (jamais pendant sa fente : ce serait un contre)
+                p = dark()
+                if m[p + 0x31] == 3 and m[p + 6] > 20:
+                    break
+                step_to(20)
+                g.w(1)
             dy, dx = gap()
-            if m[p + 0x38] and reach is None:
-                reach = n, m[LIFE]
-            phase, far = m[p + 0x31], abs(dy) + abs(dx)
-            if phase == 3:
-                if not step_to(15) and n % 10 == 0:
-                    g.pb.button('b', 3)
-            elif phase in (0, 4) and far > 40:
-                step_to(15)             # (l'attirer : il se fend quand on est près)
-            elif phase in (1, 2):
-                # s'écarter de sa ligne, du côté où il y a de la place
-                if abs(dy) > abs(dx):
-                    g.pb.button('right' if m[LINK_X] < 0x78 else 'left', 2)
-                else:
-                    g.pb.button('down' if m[LINK_Y] < 0x58 else 'up', 2)
-            g.w(1)
-            n += 1
-        won = dark() is None and m[LIFE] > 0
-        print('     il lui reste %d coups ; colère à %s ; fini à %d s, %.1f cœurs sur %d' % (
-            m[dark() + 0x29] if dark() else 0,
-            '%d s avec %.1f cœurs' % (reach[0] // 60, reach[1] / 4) if reach else '?', n // 60, m[LIFE] / 4, m[MAX_LIFE] // 4), flush=True)
-        if won:
+            m[INV_B], m[INV_A] = item, 0
+            m[g.symbol('wNumBombs')[1]] = 0x10
+            for i in range(5):
+                m[g.symbol('wNumEmberSeeds')[1] + i] = 0x20
+            if seed is not None:
+                m[g.symbol('wSatchelSelectedSeeds')[1]] = m[g.symbol('wShooterSelectedSeeds')[1]] = seed
+            m[p + 0x0b], m[p + 0x0d] = 0x50, 0x78
+            m[LINK_Y], m[LINK_X] = 0x50 + 18, 0x78
+            g.face('up')
+            for k in range(90):
+                if k % 20 == 0:
+                    g.pb.button('b', 6)
+                m[LIFE] = m[MAX_LIFE]
+                p = dark()
+                if not p:
+                    break
+                touched += m[p + 0x2b] != 0
+                slow = max(slow, m[p + 0x2e])       # (Enemy.stunCounter)
+                g.w(1)
+            if not dark():
+                break
+            if m[TEXT_ACTIVE]:
+                g.text_through()
+        p = dark()
+        alive = p is not None and m[p + 0x29] == PARRIES and not slow
+        check(alive, '%s : rien (vie %s, étourdi %d ; touché pendant %d images)' % (label, m[p + 0x29] if p else 'mort', slow, touched))
+        if not p:
             break
-    check(won, 'un joueur prudent le bat, sans tricher')
+        m[p + 0x29] = PARRIES
+        g.w(30)
     sys.stdout.flush()
     os._exit(bool(fails))
 events, phase, last_turn, quick, still, longest, last = [], 0, -99, 0, 0, 0, None
@@ -191,7 +262,9 @@ for f in range(3600):
     if not p:
         break
     m[LIFE] = m[MAX_LIFE]
-    m[p + 0x29] = BERSERK if name == 'colere' else HITS
+    m[p + 0x29] = BERSERK if name == 'colere' else PARRIES
+    if m[TEXT_ACTIVE]:
+        g.text_through()
     if name == 'immobile':
         # de travers, à une case de lui (remis là quand il s'est éloigné : on le suit)
         dy, dx = gap()
