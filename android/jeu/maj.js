@@ -37,7 +37,7 @@ async function chercherMaj() {
     montrerMaj();
     if (reglages.majvue === v) return;                      // (annoncée une fois ; ensuite, elle attend dans la pause)
     reglages.majvue = v; montrerReglages();
-    dire(dit('Version ' + v + ' disponible', 'Version ' + v + ' is out'), dit('Voir', 'See'), () => { $('#mot').classList.remove('vu'); ouvrir(); });
+    dire(dit('Version ' + v + ' disponible', 'Version ' + v + ' is out'), dit('Voir', 'See'), () => { $('#mot').classList.remove('vu'); ouvrir(); page('maj'); });
   } catch (e) { /* une autre fois */ }
 }
 
@@ -45,6 +45,8 @@ function montrerMaj() {
   $('#numero').textContent = numero ? 'Gulls of Life ' + numero + '. ' : '';
   $('#maj').hidden = !nouvelle;
   $('#majretour').hidden = !fiche0 || !fiche0.avant;      // (un seul pas en arrière)
+  const v = $('#versions'); v.hidden = $('#maj').hidden && $('#majretour').hidden; v.classList.toggle('neuf', !!nouvelle);
+  v.textContent = nouvelle ? dit('Passer à la ', 'Update to ') + nouvelle.version : dit('Changer de version', 'Change version');
   if (nouvelle) {
     const b = $('#majfaire'); b.disabled = false;
     b.textContent = dit('Passer à la version ', 'Update to version ') + nouvelle.version;

@@ -1,8 +1,9 @@
 /* L'habillage : la mise en page (portrait, paysage), les doigts, la manette, les sauvegardes, la pause. */
 'use strict';
 const $ = s => document.querySelector(s);
+const enMenu = () => !$('#pause').hidden;
 const TOUCHES = ['up', 'down', 'left', 'right', 'A', 'B', 'start', 'select'];
-let jeu, version = '0000';
+let jeu, version = '0000', grosseur = 1;                    // (grosseur : la taille d'un pixel du jeu)
 
 /* ---- Ranger et relire (par l'appli Android ; dans un navigateur, pour les essais, le stockage de la page) ---- */
 const enTexte = o => { let s = ''; for (let i = 0; i < o.length; i += 32768) s += String.fromCharCode.apply(null, o.subarray(i, i + 32768)); return btoa(s); };
@@ -13,7 +14,7 @@ const boite = window.Gulls || {
   tic: () => {}, bas: () => {}
 };
 function relire(nom) { const t = boite.lire(nom); try { return t ? enOctets(t) : null; } catch (e) { return null; } }
-const reglages = Object.assign({ son: true, vibre: true }, JSON.parse(localStorage.getItem('reglages') || '{}'));
+const reglages = Object.assign({ son: true, vibre: true, image: 'net' }, JSON.parse(localStorage.getItem('reglages') || '{}'));
 
 /* ---- La mise en page : tout se mesure en « gros pixels » (u), pour que tout le décor ait le même grain ---- */
 function ranger() {
@@ -21,7 +22,8 @@ function ranger() {
   const W = Math.round(page.width * r), H = Math.round(page.height * r);
   const bord = c => { const d = document.createElement('div'); d.style.cssText = `position:fixed;visibility:hidden;height:env(safe-area-inset-${c})`; document.body.append(d); const h = d.offsetHeight * r; d.remove(); return h; };
   const haut = bord('top'), bas = bord('bottom'), gauche = bord('left'), droite = bord('right');
-  const entier = k => { const e = Math.floor(k); return e / k >= 0.9 ? e : k; };
+  // des pixels tous de la même taille ; Eagle, lui, peut remplir l'écran
+  const entier = k => { const e = Math.max(1, Math.floor(k)); return reglages.image !== 'eagle' || e / k >= 0.9 ? e : k; };
   const place = (el, x, y, l, h) => { const s = $(el).style; s.left = x / r + 'px'; s.top = y / r + 'px'; s.width = l / r + 'px'; if (h) s.height = h / r + 'px'; };
   const doigts = !document.body.classList.contains('sansdoigts');
   let u, k, X, Y, horizon;
@@ -32,7 +34,7 @@ function ranger() {
     const R0 = H - haut - bas - 144 * k;
     u = Math.max(2, Math.floor(Math.min(W / 156, R0 / 118)));
     const logo = R0 >= 170 * u;
-    Y = haut + 4 * u;
+    Y = Math.round(haut + 4 * u);
     const y = Y + 144 * k + 4 * u, R = H - bas - y;               // la place qui reste sous le jeu
     const tete = logo ? 66 * u : 36 * u, pied = 17 * u + 8 * u;
     const c = y + tete + (R - tete - pied) / 2;                       // le milieu de la croix et des boutons
@@ -65,6 +67,9 @@ function ranger() {
     horizon = H * 0.4;
   }
   place('#ecran', X, Y, 160 * k, 144 * k);
+  grosseur = k;
+  if (jeu) { jeu.rendu.regler(reglages.image, k); jeu.montrer(); }
+  if (enMenu() && !$('#p-image').hidden) lesRendus();
   document.documentElement.style.setProperty('--u', u / r + 'px');
   peindre(W, H, u, X, Y, k, horizon);
   zones = null;
@@ -156,7 +161,7 @@ function toutLacher() { doigts.clear(); clavier.clear(); manette = new Set(); ap
 
 for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
   document.addEventListener(nom, e => {
-    if (!$('#pause').hidden || !$('#premier').hidden || e.target.closest('#menu, #mot')) return;
+    if (enMenu() || !$('#premier').hidden || e.target.closest('#menu, #mot')) return;
     e.preventDefault();
     if (nom === 'touchstart' && document.body.classList.contains('sansdoigts')) { document.body.classList.remove('sansdoigts'); ranger(); }
     if (jeu && jeu.marche && jeu.son.ctx.state !== 'running') jeu.son.reprendre();
@@ -168,16 +173,17 @@ for (const nom of ['touchstart', 'touchmove', 'touchend', 'touchcancel'])
     appliquer();
   }, { passive: false });
 
-/* ---- Clavier et manette Bluetooth ---- */
+/* ---- Clavier et manette Bluetooth ; dans la pause aussi ---- */
 const CLAVIER = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', x: 'A', w: 'B', z: 'B', Enter: 'start', Shift: 'select' };
 for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   const t = CLAVIER[e.key.length === 1 ? e.key.toLowerCase() : e.key];
-  if (!t || !$('#pause').hidden) return;
+  if (!t) return;
+  if (enMenu()) { if (nom === 'keydown' && t !== 'start' && !e.repeat) { e.preventDefault(); auMenu(t); } return; }
   e.preventDefault();
   if (nom === 'keydown') clavier.add(t); else clavier.delete(t);
   appliquer();
 });
-let menuTenu = false;
+let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
   const veut = new Set(); let menu = false;
   for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
@@ -188,12 +194,49 @@ function lireManette() {
     if (x < -0.5) veut.add('left'); if (x > 0.5) veut.add('right'); if (y < -0.5) veut.add('up'); if (y > 0.5) veut.add('down');
     menu = menu || b(4) || b(5) || b(16);
   }
-  if (menu && !menuTenu) { if ($('#pause').hidden) ouvrir(); else fermer(); }
+  if (menu && !menuTenu) { if (enMenu()) fermer(); else { document.body.classList.add('auclavier'); ouvrir(); } }
   menuTenu = menu;
-  if (!$('#pause').hidden) return;
+  if (enMenu()) {
+    // un appui, puis, si la croix reste tenue, la suite
+    const t = performance.now();
+    for (const d of veut) if (!avantManette.has(d)) { auMenu(d); attendre = t + 350; } else if (t > attendre && ['up', 'down', 'left', 'right'].includes(d)) { auMenu(d); attendre = t + 130; }
+    avantManette = veut;
+    return;
+  }
+  // un bouton encore tenu en sortant de la pause ne compte pas dans le jeu : il faut le relâcher d'abord
+  for (const d of [...avantManette]) { if (veut.has(d)) veut.delete(d); else avantManette.delete(d); }
   if (veut.size && !document.body.classList.contains('sansdoigts')) { document.body.classList.add('sansdoigts'); ranger(); }
   if ([...veut].join() !== [...manette].join()) { manette = veut; appliquer(); }
 }
+
+/** Dans la pause : la croix va au bouton le plus proche, A appuie, B revient. Le bouton visé a la classe « vise ». */
+const lesBoutons = () => [...document.querySelectorAll('#pause .boite:not([hidden]) button:not([disabled])')].filter(b => b.offsetWidth);
+function viser(b) { for (const v of document.querySelectorAll('.vise')) v.classList.remove('vise'); if (b) b.classList.add('vise'); }
+function auMenu(t) {
+  const tous = lesBoutons(), ici = tous.find(b => b.classList.contains('vise'));
+  if (t === 'B') { reculer(); return; }
+  if (t === 'A') {
+    if (!ici) return;
+    ici.click();
+    // la liste a été refaite : on reste à la même place
+    if (enMenu() && !ici.isConnected) viser(lesBoutons()[tous.indexOf(ici)]);
+    return;
+  }
+  if (!['up', 'down', 'left', 'right'].includes(t)) return;
+  document.body.classList.add('auclavier');
+  if (!ici) { viser(tous[0]); return; }
+  const r0 = ici.getBoundingClientRect(), debout = t === 'up' || t === 'down';
+  const note = b => {
+    const r = b.getBoundingClientRect(), devant = { up: r0.top - r.bottom, down: r.top - r0.bottom, left: r0.left - r.right, right: r.left - r0.right }[t];
+    if (devant < -4) return Infinity;
+    const ecart = debout ? Math.max(r.left, r0.left) - Math.min(r.right, r0.right) : Math.max(r.top, r0.top) - Math.min(r.bottom, r0.bottom);
+    if (debout && ecart > 0) return Infinity;     // haut et bas restent dans leur colonne
+    return devant + Math.max(0, ecart) * 4;
+  };
+  const mieux = tous.reduce((m, b) => note(b) < note(m) - 1 ? b : m, ici);     // (à égalité, le premier)
+  viser(mieux);
+}
+document.addEventListener('touchstart', () => document.body.classList.remove('auclavier'), { passive: true });
 
 /* ---- Les sauvegardes ---- */
 const somme = rom => rom[0x14e].toString(16).padStart(2, '0') + rom[0x14f].toString(16).padStart(2, '0');
@@ -204,7 +247,7 @@ function garderAuto() { if (jeu) { garderPile(); boite.ecrire(nomEtat('auto'), e
 
 function sauver(n) {
   const v = document.createElement('canvas'); v.width = 160; v.height = 144;
-  v.getContext('2d').drawImage($('#ecran'), 0, 0);
+  v.getContext('2d').drawImage(jeu.rendu.nue(), 0, 0);
   const ok = boite.ecrire(nomEtat('place' + n), enTexte(jeu.etat()));
   if (ok) boite.ecrire(nomEtat('fiche' + n), btoa(JSON.stringify({ date: Date.now(), vue: v.toDataURL('image/png') })));
   dire(ok ? dit('C’est sauvé !', 'Saved!') : dit('Pas assez de place sur le téléphone', 'Not enough room on the phone'));
@@ -249,8 +292,32 @@ function lesPlaces() {
   }
 }
 
+/* ---- L'image : trois rendus, montrés sur la partie en cours ---- */
+function lesRendus() {
+  const liste = $('#rendus'); liste.textContent = '';
+  for (const r of RENDUS) {
+    const b = document.createElement('button');
+    b.innerHTML = '<canvas></canvas><span><b></b><i></i></span>';
+    b.querySelector('b').textContent = dit(r.fr, r.en); b.querySelector('i').textContent = dit(r.frDesc, r.enDesc);
+    b.classList.toggle('choisi', reglages.image === r.id);
+    b.onclick = () => { reglages.image = r.id; montrerReglages(); ranger(); };
+    liste.append(b);
+  }
+  RENDUS.forEach((r, n) => jeu.rendu.vignette(liste.children[n].firstChild, r.id, grosseur));
+}
+
 /* ---- La pause ---- */
-function ouvrir() { if (!jeu || !$('#pause').hidden) return; toutLacher(); jeu.arreter(); garderAuto(); lesPlaces(); montrerMaj(); $('#pause').hidden = false; $('#pause').scrollTop = 0; }
+/** Montrer une des pages de la pause : 'pause', 'image' ou 'maj'. */
+function page(nom) {
+  const avant = enMenu() ? $('#pause .boite:not([hidden])').id.slice(2) : '';
+  $('#pause').hidden = false;
+  for (const b of document.querySelectorAll('#pause .boite')) b.hidden = b.id !== 'p-' + nom;
+  if (nom === 'image') lesRendus();
+  // à la manette : le rendu en cours, le bouton d'où l'on revient, ou le premier
+  viser($(`#p-${nom} .choisi`) || $(`#p-${nom} button[data-page="${avant}"]:not(.retour)`) || lesBoutons().find(b => !b.classList.contains('retour')));
+}
+function reculer() { if ($('#p-pause').hidden) page('pause'); else fermer(); }
+function ouvrir() { if (!jeu || enMenu()) return; toutLacher(); jeu.arreter(); garderAuto(); lesPlaces(); montrerMaj(); page('pause'); }
 function fermer() { $('#pause').hidden = true; if (document.visibilityState === 'visible') jeu.jouer(); }
 let minuterie;
 function dire(texte, bouton, faire) {
@@ -265,15 +332,16 @@ function montrerReglages() {
 }
 $('#menu').onclick = ouvrir;
 $('#reprendre').onclick = fermer;
+for (const b of document.querySelectorAll('[data-page]')) b.onclick = () => page(b.dataset.page);
 $('#son').onclick = () => { reglages.son = !reglages.son; montrerReglages(); };
 $('#vibre').onclick = () => { reglages.vibre = !reglages.vibre; montrerReglages(); };
-deuxFois($('#zero'), dit('Sûr ? Appuie encore', 'Sure? Tap again'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
+deuxFois($('#zero'), dit('Sûr ?', 'Sure?'), () => { const pile = jeu.pile(); jeu.naitre(); jeu.remettrePile(pile); fermer(); });
 
-/** Le bouton Retour du téléphone : ouvrir la pause, puis mettre l'appli de côté. */
-window.retour = () => { if (jeu && $('#pause').hidden) ouvrir(); else boite.bas(); };
+/** Le bouton Retour du téléphone : ouvrir la pause, revenir d'une de ses pages, puis mettre l'appli de côté. */
+window.retour = () => { if (jeu && !enMenu()) ouvrir(); else if (jeu && $('#p-pause').hidden) page('pause'); else boite.bas(); };
 /** L'appli passe derrière une autre : tout garder, et se taire. */
 window.partir = () => { if (!jeu) return; toutLacher(); garderAuto(); jeu.arreter(); };
-window.revenir = () => { if (jeu && $('#pause').hidden) jeu.jouer(); };
+window.revenir = () => { if (jeu && !enMenu()) jeu.jouer(); };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') window.partir(); else window.revenir(); });
 
 /* ---- En route ---- */
@@ -283,6 +351,7 @@ ranger();
   const rom = await mettreAJour(await trouverLeJeu());
   version = somme(rom);
   jeu = await Noyau.ouvrir(rom, $('#ecran'));
+  ranger();
   const pile = relire('pile'), auto = relire(nomEtat('auto'));
   if (pile) jeu.remettrePile(pile);
   if (auto) jeu.remettre(auto);

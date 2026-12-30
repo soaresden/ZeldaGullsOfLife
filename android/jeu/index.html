@@ -17,18 +17,32 @@
 </div>
 <button id="menu" aria-label="Menu"><i></i><img src="img/menu.png" alt=""></button>
 <div id="pause" hidden>
-  <div class="boite" role="dialog" aria-label="Pause">
+  <div class="boite" id="p-pause" role="dialog" aria-label="Pause">
     <button id="reprendre" class="gros" data-en="Resume">Reprendre</button>
     <div id="places"></div>
-    <div class="rang"><button id="son"></button><button id="vibre"></button></div>
+    <div id="cote">
+      <div class="rang"><button id="son"></button><button id="vibre"></button></div>
+      <div class="rang"><button data-page="image" data-en="Picture">Image</button><button id="zero" data-en="Restart">Redémarrer</button></div>
+      <button id="versions" data-page="maj" hidden></button>
+      <p id="quitte" data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
+      <p class="petit"><span id="numero"></span><span data-en="A game by soaresden. Emulator: binjgb, © Ben Smith.">Un jeu de soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
+    </div>
+  </div>
+
+  <!-- L'image : trois rendus -->
+  <div class="boite" id="p-image" role="dialog" aria-label="Image" data-en-label="Picture" hidden>
+    <div class="tete"><button class="retour" data-page="pause" aria-label="Retour" data-en-label="Back">&lt;</button><h2 data-en="Picture">Image</h2></div>
+    <div id="rendus"></div>
+  </div>
+
+  <!-- Passer à la nouvelle version, ou revenir à celle d'avant -->
+  <div class="boite" id="p-maj" role="dialog" aria-label="Version" hidden>
+    <div class="tete"><button class="retour" data-page="pause" aria-label="Retour" data-en-label="Back">&lt;</button><h2>Version</h2></div>
     <div id="maj" hidden>
       <button id="majfaire"></button>
-      <p data-en="First, save your game inside the game itself: that save follows you. The four slots above stay with the current version.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit. Les quatre places du dessus, elles, restent à la version actuelle.</p>
+      <p data-en="First, save your game inside the game itself: that save follows you. The four save slots stay with the current version.">D’abord, enregistre ta partie dans le jeu lui-même : elle te suit. Les quatre places de sauvegarde, elles, restent à la version actuelle.</p>
     </div>
     <button id="majretour" hidden></button>
-    <button id="zero" data-en="Restart the game">Redémarrer le jeu</button>
-    <p data-en="Leave whenever you like: the game picks up right where you stopped.">Quitte quand tu veux : le jeu reprend tout seul là où tu t’es arrêté.</p>
-    <p class="petit"><span id="numero"></span><span data-en="A game by soaresden. Emulator: binjgb, © Ben Smith.">Un jeu de soaresden. Émulateur : binjgb, © Ben Smith.</span></p>
   </div>
 </div>
 <div id="premier" hidden>
@@ -43,6 +57,7 @@
 <div id="mot" role="status"></div>
 <script src="emulateur/binjgb.js"></script>
 <script src="langue.js"></script>
+<script src="rendu.js"></script>
 <script src="noyau.js"></script>
 <script src="rom.js"></script>
 <script src="premier.js"></script>
