@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link href="atelier/atelier.css" rel="stylesheet">
+<link href="atelier/soluce.css" rel="stylesheet">
 <style>
   /* Les couleurs du film d'ouverture : ciel de l'aube, soleil, mer de Link's Awakening DX */
   :root {
@@ -248,7 +249,7 @@
 <div class="sky">
 <nav><div class="wrap">
   <a class="brand" href="#">Gulls of Life</a>
-  <div class="right"><a class="gh" href="https://github.com/soaresden/ZeldaGullsOfLife">GitHub</a><button id="lang" type="button" title="Français / English">🇬🇧 EN</button></div>
+  <div class="right"><button class="gh" type="button" data-soluce data-en="Walkthrough">Soluce</button><a class="gh" href="https://github.com/soaresden/ZeldaGullsOfLife">GitHub</a><button id="lang" type="button" title="Français / English">🇬🇧 EN</button></div>
 </div></nav>
 
 <header>
@@ -277,7 +278,7 @@
       <figcaption><span class="led"></span><span data-en="Title screen">Écran titre</span></figcaption>
     </figure>
     <div class="say" id="hello"><span class="who">Marine</span><br><span id="helloText"></span></div>
-    <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Play&lt;small&gt;v1.0.7 · the full game · five languages&lt;/small&gt;">▶ Jouer<small>v1.0.7 · le jeu complet · cinq langues</small></a>
+    <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Play&lt;small&gt;v1.0.8 · the full game · five languages&lt;/small&gt;">▶ Jouer<small>v1.0.8 · le jeu complet · cinq langues</small></a>
   </div>
   <div class="sun" aria-hidden="true"></div>
 </header>
@@ -318,7 +319,7 @@
       <div class="card feat"><span class="ico" aria-hidden="true">☾</span><h3 data-en="New mechanics">De nouvelles mécaniques</h3>
         <p data-en="Dreaming and waking don't play by the same rules. Learn both… and use them against each other.">Le rêve et l'éveil ne jouent pas selon les mêmes règles. Apprenez les deux… et servez-vous de l'un contre l'autre.</p></div>
       <div class="card feat"><span class="ico" aria-hidden="true">◆</span><h3 data-en="New minigames">De nouveaux mini-jeux</h3>
-        <p data-en="Because an island without games isn't a Zelda island: the showman's two minesweepers, a Pac-Man-style maze with Lynels on your heels, free diving, hide-and-seek, spinning-top shooting, the brass band's dance, singing, a boss to beat in rhythm Dance Dance Revolution-style… and a whole floor in the dark.">Parce qu'une île sans jeux, ce n'est pas une île de Zelda : les deux démineurs du forain, un labyrinthe à la Pac-Man avec des Lynels aux trousses, la plongée en apnée, le cache-cache, le tir aux toupies, la danse de la fanfare, le chant, un boss à battre en rythme façon Dance Dance Revolution… et un étage entier plongé dans le noir.</p></div>
+        <p data-en="Because an island without games isn't a Zelda island: the showman's two minesweepers, a cart ride with Lynels on your heels, a stone breaker, free diving, hide-and-seek, spinning-top shooting, the brass band's dance, singing, a boss to beat in rhythm Dance Dance Revolution-style… and a whole floor in the dark.">Parce qu'une île sans jeux, ce n'est pas une île de Zelda : les deux démineurs du forain, un grand huit en chariot avec des Lynels aux trousses, un casse-pierres, la plongée en apnée, le cache-cache, le tir aux toupies, la danse de la fanfare, le chant, un boss à battre en rythme façon Dance Dance Revolution… et un étage entier plongé dans le noir.</p></div>
       <div class="card feat"><span class="ico" aria-hidden="true">⚔</span><h3 data-en="Real dungeons">De vrais temples</h3>
         <p data-en="One key item, puzzles that use it, and bosses with a lot to say. Short, dense, made to be cleared in one go.">Un objet clé, des énigmes taillées pour lui, et des boss qui ont la langue bien pendue. Courts, denses, à finir d'une traite.</p></div>
       <div class="card feat"><span class="ico" aria-hidden="true">?</span><h3 data-en="A twist">Un rebondissement</h3>
@@ -380,14 +381,14 @@
 <section id="jouer">
   <div class="wrap two" style="align-items:start">
     <div>
-      <h2><small data-en="Version 1.0.7">Version 1.0.7</small><span data-en="The full game is out">Le jeu complet est là</span></h2>
+      <h2><small data-en="Version 1.0.8">Version 1.0.8</small><span data-en="The full game is out">Le jeu complet est là</span></h2>
       <p data-en="The whole story, from the shipwreck to the ending: eight islands, eight temples and two hidden dungeons. It&#x27;s a &lt;b&gt;patch&lt;/b&gt; to apply to your own &lt;i&gt;Oracle of Ages&lt;/i&gt; (USA) ROM: no ROM is provided.">Toute l'histoire, du naufrage jusqu'à la fin : huit îles, huit temples et deux donjons cachés. C'est un <b>patch</b> à appliquer sur sa propre ROM <i>Oracle of Ages</i> (USA) : aucune ROM n'est fournie.</p>
-      <p data-en="In &lt;b&gt;English, French, Spanish, German or Brazilian Portuguese&lt;/b&gt;, menus included. Pick the language, choose where the hearts go, give your ROM: the page builds your game, ready to play. Your ROM never leaves your device.">En <b>français, anglais, espagnol, allemand ou portugais du Brésil</b>, menus compris. On choisit la langue et la place des cœurs, on donne sa ROM : la page fabrique le jeu, prêt à jouer. La ROM ne quitte pas l'appareil.</p>
-      <img class="shot" src="atelier/img/es_haut.png" alt="Le jeu en espagnol" data-en-alt="The game in Spanish" loading="lazy">
+      <p data-en="In &lt;b&gt;English, French, Spanish, German or Brazilian Portuguese&lt;/b&gt;, menus included. The game asks for your language at the start. Give your ROM: the page builds your game, ready to play. Your ROM never leaves your device.">En <b>français, anglais, espagnol, allemand ou portugais du Brésil</b>, menus compris. Le jeu demande la langue au début. On donne sa ROM : la page fabrique le jeu, prêt à jouer. La ROM ne quitte pas l'appareil.</p>
+      <img class="shot" src="atelier/img/drapeaux.png" alt="Le premier écran du jeu : cinq drapeaux" data-en-alt="The first screen of the game: five flags" loading="lazy">
     </div>
     <div class="card">
-      <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Build my game&lt;small&gt;v1.0.7 · five languages · ready to play&lt;/small&gt;">▶ Fabriquer mon jeu<small>v1.0.7 · cinq langues · prêt à jouer</small></a>
-      <a class="play android" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.7/GullsOfLife-v1.0.7-android.apk" data-en="▶ Android app&lt;small&gt;in English and French · no ROM included&lt;/small&gt;">▶ Appli Android<small>en français et en anglais · sans la ROM</small></a>
+      <a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/latest" data-atelier data-en="▶ Build my game&lt;small&gt;v1.0.8 · five languages · ready to play&lt;/small&gt;">▶ Fabriquer mon jeu<small>v1.0.8 · cinq langues · prêt à jouer</small></a>
+      <a class="play android" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk" data-en="▶ Android app&lt;small&gt;in English and French · no ROM included&lt;/small&gt;">▶ Appli Android<small>en français et en anglais · sans la ROM</small></a>
       <ul class="keys">
         <li><b data-en="Select">Select</b><span data-en="the map">la carte</span></li>
         <li><b data-en="Hold Select">Select maintenu</b><span data-en="Marin has something to say">Marine a son mot à dire</span></li>
@@ -396,10 +397,10 @@
       <details>
         <summary data-en="Patch it yourself">Appliquer le patch soi-même</summary>
         <ol class="steps">
-          <li data-en="Download &lt;b&gt;one&lt;/b&gt; of the two patches of version 1.0.7: &lt;code&gt;gulls_of_life.bps&lt;/code&gt; (hearts at the top, as in &lt;i&gt;Ages&lt;/i&gt;) or &lt;code&gt;gulls_of_life_bottom_bar.bps&lt;/code&gt; (hearts at the bottom, as in &lt;i&gt;Link&#x27;s Awakening&lt;/i&gt;). They hold English and French; the other languages are in the zip.">Télécharger <b>un</b> des deux patchs de la version 1.0.7 : <code>gulls_of_life.bps</code> (les cœurs en haut, comme dans <i>Ages</i>) ou <code>gulls_of_life_bottom_bar.bps</code> (les cœurs en bas, comme dans <i>Link's Awakening</i>). Ils contiennent le français et l'anglais ; les autres langues sont dans le zip.</li>
+          <li data-en="Download the patch of version 1.0.8: &lt;code&gt;gulls_of_life.bps&lt;/code&gt;. It holds the five languages.">Télécharger le patch de la version 1.0.8 : <code>gulls_of_life.bps</code>. Il contient les cinq langues.</li>
           <li data-en="Have your own &lt;i&gt;The Legend of Zelda: Oracle of Ages&lt;/i&gt; ROM, &lt;b&gt;USA&lt;/b&gt; version (CRC32 &lt;code&gt;3800a387&lt;/code&gt;).">Avoir sa propre ROM <i>The Legend of Zelda: Oracle of Ages</i>, version <b>USA</b> (CRC32 <code>3800a387</code>).</li>
           <li data-en="Apply the patch with a BPS patcher, for example &lt;a href=&quot;https://www.marcrobledo.com/RomPatcher.js/&quot;&gt;Rom Patcher JS&lt;/a&gt; online.">Appliquer le patch avec un outil BPS, par exemple <a href="https://www.marcrobledo.com/RomPatcher.js/">Rom Patcher JS</a> en ligne.</li>
-          <li data-en="Play the result (CRC32 &lt;code&gt;bb8642f7&lt;/code&gt;, or &lt;code&gt;84e3f05d&lt;/code&gt; with the bottom bar) in any Game Boy Color emulator.">Jouer le fichier obtenu (CRC32 <code>bb8642f7</code>, ou <code>84e3f05d</code> avec la barre en bas) dans n'importe quel émulateur Game Boy Color.</li>
+          <li data-en="Play the result (CRC32 &lt;code&gt;bb8642f7&lt;/code&gt;) in any Game Boy Color emulator.">Jouer le fichier obtenu (CRC32 <code>bb8642f7</code>) dans n'importe quel émulateur Game Boy Color.</li>
           <li data-en="&lt;b&gt;Coming from the demo?&lt;/b&gt; Start a new game: an old save can get stuck."><b>Vous aviez la démo ?</b> Commencez une nouvelle partie : une ancienne sauvegarde peut rester bloquée.</li>
         </ol>
       </details>
@@ -407,7 +408,7 @@
         <summary data-en="Play on an Android phone">Jouer sur un téléphone Android</summary>
         <img class="shot" src="docs/shots/appli_android.png" alt="L'appli Android, en portrait et en paysage : une croix en bois flotté, une fleur pour A, un coquillage pour B" data-en-alt="The Android app, in portrait and landscape: a driftwood d-pad, a flower for A, a shell for B" loading="lazy">
         <ol class="steps">
-          <li data-en="Download the &lt;a href=&quot;https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.7/GullsOfLife-v1.0.7-android.apk&quot;&gt;Android app&lt;/a&gt; on the phone and install it (Android 8 or later). Android asks you to allow the installation, as for any app outside the Play Store.">Télécharger l'<a href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.7/GullsOfLife-v1.0.7-android.apk">appli Android</a> sur le téléphone et l'installer (Android 8 ou plus récent). Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.</li>
+          <li data-en="Download the &lt;a href=&quot;https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk&quot;&gt;Android app&lt;/a&gt; on the phone and install it (Android 8 or later). Android asks you to allow the installation, as for any app outside the Play Store.">Télécharger l'<a href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.8/GullsOfLife-v1.0.8-android.apk">appli Android</a> sur le téléphone et l'installer (Android 8 ou plus récent). Android demande d'autoriser l'installation, comme pour toute appli hors du Play Store.</li>
           <li data-en="Pick your own &lt;i&gt;Oracle of Ages&lt;/i&gt; ROM, &lt;b&gt;USA&lt;/b&gt; version, as &lt;code&gt;.gbc&lt;/code&gt; or &lt;code&gt;.zip&lt;/code&gt;: the app applies the patch by itself, and remembers it.">Choisir sa propre ROM <i>Oracle of Ages</i>, version <b>USA</b>, en <code>.gbc</code> ou en <code>.zip</code> : l'appli applique le patch toute seule, et s'en souvient.</li>
           <li data-en="Play! The game picks up right where you stopped, and the seagull opens the menu: four slots to save anywhere.">Jouer ! La partie reprend là où on s'est arrêté, et la mouette ouvre le menu : quatre places pour sauver n'importe où.</li>
           <li data-en="When a new version of the game comes out, the app offers it in its menu.">Quand une nouvelle version du jeu sort, l'appli la propose dans son menu.</li>
@@ -430,6 +431,7 @@
           <li data-en="Hearts at the top or at the bottom of the screen, as you like">Les cœurs en haut ou en bas de l'écran, au choix</li>
           <li data-en="Spanish, German and Brazilian Portuguese, and a page that builds the game in your language (new in 1.0.6)">L'espagnol, l'allemand et le portugais du Brésil, et une page qui fabrique le jeu dans sa langue (nouveau en 1.0.6)</li>
           <li data-en="100% can now be reached, with two more heart pieces to find (new in 1.0.7)">Le 100 % est enfin possible, avec deux quarts de cœur de plus à trouver (nouveau en 1.0.7)</li>
+          <li data-en="The five languages in one game, an Options page, a new ice palace and two new minigames (new in 1.0.8)">Les cinq langues dans un seul jeu, une page Options, un nouveau palais de glace et deux mini-jeux de plus (nouveau en 1.0.8)</li>
         </ul>
       </details>
     </div>
@@ -448,7 +450,7 @@
         <li data-en="The first dungeon: a real temple, its key item and its boss">Le premier donjon : un vrai temple, son objet et son boss</li>
         <li><span data-en="The &lt;i&gt;Gulls of Life&lt;/i&gt; title screen">L'écran titre <i>Gulls of Life</i></span></li>
         <li data-en="English, French, Spanish, German and Brazilian Portuguese, menus included">Français, anglais, espagnol, allemand et portugais du Brésil, menus compris</li>
-        <li data-en="The full game, version 1.0.7">Le jeu complet, version 1.0.7</li>
+        <li data-en="The full game, version 1.0.8">Le jeu complet, version 1.0.8</li>
         <li data-en="All eight islands of the archipelago, their dungeons and their bosses">Les huit îles de l'archipel, leurs donjons et leurs boss</li>
         <li data-en="Original music: title screen, Mist Island, the inn, the lighthouse, miniboss and boss">Des musiques originales : écran titre, île de la Brume, auberge, phare, miniboss et boss</li>
         <li data-en="A first minigame: the fairground man's Rupee Dig">Un premier mini-jeu : le Creuse-Rubis du forain</li>
@@ -477,18 +479,26 @@
   <div class="dedans">
     <h2 id="atelierTitre" data-mot="titre"></h2>
     <button class="fermer" type="button">✕</button>
-    <figure class="image"><img class="apercu" alt=""></figure>
-    <div><h3><em>1.</em> <span data-mot="langue"></span></h3><div class="choix langues"></div></div>
-    <div><h3><em>2.</em> <span data-mot="coeurs"></span></h3>
-      <div class="choix coeurs">
-        <button type="button" data-coeurs="haut"><i class="ecran"></i><span data-mot="haut"></span></button>
-        <button type="button" data-coeurs="bas"><i class="ecran bas"></i><span data-mot="bas"></span></button>
-      </div>
-    </div>
-    <div><h3><em>3.</em> <span data-mot="rom"></span></h3>
-      <label class="donner"><b data-mot="donner"></b><small data-mot="aide"></small><input type="file" accept=".gbc,.gb,.zip"></label>
-    </div>
+    <figure class="image"><img class="apercu" src="atelier/img/drapeaux.png" alt=""></figure>
+    <p class="dans"><i class="drapeaux"><i class="drapeau en"></i><i class="drapeau fr"></i><i class="drapeau pt"></i><i class="drapeau de"></i><i class="drapeau es"></i></i><b data-mot="langues"></b><span data-mot="langues2"></span></p>
+    <p class="dans"><i class="ecrans"><i class="ecran"></i><i class="ecran bas"></i></i><b data-mot="coeurs"></b><span data-mot="coeurs2"></span></p>
+    <label class="donner"><b data-mot="donner"></b><small data-mot="aide"></small><input type="file" accept=".gbc,.gb,.zip"></label>
     <div><button class="prendre" type="button" data-mot="prendre"></button><p class="verdict" role="status"></p></div>
+  </div>
+</dialog>
+
+<dialog id="soluce" aria-labelledby="soluceTitre">
+  <div class="cadre">
+    <div class="tete">
+      <h2 id="soluceTitre" data-en="Walkthrough">Soluce</h2>
+      <div class="onglets">
+        <button type="button" data-vue="parcours" data-en="Step by step">Le parcours</button>
+        <button type="button" data-vue="tout" data-en="100%">Tout compléter</button>
+        <button type="button" data-vue="trucs" data-en="Handy tips">Trucs utiles</button>
+      </div>
+      <button class="fermer" type="button" aria-label="Fermer / Close">✕</button>
+    </div>
+    <div class="corps"></div>
   </div>
 </dialog>
 
@@ -598,5 +608,7 @@
 </script>
 <script src="android/jeu/rom.js"></script>
 <script src="atelier/atelier.js"></script>
+<script src="atelier/soluce-textes.js"></script>
+<script src="atelier/soluce.js"></script>
 </body>
 </html>

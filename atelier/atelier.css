@@ -4,21 +4,17 @@
   color: var(--ink); background: var(--sand); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 8px 0 var(--ink); }
 #atelier .dedans { display: grid; grid-template-columns: 1fr 1.25fr; gap: calc(1.6 * var(--u)) calc(3 * var(--u)); padding: calc(2.4 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); }
 #atelier h2 { grid-column: 1 / -1; margin: 0; padding-right: 2em; color: var(--ink); text-shadow: none; font-size: calc(4.6 * var(--u)); line-height: 1.1; }
-#atelier h3 { margin: 0 0 calc(.8 * var(--u)); font: 700 calc(2.4 * var(--u))/1.1 var(--pix); }
-#atelier h3 em { font-style: normal; color: var(--heart); }
 #atelier button, #atelier .donner { font: 600 calc(2.2 * var(--u))/1.1 var(--pix); color: var(--ink); cursor: pointer; }
 #atelier .fermer { position: absolute; top: calc(1.6 * var(--u)); right: calc(2 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); min-width: 34px; min-height: 34px;
   padding: 0; font-size: calc(3 * var(--u)); background: none; border: 0; }
 #atelier .image { grid-row: 2 / span 4; margin: 0; align-self: center; background: #2b2b40; padding: calc(1.4 * var(--u)); border-radius: 12px 12px 34px 12px; box-shadow: 0 5px 0 var(--ink); }
 #atelier .apercu { display: block; width: 100%; aspect-ratio: 10 / 9; image-rendering: pixelated; border: 3px solid #111; border-radius: 4px; background: #000; }
-#atelier .langues { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(.9 * var(--u)); }
-#atelier .langues button { grid-column: span 2; font-size: calc(1.85 * var(--u)); }
-#atelier .langues button:nth-child(-n+2) { grid-column: span 3; }
-#atelier .choix button { display: flex; align-items: center; justify-content: center; gap: .4em; min-width: 0; min-height: calc(5.6 * var(--u)); padding: 0 .3em; white-space: nowrap;
-  background: #fff7e0; border: 3px solid rgba(29, 26, 43, .35); border-radius: 8px; }
-#atelier .choix button:hover { background: #fff; }
-#atelier .choix button[aria-pressed=true] { background: #ffe08a; border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
-#atelier .coeurs { display: grid; grid-template-columns: 1fr 1fr; gap: calc(.9 * var(--u)); }
+/* ce qui se choisit dans le jeu : un petit dessin, deux lignes */
+#atelier .dans { display: grid; grid-template-columns: calc(9.5 * var(--u)) 1fr; column-gap: calc(1.6 * var(--u)); align-items: center; margin: 0; font: 600 calc(1.9 * var(--u))/1.2 Nunito, system-ui, sans-serif; }
+#atelier .dans b { align-self: end; font: 700 calc(2.3 * var(--u))/1.15 var(--pix); }
+#atelier .dans span { align-self: start; }
+#atelier .dans > i { grid-row: 1 / span 2; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(.7 * var(--u)); font-size: calc(1.75 * var(--u)); }
+#atelier .ecrans { font-size: calc(2.2 * var(--u)) !important; }
 #atelier .drapeau { flex: none; width: 1.5em; height: 1em; border: 1px solid var(--ink); border-radius: 2px; background-size: cover; }
 .drapeau.fr { background: linear-gradient(90deg, #26358f 33.4%, #fff 33.4% 66.7%, #d8303e 66.7%); }
 .drapeau.es { background: linear-gradient(#c8202f 25%, #ffc62b 25% 75%, #c8202f 75%); }
@@ -47,7 +43,5 @@
   #atelier { --u: min(1.85vw, .98dvh, 9px); width: calc(52 * var(--u)); }
   #atelier .dedans { grid-template-columns: 1fr; padding: calc(1.6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); }
   #atelier .image { grid-row: auto; justify-self: center; width: min(100%, calc(100dvh - 72 * var(--u))); padding: calc(1 * var(--u)); }
-  #atelier .langues button { font-size: calc(1.85 * var(--u)); }
   #atelier h2 { font-size: calc(4 * var(--u)); }
-  #atelier .coeurs button { font-size: calc(2.1 * var(--u)); }
 }

@@ -1,0 +1,123 @@
+/* La soluce (soluce.js) : une fenêtre qui tient toujours entière dans l'écran, sans défiler. --f : la taille du texte ;
+   --r : la hauteur d'un rang ou d'un bouton. Les listes prennent la place qui reste, et se feuillettent. */
+#soluce { --f: 15px; --r: 44px; --e: 8px;
+  width: min(100vw - 12px, 1120px); height: min(100dvh - 12px, 760px); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden;
+  color: var(--ink); background: var(--sand); border: 4px solid var(--ink); border-radius: 14px; font: 600 var(--f)/1.35 Nunito, system-ui, sans-serif; }
+#soluce .cadre { display: flex; flex-direction: column; gap: var(--e); height: 100%; padding: 10px 12px 12px; }
+#soluce h2, #soluce h3, #soluce p { margin: 0; color: inherit; text-shadow: none; }
+#soluce button { font: 600 var(--f)/1.05 var(--pix); color: var(--ink); min-height: var(--r); padding: 0 .6em; background: #fff7e0; border: 3px solid rgba(29, 26, 43, .35); border-radius: 8px; cursor: pointer; }
+#soluce button:hover { background: #fff; }
+#soluce button[aria-pressed=true], #soluce button.fort { background: #ffe08a; border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+#soluce button.fort:hover { background: #fff3c8; }
+#soluce button:disabled { opacity: .45; cursor: default; background: #fff7e0; }
+#soluce { outline: none; }
+#soluce :focus-visible { outline: 3px solid var(--sea1); outline-offset: 2px; }
+#soluce [tabindex="-1"]:focus-visible { outline: none; }
+#soluce small { font: 600 .82em/1.1 var(--pix); opacity: .75; }
+
+/* le titre, les trois onglets, la croix */
+#soluce .tete { display: flex; align-items: center; gap: var(--e); }
+#soluce h2 { display: flex; align-items: center; gap: .3em; font: 700 calc(1.5 * var(--f))/1 var(--pix); }
+#soluce .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e); flex: 1; }
+#soluce .tete .fermer { padding: 0; width: var(--r); font-size: calc(1.3 * var(--f)); background: none; border-color: transparent; }
+#soluce .corps { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--e); }
+
+/* les huit îles : l'emblème une fois ouverte ; en bas, la part des étapes cochées */
+#soluce .ruban { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+#soluce .ruban button { position: relative; min-width: 0; padding: 0; display: grid; place-items: center; font-size: calc(1.2 * var(--f)); }
+#soluce .ruban button::after, #soluce .cartes button::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 2px; height: 4px; border-radius: 2px;
+  background: linear-gradient(var(--heart), var(--heart)) 0 / calc(100% * var(--p, 0)) 100% no-repeat, rgba(29, 26, 43, .15); }
+#soluce .ruban b { position: absolute; top: 0; right: 2px; color: #17662f; font-size: .8em; }
+#soluce .embleme { width: 20px; height: 20px; background: url(soluce.png) calc(-20px * var(--n)) 0 / 180px 20px; image-rendering: pixelated; }
+
+#soluce .titre { display: flex; align-items: baseline; gap: .7em; min-width: 0; }
+#soluce h3 { font: 700 calc(1.2 * var(--f))/1.1 var(--pix); }
+#soluce .nombre { margin-left: auto; font: 800 calc(1.05 * var(--f))/1 Nunito, system-ui, sans-serif; color: #a01024; white-space: nowrap; }
+#soluce .haut { display: flex; align-items: center; justify-content: space-between; gap: calc(1.5 * var(--e)); }
+#soluce .haut .titre { flex: 1; }
+
+/* les listes */
+#soluce .liste { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-auto-flow: column; gap: 6px var(--e); }
+#soluce .rang { display: flex; align-items: center; min-width: 0; padding: 0 3px 0 8px; background: #fff7e0; border: 2px solid rgba(29, 26, 43, .25); border-radius: 8px; }
+#soluce .rang[aria-current] { background: #ffe08a; border-color: var(--ink); }
+#soluce .rang.fait { background: #dcebc0; }
+#soluce input[type=checkbox] { flex: none; width: calc(1.4 * var(--f)); height: calc(1.4 * var(--f)); margin: 0; accent-color: #17662f; cursor: pointer; }
+#soluce .rang label { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; padding: 0 8px; line-height: 1.12; cursor: pointer; }
+#soluce .rang button { flex: none; min-height: calc(var(--r) - 10px); padding: 0 .55em; font-size: .9em; border-width: 2px; }
+#soluce .vue-trucs .rang { padding: 0; background: none; border: 0; }
+#soluce .vue-trucs .rang button { flex: 1; min-height: var(--r); font-size: 1em; text-align: left; }
+#soluce .pages { min-height: var(--r); display: flex; align-items: center; justify-content: center; gap: 1em; font-weight: 800; }
+#soluce .pages button { width: calc(1.6 * var(--r)); }
+
+/* une étape, un endroit : le nom et sa case, le problème, les indices, la boîte de texte du jeu */
+#soluce .nom { display: flex; align-items: center; gap: .6em; }
+#soluce .nom label { font: 700 calc(1.25 * var(--f))/1.1 var(--pix); cursor: pointer; }
+#soluce .indices { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e); }
+#soluce .indices button { padding: 0 .2em; }
+#soluce .indices .vu { background: #dcebc0; }
+#soluce .indices .vu[aria-pressed=true] { background: #ffe08a; }
+#soluce .dit { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: .7em .9em; color: #fff; background: var(--box); border: 4px solid #2b2b40; border-radius: 10px; }
+#soluce .dit p { flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.05 * var(--f)); line-height: 1.45; }
+#soluce .dit .suite { align-self: flex-end; min-height: calc(var(--r) - 12px); padding: 0 .8em; color: #fff; background: #2b2b40; border-color: #6b6b8a; }
+#soluce .dit .suite:hover { background: #43435e; }
+
+/* tout compléter */
+#soluce .total { display: flex; align-items: center; gap: .8em; min-height: var(--r); }
+#soluce .total b { font: 800 calc(1.4 * var(--f))/1.3 Nunito, system-ui, sans-serif; color: #a01024; }
+#soluce .barre { flex: 1; height: 1.1em; border: 3px solid var(--ink); border-radius: 999px; background: #fff7e0; overflow: hidden; }
+#soluce .barre i { display: block; height: 100%; width: calc(100% * var(--p, 0)); background: var(--heart); }
+#soluce .cartes { flex: 7; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(0, 1fr); gap: var(--e); }
+#soluce .cartes:not(.extra) button:nth-child(6) { grid-column: span 2; }
+#soluce .cartes.extra { flex: 3.4; grid-template-columns: repeat(3, 1fr); }
+#soluce .cartes button { position: relative; min-width: 0; min-height: 0; padding: 0 .4em 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3em; }
+#soluce .cartes .nombre { margin: 0; }
+#soluce .cartes .plein { background: #dcebc0; }
+#soluce .mot { font-size: .92em; line-height: 1.2; text-align: center; }
+#soluce .mot:empty { display: none; }
+#soluce .deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e); }
+#soluce .vue-ou .deux { grid-template-columns: 1fr; }
+
+/* une question, un code */
+#soluce .demande { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(2 * var(--e)); width: min(100%, 34em); margin: 0 auto; text-align: center; }
+#soluce .demande p { font-size: calc(1.1 * var(--f)); }
+#soluce .champ { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--e); }
+#soluce .champ label { grid-column: 1 / -1; }
+#soluce .champ input { min-width: 0; min-height: var(--r); padding: 0 .6em; font: 14px ui-monospace, Consolas, monospace; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 8px; }
+
+/* les écrans : un petit téléphone, un téléphone couché, un ordinateur, un grand écran */
+@media (max-width: 640px) and (orientation: portrait) {
+  #soluce .cadre { padding: 6px 8px 8px; }
+  #soluce .tete { flex-wrap: wrap; justify-content: space-between; gap: 4px var(--e); }
+  #soluce .onglets { order: 3; flex: 1 0 100%; gap: 5px; }
+  #soluce .onglets button { padding: 0 .2em; font-size: .93em; min-height: calc(var(--r) - 4px); }
+  #soluce .cartes { grid-template-columns: repeat(2, 1fr); }
+  #soluce .cartes:not(.extra) button:nth-child(6) { grid-column: auto; }
+  #soluce .cartes:not(.extra) button:nth-child(7) { grid-column: 1 / -1; }
+  #soluce .cartes.extra { flex: 1.6; }
+  #soluce .cartes button { flex-direction: row; justify-content: space-between; padding: 0 .6em 4px; }
+  #soluce .cartes.extra button { flex-direction: column; justify-content: center; padding: 0 .2em 4px; font-size: .9em; }
+}
+@media (max-width: 480px) { #soluce .titre small { display: none; } }
+@media (max-width: 640px) and (max-height: 620px) { #soluce { --f: 14px; --r: 38px; --e: 6px; } }
+@media (max-width: 300px) { #soluce { --f: 12.5px; } }
+@media (max-height: 460px) {
+  #soluce { --f: 14px; --r: 34px; --e: 5px; }
+  #soluce .cadre { padding: 6px 10px 8px; }
+  #soluce .cartes button { flex-direction: row; justify-content: center; gap: .7em; }
+  /* une étape : le problème et les indices à gauche, le texte à droite */
+  #soluce .vue-etape { display: grid; grid-template: auto auto 1fr auto / 1fr 1.25fr; }
+  #soluce .vue-etape .haut { grid-column: 1 / -1; }
+  #soluce .vue-etape .dit { grid-area: 2 / 2 / 5 / 3; }
+}
+@media (min-width: 760px) and (min-height: 640px) { #soluce { --f: 17px; --r: 48px; --e: 10px; } #soluce .cadre { padding: 14px 18px 18px; }
+  #soluce .embleme { scale: 2; } }
+@media (min-width: 1280px) and (min-height: 840px) { #soluce { --f: 20px; --r: 56px; --e: 12px; width: min(100vw - 80px, 1300px); height: min(100dvh - 60px, 900px); } }
+@media (min-width: 2200px) and (min-height: 1250px) { #soluce { --f: 27px; --r: 76px; --e: 16px; width: 1800px; height: 1180px; } #soluce .embleme { scale: 3; } }
+
+/* la barre du haut de la page, sur un téléphone : trois boutons sur une ligne */
+@media (max-width: 430px) {
+  nav .wrap { gap: 8px; }
+  nav .brand { font-size: 15px; line-height: 1.2; }
+  nav .right { gap: 5px; }
+  nav .gh, nav #lang { padding: 5px; font-size: 13px; white-space: nowrap; }
+}
