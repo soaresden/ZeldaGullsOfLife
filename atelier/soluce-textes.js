@@ -114,7 +114,7 @@ window.SOLUCE = {
       { id: "8.fin", gain: "b.8c" }
     ] }
   ],
-  trucs: [{ id: "indice" }, { id: "dormir" }, { id: "songe" }, { id: "page" }, { id: "options" }, { id: "voyage" }, { id: "bombe" }, { id: "bloque" }, { id: "bip" }, { id: "soulever" }, { id: "nager" }, { id: "viser" }, { id: "sauter" }, { id: "contre" }],
+  trucs: [{ id: "indice" }, { id: "dormir" }, { id: "songe" }, { id: "page" }, { id: "options" }, { id: "voyage" }, { id: "bombe" }, { id: "bloque" }, { id: "bip" }, { id: "soulever" }, { id: "nager" }, { id: "viser" }, { id: "sauter" }, { id: "contre" }, { id: "ames" }],
   listes: [
     { id: "couplets", max: 8, els: [
       { id: "c.1", ile: 1, e: "1.boss" },
