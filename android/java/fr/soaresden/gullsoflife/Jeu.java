@@ -159,6 +159,9 @@ public class Jeu extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); } });
         }
 
+        /** L'écran du premier lancement est là, ou n'y est plus. */
+        @JavascriptInterface public void premier(boolean oui) { premier = oui; }
+
         /** Mettre l'appli de côté (Retour, quand la pause est déjà ouverte). */
         @JavascriptInterface public void bas() { runOnUiThread(new Runnable() { @Override public void run() { moveTaskToBack(true); } }); }
     }
@@ -181,7 +184,15 @@ public class Jeu extends Activity {
         KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2,
         KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_BUTTON_THUMBL, KeyEvent.KEYCODE_BUTTON_THUMBR,
         0, 0, 0, 0, KeyEvent.KEYCODE_BUTTON_MODE};
+    /** Au premier lancement, la page n'a qu'un bouton, « Choisir le fichier » : tous ceux d'une manette l'ouvrent. Ils
+        deviennent la touche Entrée, car la page n'ouvre un fichier que sur une vraie touche. */
+    volatile boolean premier;
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        if (premier && KeyEvent.isGamepadButton(e.getKeyCode())) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0)
+                for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) web.dispatchKeyEvent(new KeyEvent(a, KeyEvent.KEYCODE_ENTER));
+            return true;
+        }
         InputDevice d = e.getDevice();
         if (d == null || !d.supportsSource(InputDevice.SOURCE_JOYSTICK))
             for (int i = 0; i < BOUTONS.length; i++)

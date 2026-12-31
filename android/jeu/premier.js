@@ -20,7 +20,7 @@ async function trouverLeJeu() {
   base = relire('rom');
   const prete = base && await fabriquer(base);
   if (prete) return prete;
-  $('#premier').hidden = false;
+  $('#premier').hidden = false; boite.premier(true);
   return new Promise(fini => {
     const champ = $('#fichier'), verdict = $('#verdict');
     champ.onchange = async () => {
@@ -35,7 +35,7 @@ async function trouverLeJeu() {
           if (!pret) continue;
           if (!boite.ecrire('rom', enTexte(r))) dire('Pas assez de place : il faudra la redonner la prochaine fois');
           base = r;
-          $('#premier').hidden = true;
+          $('#premier').hidden = true; boite.premier(false);
           fini(pret); return;
         }
         verdict.textContent = roms.length ? dit('Ce n’est pas la bonne ROM. Il faut Oracle of Ages, version américaine (USA).', 'This is not the right ROM. It has to be Oracle of Ages, American version (USA).') : dit('Il n’y a pas de ROM Game Boy dans ce zip.', 'There is no Game Boy ROM in this zip.');

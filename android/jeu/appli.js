@@ -11,7 +11,7 @@ const enOctets = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
 const boite = window.Gulls || {
   ecrire: (nom, t) => { try { localStorage.setItem('gulls-' + nom, t); return true; } catch (e) { return false; } },
   lire: nom => localStorage.getItem('gulls-' + nom),
-  tic: () => {}, bas: () => {}
+  tic: () => {}, bas: () => {}, premier: () => {}
 };
 function relire(nom) { const t = boite.lire(nom); try { return t ? enOctets(t) : null; } catch (e) { return null; } }
 const reglages = Object.assign({ son: true, vibre: true, image: 'net' }, JSON.parse(localStorage.getItem('reglages') || '{}'));
@@ -178,6 +178,14 @@ const CLAVIER = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRigh
 for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   const t = CLAVIER[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (!t) return;
+  if (!$('#premier').hidden) {
+    // le premier lancement : un seul bouton, « Choisir le fichier ». La croix l'encadre, le reste l'ouvre.
+    e.preventDefault();
+    if (nom === 'keyup' || e.repeat) return;
+    document.body.classList.add('auclavier'); viser($('#premier label'));
+    if (!e.key.startsWith('Arrow')) $('#fichier').click();
+    return;
+  }
   if (enMenu()) { if (nom === 'keydown' && t !== 'start' && !e.repeat) { e.preventDefault(); auMenu(t); } return; }
   e.preventDefault();
   if (nom === 'keydown') clavier.add(t); else clavier.delete(t);
