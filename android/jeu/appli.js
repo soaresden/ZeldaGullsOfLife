@@ -192,11 +192,16 @@ for (const nom of ['keydown', 'keyup']) document.addEventListener(nom, e => {
   appliquer();
 });
 // Une manette sans stick, que le navigateur ne voit pas : la coquille Android dit ses boutons (Jeu.java, dispatchKeyEvent).
-const sansStick = new Set(); let unSansStick = false;
-window.bouton = (i, oui) => { unSansStick = true; if (oui) sansStick.add(i); else sansStick.delete(i); };
+// Un bouton relâché reste tenu jusqu'à la lecture suivante : même le plus court des appuis est vu.
+const sansStick = new Set(), relaches = new Set(); let unSansStick = false;
+window.bouton = (i, oui) => { unSansStick = true; if (oui) { sansStick.add(i); relaches.delete(i); } else relaches.add(i); };
+/** Une manette dont le bouton Select envoie « Retour » : c'est Select dans le jeu, et un pas en arrière dans la pause. */
+window.retourManette = oui => { if (oui && enMenu() && !attente) reculer(); else window.bouton(8, oui); };
 let menuTenu = false, avantManette = new Set(), attendre = 0;
 function lireManette() {
   const tenus = new Set(sansStick), pousse = new Set();     // (les numéros des boutons tenus ; le stick)
+  for (const i of relaches) sansStick.delete(i);
+  relaches.clear();
   let uneManette = unSansStick;
   for (const p of navigator.getGamepads ? navigator.getGamepads() : []) {
     if (!p) continue;

@@ -187,17 +187,45 @@ public class Jeu extends Activity {
     /** Au premier lancement, la page n'a qu'un bouton, « Choisir le fichier » : tous ceux d'une manette l'ouvrent. Ils
         deviennent la touche Entrée, car la page n'ouvre un fichier que sur une vraie touche. */
     volatile boolean premier;
+    /** Une manette, ou l'autre moitié d'une manette : ses touches « Retour » et « Accueil » sont parfois un appareil à
+        part, de la même marque et du même modèle. Un clavier complet n'en est une que s'il a un stick. */
+    static boolean manette(InputDevice d) {
+        if (d == null) return false;
+        for (int n : InputDevice.getDeviceIds()) {
+            InputDevice m = InputDevice.getDevice(n);
+            if (m != null && (m.getId() == d.getId() || d.getVendorId() != 0 && modele(m).equals(modele(d)))
+                && (m.supportsSource(InputDevice.SOURCE_JOYSTICK) || m.supportsSource(InputDevice.SOURCE_GAMEPAD) && m.getKeyboardType() != InputDevice.KEYBOARD_TYPE_ALPHABETIC)) return true;
+        }
+        return false;
+    }
+    static String modele(InputDevice d) { return d.getVendorId() + ":" + d.getProductId(); }
+    /** Le « Retour » d'une manette est son bouton Select : beaucoup de manettes pour Android n'en ont pas d'autre. Sauf
+        si elle a déjà montré un vrai Select, ou si elle fait partie d'une console : c'est alors le Retour d'Android. */
+    boolean retourEstSelect(InputDevice d) {
+        return !getPreferences(MODE_PRIVATE).getBoolean(modele(d), false) && (Build.VERSION.SDK_INT < 29 || d.isExternal());
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
-        if (premier && KeyEvent.isGamepadButton(e.getKeyCode())) {
-            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0)
+        boolean appui = e.getAction() == KeyEvent.ACTION_DOWN, select = false;
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BUTTON_SELECT && appui && e.getDevice() != null)
+            getPreferences(MODE_PRIVATE).edit().putBoolean(modele(e.getDevice()), true).apply();
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && manette(e.getDevice())) {
+            if ((e.getFlags() & KeyEvent.FLAG_FALLBACK) != 0) return true;       // (Android double ainsi un B que personne n'a pris)
+            select = retourEstSelect(e.getDevice());
+        }
+        if (premier && (select || KeyEvent.isGamepadButton(e.getKeyCode()))) {
+            if (appui && e.getRepeatCount() == 0)
                 for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) web.dispatchKeyEvent(new KeyEvent(a, KeyEvent.KEYCODE_ENTER));
+            return true;
+        }
+        if (select) {
+            if (e.getRepeatCount() == 0) web.evaluateJavascript("window.retourManette && retourManette(" + appui + ")", null);
             return true;
         }
         InputDevice d = e.getDevice();
         if (d == null || !d.supportsSource(InputDevice.SOURCE_JOYSTICK))
             for (int i = 0; i < BOUTONS.length; i++)
                 if (BOUTONS[i] != 0 && BOUTONS[i] == e.getKeyCode()) {
-                    if (e.getRepeatCount() == 0) web.evaluateJavascript("window.bouton && bouton(" + i + "," + (e.getAction() == KeyEvent.ACTION_DOWN) + ")", null);
+                    if (e.getRepeatCount() == 0) web.evaluateJavascript("window.bouton && bouton(" + i + "," + appui + ")", null);
                     return true;
                 }
         return super.dispatchKeyEvent(e);
