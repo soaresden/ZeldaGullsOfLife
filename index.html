@@ -194,6 +194,7 @@
   #jouer .etape > i { display: grid; place-items: center; min-width: 2em; height: 2em; padding: 0 .4em; font: 800 1.1em/1 var(--nu); color: #fff; background: #c22a5c; border: 3px solid var(--ink); border-radius: 8px; }
   #jouer .etape > i.touche { min-width: 7.6em; font-size: 1em; background: var(--sea1); }
   #jouer .photo { grid-column: 1 / -1; justify-self: center; display: block; width: min(100%, calc(var(--ph, 300px) * 1.904)); height: auto; aspect-ratio: 1371 / 720; border: 4px solid var(--ink); border-radius: 12px; background: #000; }
+  #jouer .bande { grid-row: span 4; justify-self: center; align-self: center; display: block; width: min(100%, calc(var(--pv, 300px) * 1.111)); height: auto; aspect-ratio: 10 / 9; border: 4px solid var(--ink); border-radius: 12px; background: #000; image-rendering: pixelated; }
   #journal .case { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: .5em; align-items: center; padding: .35em .8em .4em .6em; background: rgba(253, 246, 224, .95); color: var(--ink); border: 3px solid var(--ink); border-radius: 9px; }
   #journal .case::before { content: "♥"; font: 500 1.4em/1 var(--pix); color: var(--heart); text-shadow: 1px 1px 0 var(--ink); }
   #journal .case.avenir::before { content: "♡"; color: #7d6d4c; text-shadow: none; }
@@ -512,6 +513,11 @@
       <div class="carte etape" data-t="patch"><i>3</i><p data-m="jouer.patch.3"></p></div>
       <div class="carte etape" data-t="patch"><i>4</i><p data-m="jouer.patch.4"></p></div>
       <div class="carte etape" data-t="patch"><i>!</i><p data-m="jouer.patch.sauvegarde"></p></div>
+      <video class="bande" data-t="batocera" src="docs/batocera/gulls_of_life.mp4" poster="docs/batocera/affiche.png" data-m-aria-label="jouer.batocera.video" width="640" height="576" controls playsinline preload="none"></video>
+      <div class="carte" data-t="batocera"><a class="play" href="https://github.com/soaresden/ZeldaGullsOfLife/releases/download/v1.0.10/GullsOfLife-Batocera.zip" data-m="jouer.batocera.bouton"></a><p data-m="jouer.batocera.texte"></p></div>
+      <div class="carte etape" data-t="batocera"><i>1</i><p data-m="jouer.batocera.1"></p></div>
+      <div class="carte etape" data-t="batocera"><i>2</i><p data-m="jouer.batocera.2"></p></div>
+      <div class="carte etape" data-t="batocera"><i>3</i><p data-m="jouer.batocera.3"></p></div>
       <div class="carte etape" data-t="touches"><i class="touche" data-m="jouer.touches.carte.touche"></i><p data-m="jouer.touches.carte"></p></div>
       <div class="carte etape" data-t="touches"><i class="touche" data-m="jouer.touches.marine.touche"></i><p data-m="jouer.touches.marine"></p></div>
       <div class="carte etape" data-t="touches"><i class="touche" data-m="jouer.touches.menu.touche"></i><p data-m="jouer.touches.menu"></p></div>
@@ -662,7 +668,7 @@ function page() {
 
   // ── Les écrans et l'adresse : #jeu, #images… ; Précédent et Suivant marchent ──
   const onglets = $$('#onglets a:not([hidden])'), noms = onglets.map((a) => a.hash.slice(1));
-  const anciens = { promesses: 'jeu', '': 'accueil', silent: 'accueil' };
+  const anciens = { promesses: 'jeu', '': 'accueil', silent: 'accueil', batocera: 'jouer' };
   const titre = dire('titre');
   let actif = null;
   const tailles = (plus = 1) => {                       // la taille du texte : de la plus grande à la plus petite permise
@@ -670,6 +676,7 @@ function page() {
     for (let f = haut; f > 14; f -= 0.5) t.push(f);
     return t.concat(14);
   };
+  const taire = () => $$('video').forEach((v) => { if (!v.offsetParent) v.pause(); });   // une vidéo qu'on ne voit plus s'arrête
   function montrer(nom) {
     if (actif && actif.id === nom) return;
     if (actif) { actif.classList.remove('actif'); $$('img[data-anim]', actif).forEach((im) => bouger(im, false)); }
@@ -679,7 +686,7 @@ function page() {
     onglets.forEach((a) => { if (a.hash === '#' + nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const o = onglets[noms.indexOf(nom)];
     document.title = nom === 'accueil' ? titre : o.textContent + ' · ' + titre;
-    regler();
+    regler(); taire();
   }
   function serrer() {                                   // les onglets : un peu plus petits si une langue a des mots longs
     const nav = $('#onglets'); nav.style.removeProperty('--o');
@@ -717,6 +724,7 @@ function page() {
       return;
     }
     montrer(noms.includes(nom) ? nom : 'accueil');
+    if (h === 'batocera') { fermerGate(true); actif.feuillets.theme_(h); }
   }
   let prete = false;                                    // (au chargement, atelier.js et soluce.js lisent l'adresse eux-mêmes)
   addEventListener('load', () => { prete = true; regler(); });
@@ -765,6 +773,7 @@ function page() {
       const L = this.zone.clientWidth, H = this.zone.clientHeight, debout = L < 700 || L < H;
       $$('.gb', this.zone).forEach((gb) => cadrer(gb, debout ? L : L * 0.52, debout ? H * 0.62 : H));
       this.zone.style.setProperty('--ph', Math.max(110, H - (debout ? 190 : 150)) + 'px');
+      this.zone.style.setProperty('--pv', Math.max(110, H - (L < 1.5 * H ? 190 : 12)) + 'px');   // la vidéo : seule en hauteur quand l'écran est couché
       if (this.ecran.id === 'images') {                 // la grille : au moins quatre images si possible, les plus grandes
         const d = points(), f = parseFloat(this.ecran.style.getPropertyValue('--f')), g = Math.max(13.5, 0.82 * f), but = L > 900 ? 6 : 4, nue = getComputedStyle($('.vue span', this.zone)).position === 'absolute'; let choix = null;
         const long = Math.max(...$$('.vue span', this.zone).map((s) => s.textContent.length));
@@ -792,9 +801,10 @@ function page() {
       this.pages = mieux.p;
       this.aller(Math.max(0, this.pages.findIndex(([i, j]) => debut >= i && debut < j)));
     }
+    theme_(t) { this.voulu = t; this.aller(this.pages.findIndex(([i]) => this.theme[i] === t)); }   // un lien direct vers un thème
     aller(n) {
       if (n < 0 || n >= this.pages.length) return false;
-      this.page = n; const [i, j] = this.pages[n]; this.voir(i, j);
+      this.page = n; const [i, j] = this.pages[n]; this.voir(i, j); taire();
       $$('.gb', this.zone).forEach(nommer);
       this.ou.textContent = n + 1 + ' / ' + this.pages.length;
       this.avant.disabled = n === 0; this.apres.disabled = n === this.pages.length - 1;
@@ -930,8 +940,9 @@ function page() {
       if (audio.paused) { retenir('on'); audio.play().then(rendre, rendre); } else { audio.pause(); retenir('off'); rendre(); }
     });
     audio.addEventListener('play', rendre); audio.addEventListener('pause', rendre);
+    $$('video').forEach((v) => v.addEventListener('play', () => audio.pause()));   // la vidéo a sa propre musique
     rendre();
-    if (muet || location.hash === '#atelier') return sansGate();
+    if (muet || location.hash === '#atelier' || location.hash === '#batocera') return sansGate();
     document.body.classList.add('gated');
     gate.addEventListener('click', (e) => { if (e.target.id === 'silent') fermer(); else commencer(); });
     addEventListener('keydown', touche, true);
